@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import JewelryCard from '../../components/JewelryCard.astro';
+import { generalMessage, whatsappLink } from '../../lib/enquiry';
+import { CATEGORIES, getJewelry, type Category } from '../../lib/jewelry';
+import { breadcrumbJsonLd } from '../../lib/listing';
+
+const items = [...getJewelry()].sort((a, b) => a.order - b.order);
+const origin = (Astro.site ?? Astro.url).origin;
+const categories = (Object.keys(CATEGORIES) as Category[]).filter((c) => items.some((i) => i.category === c));
+const metals = [
+  ['all', 'All metals'],
+  ['gold', 'Gold'],
+  ['silver', 'Silver'],
+] as const;
+---
+
+<Base
+  title="Laboratory-grown diamond jewelry in gold and silver"
+  appendBrand={false}
+  description="Engagement rings, earrings, pendants, necklaces and more, in 18K and 14K gold and 925 sterling silver, set with laboratory-grown diamonds (CVD). Prices in US$."
+  jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Jewelry', '/jewelry/']], origin)]}
+>
+  <section class="wrap pt-6" data-jewelry-list>
+    <nav aria-label="Breadcrumb" class="text-xs">
+      <a href="/" class="no-underline hover:underline">Home</a> › <span aria-current="page">Jewelry</span>
+    </nav>
+    <div class="mt-6 text-center">
+      <h1 class="text-3xl sm:text-4xl">Gold and silver jewelry with laboratory-grown diamonds</h1>
+      <p class="mx-auto mt-3 max-w-2xl">
+        Rings, earrings, pendants and more, in 18K and 14K gold and 925 sterling silver, set with laboratory-grown diamonds
+        (CVD). Prices are in US$.
+      </p>
+      <p class="mx-auto mt-2 max-w-2xl text-sm">These {items.length} designs are samples for the preview. Their weights and prices are examples.</p>
+    </div>
+
+    <div class="mt-8 border-y border-line bg-white px-4 py-4">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Category">
+        <button type="button" class="filter-btn" data-filter="category" data-value="all" aria-pressed="true">All</button>
+        {
+          categories.map((c) => (
+            <button type="button" class="filter-btn" data-filter="category" data-value={c} aria-pressed="false">
+              {CATEGORIES[c]}
+            </button>
+          ))
+        }
+      </div>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Metal">
+          {
+            metals.map(([value, label]) => (
+              <button type="button" class="filter-btn" data-filter="metal" data-value={value} aria-pressed={value === 'all' ? 'true' : 'false'}>
+                {label}
+              </button>
+            ))
+          }
+        </div>
+        <label class="flex items-center gap-2 text-sm">
+          Sort by
+          <select id="jewelry-sort" class="field">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price, low to high</option>
+            <option value="price-desc">Price, high to low</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <p id="jewelry-count" class="mt-4 text-sm text-ink" aria-live="polite">{items.length} designs</p>
+    <div id="jewelry-grid" class="stone-grid mt-4">
+      {items.map((item) => <JewelryCard item={item} headingLevel="h2" />)}
+    </div>
+    <p id="jewelry-empty" class="empty" hidden>No designs match. Choose another category or metal.</p>
+  </section>
+
+  <section class="wrap mt-16">
+    <div class="flex flex-wrap items-center justify-between gap-4 border border-line bg-white p-7">
+      <div>
+        <h2 class="text-2xl">Want a different design?</h2>
+        <p class="mt-1">Send us a photo or sketch, and choose a laboratory-grown diamond from our stock.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn" href="/custom-design/">Custom design</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    import '../../scripts/jewelry-list';
+  </script>
+</Base>

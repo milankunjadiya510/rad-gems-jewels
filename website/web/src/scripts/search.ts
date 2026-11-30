@@ -1,0 +1,332 @@
+// Diamond search: filters, sorting, grid/table views, bulk enquiry and Excel download.
+// The page is fully readable without JavaScript; this script adds instant filtering.
+import { emailLink, listMessage, listSubject, MAX_STONES_PER_MESSAGE, whatsappLink } from '../lib/enquiry';
+import {
+  activeCount,
+  applyFilters,
+  emptyState,
+  pageCount,
+  pageSlice,
+  parseQuery,
+  PRESETS,
+  sortStones,
+  toQuery,
+  type FilterState,
+  type Range,
+  type SortKey,
+} from '../lib/filters';
+import { money } from '../lib/format';
+import { cardHtml, rowHtml, stonesCsv } from '../lib/render';
+import { SHAPE_LABELS } from '../lib/shapes';
+import type { Stone } from '../lib/stones';
+import { applyCurrency, getCurrency, getShortlist, setShortlist, syncShortlist } from './client';
+
+const root = document.querySelector<HTMLElement>('[data-search]');
+if (root) init(root);
+
+function init(root: HTMLElement): void {
+  const form = root.querySelector<HTMLFormElement>('#filters')!;
+  const grid = root.querySelector<HTMLElement>('#results-grid')!;
+  const tableWrap = root.querySelector<HTMLElement>('#results-table')!;
+  const rows = root.querySelector<HTMLElement>('#results-rows')!;
+  const count = root.querySelector<HTMLElement>('#result-count')!;
+  const chips = root.querySelector<HTMLElement>('#active-chips')!;
+  const pager = root.querySelector<HTMLElement>('#pager')!;
+  const bulk = root.querySelector<HTMLElement>('#bulk')!;
+  const basePath = root.dataset.base ?? '/laboratory-grown-diamonds/';
+  const origin = location.origin;
+
+  let stones: Stone[] = [];
+  let state: FilterState = parseQuery(new URLSearchParams(location.search));
+  const ssrPage = Number(root.dataset.ssrPage ?? '1');
+  if (ssrPage > 1 && !location.search) state.page = ssrPage;
+  const selected = new Set<string>();
+
+  const data: Promise<Stone[]> = fetch(`${basePath}stones.json`)
+    .then((r) => r.json() as Promise<Stone[]>)
+    .then((all) => (stones = all));
+
+  writeForm(state);
+  updateSummaries(state);
+  // Render straight away if the address already asks for filters, sorting or the table view.
+  if (location.search) data.then(() => render());
+
+  // ----- Form <-> state -------------------------------------------------------------------
+  function checked(name: string): string[] {
+    return [...form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]:checked`)].map((i) => i.value);
+  }
+  function range(name: string): Range {
+    const value = (suffix: string) => {
+      const input = form.querySelector<HTMLInputElement>(`input[name="${name}-${suffix}"]`);
+      return input && input.value !== '' && Number.isFinite(Number(input.value)) ? Number(input.value) : undefined;
+    };
+    return { min: value('min'), max: value('max') };
+  }
+  function readForm(): FilterState {
+    const s = emptyState();
+    s.shapes = checked('shape') as FilterState['shapes'];
+    s.colours = checked('color') as FilterState['colours'];
+    s.clarities = checked('clarity') as FilterState['clarities'];
+    s.cuts = checked('cut') as FilterState['cuts'];
+    s.polish = checked('polish') as FilterState['polish'];
+    s.symmetry = checked('sym') as FilterState['symmetry'];
+    s.fluorescence = checked('fluor') as FilterState['fluorescence'];
+    s.labs = checked('lab') as FilterState['labs'];
+    s.treatments = checked('treat') as FilterState['treatments'];
+    s.carat = range('carat');
+    s.price = range('price');
+    s.ratio = range('ratio');
+    s.table = range('table');
+    s.depth = range('depth');
+    s.sort = ((form.querySelector<HTMLSelectElement>('select[name="sort"]')?.value ?? 'newest') as SortKey);
+    s.view = checked('view')[0] === 'table' ? 'table' : 'grid';
+    return s;
+  }
+  function writeForm(s: FilterState): void {
+    const lists: Record<string, string[]> = {
+      shape: s.shapes, color: s.colours, clarity: s.clarities, cut: s.cuts, polish: s.polish,
+      sym: s.symmetry, fluor: s.fluorescence, lab: s.labs, treat: s.treatments, view: [s.view],
+    };
+    form.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]').forEach((input) => {
+      if (input.name in lists) input.checked = lists[input.name].includes(input.value);
+    });
+    const ranges: Record<string, Range> = { carat: s.carat, price: s.price, ratio: s.ratio, table: s.table, depth: s.depth };
+    for (const [name, r] of Object.entries(ranges)) {
+      const min = form.querySelector<HTMLInputElement>(`input[name="${name}-min"]`);
+      const max = form.querySelector<HTMLInputElement>(`input[name="${name}-max"]`);
+      if (min) min.value = r.min === undefined ? '' : String(r.min);
+      if (max) max.value = r.max === undefined ? '' : String(r.max);
+    }
+    const sort = form.querySelector<HTMLSelectElement>('select[name="sort"]');
+    if (sort) sort.value = s.sort;
+  }
+
+  // ----- Rendering ----------------------------------------------------------------------
+  function render(scrollToTop = false): void {
+    const matches = sortStones(applyFilters(stones, state), state.sort);
+    const pages = pageCount(matches.length);
+    state.page = Math.min(state.page, pages);
+    const slice = pageSlice(matches, state.page);
+
+    root.dataset.view = state.view;
+    if (state.view === 'grid') {
+      grid.innerHTML = slice.length
+        ? slice.map((s) => cardHtml(s, origin)).join('')
+        : '<p class="empty">No laboratory-grown diamonds match these filters. Remove a filter, or ask us to cut one for you.</p>';
+    } else {
+      rows.innerHTML = slice.length
+        ? slice.map((s) => rowHtml(s, selected.has(s.id))).join('')
+        : '<tr><td colspan="17" class="empty">No laboratory-grown diamonds match these filters.</td></tr>';
+    }
+    grid.hidden = state.view !== 'grid';
+    tableWrap.hidden = state.view !== 'table';
+
+    count.textContent = `${matches.length} laboratory-grown ${matches.length === 1 ? 'diamond' : 'diamonds'}`;
+    renderChips();
+    updateSummaries(state);
+    renderPager(pages);
+    applyCurrency(root);
+    syncShortlist(root);
+    updateBulk();
+
+    const qs = toQuery(state).toString();
+    history.replaceState(null, '', basePath + (qs ? `?${qs}` : ''));
+    if (scrollToTop) root.querySelector('#results-top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderPager(pages: number): void {
+    if (pages <= 1) {
+      pager.innerHTML = '';
+      return;
+    }
+    const items: string[] = [];
+    const button = (page: number, label = String(page), aria = `Page ${page}`) =>
+      `<button type="button" class="pager-btn" data-goto-page="${page}" aria-label="${aria}" ${page === state.page ? 'aria-current="page"' : ''}>${label}</button>`;
+    if (state.page > 1) items.push(button(state.page - 1, '‹', 'Previous page'));
+    for (let p = 1; p <= pages; p++) {
+      if (p === 1 || p === pages || Math.abs(p - state.page) <= 1) items.push(button(p));
+      else if (!items[items.length - 1]?.includes('pager-gap')) items.push('<span class="pager-gap">…</span>');
+    }
+    if (state.page < pages) items.push(button(state.page + 1, '›', 'Next page'));
+    pager.innerHTML = items.join('');
+  }
+
+  function rangeText(r: Range, format: (n: number) => string): string | null {
+    if (r.min === undefined && r.max === undefined) return null;
+    if (r.min !== undefined && r.max !== undefined) return `${format(r.min)} to ${format(r.max)}`;
+    return r.min !== undefined ? `from ${format(r.min)}` : `up to ${format(r.max!)}`;
+  }
+
+  function renderChips(): void {
+    const items: Array<[string, string]> = [];
+    state.shapes.forEach((v) => items.push([`shape:${v}`, SHAPE_LABELS[v]]));
+    const listLabel = (key: string, label: string, values: string[]) => {
+      if (values.length) items.push([key, `${label}: ${values.join(', ')}`]);
+    };
+    listLabel('color', 'Color', state.colours);
+    listLabel('clarity', 'Clarity', state.clarities);
+    listLabel('cut', 'Cut', state.cuts);
+    listLabel('polish', 'Polish', state.polish);
+    listLabel('sym', 'Symmetry', state.symmetry);
+    listLabel('fluor', 'Fluorescence', state.fluorescence);
+    listLabel('lab', 'Lab', state.labs);
+    listLabel('treat', 'Treatment', state.treatments.map((t) => (t === 'as-grown' ? 'As grown' : 'Treated')));
+    const ranged: Array<[string, string, Range, (n: number) => string]> = [
+      ['carat', 'Carat', state.carat, (n) => n.toFixed(2)],
+      ['price', 'Price', state.price, (n) => money(n, 'USD')],
+      ['ratio', 'L/W', state.ratio, (n) => n.toFixed(2)],
+      ['table', 'Table', state.table, (n) => `${n}%`],
+      ['depth', 'Depth', state.depth, (n) => `${n}%`],
+    ];
+    ranged.forEach(([key, label, r, f]) => {
+      const text = rangeText(r, f);
+      if (text) items.push([key, `${label} ${text}`]);
+    });
+    chips.innerHTML = items.length
+      ? items
+          .map(([key, label]) => `<button type="button" class="filter-chip" data-remove="${key}">${label} <span aria-hidden="true">×</span><span class="sr-only">Remove filter</span></button>`)
+          .join('') + '<button type="button" class="link-btn" data-clear>Clear all</button>'
+      : '';
+  }
+
+  function updateSummaries(s: FilterState): void {
+    const set = (key: string, text: string | null, n = 0) => {
+      const el = root.querySelector<HTMLElement>(`[data-summary="${key}"]`);
+      if (el) el.textContent = text ?? (n ? `${n} selected` : 'All');
+    };
+    set('carat', rangeText(s.carat, (n) => n.toFixed(2)));
+    set('price', rangeText(s.price, (n) => money(n, 'USD')));
+    set('color', s.colours.length ? s.colours.join(', ') : null);
+    set('clarity', s.clarities.length ? s.clarities.join(', ') : null);
+    set('cut', s.cuts.length ? s.cuts.join(', ') : null);
+    const more = activeCount({ ...s, shapes: [], carat: {}, price: {}, colours: [], clarities: [], cuts: [] });
+    const moreEl = root.querySelector<HTMLElement>('[data-summary="more"]');
+    if (moreEl) moreEl.textContent = more ? `(${more})` : '';
+  }
+
+  // ----- Bulk selection (table view) ----------------------------------------------------
+  function selectedStones(): Stone[] {
+    return stones.filter((s) => selected.has(s.id));
+  }
+
+  function updateBulk(): void {
+    const list = selectedStones();
+    bulk.hidden = state.view !== 'table' || list.length === 0;
+    const summary = bulk.querySelector<HTMLElement>('#bulk-summary')!;
+    const carats = list.reduce((sum, s) => sum + s.carat, 0);
+    const priced = list.filter((s) => s.priceUsd !== null);
+    const total = priced.reduce((sum, s) => sum + (s.priceUsd ?? 0), 0);
+    summary.innerHTML = `<strong>${list.length} selected</strong> · ${carats.toFixed(2)} ct${
+      priced.length ? ` · <span data-usd="${total}">${money(total, getCurrency())}</span>` : ''
+    }${priced.length < list.length ? ' + price on request' : ''}`;
+    applyCurrency(summary);
+    const trade = bulk.querySelector<HTMLInputElement>('#bulk-trade')?.checked ?? false;
+    const tooMany = list.length > MAX_STONES_PER_MESSAGE;
+    const wa = bulk.querySelector<HTMLAnchorElement>('#bulk-wa')!;
+    const mail = bulk.querySelector<HTMLAnchorElement>('#bulk-email')!;
+    const note = bulk.querySelector<HTMLElement>('#bulk-note')!;
+    note.hidden = !tooMany;
+    for (const a of [wa, mail]) a.classList.toggle('is-disabled', tooMany);
+    if (!tooMany && list.length) {
+      wa.href = whatsappLink(listMessage(list, trade));
+      mail.href = emailLink(listSubject(list), listMessage(list, trade));
+    } else {
+      wa.removeAttribute('href');
+      mail.removeAttribute('href');
+    }
+    const all = root.querySelector<HTMLInputElement>('.js-select-all');
+    const boxes = [...rows.querySelectorAll<HTMLInputElement>('.js-select')];
+    if (all) all.checked = boxes.length > 0 && boxes.every((b) => b.checked);
+  }
+
+  // ----- Events ---------------------------------------------------------------------------
+  let timer: number | undefined;
+  const onFormChange = (event: Event) => {
+    const isText = (event.target as HTMLInputElement).type === 'number';
+    window.clearTimeout(timer);
+    timer = window.setTimeout(
+      async () => {
+        await data;
+        state = { ...readForm(), page: 1 };
+        render();
+      },
+      isText ? 350 : 0,
+    );
+  };
+  form.addEventListener('input', onFormChange);
+  form.addEventListener('change', onFormChange);
+  form.addEventListener('submit', (e) => e.preventDefault());
+
+  root.addEventListener('click', async (event) => {
+    const target = event.target as Element;
+    const preset = target.closest<HTMLElement>('[data-preset]');
+    const remove = target.closest<HTMLElement>('[data-remove]');
+    const pageBtn = target.closest<HTMLElement>('[data-goto-page]');
+    const clear = target.closest<HTMLElement>('[data-clear]');
+    if (!preset && !remove && !pageBtn && !clear) return;
+    await data;
+    if (preset) {
+      state = { ...state, ...PRESETS[preset.dataset.preset ?? '']?.apply, page: 1 };
+    } else if (remove) {
+      const [key, value] = (remove.dataset.remove ?? '').split(':');
+      if (key === 'shape') state.shapes = state.shapes.filter((s) => s !== value);
+      const lists: Record<string, keyof FilterState> = {
+        color: 'colours', clarity: 'clarities', cut: 'cuts', polish: 'polish', sym: 'symmetry',
+        fluor: 'fluorescence', lab: 'labs', treat: 'treatments',
+      };
+      if (key in lists) (state[lists[key]] as string[]) = [];
+      if (['carat', 'price', 'ratio', 'table', 'depth'].includes(key)) (state[key as 'carat'] as Range) = {};
+      state.page = 1;
+    } else if (clear) {
+      state = { ...emptyState(), sort: state.sort, view: state.view };
+    } else if (pageBtn) {
+      state.page = Number(pageBtn.dataset.gotoPage);
+      writeForm(state);
+      render(true);
+      return;
+    }
+    writeForm(state);
+    render();
+  });
+
+  rows.addEventListener('change', (event) => {
+    const box = event.target as HTMLInputElement;
+    if (!box.matches('.js-select')) return;
+    if (box.checked) selected.add(box.value);
+    else selected.delete(box.value);
+    box.closest('tr')?.classList.toggle('is-selected', box.checked);
+    updateBulk();
+  });
+  root.querySelector('.js-select-all')?.addEventListener('change', (event) => {
+    const on = (event.target as HTMLInputElement).checked;
+    rows.querySelectorAll<HTMLInputElement>('.js-select').forEach((box) => {
+      box.checked = on;
+      if (on) selected.add(box.value);
+      else selected.delete(box.value);
+      box.closest('tr')?.classList.toggle('is-selected', on);
+    });
+    updateBulk();
+  });
+  bulk.querySelector('#bulk-trade')?.addEventListener('change', updateBulk);
+  bulk.querySelector('#bulk-save')?.addEventListener('click', () => {
+    setShortlist([...getShortlist(), ...selected]);
+    syncShortlist(document);
+  });
+  bulk.querySelector('#bulk-clear')?.addEventListener('click', () => {
+    selected.clear();
+    render();
+  });
+
+  root.querySelector('#download-csv')?.addEventListener('click', async () => {
+    await data;
+    const matches = sortStones(applyFilters(stones, state), state.sort);
+    const blob = new Blob([stonesCsv(matches, origin)], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'laboratory-grown-diamonds.csv';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  });
+
+  document.addEventListener('currencychange', () => updateBulk());
+}

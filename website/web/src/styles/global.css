@@ -1,0 +1,751 @@
+@import "tailwindcss";
+
+/* Brand palette (Seedlight Atelier brand guide). Use only these five colors, plus white
+   and the tints below, which are mixed from them. */
+@theme {
+  --color-ink: #0e1116; /* logo, headings, buttons */
+  --color-ivory: #f6f3ec; /* page background */
+  --color-seed-gold: #a57a2f; /* accents: logo, large text and lines. Only 3.5:1 on Ivory, so never small text or links */
+  --color-light-gold: #d9b877; /* gold on dark backgrounds */
+  --color-slate: #5b616b; /* body text and captions */
+
+  /* Names the pages already use, mapped onto the palette */
+  --color-muted: var(--color-slate);
+  --color-paper: var(--color-ivory);
+  --color-line: color-mix(in srgb, var(--color-ink) 12%, var(--color-ivory));
+  --color-stone: color-mix(in srgb, var(--color-ink) 5%, var(--color-ivory));
+
+  /* The brand loads only Jost Light and Regular. Map emphasis utilities to Regular so
+     browsers never synthesize unapproved 500–700 weights. */
+  --font-weight-medium: 400;
+  --font-weight-semibold: 400;
+  --font-weight-bold: 400;
+}
+
+/* Jost is the only typeface. Astro's Fonts API self-hosts it (see astro.config.mjs) and
+   defines --font-jost, with a fallback sized to match so the page doesn't jump. */
+@theme inline {
+  --font-sans: var(--font-jost);
+}
+
+@layer base {
+  html {
+    color: var(--color-slate);
+    background: var(--color-ivory);
+    font-family: var(--font-jost);
+    font-weight: 400;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    line-height: 1.55;
+  }
+  /* Headings: Jost Light with wide spacing. */
+  h1,
+  h2,
+  h3 {
+    color: var(--color-ink);
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+  }
+  strong,
+  b {
+    color: var(--color-ink);
+    font-weight: 400;
+  }
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-seed-gold);
+    outline-offset: 2px;
+  }
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer components {
+  .wrap {
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+  .preview-banner {
+    background: color-mix(in srgb, var(--color-light-gold) 32%, #fff);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    padding: 0.375rem 1rem;
+    text-align: center;
+  }
+
+  /* Logo (see components/Logo.astro). Never recolour, stretch or add shadows. */
+  .logo {
+    display: block;
+    flex: none;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.72rem 1.15rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  .btn:hover {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  /* Primary and WhatsApp buttons are Ink, as in the brand guide. */
+  .btn-primary,
+  .btn-wa {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .btn-primary:hover,
+  .btn-wa:hover {
+    background: color-mix(in srgb, var(--color-ink) 82%, var(--color-ivory));
+    border-color: color-mix(in srgb, var(--color-ink) 82%, var(--color-ivory));
+  }
+  .btn-sm {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+  }
+  .btn.is-disabled {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  .link-btn {
+    font-size: 0.8125rem;
+    text-decoration: underline;
+    color: var(--color-slate);
+    cursor: pointer;
+  }
+
+  /* Header */
+  .site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--color-line);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .nav-link {
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    text-decoration: none;
+    padding-block: 0.25rem;
+    border-bottom: 1px solid transparent;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    border-bottom-color: var(--color-seed-gold);
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    padding-inline: 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 0.8125rem;
+    text-decoration: none;
+  }
+  .wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 2.25rem;
+    min-width: 2.25rem;
+    padding-inline: 0.6rem;
+    border-radius: 2px;
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .wa-btn:hover {
+    background: color-mix(in srgb, var(--color-ink) 82%, var(--color-ivory));
+  }
+  .count-badge {
+    min-width: 1.15rem;
+    height: 1.15rem;
+    padding-inline: 0.3rem;
+    border-radius: 999px;
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    font-size: 0.6875rem;
+    line-height: 1.15rem;
+    text-align: center;
+  }
+  .currency-select {
+    height: 2.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--color-ink);
+    padding-inline: 0.6rem 0.4rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Footer, on Ink */
+  .site-footer {
+    background: var(--color-ink);
+    color: color-mix(in srgb, var(--color-ivory) 78%, var(--color-ink));
+  }
+  .site-footer h2 {
+    color: var(--color-ivory);
+  }
+
+  /* Filter bar (modelled on a reference site's) */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 0;
+    border-block: 1px solid var(--color-line);
+    background: #fff;
+  }
+  .filter-group {
+    padding: 0.75rem 1rem;
+    border-right: 1px solid var(--color-line);
+  }
+  .filter-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-slate);
+    margin-bottom: 0.35rem;
+  }
+  .shape-btn {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    width: 3.4rem;
+    font-size: 0.6875rem;
+    color: var(--color-slate);
+    cursor: pointer;
+  }
+  .shape-btn svg {
+    width: 1.9rem;
+    height: 1.9rem;
+    color: color-mix(in srgb, var(--color-slate) 70%, var(--color-ivory));
+  }
+  .shape-btn input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .shape-btn:has(input:checked) {
+    color: var(--color-ink);
+    font-weight: 400;
+  }
+  .shape-btn:has(input:checked) svg {
+    color: var(--color-ink);
+  }
+  .shape-btn:has(input:focus-visible) {
+    outline: 2px solid var(--color-seed-gold);
+    outline-offset: 2px;
+  }
+  .dd {
+    position: relative;
+  }
+  .dd > summary {
+    list-style: none;
+    cursor: pointer;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+  }
+  .dd > summary::-webkit-details-marker {
+    display: none;
+  }
+  .dd > summary::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-2px);
+  }
+  .dd[open] > summary::after {
+    transform: rotate(-135deg) translateY(-1px);
+  }
+  .dd-panel {
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: -1rem;
+    z-index: 20;
+    min-width: 15rem;
+    padding: 1rem;
+    background: #fff;
+    border: 1px solid var(--color-line);
+    box-shadow: 0 12px 32px rgb(14 17 22 / 0.08);
+  }
+  .dd-panel.wide {
+    min-width: 22rem;
+  }
+  .chip {
+    position: relative;
+    display: inline-flex;
+    margin: 0 0.35rem 0.4rem 0;
+  }
+  .chip input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    border: 1px solid var(--color-line);
+    padding: 0.35rem 0.6rem;
+    font-size: 0.8125rem;
+    background: #fff;
+    color: var(--color-ink);
+    border-radius: 2px;
+  }
+  .chip input:checked + span {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    border-color: var(--color-ink);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--color-seed-gold);
+    outline-offset: 2px;
+  }
+  .num-input {
+    width: 6.5rem;
+    border: 1px solid var(--color-line);
+    padding: 0.45rem 0.55rem;
+    font-size: 0.875rem;
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8125rem;
+    margin: 0 0.4rem 0.4rem 0;
+    cursor: pointer;
+  }
+  .preset {
+    border-bottom: 1px solid var(--color-seed-gold);
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    padding-bottom: 0.1rem;
+    cursor: pointer;
+  }
+  .seg {
+    display: inline-flex;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .seg label {
+    position: relative;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+  .seg input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+  }
+  .seg label:has(input:checked) {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .seg label:has(input:focus-visible) {
+    outline: 2px solid var(--color-seed-gold);
+  }
+
+  /* Stone cards */
+  .stone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+    gap: 1rem;
+  }
+  .stone-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--color-line);
+  }
+  .stone-media {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 50% 42%, #fff 0, var(--color-stone) 70%);
+  }
+  .stone-art {
+    width: 56%;
+    height: 56%;
+    color: color-mix(in srgb, var(--color-slate) 50%, var(--color-ivory));
+  }
+  .badge {
+    position: absolute;
+    left: 0.6rem;
+    top: 0.6rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    background: rgb(255 255 255 / 0.9);
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+    padding: 0.15rem 0.45rem;
+  }
+  .badge + .badge {
+    top: 2.1rem;
+  }
+  td .badge {
+    position: static;
+  }
+  .badge-hold {
+    color: var(--color-ink);
+    border-color: var(--color-seed-gold);
+    background: color-mix(in srgb, var(--color-light-gold) 28%, #fff);
+  }
+  .stone-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.9rem 0.95rem 1rem;
+  }
+  .stone-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 0.5rem;
+  }
+  .stone-title {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+  }
+  .stone-title a {
+    text-decoration: none;
+  }
+  .stone-title a:hover {
+    text-decoration: underline;
+  }
+  .stone-kind {
+    font-size: 0.75rem;
+    color: var(--color-slate);
+    margin-top: -0.25rem;
+  }
+  .stone-price {
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .per-ct {
+    font-weight: 400;
+    font-size: 0.8125rem;
+    color: var(--color-slate);
+  }
+  .stone-grades {
+    display: flex;
+    gap: 0.9rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink);
+    border-top: 1px solid var(--color-line);
+    padding-top: 0.5rem;
+  }
+  .stone-grades div {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .stone-grades dt {
+    color: var(--color-slate);
+  }
+  .stone-meta {
+    font-size: 0.75rem;
+    color: var(--color-slate);
+  }
+  .stone-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+  }
+  .stone-actions .btn {
+    flex: 1;
+  }
+  .save-btn {
+    flex: none;
+    display: inline-flex;
+    padding: 0.15rem;
+    color: var(--color-slate);
+    cursor: pointer;
+  }
+  .save-btn[aria-pressed="true"] {
+    color: var(--color-seed-gold);
+  }
+  .save-btn[aria-pressed="true"] svg {
+    fill: currentColor;
+  }
+  .stone-card.is-sold {
+    opacity: 0.6;
+  }
+  .sold-note {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+  }
+  .empty {
+    padding: 2.5rem 1rem;
+    color: var(--color-slate);
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  /* Jewellers' table */
+  .table-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    background: #fff;
+  }
+  .stock-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-ink);
+  }
+  .stock-table th {
+    position: sticky;
+    top: 0;
+    background: #fff;
+    text-align: left;
+    font-weight: 400;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+    border-bottom: 1px solid var(--color-ink);
+    padding: 0.6rem 0.55rem;
+    white-space: nowrap;
+  }
+  .stock-table td {
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.55rem;
+    white-space: nowrap;
+  }
+  .stock-table .num {
+    text-align: right;
+  }
+  .stock-table tr.is-selected td {
+    background: color-mix(in srgb, var(--color-light-gold) 18%, #fff);
+  }
+  .bulk-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .bulk-bar strong {
+    color: var(--color-ivory);
+  }
+  .bulk-bar .btn:not(.btn-wa) {
+    background: transparent;
+    color: var(--color-ivory);
+    border-color: var(--color-ivory);
+  }
+  /* On the dark bar the WhatsApp button turns Ivory, so it still reads as the main action. */
+  .bulk-bar .btn-wa {
+    background: var(--color-ivory);
+    border-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  /* Pagination */
+  .pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-top: 2rem;
+  }
+  .pager-btn,
+  .pager a {
+    min-width: 2.4rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 0.875rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .pager-btn[aria-current="page"],
+  .pager a[aria-current="page"] {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    border-color: var(--color-ink);
+  }
+  .pager-gap {
+    padding: 0.45rem 0.3rem;
+  }
+
+  /* Stone page */
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .spec-table th,
+  .spec-table td {
+    text-align: left;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 400;
+  }
+  .spec-table th {
+    color: var(--color-slate);
+    width: 45%;
+  }
+  .spec-table td {
+    color: var(--color-ink);
+  }
+  .scale {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    border: 1px solid var(--color-line);
+    background: #fff;
+  }
+  .scale span {
+    padding: 0.5rem 0;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--color-slate);
+    border-right: 1px solid var(--color-line);
+  }
+  .scale span:last-child {
+    border-right: 0;
+  }
+  .scale span.is-this {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    font-weight: 400;
+  }
+  .message-preview {
+    background: #fff;
+    border: 1px solid var(--color-line);
+    border-left: 2px solid var(--color-seed-gold);
+    color: var(--color-ink);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.8125rem;
+    white-space: pre-line;
+    word-break: break-word;
+  }
+  .sticky-cta {
+    display: none;
+  }
+  @media (max-width: 767px) {
+    .sticky-cta {
+      position: fixed;
+      inset: auto 0 0 0;
+      z-index: 25;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+      background: #fff;
+      border-top: 1px solid var(--color-line);
+    }
+    .sticky-cta .btn {
+      flex: 1;
+    }
+    body.has-sticky-cta {
+      padding-bottom: 4.25rem;
+    }
+  }
+
+  /* Jewelry listing filters and product options */
+  .filter-btn {
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--color-ink);
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .field {
+    height: 2.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--color-ink);
+    padding-inline: 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  /* Photo placeholders, until the business sends the photos */
+  .photo-slot {
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    border: 1px dashed color-mix(in srgb, var(--color-slate) 45%, var(--color-ivory));
+    background: var(--color-stone);
+    color: var(--color-slate);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+}

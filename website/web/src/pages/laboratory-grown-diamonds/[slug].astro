@@ -1,0 +1,272 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config/site';
+import { emailLink, stoneMessage, whatsappLink } from '../../lib/enquiry';
+import { orList } from '../../lib/format';
+import { breadcrumbJsonLd } from '../../lib/listing';
+import { cardHtml, priceHtml, saveButton } from '../../lib/render';
+import { shapeSvg } from '../../lib/shapes';
+import {
+  CLARITIES,
+  COLOURS,
+  caratText,
+  forSale,
+  getStones,
+  measurementsText,
+  pricePerCarat,
+  shapeLabel,
+  stoneName,
+  stonePath,
+  stoneSlug,
+  treatmentShort,
+  treatmentText,
+  verifyUrl,
+  type Stone,
+} from '../../lib/stones';
+
+export const getStaticPaths = (() =>
+  getStones().map((stone) => ({ params: { slug: stoneSlug(stone) }, props: { stone } }))) satisfies GetStaticPaths;
+
+const { stone } = Astro.props as { stone: Stone };
+const origin = (Astro.site ?? Astro.url).origin;
+const url = origin + stonePath(stone);
+const name = stoneName(stone);
+const perCt = pricePerCarat(stone);
+const sold = stone.status === 'sold';
+const message = stoneMessage(stone, url);
+const tradeMessage = stoneMessage(stone, url, true);
+const subject = `Inquiry: ${stone.id}, ${caratText(stone.carat)} ct ${shapeLabel(stone.shape).toLowerCase()}`;
+
+// Up to four similar stones: same shape, closest weight.
+const similar = forSale(getStones())
+  .filter((s) => s.shape === stone.shape && s.id !== stone.id)
+  .sort((a, b) => Math.abs(a.carat - stone.carat) - Math.abs(b.carat - stone.carat))
+  .slice(0, 4);
+
+const specs: Array<[string, string]> = [
+  ['Stock number', stone.id],
+  ['Shape', shapeLabel(stone.shape)],
+  ['Carat weight', `${caratText(stone.carat)} ct`],
+  ['Color', stone.colour],
+  ['Clarity', stone.clarity],
+  ...(stone.cut ? [['Cut', stone.cut] as [string, string]] : []),
+  ['Polish', stone.polish],
+  ['Symmetry', stone.symmetry],
+  ['Fluorescence', stone.fluorescence],
+  ['Measurements', measurementsText(stone)],
+  ['Length to width', stone.ratio.toFixed(2)],
+  ['Table', `${stone.tablePct}%`],
+  ['Depth', `${stone.depthPct}%`],
+  ['Certificate', `${stone.lab} ${stone.reportNo}`],
+  ['Growth method', 'CVD (chemical vapor deposition)'],
+  ['Treatment', treatmentText(stone.treatment, stone.treatmentDetail)],
+];
+
+const seoTitle = `${caratText(stone.carat)} ct ${shapeLabel(stone.shape).toLowerCase()} laboratory-grown diamond, ${stone.colour} ${stone.clarity} — ${stone.id}`;
+const priceDescription = stone.priceUsd === null ? 'Price on request.' : `US$${stone.priceUsd.toLocaleString('en-US')}.`;
+const description = `${seoTitle}. ${stone.lab} report ${stone.reportNo}; CVD; ${treatmentShort(stone.treatment, stone.treatmentDetail)}. ${priceDescription} Cut and polished in Surat.`;
+
+const productJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: `${name}, ${stone.colour}, ${stone.clarity}`,
+  sku: stone.id,
+  description,
+  brand: { '@type': 'Brand', name: site.brand },
+  material: 'Laboratory-grown diamond (CVD)',
+  additionalProperty: specs.map(([n, value]) => ({ '@type': 'PropertyValue', name: n, value })),
+  ...(stone.priceUsd !== null && {
+    offers: {
+      '@type': 'Offer',
+      url,
+      price: String(stone.priceUsd),
+      priceCurrency: 'USD',
+      itemCondition: 'https://schema.org/NewCondition',
+      availability: sold ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
+    },
+  }),
+};
+---
+
+<Base
+  title={seoTitle}
+  description={description}
+  appendBrand={false}
+  bodyClass="has-sticky-cta"
+  jsonLd={[
+    productJsonLd,
+    breadcrumbJsonLd(
+      [
+        ['Home', '/'],
+        ['Laboratory-grown diamonds', '/laboratory-grown-diamonds/'],
+        [`${stone.id}`, stonePath(stone)],
+      ],
+      origin,
+    ),
+  ]}
+>
+  <div class="wrap pt-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-muted">
+      <a href="/" class="no-underline hover:underline">Home</a>{' › '}<a href="/laboratory-grown-diamonds/" class="no-underline hover:underline">Laboratory-grown diamonds</a>{' › '}<span aria-current="page">{stone.id}</span>
+    </nav>
+
+    <div class="mt-5 grid gap-8 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <div class="stone-media relative border border-line">
+          <Fragment set:html={shapeSvg(stone.shape, 'stone-art', 1.1)} />
+          {stone.hasVideo && <span class="badge">360° video</span>}
+          <p class="absolute inset-x-0 bottom-3 text-center text-xs text-muted">
+            Photo and 360° video of this stone will appear here.
+          </p>
+        </div>
+        <div class="mt-2 grid grid-cols-4 gap-2 text-center text-[0.6875rem] text-muted">
+          {['360° video', 'Face up', 'Side view', 'Certificate'].map((label) => (
+            <div class="grid aspect-square place-items-center border border-line bg-white">{label}</div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p class="eyebrow">Stock no. {stone.id} · {sold ? 'Sold' : stone.status === 'on-hold' ? 'On hold' : 'In stock'}</p>
+        <h1 class="mt-2 text-3xl">{name}</h1>
+        <p class="mt-2 text-muted">{stone.colour} color · {stone.clarity} clarity · {stone.lab} certified · cut and polished in our Surat workshop</p>
+
+        <dl class="mt-5 grid grid-cols-4 border border-line bg-white text-center">
+          {[['Carat', caratText(stone.carat)], ['Color', stone.colour], ['Clarity', stone.clarity], [stone.cut ? 'Cut' : 'Polish', stone.cut ?? stone.polish]].map(([label, value]) => (
+            <div class="border-r border-line px-2 py-2.5 last:border-r-0">
+              <dt class="text-xs text-muted">{label}</dt>
+              <dd class="font-semibold">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {
+          sold ? (
+            <p class="mt-5 bg-ink p-3 text-sm text-white">This stone has been sold. Similar stones are listed below.</p>
+          ) : (
+            <>
+              <p class="mt-5 flex flex-wrap items-baseline gap-x-3">
+                <Fragment set:html={priceHtml(stone.priceUsd, 'text-2xl font-semibold')} />
+                {perCt !== null && (
+                  <span class="text-sm text-muted">
+                    <Fragment set:html={priceHtml(perCt)} /> per carat
+                  </span>
+                )}
+              </p>
+              <p class="mt-1 text-sm">
+                <a href={whatsappLink(tradeMessage)} target="_blank" rel="noopener"><strong>Jeweler?</strong> Ask for the trade price</a>
+              </p>
+              <div class="mt-4 grid grid-cols-2 gap-2">
+                <a class="btn btn-wa" href={whatsappLink(message)} target="_blank" rel="noopener">Inquire on WhatsApp</a>
+                <a class="btn" href={emailLink(subject, message)}>Email us</a>
+              </div>
+              <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
+                <span class="inline-flex items-center gap-1">
+                  <Fragment set:html={saveButton(stone)} />
+                  <span class="js-save-label">Add to shortlist</span>
+                </span>
+                <button type="button" class="link-btn js-copy-link" data-url={url}>Copy link</button>
+                <a class="link-btn" href={`/custom-design/?stone=${encodeURIComponent(stone.id)}`}>Set this laboratory-grown diamond in jewelry</a>
+              </div>
+              <details class="mt-4">
+                <summary class="cursor-pointer text-sm text-muted">See the message we'll receive</summary>
+                <p class="message-preview mt-2">{message}</p>
+              </details>
+            </>
+          )
+        }
+
+        <section class="mt-6 border border-ink bg-white p-4" aria-labelledby="cert-heading">
+          <h2 id="cert-heading" class="font-sans text-base font-semibold">{stone.lab} report {stone.reportNo}</h2>
+          <p class="mt-1 text-sm text-muted">Check this report on the lab's own website before you buy.</p>
+          <a class="btn btn-sm btn-primary mt-3" href={verifyUrl(stone)} target="_blank" rel="noopener">Verify on the {stone.lab} website</a>
+          <table class="spec-table mt-3 text-sm">
+            <tr><th scope="row">Growth method</th><td>CVD</td></tr>
+            <tr><th scope="row">Post-growth treatment</th><td>{stone.treatment === 'as-grown' ? 'None (report states as grown)' : stone.treatmentDetail ?? '[exact treatment to confirm]'}</td></tr>
+          </table>
+        </section>
+
+        <section class="mt-4 text-sm text-muted" aria-labelledby="how-heading">
+          <h2 id="how-heading" class="font-sans text-sm font-semibold text-ink">How ordering works</h2>
+          <ol class="mt-1 list-decimal space-y-0.5 pl-5">
+            <li>We confirm the stone and the order details with you on WhatsApp and email.</li>
+            <li>Once you confirm, you pay in full by {orList(site.paymentMethods)}.</li>
+            <li>We ship by insured courier, using the service you prefer.</li>
+          </ol>
+          <p class="mt-1">Import duties and taxes in your country are paid by the buyer. <a href="/international-orders/">International orders</a></p>
+        </section>
+      </div>
+    </div>
+
+    <nav class="mt-12 flex gap-6 border-b border-line text-sm" aria-label="On this page">
+      <a href="#grades" class="pb-2 no-underline">Grades</a>
+      <a href="#rough" class="pb-2 no-underline">From rough</a>
+      <a href="#details" class="pb-2 no-underline">Full details</a>
+    </nav>
+
+    <section id="grades" class="mt-8 scroll-mt-24">
+      <h2 class="text-2xl">Grades</h2>
+      <h3 class="mt-5 font-sans text-sm font-semibold">Color: {stone.colour}</h3>
+      <div class="scale mt-2" style={`grid-template-columns: repeat(${COLOURS.length}, 1fr)`}>
+        {COLOURS.map((c) => <span class={c === stone.colour ? 'is-this' : ''}>{c}</span>)}
+      </div>
+      <p class="mt-2 text-sm text-muted">D is colorless. Each letter after it has slightly more color.</p>
+      <h3 class="mt-6 font-sans text-sm font-semibold">Clarity: {stone.clarity}</h3>
+      <div class="scale mt-2">
+        {CLARITIES.map((c) => <span class={c === stone.clarity ? 'is-this' : ''}>{c}</span>)}
+      </div>
+      <p class="mt-2 text-sm text-muted">FL means flawless under 10× magnification. VS1 and above look clean to the eye.</p>
+    </section>
+
+    <section id="rough" class="mt-12 grid scroll-mt-24 gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl">From rough to polished</h2>
+        <p class="mt-3 text-muted">
+          {stone.roughCarat
+            ? `This stone was cut from a ${caratText(stone.roughCarat)} ct piece of CVD rough and polished in our Surat workshop.`
+            : 'This stone was cut and polished in our Surat workshop.'}
+        </p>
+        <p class="mt-2 text-sm text-muted">We buy CVD rough, plan each stone for the best balance of weight and sparkle, then cut and polish it ourselves.</p>
+      </div>
+      <div class="grid aspect-[4/3] place-items-center border border-line bg-white text-sm text-muted">Photo of the rough crystal</div>
+    </section>
+
+    <section id="details" class="mt-12 grid scroll-mt-24 gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl">Full details</h2>
+        <table class="spec-table mt-4">
+          {specs.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+        </table>
+      </div>
+      <div>
+        <h2 class="text-2xl">Our promises</h2>
+        <ul class="mt-4 space-y-2 text-sm">
+          <li><strong>Exchange:</strong> [x]% of the laboratory-grown diamond value, for life.</li>
+          <li><strong>Buyback:</strong> [x]% of the laboratory-grown diamond value.</li>
+          <li><strong>Returns:</strong> [x] days. Buyers in the UK and EU can cancel within 14 days.</li>
+        </ul>
+        <p class="mt-2 text-xs text-muted">Placeholder terms until the business confirms them.</p>
+      </div>
+    </section>
+
+    {
+      similar.length > 0 && (
+        <section class="mt-14">
+          <h2 class="text-2xl">Similar laboratory-grown diamonds</h2>
+          <div class="stone-grid mt-4" set:html={similar.map((s) => cardHtml(s, origin)).join('')} />
+        </section>
+      )
+    }
+  </div>
+
+  {
+    !sold && (
+      <div class="sticky-cta">
+        <a class="btn btn-wa" href={whatsappLink(message)} target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href={emailLink(subject, message)}>Email</a>
+        <Fragment set:html={saveButton(stone, 'border border-line px-3')} />
+      </div>
+    )
+  }
+</Base>

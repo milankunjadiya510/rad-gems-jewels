@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { MAX_STONES_PER_MESSAGE } from '../lib/enquiry';
+---
+
+<Base title="Your shortlist" description="Stones you saved. Send them to us in one WhatsApp message or email." noindex>
+  <section class="wrap pt-8" data-shortlist>
+    <h1 class="text-3xl">Your shortlist</h1>
+    <p class="mt-2 text-muted">Saved on this device only. Send the whole list to us in one message.</p>
+
+    <div id="shortlist-actions" class="mt-5 flex flex-wrap items-center gap-3" hidden>
+      <a id="shortlist-wa" class="btn btn-wa" target="_blank" rel="noopener">Send list on WhatsApp</a>
+      <a id="shortlist-email" class="btn">Email the list</a>
+      <label class="flex items-center gap-2 text-sm"><input id="shortlist-trade" type="checkbox" /> I'm a jeweler: ask for trade prices</label>
+      <button id="shortlist-clear" type="button" class="link-btn">Clear shortlist</button>
+      <p id="shortlist-note" class="w-full text-sm text-muted" hidden>
+        One message can list up to {MAX_STONES_PER_MESSAGE} stones. Remove some, or email us the stock numbers.
+      </p>
+    </div>
+
+    <p id="shortlist-empty" class="mt-8 text-muted">
+      Nothing saved yet. Tap the heart on any stone to add it. <a href="/laboratory-grown-diamonds/">Search laboratory-grown diamonds</a>
+    </p>
+    <div id="shortlist-items" class="stone-grid mt-6"></div>
+  </section>
+  <script>
+    import '../scripts/shortlist-page';
+  </script>
+</Base>

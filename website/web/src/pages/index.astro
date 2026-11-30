@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+import { generalMessage, whatsappLink } from '../lib/enquiry';
+import { emptyState, sortStones } from '../lib/filters';
+import { cardHtml } from '../lib/render';
+import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
+import { forSale, getStones } from '../lib/stones';
+
+const origin = (Astro.site ?? Astro.url).origin;
+const stones = forSale(getStones());
+const newest = sortStones(stones, emptyState().sort).slice(0, 4);
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.brand,
+  slogan: site.tagline,
+  url: origin,
+  logo: new URL('/logo-512.png', origin).href,
+  email: site.email,
+  telephone: `+${site.whatsapp}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Surat', addressRegion: 'Gujarat', addressCountry: 'IN' },
+};
+---
+
+<Base
+  title={`${site.brand}: laboratory-grown diamonds (CVD), cut in Surat`}
+  description="Certified laboratory-grown diamonds (CVD), cut and polished in our Surat unit, plus custom gold and silver jewelry for buyers and jewelers worldwide."
+  jsonLd={[organization]}
+>
+  <section class="bg-white">
+    <div class="wrap grid items-center gap-10 py-14 lg:grid-cols-2 lg:py-20">
+      <div>
+        <p class="text-5xl leading-[1.05] font-light tracking-[0.02em] text-ink sm:text-6xl lg:text-7xl">{site.tagline}</p>
+        <h1 class="mt-5 text-xl sm:text-2xl">Laboratory-grown diamonds, cut and polished in Surat.</h1>
+        <p class="mt-4 max-w-xl text-lg">
+          We buy CVD rough, then cut and polish every stone in our own unit. Certified loose stones and custom gold and silver
+          jewelry, for private buyers and jewelers worldwide.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href="/laboratory-grown-diamonds/">Search {stones.length} laboratory-grown diamonds</a>
+          <a class="btn" href="/custom-design/">Custom jewelry</a>
+        </div>
+        <p class="mt-4 text-sm"><a href="/for-jewelers/"><strong>Jeweler or trader?</strong> See our trade supply</a></p>
+      </div>
+      <div class="photo-slot aspect-[4/3]">
+        <div>
+          <Fragment set:html={shapeSvg('round', 'mx-auto mb-3 h-24 w-24 text-slate/40', 1)} />
+          [VIDEO: rough, cutting and polishing in our unit]
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line">
+    <div class="wrap flex flex-wrap items-center justify-center gap-x-6 gap-y-2 py-6 text-center">
+      <span aria-hidden="true" class="hidden h-px w-12 bg-seed-gold sm:block"></span>
+      <p class="text-xl font-light tracking-[0.02em] text-ink">{site.heritage}</p>
+      <a href="/about/" class="text-sm text-ink">Read our story</a>
+      <span aria-hidden="true" class="hidden h-px w-12 bg-seed-gold sm:block"></span>
+    </div>
+  </section>
+
+  <section class="wrap grid gap-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
+    {[
+      ['Certificate you can verify', 'Every stone shows its report number and a link to the lab’s own check.'],
+      ['Cut in our own workshop', 'We buy CVD rough and cut and polish every stone in Surat.'],
+      ['Insured worldwide shipping', 'By the courier you prefer. Import duties are explained before you order.'],
+      ['Talk to a person', `WhatsApp or email us. ${site.hours}.`],
+    ].map(([title, text]) => (
+      <div class="border border-line bg-white p-5">
+        <h2 class="text-lg">{title}</h2>
+        <p class="mt-1 text-sm">{text}</p>
+      </div>
+    ))}
+  </section>
+
+  <section class="bg-white py-12">
+    <div class="wrap">
+      <h2 class="text-2xl">Search laboratory-grown diamonds by shape</h2>
+      <ul class="mt-6 grid grid-cols-5 gap-4 sm:grid-cols-10">
+        {SHAPE_IDS.map((shape) => (
+          <li>
+            <a href={`/laboratory-grown-diamonds/?shape=${shape}`} class="flex flex-col items-center gap-2 text-sm text-ink no-underline hover:underline">
+              <Fragment set:html={shapeSvg(shape, 'h-12 w-12 text-slate/70')} />
+              {SHAPE_LABELS[shape]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap py-12">
+    <div class="flex items-end justify-between gap-4">
+      <h2 class="text-2xl">New in stock</h2>
+      <a href="/laboratory-grown-diamonds/" class="text-sm text-ink">See all laboratory-grown diamonds</a>
+    </div>
+    <div class="stone-grid mt-5" set:html={newest.map((s) => cardHtml(s, origin)).join('')} />
+  </section>
+
+  <section class="wrap grid gap-4 py-4 md:grid-cols-2">
+    <div class="border border-line bg-white p-7">
+      <p class="eyebrow">For private buyers</p>
+      <h2 class="mt-2 text-2xl">Engagement rings and custom jewelry</h2>
+      <p class="mt-2">Choose a laboratory-grown diamond from our stock, then a gold or silver setting, or send us your own design.</p>
+      <a class="btn mt-5" href="/custom-design/">Start a custom design</a>
+    </div>
+    <div class="border border-line bg-white p-7">
+      <p class="eyebrow">For jewelers and traders</p>
+      <h2 class="mt-2 text-2xl">Wholesale stones, direct from the cutter</h2>
+      <p class="mt-2">Certified stones from our own stock, a table view for comparing many stones, and jewelry made to your design.</p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <a class="btn" href="/laboratory-grown-diamonds/?view=table">Open the stock table</a>
+        <a class="btn btn-wa" href={whatsappLink('Hello, I am a jeweler. Please send me your current stock list.')} target="_blank" rel="noopener">Request stock list</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-12">
+    <h2 class="text-2xl">From CVD rough to a certified laboratory-grown diamond</h2>
+    <ol class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        ['Choosing the rough', 'We buy CVD rough and check every crystal.'],
+        ['Planning and cutting', 'Each stone is planned for the best yield and sparkle.'],
+        ['Polishing', 'Polished by our craftspeople in Surat.'],
+        ['Grading', 'Graded by an independent lab. The report number goes on the stone’s page.'],
+      ].map(([title, text], i) => (
+        <li class="border border-line bg-white p-5">
+          <span class="inline-grid h-7 w-7 place-items-center rounded-full bg-ink text-xs text-ivory">{i + 1}</span>
+          <h3 class="mt-3 text-lg">{title}</h3>
+          <p class="mt-1 text-sm">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <div class="flex flex-wrap items-center justify-between gap-4 border border-line bg-white p-7">
+      <div>
+        <h2 class="text-2xl">Questions before you buy?</h2>
+        <p class="mt-1">{site.hours}.</p>
+      </div>
+      <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp us</a>
+    </div>
+  </section>
+</Base>

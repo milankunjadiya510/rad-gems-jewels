@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#F6F3EC"/></linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#c8cbd0"/><stop offset="1" stop-color="#5B616B"/></linearGradient>
+    <radialGradient id="plasma"><stop stop-color="#F6F3EC" stop-opacity=".95"/><stop offset=".38" stop-color="#D9B877" stop-opacity=".75"/><stop offset="1" stop-color="#A57A2F" stop-opacity="0"/></radialGradient>
+    <linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".45" stop-color="#dce6e9" stop-opacity=".7"/><stop offset="1" stop-color="#8aa3aa" stop-opacity=".5"/></linearGradient>
+    <filter id="cvd-shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0E1116" flood-opacity=".14"/></filter>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="url(#bg)"/>
+  <path d="M76 602 C238 536 358 635 520 574 C688 511 770 546 888 480" fill="none" stroke="#A57A2F" stroke-opacity=".2" stroke-width="2"/>
+  <g opacity=".45" fill="#A57A2F">
+    <circle cx="116" cy="142" r="4"/><circle cx="164" cy="102" r="2.5"/><circle cx="822" cy="116" r="3"/><circle cx="860" cy="182" r="4"/>
+  </g>
+
+  <!-- Chamber -->
+  <g filter="url(#cvd-shadow)">
+    <ellipse cx="480" cy="542" rx="220" ry="44" fill="#0E1116" opacity=".11"/>
+    <path d="M304 194 H656 L626 548 H334 Z" fill="#fff" stroke="#0E1116" stroke-width="4"/>
+    <path d="M329 230 H631 L606 514 H354 Z" fill="#0E1116"/>
+    <ellipse cx="480" cy="230" rx="151" ry="32" fill="#20252c" stroke="#5B616B" stroke-width="3"/>
+    <ellipse cx="480" cy="501" rx="126" ry="25" fill="#20252c" stroke="#5B616B" stroke-width="3"/>
+    <path d="M304 194 C305 145 353 114 399 114 H561 C607 114 655 145 656 194" fill="url(#steel)" stroke="#0E1116" stroke-width="4"/>
+    <path d="M338 194 H622" stroke="#F6F3EC" stroke-width="8" opacity=".65"/>
+    <rect x="430" y="82" width="100" height="36" rx="8" fill="#0E1116"/>
+    <path d="M455 82 V52 H505 V82" fill="none" stroke="#0E1116" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="480" cy="354" r="142" fill="url(#plasma)"/>
+    <ellipse cx="480" cy="375" rx="116" ry="80" fill="none" stroke="#D9B877" stroke-width="3" opacity=".45"/>
+    <ellipse cx="480" cy="375" rx="84" ry="57" fill="none" stroke="#D9B877" stroke-width="2" opacity=".5"/>
+    <g fill="#D9B877">
+      <circle cx="405" cy="329" r="5"/><circle cx="448" cy="296" r="4"/><circle cx="514" cy="310" r="5"/><circle cx="552" cy="347" r="3"/><circle cx="426" cy="387" r="3.5"/><circle cx="528" cy="398" r="4"/>
+    </g>
+    <path d="M428 448 H532 L514 482 H446 Z" fill="url(#steel)" stroke="#0E1116" stroke-width="3"/>
+    <path d="M456 435 L480 414 L504 435 L496 459 H464 Z" fill="url(#crystal)" stroke="#F6F3EC" stroke-width="2"/>
+    <circle cx="480" cy="444" r="7" fill="#A57A2F"/>
+  </g>
+
+  <!-- Gas lines -->
+  <path d="M168 272 H302" fill="none" stroke="#A57A2F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M164 258 L190 272 L164 286" fill="none" stroke="#A57A2F" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#D9B877"><circle cx="214" cy="258" r="5"/><circle cx="238" cy="280" r="4"/><circle cx="267" cy="260" r="6"/></g>
+  <path d="M657 274 H792" fill="none" stroke="#5B616B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M796 260 L770 274 L796 288" fill="none" stroke="#5B616B" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Labels -->
+  <g font-family="var(--font-jost), Arial, sans-serif" fill="#0E1116">
+    <text x="76" y="72" font-size="22" letter-spacing="4">CVD GROWTH</text>
+    <text x="76" y="112" font-size="42" font-weight="300">From a seed to a crystal</text>
+    <text x="82" y="244" font-size="20">Carbon-rich gas</text>
+    <text x="704" y="244" font-size="20">Controlled exhaust</text>
+    <text x="648" y="344" font-size="19">Plasma breaks the gas</text>
+    <text x="648" y="375" font-size="19">into carbon species</text>
+    <path d="M630 360 H566" stroke="#A57A2F" stroke-width="2"/>
+    <text x="678" y="466" font-size="19">Carbon builds on</text>
+    <text x="678" y="497" font-size="19">the seed in layers</text>
+    <path d="M662 478 H525" stroke="#A57A2F" stroke-width="2"/>
+  </g>
+
+  <g transform="translate(76 628)" font-family="var(--font-jost), Arial, sans-serif">
+    <rect width="808" height="52" rx="4" fill="#0E1116"/>
+    <circle cx="36" cy="26" r="10" fill="#D9B877"/><text x="56" y="33" fill="#F6F3EC" font-size="18">The report must identify the growth method and any post-growth treatment.</text>
+  </g>
+</svg>

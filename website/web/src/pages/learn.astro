@@ -1,0 +1,307 @@
+---
+import Base from '../layouts/Base.astro';
+import CvdProcess from '../assets/editorial/learn-cvd-process.svg';
+import CvdProcessMobile from '../assets/editorial/learn-cvd-mobile.svg';
+import ReportCheck from '../assets/editorial/learn-report-check.svg';
+import ReportCheckMobile from '../assets/editorial/learn-report-mobile.svg';
+import { generalMessage, whatsappLink } from '../lib/enquiry';
+import { breadcrumbJsonLd } from '../lib/listing';
+
+const origin = (Astro.site ?? Astro.url).origin;
+const faqs: Array<[string, string]> = [
+  [
+    'What does CVD mean?',
+    'CVD means chemical vapor deposition. A carbon-rich gas is activated in a chamber, and carbon builds on a seed in layers to form laboratory-grown diamond crystal.',
+  ],
+  [
+    'Is every stone on this site a laboratory-grown diamond?',
+    'Yes. Seedlight Atelier sells laboratory-grown diamonds (CVD) and gold or silver jewelry set with them. The product page and report identify the growth method and treatment.',
+  ],
+  [
+    'What does “as grown” mean?',
+    'Use “as grown” only when the grading report explicitly says as grown or states that no post-growth treatment was detected or applied. If the report is silent, ask for confirmation instead of assuming.',
+  ],
+  [
+    'How do I verify a grading report?',
+    'Open the stone page, follow the link to the grading laboratory’s own website, and compare the report number, laboratory-grown description, growth method, treatment, weight, measurements and grades.',
+  ],
+  [
+    'Do fancy shapes have a cut grade?',
+    'Grading laboratories generally give a standard cut grade to round brilliant stones. For fancy shapes, compare proportions, polish, symmetry and the stone’s video instead of relying on a cut grade alone.',
+  ],
+  [
+    'How do I order?',
+    'Send the stock number or design code by WhatsApp or email. The team confirms the item and order details with you. After you confirm, you pay in full and the order ships by insured courier.',
+  ],
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+};
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Learn about laboratory-grown diamonds (CVD)',
+  description: 'A practical guide to CVD growth, the 4Cs, grading reports, treatment, jewelry metals, care and ordering.',
+  url: new URL('/learn/', origin).href,
+  publisher: { '@type': 'Organization', name: 'Seedlight Atelier' },
+};
+---
+
+<Base
+  title="Learn about laboratory-grown diamonds (CVD)"
+  description="Understand CVD growth, the 4Cs, grading reports, treatment, jewelry metals, care and ordering before you choose a laboratory-grown diamond."
+  jsonLd={[
+    pageJsonLd,
+    faqJsonLd,
+    breadcrumbJsonLd([['Home', '/'], ['Learn', '/learn/']], origin),
+  ]}
+>
+  <div class="wrap pt-6">
+    <nav aria-label="Breadcrumb" class="text-xs">
+      <a href="/" class="no-underline hover:underline">Home</a> › <span aria-current="page">Learn</span>
+    </nav>
+
+    <section class="mt-7 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <div class="min-w-0">
+        <p class="eyebrow">A practical buying guide</p>
+        <h1 class="mt-3 text-4xl sm:text-5xl">Learn about laboratory-grown diamonds</h1>
+        <p class="mt-5 max-w-2xl text-lg">
+          Start with how CVD growth works. Then compare weight, color, clarity, finish, treatment and the grading report before
+          you choose a stone or a piece of jewelry.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="btn btn-primary" href="/laboratory-grown-diamonds/">Search laboratory-grown diamonds</a>
+          <a class="btn" href="/jewelry/">Browse jewelry</a>
+        </div>
+      </div>
+      <CvdProcess
+        class="hidden min-w-0 max-w-full rounded-sm border border-line bg-white sm:block"
+        role="img"
+        aria-label="Illustration of carbon-rich gas forming laboratory-grown diamond crystal on a seed inside a CVD chamber"
+      />
+      <CvdProcessMobile
+        class="min-w-0 max-w-full rounded-sm border border-line bg-white sm:hidden"
+        role="img"
+        aria-label="Illustration of laboratory-grown diamond crystal forming on a seed inside a CVD chamber"
+      />
+    </section>
+
+    <nav class="mt-12 border-y border-line bg-white p-5" aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <li><a href="#growth">CVD growth</a></li>
+        <li><a href="#four-cs">The 4Cs</a></li>
+        <li><a href="#reports">Grading reports</a></li>
+        <li><a href="#treatment">Treatment</a></li>
+        <li><a href="#jewelry">Jewelry metals</a></li>
+        <li><a href="#ordering">Ordering</a></li>
+        <li><a href="#care">Care</a></li>
+        <li><a href="#questions">Questions</a></li>
+      </ul>
+    </nav>
+
+    <section id="growth" class="mt-16 scroll-mt-28" aria-labelledby="growth-heading">
+      <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
+        <div>
+          <p class="eyebrow">Growth method</p>
+          <h2 id="growth-heading" class="mt-2 text-3xl">What CVD means</h2>
+        </div>
+        <div class="space-y-4">
+          <p>
+            CVD stands for <strong>chemical vapor deposition</strong>. A small seed is placed in a chamber with a carbon-rich gas.
+            Energy turns the gas into a plasma. Carbon species settle on the seed and build laboratory-grown diamond crystal in
+            layers under controlled conditions.
+          </p>
+          <p>
+            The growth method does not tell you the stone’s color, clarity or finish. Those details come from grading. The report
+            should also state whether the stone is as grown or received a post-growth treatment.
+          </p>
+          <div class="border-l-2 border-seed-gold bg-white p-5 text-sm">
+            A laboratory-grown diamond has essentially the same carbon crystal structure and hardness as a natural diamond. The
+            growth origin must still be disclosed clearly every time it is offered for sale.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="four-cs" class="mt-16 scroll-mt-28" aria-labelledby="four-cs-heading">
+      <p class="eyebrow">Compare a stone</p>
+      <h2 id="four-cs-heading" class="mt-2 text-3xl">The 4Cs, without shortcuts</h2>
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[
+          ['01', 'Carat', 'Carat measures weight, not face-up size. One carat equals 0.2 grams. Compare measurements as well as weight.'],
+          ['02', 'Color', 'For reports with letter grades, D has the least color. The difference between nearby grades can be subtle and depends on shape and setting.'],
+          ['03', 'Clarity', 'Clarity describes features seen under magnification. Whether a feature is visible without magnification depends on its size, position and contrast.'],
+          ['04', 'Cut and finish', 'Round brilliant stones may receive a cut grade. For other shapes, compare proportions, polish, symmetry and video.'],
+        ].map(([number, title, text]) => (
+          <article class="border border-line bg-white p-6">
+            <p class="text-sm tracking-[0.15em] text-ink">{number}</p>
+            <h3 class="mt-4 text-xl">{title}</h3>
+            <p class="mt-3 text-sm">{text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="mt-5 text-sm">
+        Some GIA reports issued for laboratory-grown diamonds from October 2025 use “Premium” or “Standard” descriptions instead
+        of letter color and clarity grades. Filters only apply when the report provides the corresponding grade.
+      </p>
+    </section>
+
+    <section id="reports" class="mt-16 grid grid-cols-[minmax(0,1fr)] scroll-mt-28 items-center gap-10 lg:grid-cols-2" aria-labelledby="reports-heading">
+      <ReportCheck
+        class="hidden min-w-0 max-w-full rounded-sm border border-line bg-white sm:block"
+        role="img"
+        aria-label="Illustration of a laboratory-grown diamond grading report with the report number, growth method and treatment highlighted"
+      />
+      <ReportCheckMobile
+        class="min-w-0 max-w-full rounded-sm border border-line bg-white sm:hidden"
+        role="img"
+        aria-label="Illustration of a laboratory-grown diamond grading report with a verification check"
+      />
+      <div>
+        <p class="eyebrow">Independent grading</p>
+        <h2 id="reports-heading" class="mt-2 text-3xl">How to check a grading report</h2>
+        <ol class="mt-6 space-y-4">
+          {[
+            ['Use the laboratory’s website', 'Follow the verification link on the stone page. Do not rely only on a screenshot or PDF sent in a message.'],
+            ['Match the identity', 'Compare the report number, laboratory-grown description, shape, carat weight and measurements.'],
+            ['Read growth and treatment', 'Confirm that the report says CVD and states whether the stone is as grown or names a post-growth treatment.'],
+            ['Compare the grades', 'Check color, clarity, polish, symmetry and fluorescence when the report supplies them.'],
+            ['Check the inscription', 'If the report lists a girdle inscription, ask the team to confirm it before shipping.'],
+          ].map(([title, text], i) => (
+            <li class="grid grid-cols-[2rem_1fr] gap-3">
+              <span class="grid h-8 w-8 place-items-center rounded-full bg-ink text-xs text-ivory">{i + 1}</span>
+              <p><strong>{title}.</strong> {text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="treatment" class="mt-16 scroll-mt-28" aria-labelledby="treatment-heading">
+      <div class="grid gap-8 border border-line bg-white p-7 md:grid-cols-2">
+        <div>
+          <p class="eyebrow">Disclosure</p>
+          <h2 id="treatment-heading" class="mt-2 text-3xl">As grown and post-growth treatment</h2>
+          <p class="mt-4">
+            <strong>As grown</strong> should be used only when the grading report explicitly says as grown or states that no
+            post-growth treatment was detected or applied. A report’s silence is not proof that no treatment occurred.
+          </p>
+        </div>
+        <div>
+          <h3 class="text-xl">If treatment is reported</h3>
+          <p class="mt-3">
+            A post-growth treatment is performed after crystal growth to change appearance. The product page and quote should name
+            the exact treatment shown on the grading report, rather than using a vague “treated” label.
+          </p>
+          <p class="mt-3 text-sm">Always compare the product page with the laboratory’s own report check before you pay.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="jewelry" class="mt-16 scroll-mt-28" aria-labelledby="jewelry-heading">
+      <p class="eyebrow">Settings and metals</p>
+      <h2 id="jewelry-heading" class="mt-2 text-3xl">Choosing gold or silver jewelry</h2>
+      <div class="mt-7 grid gap-4 md:grid-cols-3">
+        <article class="border border-line bg-white p-6">
+          <h3 class="text-xl">18K gold</h3>
+          <p class="mt-3 text-sm">18K gold is 75% gold. It offers a rich gold color and is used for fine jewelry in yellow, white and rose colors.</p>
+        </article>
+        <article class="border border-line bg-white p-6">
+          <h3 class="text-xl">14K gold</h3>
+          <p class="mt-3 text-sm">14K gold is 58.5% gold. It is harder than 18K gold and can suit jewelry worn frequently.</p>
+        </article>
+        <article class="border border-line bg-white p-6">
+          <h3 class="text-xl">925 sterling silver</h3>
+          <p class="mt-3 text-sm">Sterling silver is 92.5% silver. Plating and hallmark details should appear on the product page and invoice.</p>
+        </article>
+      </div>
+      <p class="mt-5 text-sm">
+        Gold jewelry should carry the applicable BIS hallmark and HUID. The invoice should identify the piece, metal and hallmark
+        details. Confirm silver hallmark information for each design before ordering.
+      </p>
+    </section>
+
+    <section id="ordering" class="mt-16 scroll-mt-28" aria-labelledby="ordering-heading">
+      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow">No online checkout</p>
+          <h2 id="ordering-heading" class="mt-2 text-3xl">How ordering works</h2>
+          <p class="mt-4">The website starts the conversation. The team confirms every item and order detail before payment.</p>
+        </div>
+        <ol class="grid gap-4 sm:grid-cols-2">
+          {[
+            ['Send the reference', 'Message the stock number or design code, your country, and the date you need it.'],
+            ['Confirm the details', 'The team confirms availability, treatment, options, final price, shipping and duties by WhatsApp and email.'],
+            ['Pay in full', 'After you confirm, pay by PayPal, Razorpay or bank transfer.'],
+            ['Insured shipping', 'Choose the courier service. The buyer pays import duties and taxes in the destination country.'],
+          ].map(([title, text], i) => (
+            <li class="border border-line bg-white p-5">
+              <span class="text-sm tracking-[0.15em] text-ink">0{i + 1}</span>
+              <h3 class="mt-3 text-lg">{title}</h3>
+              <p class="mt-2 text-sm">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="care" class="mt-16 scroll-mt-28" aria-labelledby="care-heading">
+      <p class="eyebrow">After you buy</p>
+      <h2 id="care-heading" class="mt-2 text-3xl">Basic jewelry care</h2>
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        <ul class="space-y-3 rounded-sm border border-line bg-white p-6">
+          <li><strong>Clean gently:</strong> use lukewarm water, mild soap and a soft brush. Rinse and dry with a soft, lint-free cloth.</li>
+          <li><strong>Avoid chemicals:</strong> remove jewelry before swimming, cleaning or using strong cosmetics.</li>
+          <li><strong>Store separately:</strong> keep pieces in individual soft pouches so metal and settings do not scratch each other.</li>
+        </ul>
+        <ul class="space-y-3 rounded-sm border border-line bg-white p-6">
+          <li><strong>Check settings:</strong> stop wearing the piece if a prong feels loose or a stone moves.</li>
+          <li><strong>Ask before ultrasonic cleaning:</strong> some settings, finishes and older repairs need a gentler method.</li>
+          <li><strong>Get professional help:</strong> ask a jeweler to inspect frequently worn rings and bracelets.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="questions" class="mt-16 scroll-mt-28" aria-labelledby="questions-heading">
+      <div class="grid gap-10 md:grid-cols-[0.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow">Questions</p>
+          <h2 id="questions-heading" class="mt-2 text-3xl">Common questions</h2>
+          <p class="mt-4">Need help with a report or a grade? Send the stock number with your question.</p>
+          <a class="btn btn-wa mt-5" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+        <div class="divide-y divide-line border-y border-line">
+          {faqs.map(([question, answer]) => (
+            <details class="group py-4">
+              <summary class="flex cursor-pointer list-none justify-between gap-4 text-ink">
+                {question}<span aria-hidden="true" class="transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-3 text-sm">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-16 border-t border-line pt-8" aria-labelledby="sources-heading">
+      <h2 id="sources-heading" class="text-xl">Sources and verification</h2>
+      <p class="mt-3 max-w-3xl text-sm">
+        Product facts should always be checked against the grading laboratory’s report and current government guidance. These
+        external sources explain the terminology used here.
+      </p>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <li><a href="https://www.igi.org/Verify-Your-Report/" target="_blank" rel="noopener">IGI report verification</a></li>
+        <li><a href="https://www.gia.edu/report-check-landing" target="_blank" rel="noopener">GIA report check</a></li>
+        <li><a href="https://www.gia.edu/gia-news-press/new-descriptive-terminology-for-laboratory-grown-diamonds" target="_blank" rel="noopener">GIA terminology update</a></li>
+        <li><a href="https://gjepc.org/solitaire/bis-standards-align-with-global-consumer-protection-guidelines-for-diamonds/" target="_blank" rel="noopener">BIS terminology summary from GJEPC</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import DiamondSearch from './DiamondSearch.astro';
+import { site } from '../config/site';
+import { generalMessage, whatsappLink } from '../lib/enquiry';
+import { orList } from '../lib/format';
+import { breadcrumbJsonLd, listingPage } from '../lib/listing';
+
+interface Props {
+  page: number;
+}
+
+const { page } = Astro.props;
+const listing = listingPage(page);
+const origin = (Astro.site ?? Astro.url).origin;
+const suffix = page > 1 ? ` (page ${page})` : '';
+const description =
+  page > 1
+    ? `Browse page ${page} of certified laboratory-grown diamonds (CVD), cut and polished in Surat. Compare carat, color, clarity, treatment and price.`
+    : 'Search certified laboratory-grown diamonds (CVD), cut and polished in Surat. Filter by shape, carat, color, clarity, treatment and price.';
+const breadcrumbItems: Array<[string, string]> = [
+  ['Home', '/'],
+  ['Laboratory-grown diamonds', '/laboratory-grown-diamonds/'],
+  ...(page > 1 ? [[`Page ${page}`, `/laboratory-grown-diamonds/page/${page}/`] as [string, string]] : []),
+];
+const faqs = [
+  [
+    'What is a CVD laboratory-grown diamond?',
+    'A CVD laboratory-grown diamond is grown from carbon in a chamber by chemical vapor deposition (CVD). It has the same crystal structure and hardness as a natural diamond. Every stone here is a laboratory-grown diamond, and its certificate says so.',
+  ],
+  [
+    'How do I check a certificate?',
+    'Each stone page shows its report number with a link to the lab’s own report check. Compare the shape, weight and grades in the report with our listing.',
+  ],
+  [
+    'Do you ship to my country?',
+    'We ship worldwide by insured courier, using the service you prefer. Import duties and taxes in your country are paid by the buyer, and we include an estimate in your quote.',
+  ],
+  [
+    'How do I order and pay?',
+    `Send us an inquiry. We confirm the stone and the order details with you on WhatsApp and email. Once you confirm, you pay in full by ${orList(site.paymentMethods)}, and we ship.`,
+  ],
+  [
+    'Do you sell to jewelers?',
+    'Yes. Switch to the table view, check the stones you want, and check “I’m a jeweler” to ask for trade prices in one message.',
+  ],
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+
+<Base
+  title={`Laboratory-grown diamonds (CVD), IGI certified${suffix}`}
+  appendBrand={false}
+  description={description}
+  jsonLd={[breadcrumbJsonLd(breadcrumbItems, origin), ...(page === 1 ? [faqJsonLd] : [])]}
+>
+  <section class="wrap pt-6">
+    <nav aria-label="Breadcrumb" class="text-xs text-muted">
+      <a href="/" class="no-underline hover:underline">Home</a>{' › '}{
+        page === 1 ? (
+          <span aria-current="page">Laboratory-grown diamonds</span>
+        ) : (
+          <Fragment><a href="/laboratory-grown-diamonds/" class="no-underline hover:underline">Laboratory-grown diamonds</a>{' › '}<span aria-current="page">Page {page}</span></Fragment>
+        )
+      }
+    </nav>
+    <div class="mt-6 text-center">
+      <h1 class="text-3xl sm:text-4xl">Laboratory-grown diamonds (CVD){page > 1 ? `, page ${page}` : ''}</h1>
+      <p class="mx-auto mt-3 max-w-2xl text-muted">
+        Every stone is cut and polished in our Surat workshop and sold with its own certificate. Prices are in US$.
+      </p>
+      <ul class="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-x-8 gap-y-2 text-sm">
+        <li>Cut by us from CVD rough</li>
+        <li>Certificate you can verify</li>
+        <li>Insured shipping worldwide</li>
+        <li><a href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Talk to a laboratory-grown diamond specialist</a></li>
+      </ul>
+    </div>
+    <DiamondSearch {...listing} />
+  </section>
+
+  {
+    page === 1 && (
+      <section class="wrap mt-16 grid gap-10 md:grid-cols-[1fr_1.4fr]">
+        <div>
+          <h2 class="text-2xl">Can't find the stone you need?</h2>
+          <p class="mt-3 text-muted">Tell us the shape, size and grades. We'll check our stock and our rough.</p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <a class="btn btn-wa" href={whatsappLink('Hello, I am looking for a laboratory-grown diamond: shape ___, carat ___, color ___, clarity ___.')} target="_blank" rel="noopener">WhatsApp us</a>
+            <a class="btn" href="/contact/">Other ways to reach us</a>
+          </div>
+        </div>
+        <div>
+          <h2 class="text-2xl">Questions</h2>
+          <div class="mt-3 divide-y divide-line border-y border-line">
+            {
+              faqs.map(([q, a]) => (
+                <details class="group py-3">
+                  <summary class="flex cursor-pointer list-none justify-between gap-4 font-medium">
+                    {q}
+                    <span aria-hidden="true" class="group-open:rotate-45 transition-transform">+</span>
+                  </summary>
+                  <p class="mt-2 text-sm text-muted">{a}</p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>

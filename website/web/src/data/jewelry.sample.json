@@ -1,0 +1,1372 @@
+[
+ {
+  "code": "R-0101",
+  "name": "Aria solitaire ring",
+  "slug": "aria-solitaire-ring-r-0101",
+  "category": "engagement-rings",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 3,
+  "grossWeightG": 3.1,
+  "center": {
+   "shape": "round",
+   "count": 1,
+   "caratEach": 0.5
+  },
+  "side": null,
+  "totalCarat": 0.5,
+  "stoneCount": 1,
+  "quality": {
+   "color": "EF",
+   "clarity": "VVS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 288,
+   "stones": 190,
+   "making": 52,
+   "total": 530
+  },
+  "order": 1
+ },
+ {
+  "code": "R-0102",
+  "name": "Celeste halo ring",
+  "slug": "celeste-halo-ring-r-0102",
+  "category": "engagement-rings",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 3.6,
+  "grossWeightG": 3.78,
+  "center": {
+   "shape": "oval",
+   "count": 1,
+   "caratEach": 0.7
+  },
+  "side": {
+   "shape": "round",
+   "count": 18,
+   "caratTotal": 0.18
+  },
+  "totalCarat": 0.88,
+  "stoneCount": 19,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 346,
+   "stones": 288,
+   "making": 91,
+   "total": 725
+  },
+  "order": 2
+ },
+ {
+  "code": "R-0103",
+  "name": "Trinity three-stone ring",
+  "slug": "trinity-three-stone-ring-r-0103",
+  "category": "engagement-rings",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 3.4,
+  "grossWeightG": 3.6,
+  "center": {
+   "shape": "emerald",
+   "count": 1,
+   "caratEach": 0.6
+  },
+  "side": {
+   "shape": "pear",
+   "count": 2,
+   "caratTotal": 0.4
+  },
+  "totalCarat": 1,
+  "stoneCount": 3,
+  "quality": {
+   "color": "EF",
+   "clarity": "VVS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 326,
+   "stones": 316,
+   "making": 63,
+   "total": 705
+  },
+  "order": 3
+ },
+ {
+  "code": "R-0104",
+  "name": "Nova pavé solitaire ring",
+  "slug": "nova-pave-solitaire-ring-r-0104",
+  "category": "engagement-rings",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 3.2,
+  "grossWeightG": 3.44,
+  "center": {
+   "shape": "round",
+   "count": 1,
+   "caratEach": 1
+  },
+  "side": {
+   "shape": "round",
+   "count": 22,
+   "caratTotal": 0.22
+  },
+  "totalCarat": 1.22,
+  "stoneCount": 23,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 240,
+   "stones": 506,
+   "making": 89,
+   "total": 835
+  },
+  "order": 4
+ },
+ {
+  "code": "R-0111",
+  "name": "Lumen stacking ring",
+  "slug": "lumen-stacking-ring-r-0111",
+  "category": "rings",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 2.1,
+  "grossWeightG": 2.13,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 7,
+   "caratTotal": 0.14
+  },
+  "totalCarat": 0.14,
+  "stoneCount": 7,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS–SI"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 3,
+   "stones": 17,
+   "making": 25,
+   "total": 45
+  },
+  "order": 5
+ },
+ {
+  "code": "R-0112",
+  "name": "Petal cluster ring",
+  "slug": "petal-cluster-ring-r-0112",
+  "category": "rings",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 2.8,
+  "grossWeightG": 2.87,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 7,
+   "caratTotal": 0.35
+  },
+  "totalCarat": 0.35,
+  "stoneCount": 7,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 269,
+   "stones": 56,
+   "making": 60,
+   "total": 385
+  },
+  "order": 6
+ },
+ {
+  "code": "R-0113",
+  "name": "Halo cocktail ring",
+  "slug": "halo-cocktail-ring-r-0113",
+  "category": "rings",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 3.4,
+  "grossWeightG": 3.49,
+  "center": {
+   "shape": "cushion",
+   "count": 1,
+   "caratEach": 0.3
+  },
+  "side": {
+   "shape": "round",
+   "count": 16,
+   "caratTotal": 0.16
+  },
+  "totalCarat": 0.46,
+  "stoneCount": 17,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 5,
+   "stones": 109,
+   "making": 36,
+   "total": 150
+  },
+  "order": 7
+ },
+ {
+  "code": "R-0114",
+  "name": "Duet pear ring",
+  "slug": "duet-pear-ring-r-0114",
+  "category": "rings",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 2.9,
+  "grossWeightG": 3.06,
+  "center": {
+   "shape": "pear",
+   "count": 2,
+   "caratEach": 0.4
+  },
+  "side": null,
+  "totalCarat": 0.8,
+  "stoneCount": 2,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 218,
+   "stones": 240,
+   "making": 52,
+   "total": 510
+  },
+  "order": 8
+ },
+ {
+  "code": "R-0121",
+  "name": "Infinity eternity band",
+  "slug": "infinity-eternity-band-r-0121",
+  "category": "wedding-bands",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 3.8,
+  "grossWeightG": 4,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 20,
+   "caratTotal": 1
+  },
+  "totalCarat": 1,
+  "stoneCount": 20,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 365,
+   "stones": 160,
+   "making": 95,
+   "total": 620
+  },
+  "order": 9
+ },
+ {
+  "code": "R-0122",
+  "name": "Aurora half-eternity band",
+  "slug": "aurora-half-eternity-band-r-0122",
+  "category": "wedding-bands",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 2.6,
+  "grossWeightG": 2.67,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 11,
+   "caratTotal": 0.33
+  },
+  "totalCarat": 0.33,
+  "stoneCount": 11,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 250,
+   "stones": 53,
+   "making": 62,
+   "total": 365
+  },
+  "order": 10
+ },
+ {
+  "code": "R-0123",
+  "name": "Linea channel band",
+  "slug": "linea-channel-band-r-0123",
+  "category": "wedding-bands",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 3,
+  "grossWeightG": 3.04,
+  "center": null,
+  "side": {
+   "shape": "princess",
+   "count": 9,
+   "caratTotal": 0.18
+  },
+  "totalCarat": 0.18,
+  "stoneCount": 9,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 5,
+   "stones": 22,
+   "making": 28,
+   "total": 55
+  },
+  "order": 11
+ },
+ {
+  "code": "E-0201",
+  "name": "Classic stud earrings",
+  "slug": "classic-stud-earrings-e-0201",
+  "category": "earrings",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 1.4,
+  "grossWeightG": 1.6,
+  "center": {
+   "shape": "round",
+   "count": 2,
+   "caratEach": 0.5
+  },
+  "side": null,
+  "totalCarat": 1,
+  "stoneCount": 2,
+  "quality": {
+   "color": "EF",
+   "clarity": "VVS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 134,
+   "stones": 380,
+   "making": 26,
+   "total": 540
+  },
+  "order": 12
+ },
+ {
+  "code": "E-0202",
+  "name": "Halo stud earrings",
+  "slug": "halo-stud-earrings-e-0202",
+  "category": "earrings",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 2.2,
+  "grossWeightG": 2.35,
+  "center": {
+   "shape": "round",
+   "count": 2,
+   "caratEach": 0.25
+  },
+  "side": {
+   "shape": "round",
+   "count": 24,
+   "caratTotal": 0.24
+  },
+  "totalCarat": 0.74,
+  "stoneCount": 26,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 4,
+   "stones": 139,
+   "making": 42,
+   "total": 185
+  },
+  "order": 13
+ },
+ {
+  "code": "E-0203",
+  "name": "Mini huggie hoops",
+  "slug": "mini-huggie-hoops-e-0203",
+  "category": "earrings",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 2.4,
+  "grossWeightG": 2.44,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 18,
+   "caratTotal": 0.18
+  },
+  "totalCarat": 0.18,
+  "stoneCount": 18,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 180,
+   "stones": 22,
+   "making": 68,
+   "total": 270
+  },
+  "order": 14
+ },
+ {
+  "code": "E-0204",
+  "name": "Dew drop earrings",
+  "slug": "dew-drop-earrings-e-0204",
+  "category": "earrings",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 2,
+  "grossWeightG": 2.14,
+  "center": {
+   "shape": "pear",
+   "count": 2,
+   "caratEach": 0.3
+  },
+  "side": {
+   "shape": "round",
+   "count": 2,
+   "caratTotal": 0.1
+  },
+  "totalCarat": 0.7,
+  "stoneCount": 4,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 192,
+   "stones": 196,
+   "making": 42,
+   "total": 430
+  },
+  "order": 15
+ },
+ {
+  "code": "E-0205",
+  "name": "Vine ear climbers",
+  "slug": "vine-ear-climbers-e-0205",
+  "category": "earrings",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "18K yellow gold",
+  "netWeightG": 2.6,
+  "grossWeightG": 2.63,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 16,
+   "caratTotal": 0.16
+  },
+  "totalCarat": 0.16,
+  "stoneCount": 16,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS–SI"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 4,
+   "stones": 19,
+   "making": 32,
+   "total": 55
+  },
+  "order": 16
+ },
+ {
+  "code": "P-0301",
+  "name": "Solitaire pendant",
+  "slug": "solitaire-pendant-p-0301",
+  "category": "pendants",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 0.9,
+  "grossWeightG": 1,
+  "center": {
+   "shape": "round",
+   "count": 1,
+   "caratEach": 0.5
+  },
+  "side": null,
+  "totalCarat": 0.5,
+  "stoneCount": 1,
+  "quality": {
+   "color": "EF",
+   "clarity": "VVS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 86,
+   "stones": 190,
+   "making": 19,
+   "total": 295
+  },
+  "order": 17
+ },
+ {
+  "code": "P-0302",
+  "name": "Heart halo pendant",
+  "slug": "heart-halo-pendant-p-0302",
+  "category": "pendants",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 1.8,
+  "grossWeightG": 1.87,
+  "center": {
+   "shape": "heart",
+   "count": 1,
+   "caratEach": 0.25
+  },
+  "side": {
+   "shape": "round",
+   "count": 14,
+   "caratTotal": 0.08
+  },
+  "totalCarat": 0.33,
+  "stoneCount": 15,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 3,
+   "stones": 65,
+   "making": 32,
+   "total": 100
+  },
+  "order": 18
+ },
+ {
+  "code": "P-0303",
+  "name": "Initial pendant",
+  "slug": "initial-pendant-p-0303",
+  "category": "pendants",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 1.1,
+  "grossWeightG": 1.11,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 8,
+   "caratTotal": 0.06
+  },
+  "totalCarat": 0.06,
+  "stoneCount": 8,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "letter": true
+  },
+  "priceUsd": {
+   "metal": 83,
+   "stones": 7,
+   "making": 30,
+   "total": 120
+  },
+  "order": 19
+ },
+ {
+  "code": "P-0304",
+  "name": "Bezel drop pendant",
+  "slug": "bezel-drop-pendant-p-0304",
+  "category": "pendants",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "18K yellow gold",
+  "netWeightG": 1.2,
+  "grossWeightG": 1.23,
+  "center": {
+   "shape": "oval",
+   "count": 1,
+   "caratEach": 0.15
+  },
+  "side": null,
+  "totalCarat": 0.15,
+  "stoneCount": 1,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 2,
+   "stones": 33,
+   "making": 20,
+   "total": 55
+  },
+  "order": 20
+ },
+ {
+  "code": "N-0401",
+  "name": "Riviera tennis necklace",
+  "slug": "riviera-tennis-necklace-n-0401",
+  "category": "necklaces",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 16.5,
+  "grossWeightG": 17.1,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 60,
+   "caratTotal": 3
+  },
+  "totalCarat": 3,
+  "stoneCount": 60,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "length": [
+    "16",
+    "18"
+   ]
+  },
+  "priceUsd": {
+   "metal": 1584,
+   "stones": 480,
+   "making": 356,
+   "total": 2420
+  },
+  "order": 21
+ },
+ {
+  "code": "N-0402",
+  "name": "Constellation station necklace",
+  "slug": "constellation-station-necklace-n-0402",
+  "category": "necklaces",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 4.8,
+  "grossWeightG": 4.9,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 5,
+   "caratTotal": 0.5
+  },
+  "totalCarat": 0.5,
+  "stoneCount": 5,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "length": [
+    "16",
+    "18"
+   ]
+  },
+  "priceUsd": {
+   "metal": 8,
+   "stones": 110,
+   "making": 27,
+   "total": 145
+  },
+  "order": 22
+ },
+ {
+  "code": "B-0501",
+  "name": "Classic tennis bracelet",
+  "slug": "classic-tennis-bracelet-b-0501",
+  "category": "bracelets",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 9.5,
+  "grossWeightG": 9.9,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 40,
+   "caratTotal": 2
+  },
+  "totalCarat": 2,
+  "stoneCount": 40,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "length": [
+    "6.5",
+    "7"
+   ]
+  },
+  "priceUsd": {
+   "metal": 713,
+   "stones": 320,
+   "making": 212,
+   "total": 1245
+  },
+  "order": 23
+ },
+ {
+  "code": "B-0502",
+  "name": "Pavé bangle",
+  "slug": "pave-bangle-b-0502",
+  "category": "bracelets",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow"
+  ],
+  "plating": null,
+  "netWeightG": 9,
+  "grossWeightG": 9.06,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 30,
+   "caratTotal": 0.3
+  },
+  "totalCarat": 0.3,
+  "stoneCount": 30,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "bangle": [
+    "2.4",
+    "2.6",
+    "2.8"
+   ]
+  },
+  "priceUsd": {
+   "metal": 864,
+   "stones": 36,
+   "making": 190,
+   "total": 1090
+  },
+  "order": 24
+ },
+ {
+  "code": "B-0503",
+  "name": "Bezel chain bracelet",
+  "slug": "bezel-chain-bracelet-b-0503",
+  "category": "bracelets",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 3.9,
+  "grossWeightG": 3.95,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 5,
+   "caratTotal": 0.25
+  },
+  "totalCarat": 0.25,
+  "stoneCount": 5,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "length": [
+    "6.5",
+    "7"
+   ]
+  },
+  "priceUsd": {
+   "metal": 6,
+   "stones": 40,
+   "making": 29,
+   "total": 75
+  },
+  "order": 25
+ },
+ {
+  "code": "M-0601",
+  "name": "Modern mangalsutra",
+  "slug": "modern-mangalsutra-m-0601",
+  "category": "mangalsutras",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow"
+  ],
+  "plating": null,
+  "netWeightG": 4.6,
+  "grossWeightG": 4.64,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 11,
+   "caratTotal": 0.2
+  },
+  "totalCarat": 0.2,
+  "stoneCount": 11,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "length": [
+    "18",
+    "20"
+   ]
+  },
+  "priceUsd": {
+   "metal": 442,
+   "stones": 24,
+   "making": 94,
+   "total": 560
+  },
+  "order": 26
+ },
+ {
+  "code": "M-0602",
+  "name": "Silver mangalsutra",
+  "slug": "silver-mangalsutra-m-0602",
+  "category": "mangalsutras",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "18K yellow gold",
+  "netWeightG": 5.2,
+  "grossWeightG": 5.22,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 9,
+   "caratTotal": 0.12
+  },
+  "totalCarat": 0.12,
+  "stoneCount": 9,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS–SI"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "length": [
+    "18",
+    "20"
+   ]
+  },
+  "priceUsd": {
+   "metal": 8,
+   "stones": 14,
+   "making": 33,
+   "total": 55
+  },
+  "order": 27
+ },
+ {
+  "code": "NP-0701",
+  "name": "Solitaire nose pin",
+  "slug": "solitaire-nose-pin-np-0701",
+  "category": "nose-pins",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 0.35,
+  "grossWeightG": 0.36,
+  "center": {
+   "shape": "round",
+   "count": 1,
+   "caratEach": 0.05
+  },
+  "side": null,
+  "totalCarat": 0.05,
+  "stoneCount": 1,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 34,
+   "stones": 8,
+   "making": 8,
+   "total": 50
+  },
+  "order": 28
+ },
+ {
+  "code": "NP-0702",
+  "name": "Flower nose pin",
+  "slug": "flower-nose-pin-np-0702",
+  "category": "nose-pins",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 0.5,
+  "grossWeightG": 0.51,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 7,
+   "caratTotal": 0.07
+  },
+  "totalCarat": 0.07,
+  "stoneCount": 7,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "HPHT annealing",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 1,
+   "stones": 8,
+   "making": 21,
+   "total": 30
+  },
+  "order": 29
+ },
+ {
+  "code": "R-0131",
+  "name": "Atlas men's band",
+  "slug": "atlas-mens-band-r-0131",
+  "category": "mens",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 7.2,
+  "grossWeightG": 7.25,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 5,
+   "caratTotal": 0.25
+  },
+  "totalCarat": 0.25,
+  "stoneCount": 5,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "8",
+    "8.5",
+    "9",
+    "9.5",
+    "10",
+    "10.5",
+    "11",
+    "11.5",
+    "12"
+   ]
+  },
+  "priceUsd": {
+   "metal": 691,
+   "stones": 40,
+   "making": 124,
+   "total": 855
+  },
+  "order": 30
+ }
+]

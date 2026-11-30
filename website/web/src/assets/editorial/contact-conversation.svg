@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720">
+  <defs>
+    <radialGradient id="globe" cx="35%" cy="30%"><stop stop-color="#fff"/><stop offset=".58" stop-color="#F6F3EC"/><stop offset="1" stop-color="#d8d3c8"/></radialGradient>
+    <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2c3139"/><stop offset="1" stop-color="#0E1116"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#0E1116" flood-opacity=".16"/></filter>
+  </defs>
+  <rect width="960" height="720" rx="24" fill="#F6F3EC"/>
+  <circle cx="338" cy="360" r="228" fill="url(#globe)" stroke="#0E1116" stroke-width="4"/>
+  <ellipse cx="338" cy="360" rx="100" ry="228" fill="none" stroke="#5B616B" stroke-width="2" opacity=".55"/>
+  <ellipse cx="338" cy="360" rx="176" ry="228" fill="none" stroke="#5B616B" stroke-width="2" opacity=".32"/>
+  <path d="M110 360 H566 M139 260 H537 M139 460 H537" fill="none" stroke="#5B616B" stroke-width="2" opacity=".45"/>
+  <path d="M342 407 C435 271 590 222 752 218" fill="none" stroke="#A57A2F" stroke-width="4" stroke-dasharray="9 11"/>
+  <path d="M342 407 C458 480 610 493 764 431" fill="none" stroke="#A57A2F" stroke-width="4" stroke-dasharray="9 11"/>
+  <circle cx="342" cy="407" r="18" fill="#A57A2F"/><circle cx="342" cy="407" r="7" fill="#F6F3EC"/>
+  <g font-family="var(--font-jost), Arial, sans-serif"><rect x="286" y="438" width="112" height="42" rx="21" fill="#0E1116"/><text x="342" y="466" fill="#F6F3EC" text-anchor="middle" font-size="18">SURAT</text></g>
+
+  <!-- Phone -->
+  <g filter="url(#shadow)" transform="translate(610 150) rotate(5 115 195)">
+    <rect width="230" height="390" rx="34" fill="url(#phone)"/>
+    <rect x="16" y="20" width="198" height="350" rx="24" fill="#fff"/>
+    <rect x="78" y="31" width="74" height="9" rx="5" fill="#0E1116"/>
+    <g transform="translate(48 85)">
+      <circle cx="67" cy="67" r="64" fill="#0E1116"/>
+      <path d="M40 32 C45 30 50 35 54 45 L60 59 C63 66 58 70 53 75 C62 92 76 104 92 111 C97 105 101 99 108 101 L124 107 C134 111 137 118 132 126 C124 141 107 148 91 143 C58 133 30 107 19 74 C13 57 22 41 40 32 Z" fill="#D9B877"/>
+    </g>
+    <g font-family="var(--font-jost), Arial, sans-serif" text-anchor="middle">
+      <text x="115" y="260" fill="#0E1116" font-size="22">WhatsApp</text>
+      <text x="115" y="294" fill="#5B616B" font-size="16">Call · Email · Inquire</text>
+      <rect x="54" y="318" width="122" height="34" rx="17" fill="#0E1116"/>
+      <text x="115" y="341" fill="#F6F3EC" font-size="15">START A CHAT</text>
+    </g>
+  </g>
+
+  <g transform="translate(105 75)" font-family="var(--font-jost), Arial, sans-serif">
+    <text fill="#0E1116" font-size="22" letter-spacing="4">WORLDWIDE INQUIRIES</text>
+    <text y="42" fill="#5B616B" font-size="20">One team in Surat. Direct answers.</text>
+  </g>
+  <g transform="translate(96 625)" font-family="var(--font-jost), Arial, sans-serif">
+    <rect width="768" height="54" rx="5" fill="#0E1116"/>
+    <circle cx="34" cy="27" r="10" fill="#D9B877"/>
+    <text x="56" y="34" fill="#F6F3EC" font-size="18">Include a stock number or design code so we can answer faster.</text>
+  </g>
+</svg>

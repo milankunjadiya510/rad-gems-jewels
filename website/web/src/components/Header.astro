@@ -1,0 +1,61 @@
+---
+import Logo from './Logo.astro';
+import { currencies, nav } from '../config/site';
+import { generalMessage, whatsappLink } from '../lib/enquiry';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+// The rows leave the logo its clear space (one facet's height, 48% of the logo height) above and below.
+// The full menu needs about 1,210 px, so narrower screens use the Menu button.
+---
+
+<header class="site-header">
+  <div class="bg-ink px-4 py-1.5 text-center text-xs tracking-[0.04em] text-ivory">
+    <span class="hidden sm:inline">Cut and polished in our Surat workshop · Every stone certified · Insured shipping worldwide</span>
+    <span class="sm:hidden">Cut in Surat · Certified · Ships worldwide</span>
+  </div>
+  <div class="wrap flex h-16 items-center gap-4 lg:h-18 lg:gap-6">
+    <details class="xl:hidden">
+      <summary class="icon-btn cursor-pointer list-none" aria-label="Menu">Menu</summary>
+      <nav class="absolute inset-x-0 top-full border-b border-line bg-white p-4" aria-label="Main">
+        <ul class="flex flex-col gap-3">
+          {nav.map((item) => <li><a class="nav-link" href={item.href}>{item.label}</a></li>)}
+          <li><a class="nav-link" href="/shortlist/">Shortlist <span class="count-badge js-shortlist-count" hidden>0</span></a></li>
+          <li class="border-t border-line pt-3">
+            <label class="filter-label" for="currency-mobile">Show prices in</label>
+            <select id="currency-mobile" class="currency-select js-currency w-full">
+              {currencies.map((c) => <option value={c.code}>{c.label}</option>)}
+            </select>
+          </li>
+        </ul>
+      </nav>
+    </details>
+    <a href="/" class="flex flex-1 justify-center xl:flex-none xl:justify-start">
+      <Logo height={32} class="h-8 w-auto lg:h-9" />
+    </a>
+    <nav class="hidden flex-1 xl:block" aria-label="Main">
+      <ul class="flex gap-5">
+        {nav.map((item) => (
+          <li>
+            <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <label class="sr-only" for="currency-desktop">Show prices in</label>
+      <select id="currency-desktop" class="currency-select js-currency hidden sm:block">
+        {currencies.map((c) => <option value={c.code}>{c.label}</option>)}
+      </select>
+      <a href="/shortlist/" class="icon-btn hidden sm:inline-flex" aria-label="Your shortlist">
+        Shortlist <span class="count-badge js-shortlist-count" hidden>0</span>
+      </a>
+      <a class="wa-btn" href={whatsappLink(generalMessage)} target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+        <span class="hidden md:inline">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>

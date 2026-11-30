@@ -1,0 +1,47 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+
+const columns = [
+  {
+    title: 'Laboratory-grown diamonds',
+    links: [['Search all', '/laboratory-grown-diamonds/'], ['Your shortlist', '/shortlist/']],
+  },
+  { title: 'Jewelry', links: [['Gold and silver', '/jewelry/'], ['Custom design', '/custom-design/']] },
+  { title: 'For jewelers', links: [['Trade supply', '/for-jewelers/']] },
+  { title: 'Help', links: [['International orders', '/international-orders/'], ['Learn', '/learn/'], ['Contact', '/contact/']] },
+  { title: 'Company', links: [['Our story', '/about/']] },
+];
+---
+
+<footer class="site-footer mt-16 text-sm">
+  <!-- gap-5 keeps the logo's clear space (48% of its 40 px height) -->
+  <div class="wrap flex flex-col gap-5 pt-12 pb-2 md:flex-row md:items-center md:justify-between">
+    <Logo tone="reversed" height={40} />
+    <p class="text-base font-light tracking-[0.02em] text-ivory">{site.heritage}</p>
+  </div>
+  <div class="wrap grid grid-cols-2 gap-8 py-10 md:grid-cols-5">
+    {
+      columns.map((col) => (
+        <div>
+          <h2 class="mb-3 text-sm font-normal tracking-[0.04em]">{col.title}</h2>
+          <ul class="space-y-2">
+            {col.links.map(([label, href]) => (
+              <li>
+                <a href={href} class="no-underline hover:underline">{label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="wrap border-t border-ivory/15 py-6 text-xs leading-relaxed">
+    <p>{site.legalName} · {site.address} · GSTIN {site.gstin} · IEC {site.iec}</p>
+    <p>Every stone we sell is a laboratory-grown diamond (CVD), cut and polished in our Surat workshop.</p>
+    <p>
+      Call or WhatsApp <a href={`tel:+${site.whatsapp}`}>{site.phone}</a>. Email <a href={`mailto:${site.email}`}>{site.email}</a>.
+      Hours: {site.hours}.
+    </p>
+  </div>
+</footer>

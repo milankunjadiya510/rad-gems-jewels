@@ -1,0 +1,140 @@
+# Page layouts (wireframes)
+
+- Date: 30 November 2026
+- Status: first draft, for your review (prices now shown in US$)
+
+These grey drawings show where each part goes on a page. They are not the final design, colours, photos or wording, and all stones, prices and numbers are samples. The yellow notes on each picture explain why that part is there.
+
+**Where to see them:** the `screenshots/wireframes/` folder. You can also open the HTML files in the `wireframes/` folder in any browser.
+
+| Page | Pictures |
+|---|---|
+| Home | `home-desktop.png`, `home-mobile.png` |
+| Diamond search, grid view | `diamond-search-desktop.png`, `diamond-search-mobile.png` |
+| Diamond search, table view for jewellers | `diamond-search-table-desktop.png` |
+| Stone page | `stone-desktop.png`, `stone-mobile.png` |
+| Jewellery product page | `jewellery-product-desktop.png`, `jewellery-product-mobile.png` |
+| For jewellers (trade) | `trade-desktop.png` |
+
+## 1. Home
+
+From top to bottom:
+
+1. **Top bar** with four promises: cut in Surat, IGI certificates you can verify, insured worldwide shipping, and your WhatsApp reply time.
+2. **Header.**
+   - Menu: Laboratory-grown diamonds, Jewellery, Custom design, For jewellers, Learn, About.
+   - A currency selector (US$ by default; ₹, £, A$, €, ¥, AED and HK$ shown as approximate amounts), the shortlist and a WhatsApp button.
+3. **Opening section.**
+   - A headline about cutting and polishing in your Surat workshop.
+   - Buttons for "Search our 1,000 diamonds" and "Custom jewellery", plus a link for jewellers.
+   - A silent video from rough to polished stone.
+4. **Four trust cards:** certificate you can verify, your own workshop, insured shipping, a real person on WhatsApp.
+5. **Search by shape**, with quick carat, colour and clarity choices.
+6. **New in stock:** four stones.
+7. **Two paths:** one for private buyers, one for jewellers.
+8. **Jewellery:** gold and silver tabs with categories.
+9. **From CVD rough to a certified diamond:** your four process steps, with photos.
+10. **How to check a certificate.**
+11. **Guides.**
+12. **Questions:** shipping, import duties, certificates, trade prices, custom designs.
+13. **Footer** with your legal name, Surat address, GSTIN and IEC, and the line "All diamonds we sell are laboratory-grown diamonds".
+
+## 2. Diamond search, grid view
+
+- **Filters:**
+  - shape, carat and price
+  - colour, clarity, and cut, polish and symmetry
+  - fluorescence
+  - certificate: IGI, GIA with full grades, or GIA "Premium/Standard"
+  - treatment ("as grown" or treated)
+  - matched pairs only
+- **Results:** a card for each stone with a video preview, grades, price and price per carat. Selected stones can show "Price on request".
+- **Pages:** numbered pages, so search engines can find every stone.
+- **Mobile:** filters sit behind a "Filters" button, and results show in two columns.
+- **Bottom of the page:** "Can't find the stone you need?" with WhatsApp and email buttons.
+
+## 3. Diamond search, table view for jewellers
+
+- **Columns:** stock number, shape, carat, colour, clarity, polish, symmetry, fluorescence, measurements, lab, report number, treatment, video, price per carat and total price.
+- **Selecting stones:** jewellers tick the stones they want. A bar at the bottom shows the count, total carats and total price, with buttons to:
+  - enquire on WhatsApp
+  - email the list
+  - add the stones to the shortlist
+- **Download:** "Download list (Excel)" saves the filtered results.
+- **Message preview:** shows the exact WhatsApp message, with every stock number and report number.
+
+## 4. Stone page
+
+- **Media:** 360° video that plays only when tapped, photos, and the certificate image.
+- **Title and grades:** "1.02 ct oval laboratory-grown diamond (CVD)", with the key grades.
+- **Price:** your US$ price and the price per carat, with an approximate amount in the visitor's own currency, plus "Jeweller? Ask for the trade price".
+- **Enquiry:** WhatsApp and email buttons, and a preview of the message.
+- **Certificate box:**
+  - the report number
+  - "Verify on IGI website" and the certificate PDF
+  - the growth method and treatment
+- **Two links:**
+  - "Set this diamond" (custom jewellery)
+  - shipping and duties
+- **Lower on the page:** the full details table, your promises (exchange, buyback, returns), questions, and similar stones.
+- **Mobile:** a WhatsApp / Email / Save bar stays fixed at the bottom of the screen.
+
+## 5. Jewellery product page
+
+- **Options:** metal (18K yellow, white or rose gold, 14K gold, 925 silver), centre diamond chosen from your stock, and ring size.
+- **Price breakdown:**
+  - gold weight × today's rate
+  - centre diamond and side diamonds
+  - making charges
+  - GST, only for orders delivered in India
+  - a note that buyers abroad pay their own import duties
+- **WhatsApp message:** includes the design, metal, size and diamond chosen, so your team can quote straight away.
+- **Short facts:** making time, hallmark (with the HUID on the invoice), and a link for jewellers who want the design in bulk.
+- **Lower on the page:** detail tabs (diamonds and certificate, shipping and duties, exchange and buyback, care) and similar designs.
+
+## 6. For jewellers (trade)
+
+- **Opening section:**
+  - Headline: wholesale laboratory-grown diamonds and jewellery manufacturing, direct from your Surat cutting unit.
+  - Buttons: "Send a requirement" and "Request stock list (Excel)".
+- **Four reasons:** direct from the cutter, about 1,000 stones in stock, matched pairs and calibrated sizes (to confirm), and custom manufacturing from a sketch or CAD file.
+- **How trade orders work:** requirement, quote, payment, insured shipping.
+- **Trade enquiry form:** it fills in a WhatsApp message or an email, so no server is needed at launch.
+- **Lower on the page:** questions from jewellers (minimum order, certificates, pairs, shipping and duties, CAD, memo) and your company details.
+
+## Placeholders you'll need to fill in
+
+- Your WhatsApp reply time and business hours
+- The countries you ship to
+- Exchange and buyback percentages, and the return period
+- Making time for made-to-order jewellery
+- Whether you supply matched pairs and calibrated sizes
+- Legal company name, Surat address, GSTIN and IEC number
+
+## Not drawn yet
+
+These pages are simpler and use the same header and footer. I'll draw them after you approve the six above:
+
+- guide pages
+- About us
+- Custom design
+- International orders
+- Contact
+- Policies
+
+## What we take from a reference site's diamond listing
+
+You pointed me to a reference diamond listing. Screenshots are in the `screenshots/reference/` folder. What the build will use:
+
+- **A compact filter bar:** shape icons, then carat, price, cut, clarity and colour drop-downs, sorting, and an "All filters" panel. The panel holds the less common filters: length-to-width ratio, table, depth, polish, symmetry, fluorescence, certificate and treatment.
+- **Quick choices for private buyers:** "Most brilliant", "Best colour" and "Best value" set several filters at once.
+- **Large stone images**, with a short line of grades under each one and two clear actions. a reference site's actions are "Add to ring" and "Buy diamond". Ours are "Enquire" and "Set in jewellery".
+- **A grid or list view switch.** Our list view is the jewellers' table.
+- **The stone detail.** a reference site shows a large 360° video beside the price and grades, with sections for the 4Cs, rough, specs and certificate, and a "Talk to a diamond expert" button.
+- **The rough.** a reference site shows the rough crystal each diamond was cut from. You cut your own stones too, so each stone page can show its rough weight and a photo of the crystal.
+- **Cut to order.** a reference site offers "Cut for You", cutting a stone to the buyer's shape and size. You could offer the same from your rough (D19 in the brief).
+
+What we won't copy:
+
+- **Wording.** a reference site calls its stones "brand-named diamonds" and its FAQ calls them "real". In India a brand name alone isn't enough disclosure, and "real" isn't allowed. We use "laboratory-grown diamond (CVD)".
+- **Diamond links.** a reference site opens each diamond in a pop-up, and tells search engines to index only the listing page. We give each stone its own page, because your WhatsApp messages link to a specific stone, and the certificate details deserve a page of their own.

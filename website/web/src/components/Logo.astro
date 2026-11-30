@@ -1,0 +1,35 @@
+---
+// Seedlight Atelier logo, horizontal lockup: the mark, the name, ATELIER and the descriptor
+// "Laboratory-grown diamonds", which always stays in the lockup.
+// Drawn by scripts/brand-assets.mjs (npm run brand-assets). Brand rules:
+// - "light" on light backgrounds, "reversed" on dark ones (gold becomes Light Gold).
+// - Clear space: one facet's height (48% of the logo height) on every side. The layout
+//   around the logo provides it, for example the header height and gaps.
+// - Minimum size: lockup 120 px wide (mark 16 px). Never recolour, stretch or add shadows.
+import Horizontal from '../assets/brand/logo-horizontal.svg';
+import HorizontalReversed from '../assets/brand/logo-horizontal-reversed.svg';
+import { site } from '../config/site';
+
+interface Props {
+  tone?: 'light' | 'reversed';
+  /** Height in CSS pixels. The width follows from the lockup's proportions. */
+  height: number;
+  class?: string;
+}
+
+const { tone = 'light', height, class: className } = Astro.props;
+const Svg = tone === 'reversed' ? HorizontalReversed : Horizontal;
+const width = Math.round((height * Svg.width) / Svg.height);
+if (width < 120) {
+  throw new Error(`Logo: the lockup must be at least 120 px wide; height ${height} gives ${width} px.`);
+}
+---
+
+<Svg
+  class:list={['logo', className]}
+  width={width}
+  height={height}
+  role="img"
+  aria-label={`${site.brand}, ${site.descriptor.toLowerCase()}`}
+  focusable="false"
+/>

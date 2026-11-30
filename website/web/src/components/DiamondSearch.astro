@@ -1,0 +1,226 @@
+---
+import { cardHtml, TABLE_HEAD } from '../lib/render';
+import { PRESETS, SORTS } from '../lib/filters';
+import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
+import { CLARITIES, COLOURS, FLUORESCENCE, type Stone } from '../lib/stones';
+import { MAX_STONES_PER_MESSAGE } from '../lib/enquiry';
+
+interface Props {
+  /** Stones shown on this page before any filtering (server-rendered for search engines). */
+  stones: Stone[];
+  page: number;
+  pages: number;
+  total: number;
+}
+
+const { stones, page, pages, total } = Astro.props;
+const origin = (Astro.site ?? Astro.url).origin;
+const base = '/laboratory-grown-diamonds/';
+const pageHref = (p: number) => (p === 1 ? base : `${base}page/${p}/`);
+const grades = ['Excellent', 'Very good', 'Good'];
+---
+
+<div data-search data-base={base} data-ssr-page={page}>
+  <form id="filters" class="mt-6" aria-label="Filter laboratory-grown diamonds">
+    <div class="filter-bar">
+      <div class="filter-group min-w-0 basis-full border-b border-line" role="group" aria-labelledby="shape-label">
+        <span id="shape-label" class="filter-label">Shape</span>
+        <div class="flex gap-1 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible">
+          {
+            SHAPE_IDS.map((shape) => (
+              <label class="shape-btn flex-none">
+                <input type="checkbox" name="shape" value={shape} />
+                <Fragment set:html={shapeSvg(shape)} />
+                {SHAPE_LABELS[shape]}
+              </label>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Carat</span>
+        <details class="dd" data-dropdown>
+          <summary><span data-summary="carat">All</span></summary>
+          <div class="dd-panel">
+            <div class="flex items-center gap-2">
+              <label class="sr-only" for="carat-min">Minimum carat</label>
+              <input id="carat-min" class="num-input" type="number" name="carat-min" min="0" step="0.01" placeholder="From" inputmode="decimal" />
+              <span>to</span>
+              <label class="sr-only" for="carat-max">Maximum carat</label>
+              <input id="carat-max" class="num-input" type="number" name="carat-max" min="0" step="0.01" placeholder="To" inputmode="decimal" />
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Price (US$)</span>
+        <details class="dd" data-dropdown>
+          <summary><span data-summary="price">All</span></summary>
+          <div class="dd-panel">
+            <div class="flex items-center gap-2">
+              <label class="sr-only" for="price-min">Minimum price in US dollars</label>
+              <input id="price-min" class="num-input" type="number" name="price-min" min="0" step="50" placeholder="From" inputmode="numeric" />
+              <span>to</span>
+              <label class="sr-only" for="price-max">Maximum price in US dollars</label>
+              <input id="price-max" class="num-input" type="number" name="price-max" min="0" step="50" placeholder="To" inputmode="numeric" />
+            </div>
+            <p class="mt-2 text-xs text-muted">Prices are set in US$. Stones marked "price on request" are hidden while a price range is set.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Color</span>
+        <details class="dd" data-dropdown>
+          <summary><span data-summary="color">All</span></summary>
+          <fieldset class="dd-panel">
+            <legend class="sr-only">Color</legend>
+            {COLOURS.map((c) => <label class="chip"><input type="checkbox" name="color" value={c} /><span>{c}</span></label>)}
+            <p class="mt-1 text-xs text-muted">D is colorless; each step after it has slightly more color.</p>
+          </fieldset>
+        </details>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Clarity</span>
+        <details class="dd" data-dropdown>
+          <summary><span data-summary="clarity">All</span></summary>
+          <fieldset class="dd-panel wide">
+            <legend class="sr-only">Clarity</legend>
+            {CLARITIES.map((c) => <label class="chip"><input type="checkbox" name="clarity" value={c} /><span>{c}</span></label>)}
+            <p class="mt-1 text-xs text-muted">FL is flawless; VS and above look clean to the eye.</p>
+          </fieldset>
+        </details>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">Cut</span>
+        <details class="dd" data-dropdown>
+          <summary><span data-summary="cut">All</span></summary>
+          <fieldset class="dd-panel">
+            <legend class="sr-only">Cut grade</legend>
+            {['Ideal', ...grades].map((g) => <label class="chip"><input type="checkbox" name="cut" value={g} /><span>{g}</span></label>)}
+            <p class="mt-1 text-xs text-muted">Labs generally grade cut on round laboratory-grown diamonds only.</p>
+          </fieldset>
+        </details>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label">More</span>
+        <details class="dd" data-dropdown>
+          <summary>All filters <span data-summary="more"></span></summary>
+          <div class="dd-panel wide right-0 left-auto max-h-[70vh] space-y-4 overflow-y-auto">
+            <fieldset>
+              <legend class="filter-label">Polish</legend>
+              {grades.map((g) => <label class="chip"><input type="checkbox" name="polish" value={g} /><span>{g}</span></label>)}
+            </fieldset>
+            <fieldset>
+              <legend class="filter-label">Symmetry</legend>
+              {grades.map((g) => <label class="chip"><input type="checkbox" name="sym" value={g} /><span>{g}</span></label>)}
+            </fieldset>
+            <fieldset>
+              <legend class="filter-label">Fluorescence</legend>
+              {FLUORESCENCE.map((f) => <label class="chip"><input type="checkbox" name="fluor" value={f} /><span>{f}</span></label>)}
+            </fieldset>
+            <fieldset>
+              <legend class="filter-label">Certificate</legend>
+              {['IGI', 'GIA'].map((l) => <label class="chip"><input type="checkbox" name="lab" value={l} /><span>{l}</span></label>)}
+            </fieldset>
+            <fieldset>
+              <legend class="filter-label">Treatment</legend>
+              <label class="chip"><input type="checkbox" name="treat" value="as-grown" /><span>As grown</span></label>
+              <label class="chip"><input type="checkbox" name="treat" value="post-growth" /><span>Post-growth treated</span></label>
+            </fieldset>
+            {
+              [
+                ['ratio', 'Length to width ratio', '0.01', '1.00', '2.00'],
+                ['table', 'Table %', '1', '54', '68'],
+                ['depth', 'Depth %', '0.1', '58', '72'],
+              ].map(([name, label, step, from, to]) => (
+                <fieldset>
+                  <legend class="filter-label">{label}</legend>
+                  <div class="flex items-center gap-2">
+                    <input class="num-input" type="number" name={`${name}-min`} step={step} placeholder={from} aria-label={`${label}, from`} inputmode="decimal" />
+                    <span>to</span>
+                    <input class="num-input" type="number" name={`${name}-max`} step={step} placeholder={to} aria-label={`${label}, to`} inputmode="decimal" />
+                  </div>
+                </fieldset>
+              ))
+            }
+          </div>
+        </details>
+      </div>
+
+      <div class="filter-group border-r-0">
+        <label class="filter-label" for="sort">Sort by</label>
+        <select id="sort" name="sort" class="bg-transparent text-[0.9375rem]">
+          {Object.entries(SORTS).map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+      </div>
+    </div>
+
+    <div id="results-top" class="mt-5 flex flex-wrap items-center justify-between gap-3 scroll-mt-28">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <span class="text-muted">What matters most to you?</span>
+        {Object.entries(PRESETS).map(([key, p]) => <button type="button" class="preset" data-preset={key}>{p.label}</button>)}
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" id="download-csv" class="btn btn-sm">Download list (Excel)</button>
+        <fieldset class="seg">
+          <legend class="sr-only">View</legend>
+          <label><input type="radio" name="view" value="grid" checked />Grid</label>
+          <label><input type="radio" name="view" value="table" />Table</label>
+        </fieldset>
+      </div>
+    </div>
+  </form>
+
+  <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+    <h2 id="result-count" class="font-sans text-sm font-semibold tracking-normal" aria-live="polite">{total} laboratory-grown diamonds</h2>
+    <div id="active-chips" class="flex flex-wrap items-center"></div>
+  </div>
+
+  <div id="results-grid" class="stone-grid mt-4">
+    <Fragment set:html={stones.map((s) => cardHtml(s, origin)).join('')} />
+  </div>
+
+  <div id="results-table" class="mt-4" hidden>
+    <div class="table-scroll">
+      <table class="stock-table">
+        <caption class="sr-only">Laboratory-grown diamonds in stock</caption>
+        <thead set:html={TABLE_HEAD} />
+        <tbody id="results-rows"></tbody>
+      </table>
+    </div>
+    <div id="bulk" class="bulk-bar" hidden>
+      <p id="bulk-summary" class="text-sm"></p>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="mr-2 flex items-center gap-2 text-sm"><input id="bulk-trade" type="checkbox" /> I'm a jeweler: ask for trade prices</label>
+        <a id="bulk-wa" class="btn btn-sm btn-wa" target="_blank" rel="noopener">Inquire on WhatsApp</a>
+        <a id="bulk-email" class="btn btn-sm">Email the list</a>
+        <button id="bulk-save" type="button" class="btn btn-sm">Add to shortlist</button>
+        <button id="bulk-clear" type="button" class="link-btn text-white">Clear selection</button>
+      </div>
+      <p id="bulk-note" class="w-full text-xs" hidden>
+        One message can list up to {MAX_STONES_PER_MESSAGE} stones. For more, download the list and email it to us.
+      </p>
+    </div>
+  </div>
+
+  <nav id="pager" class="pager" aria-label="Pages">
+    {
+      pages > 1 &&
+        Array.from({ length: pages }, (_, i) => i + 1).map((p) => (
+          <a href={pageHref(p)} aria-current={p === page ? 'page' : undefined}>
+            {p}
+          </a>
+        ))
+    }
+  </nav>
+</div>
+
+<script>
+  import '../scripts/search';
+</script>

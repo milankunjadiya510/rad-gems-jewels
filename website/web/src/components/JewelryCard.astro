@@ -1,0 +1,37 @@
+---
+// Card for one jewelry design, used on the jewelry listing and under "Similar designs".
+// The data attributes let the listing script filter and sort the cards without fetching anything.
+import { CATEGORIES, jewelryPath, kindText, type Jewelry } from '../lib/jewelry';
+import { jewelryArt } from '../lib/jewelry-art';
+import { priceHtml } from '../lib/render';
+import { caratText } from '../lib/stones';
+
+interface Props {
+  item: Jewelry;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { item, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const path = jewelryPath(item);
+---
+
+<article
+  class="stone-card"
+  data-item
+  data-category={item.category}
+  data-metal={item.metal}
+  data-price={item.priceUsd.total}
+  data-order={item.order}
+>
+  <a class="stone-media" href={path} tabindex="-1" aria-hidden="true">
+    <Fragment set:html={jewelryArt(item.category, 'stone-art')} />
+    <span class="badge">{item.availability === 'ready' ? 'Ready to ship' : 'Made to order'}</span>
+  </a>
+  <div class="stone-body">
+    <Heading class="stone-title"><a href={path}>{item.name}</a></Heading>
+    <p class="stone-kind">{kindText(item)}</p>
+    <p class="stone-price"><Fragment set:html={priceHtml(item.priceUsd.total)} /></p>
+    <p class="stone-meta">{CATEGORIES[item.category]} · {caratText(item.totalCarat)} ct total · {item.code}</p>
+  </div>
+</article>
