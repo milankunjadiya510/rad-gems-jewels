@@ -1,0 +1,91 @@
+---
+// Decorative line drawing of a round brilliant seen from above, drawn from geometry.
+// It is an original illustration, not a photo of stock (see brand/photo-brief.md).
+// The lines draw in, facets catch the light in turn and small sparkles pulse. All motion
+// stops for visitors who ask for reduced motion.
+interface Props {
+  class?: string;
+  /** "dark" draws in Light Gold and Ivory for Ink backgrounds. */
+  tone?: 'light' | 'dark';
+}
+const { class: className, tone = 'dark' } = Astro.props;
+
+const C = 200;
+const R = 168; // girdle
+const RT = 92; // table
+const RS = 128; // star points
+const pt = (r: number, deg: number) => {
+  const a = ((deg - 90) * Math.PI) / 180;
+  return [C + r * Math.cos(a), C + r * Math.sin(a)] as const;
+};
+const f = (n: number) => n.toFixed(1);
+const table = Array.from({ length: 8 }, (_, k) => pt(RT, k * 45 + 22.5));
+const stars = Array.from({ length: 8 }, (_, k) => pt(RS, k * 45));
+const girdle = (deg: number) => pt(R, deg);
+
+// Star facets: a triangle on each table edge.
+const starFacets = table.map((v, k) => {
+  const next = table[(k + 1) % 8];
+  const s = stars[(k + 1) % 8];
+  return `M${f(v[0])} ${f(v[1])} L${f(s[0])} ${f(s[1])} L${f(next[0])} ${f(next[1])} Z`;
+});
+// Bezel (kite) facets: table vertex, star, girdle, star.
+const kiteFacets = table.map((v, k) => {
+  const deg = k * 45 + 22.5;
+  const g = girdle(deg);
+  const s1 = stars[k];
+  const s2 = stars[(k + 1) % 8];
+  return `M${f(v[0])} ${f(v[1])} L${f(s1[0])} ${f(s1[1])} L${f(g[0])} ${f(g[1])} L${f(s2[0])} ${f(s2[1])} Z`;
+});
+// Upper girdle facets: from each star point to the girdle on either side.
+const girdleLines = stars.flatMap((s, k) => {
+  const deg = k * 45;
+  return [girdle(deg - 22.5), girdle(deg), girdle(deg + 22.5)].map(
+    (g) => `M${f(s[0])} ${f(s[1])} L${f(g[0])} ${f(g[1])}`,
+  );
+});
+const tablePoints = table.map((p) => `${f(p[0])},${f(p[1])}`).join(' ');
+
+const line = tone === 'dark' ? '#D9B877' : '#0E1116';
+const glow = tone === 'dark' ? '#F6F3EC' : '#A57A2F';
+const sparks = [
+  [62, 70, 0],
+  [338, 96, 1.2],
+  [318, 330, 2.1],
+  [80, 318, 0.6],
+  [200, 18, 2.8],
+];
+---
+
+<svg class:list={['gem', className]} viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id={`gem-fill-${tone}`} cx="50%" cy="38%" r="65%">
+      <stop offset="0" stop-color={glow} stop-opacity="0.9" />
+      <stop offset="1" stop-color={line} stop-opacity="0.2" />
+    </radialGradient>
+  </defs>
+  <g class="gem-spin">
+    <g fill={`url(#gem-fill-${tone})`} stroke="none">
+      {starFacets.map((d, i) => <path class="facet" d={d} style={`animation-delay:${(i * 0.65).toFixed(2)}s`} />)}
+      {kiteFacets.map((d, i) => <path class="facet" d={d} style={`animation-delay:${(i * 0.65 + 2.6).toFixed(2)}s`} />)}
+    </g>
+    <g class="gem-lines" fill="none" stroke={line} stroke-width="0.9" stroke-linejoin="round" stroke-opacity="0.9">
+      <circle cx={C} cy={C} r={R} />
+      <polygon points={tablePoints} />
+      {starFacets.map((d) => <path d={d} />)}
+      {kiteFacets.map((d) => <path d={d} />)}
+      {girdleLines.map((d) => <path d={d} stroke-opacity="0.55" />)}
+    </g>
+  </g>
+  <g fill={glow}>
+    {
+      sparks.map(([x, y, delay]) => (
+        <path
+          class="spark"
+          d={`M${x} ${y - 9} L${x + 2} ${y - 2} L${x + 9} ${y} L${x + 2} ${y + 2} L${x} ${y + 9} L${x - 2} ${y + 2} L${x - 9} ${y} L${x - 2} ${y - 2} Z`}
+          style={`animation-delay:${delay}s`}
+        />
+      ))
+    }
+  </g>
+</svg>

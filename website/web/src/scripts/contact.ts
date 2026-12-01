@@ -13,6 +13,9 @@ if (form) {
     const input: ContactInquiry = {
       buyer: read('buyer'),
       topic: read('topic'),
+      name: read('name'),
+      email: read('email'),
+      phone: read('phone'),
       country: read('country'),
       reference: read('reference'),
       question: read('question'),

@@ -1,0 +1,64 @@
+---
+import { withBase } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config/site';
+import { generalMessage, whatsappLink } from '../../lib/enquiry';
+import { breadcrumbJsonLd } from '../../lib/listing';
+import { KEY_FACTS, POLICIES, POLICIES_UPDATED, policyPath } from '../../lib/policies';
+import KeyPoints from '../../components/KeyPoints.astro';
+
+const origin = (Astro.site ?? Astro.url).origin;
+---
+
+<Base
+  title="Policies: laboratory-grown diamonds and jewelry"
+  description="Seedlight Atelier policies for laboratory-grown diamonds and jewelry: shipping, returns and refunds, exchange and buyback, warranty, privacy and terms."
+  jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Policies', '/policies/']], origin)]}
+>
+  <section class="page-hero">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page">Policies</span>
+        </nav>
+        <p class="eyebrow mt-8">Buy with confidence</p>
+        <h1 class="title-xl mt-4">Our policies</h1>
+        <p class="lede mt-4 max-w-2xl">
+          Clear terms for shipping, returns, exchange, warranty and your privacy. Every order is also confirmed with you in writing
+          before you pay.
+        </p>
+        <p class="mt-4 text-sm">Last updated {POLICIES_UPDATED}</p>
+      </div>
+      <KeyPoints title="Key facts" points={KEY_FACTS} />
+    </div>
+  </section>
+
+  <section class="wrap section !pt-12">
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {POLICIES.map((p, i) => (
+        <li data-reveal style={`--d:${i % 3}`}>
+          <a class="tile flex h-full flex-col no-underline" href={policyPath(p.slug)}>
+            <span class="tile-num">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="mt-8 text-2xl">{p.title}</h2>
+            <p class="mt-3 text-sm">{p.summary}</p>
+            <span class="link-line mt-auto self-start pt-8">Read <span class="arrow" aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap">
+    <div class="section-dark grain on-dark flex flex-wrap items-center justify-between gap-8 p-10" data-reveal>
+      <div>
+        <p class="eyebrow">Questions about a policy?</p>
+        <h2 class="title-lg mt-4">We’re happy to explain</h2>
+        <p class="mt-3">WhatsApp or call {site.phone}, or email us.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn btn-gold" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn btn-light" href={`mailto:${site.email}`}>Email us</a>
+      </div>
+    </div>
+  </section>
+</Base>

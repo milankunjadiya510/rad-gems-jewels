@@ -45,7 +45,7 @@ From top to bottom:
   - shape, carat and price
   - colour, clarity, and cut, polish and symmetry
   - fluorescence
-  - certificate: IGI, GIA with full grades, or GIA "Premium/Standard"
+  - certificate: IGI (every stone is IGI certified, confirmed 1 December 2026)
   - treatment ("as grown" or treated)
   - matched pairs only
 - **Results:** a card for each stone with a video preview, grades, price and price per carat. Selected stones can show "Price on request".
@@ -104,10 +104,10 @@ From top to bottom:
 
 ## Placeholders you'll need to fill in
 
-- Your WhatsApp reply time and business hours
-- The countries you ship to
+- ~~Your WhatsApp reply time and business hours~~ Received 1 December 2026
+- ~~The countries you ship to~~ Worldwide, with free insured shipping
 - Exchange and buyback percentages, and the return period
-- Making time for made-to-order jewellery
+- ~~Making time for made-to-order jewellery~~ Received: typically 15 to 20 business days
 - Whether you supply matched pairs and calibrated sizes
 - Legal company name, Surat address, GSTIN and IEC number
 
@@ -121,6 +121,10 @@ These pages are simpler and use the same header and footer. I'll draw them after
 - International orders
 - Contact
 - Policies
+
+Update, 1 December 2026: every page in this list is now built directly in the website code, in the new design, without separate wireframes: Learn (the guide), Our story (About us), Custom design, International orders, Contact and the Policies (shipping, returns, exchange and buyback, warranty, privacy, terms). The For jewelers page was added too. The live pages, not these wireframes, are now the reference for layout.
+
+Later on 1 December 2026: stone and jewelry pages gained a trust row under the inquiry buttons and, on desktop, an inquiry bar that slides up as you scroll; the empty media tiles were removed until real photos arrive; the Custom design brief became five short steps (piece, metal, budget, idea and stone, contact) with the piece, email and phone required; and every layout was checked on phones from 320 px wide. See `site-audit.md`.
 
 ## What we take from a reference site's diamond listing
 

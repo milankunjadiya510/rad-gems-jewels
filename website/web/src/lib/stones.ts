@@ -1,5 +1,6 @@
 import sample from '../data/stones.sample.json';
 import { SHAPE_LABELS, type Shape } from './shapes';
+import { withBase } from './url';
 
 export const COLOURS = ['D', 'E', 'F', 'G', 'H', 'I', 'J'] as const;
 export const CLARITIES = ['FL', 'IF', 'VVS1', 'VVS2', 'VS1', 'VS2', 'SI1', 'SI2'] as const;
@@ -32,7 +33,8 @@ interface StoneBase {
   ratio: number;
   tablePct: number;
   depthPct: number;
-  lab: 'IGI' | 'GIA';
+  /** Every stone is graded by IGI (International Gemological Institute). */
+  lab: 'IGI';
   reportNo: string;
   growth: 'CVD';
   /** Weight of the CVD rough the stone was cut from, if recorded. */
@@ -82,7 +84,7 @@ export function stoneSlug(stone: Stone): string {
     .toLowerCase();
 }
 
-export const stonePath = (stone: Stone): string => `/laboratory-grown-diamonds/${stoneSlug(stone)}/`;
+export const stonePath = (stone: Stone): string => withBase(`/laboratory-grown-diamonds/${stoneSlug(stone)}/`);
 
 /** Full name, always with the term "laboratory-grown diamond" (BIS IS 19469:2025). */
 export function stoneName(stone: Stone): string {
@@ -92,13 +94,26 @@ export function stoneName(stone: Stone): string {
 /** Short card title, for example "Oval 1.02 ct". */
 export const stoneShortName = (stone: Stone): string => `${shapeLabel(stone.shape)} ${caratText(stone.carat)} ct`;
 
+/** IGI's own statement for treated stones. It already says "post-growth treatment". */
+const IGI_TREATED = /^indications of post-growth treatment$/i;
+
+/** IGI's exact statement for an untreated stone. Show it word for word, never paraphrased. */
+export const IGI_AS_GROWN = 'As Grown – No indication of post-growth treatment';
+
 export const treatmentText = (t: Treatment, detail: string | null): string =>
   t === 'as-grown'
-    ? 'As grown (report states no post-growth treatment)'
-    : `Post-growth treated: ${detail ?? '[exact treatment to confirm]'}`;
+    ? `As grown: the IGI report states “${IGI_AS_GROWN}”`
+    : detail && IGI_TREATED.test(detail.trim())
+      ? `Post-growth treated: the IGI report states “${detail.trim()}”`
+      : `Post-growth treated: ${detail ?? '[exact treatment to confirm]'}`;
 
+/** Short label for cards, tables and descriptions, without repeating IGI's phrase. */
 export const treatmentShort = (t: Treatment, detail: string | null): string =>
-  t === 'as-grown' ? 'As grown' : `Post-growth: ${detail ?? '[confirm]'}`;
+  t === 'as-grown'
+    ? 'As grown'
+    : detail && IGI_TREATED.test(detail.trim())
+      ? 'Post-growth treated'
+      : `Post-growth: ${detail ?? '[confirm]'}`;
 
 export function finishShort(grade: FinishGrade | null): string {
   if (!grade) return '–';
@@ -111,12 +126,9 @@ export const measurementsText = (s: Stone): string =>
 export const pricePerCarat = (s: Stone): number | null =>
   s.priceUsd === null ? null : Math.round(s.priceUsd / s.carat);
 
-/** Link to the lab's own report check. */
-export function verifyUrl(stone: Stone): string {
-  return stone.lab === 'IGI'
-    ? `https://www.igi.org/Verify-Your-Report/?R=${encodeURIComponent(stone.reportNo)}`
-    : `https://www.gia.edu/report-check-landing?reportno=${encodeURIComponent(stone.reportNo)}`;
-}
+/** Link to IGI's own report check for this stone. */
+export const verifyUrl = (stone: Stone): string =>
+  `https://www.igi.org/Verify-Your-Report/?R=${encodeURIComponent(stone.reportNo)}`;
 
 /** Stones that are still for sale (available or on hold). */
 export const forSale = (stones: Stone[]): Stone[] => stones.filter((s) => s.status !== 'sold');

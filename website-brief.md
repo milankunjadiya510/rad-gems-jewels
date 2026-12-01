@@ -24,12 +24,13 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 - No online payment at launch. Customers enquire by WhatsApp or email, and your team completes the sale offline.
 - Prices are set in US$ on the website.
 - Main markets after India: USA, UK, Australia, Italy, Japan, UAE (Dubai), and Hong Kong.
-- Every diamond is sold on its own, with its own certificate.
-- Before any payment, your team confirms the order details with the customer on WhatsApp and email. Once the customer confirms, they pay in full, in advance, by PayPal, Razorpay, or direct bank transfer.
+- The jewelry is crafted by trusted jewelry manufacturing partners (confirmed 1 December 2026). The laboratory-grown diamonds are cut and polished in your own Surat workshop.
+- Every diamond is sold on its own, with its own IGI Laboratory-Grown Diamond Report. Every stone is IGI certified (confirmed 1 December 2026).
+- Before any payment, your team confirms the order details with the customer on WhatsApp and email. Once the customer confirms, they pay in full, in advance: international buyers by PayPal or Payoneer (confirmed 1 December 2026), buyers in India by Razorpay or direct bank transfer.
 - You ship worldwide by courier, using the service the customer prefers.
 - The site will be built custom: Astro for the website and Payload CMS for the admin.
 - Your families have run a diamond cutting and polishing business in Surat for 40 years, with your own polishing unit. Until now you sold only in the local Surat market. The new generation is taking the business worldwide. (The 40 years are cutting and polishing. The site never suggests 40 years of laboratory-grown diamonds.)
-- Partners: Milan Kunjadiya and Ashvin Vavadiya. Milan has worked in the family business since 10th grade, has managed its finance and accounting on his own for the past four years, and is now moving into the business full-time. He has a BTech in information technology from Parul University (2020 to 2024) and has worked as a web developer in Surat since February 2024 (from his LinkedIn profile). Still to confirm: Ashvin's area and bio, the year the business was founded, which stones your families have cut over the 40 years, and photos of the partners and the workshop.
+- The website names no people (decided 1 December 2026): no partner or founder names, bios, photos or LinkedIn links. The About page tells the company's story only. Over the 40 years your families have cut natural diamonds, and more recently laboratory-grown diamonds (CVD) (received 1 December 2026). Still to confirm: the year the business was founded, and photos of the workshop.
 - Contact for enquiries: WhatsApp and phone +91 87581 50553, email milankunjadiya4301@gmail.com.
 - The website uses American English throughout ("jewelry", "color", "inquiry").
 
@@ -89,11 +90,11 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 | Rough weight (optional) | 3.10 ct CVD rough. A buyer can see the crystal this stone was cut from in your workshop |
 | Status | Available, on hold, or sold |
 
-Note on GIA reports: since 1 October 2025, GIA reports for laboratory-grown diamonds give a "Premium" or "Standard" quality description instead of colour and clarity grades, and stones below the Standard level get no description. IGI reports still give full grades. The site will store both formats, and the colour and clarity filters will only apply to stones with full grades.
+Certificates: every stone is IGI certified (confirmed 1 December 2026), so the site names no other lab. IGI reports give full colour and clarity grades, state the growth method (CVD) in the comments, and word the treatment as "As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment". The report number is laser-inscribed on the girdle. The site shows the treatment exactly as the report words it.
 
 ### 4.2 Gold and silver jewellery
 
-Categories (edit this list to match what you sell): engagement rings, rings, wedding bands, earrings, pendants, necklaces, bracelets, mangalsutras, nose pins, men's jewellery.
+Categories (edit this list to match what you sell): engagement rings, rings, wedding bands, earrings, pendants, necklaces, bracelets, mangalsutras, nose pins, men's jewellery, watches (see "Watches" below).
 
 | Detail | Example |
 |---|---|
@@ -109,6 +110,22 @@ Categories (edit this list to match what you sell): engagement rings, rings, wed
 | Availability | Ready to ship, or made to order in a set number of days |
 | Media | Photos, video, and photos of the piece being worn |
 
+#### Watches (sample designs, added 1 December 2026)
+
+The site has 15 sample watches in 18K and 14K gold and 925 sterling silver, set with laboratory-grown diamonds. Most watch sites studied for reference sell moissanite watches; this site's watches use laboratory-grown diamonds only, and no design imitates another brand's watch. Each watch page shows the details below, plus the jewelry details above (metal, stones, treatment, certificate, price breakdown with the movement as its own line).
+
+| Detail | Example |
+|---|---|
+| Case | Round, 40 mm, 11 mm thick |
+| Movement | Quartz (runs on a battery) or automatic (self-winding) |
+| Dial | Black dial with applied baton markers and a date window at 3 o'clock |
+| Crystal | Sapphire or mineral crystal |
+| Strap or bracelet | Black leather strap, 20 mm wide, with a pin buckle |
+| Fits wrists | 16 to 21 cm |
+| Stones set on | Bezel, dial, lugs or bracelet |
+| Water resistance | To confirm for each design |
+| Hallmark | To confirm: India's hallmarking order exempts watches |
+
 ### 4.3 How prices are set (D3)
 
 - **Fixed price:** each product has a set price. This is the simplest option. You change prices by hand when gold rates move.
@@ -119,15 +136,15 @@ Categories (edit this list to match what you sell): engagement rings, rings, wed
 | Page | What it shows |
 |---|---|
 | Home | Main banner, shop by category, featured products, reasons to buy from you, customer reviews |
-| Laboratory-grown diamonds | Diamond search with filters: shape, carat, colour, clarity, cut, price, certificate lab |
+| Laboratory-grown diamonds | Diamond search with filters: shape, carat, colour, clarity, cut, price, treatment (every stone is IGI certified). Plus one landing page per shape |
 | Diamond page | Photos and 360° video, full details, certificate with verify link, growth method and treatment, price or "price on request", WhatsApp and email enquiry buttons |
-| Jewellery | Listings with filters: category, metal, karat, metal colour, price, diamond weight |
+| Jewellery | Listings with filters: category, metal, new arrivals, ready to ship (later: karat, metal colour, price, diamond weight). Plus one landing page per category |
 | Jewellery product page | Photos and video, options (metal colour, size), price breakdown, hallmark and certificate details, delivery time |
-| Custom design | Short request form (piece type, metal, budget, date needed) that opens WhatsApp or email with the details; customers send reference photos in the chat |
+| Custom design | Built 1 December 2026: process, what we make, metals, FAQ, and a five-step design brief (the piece as picture tiles, the metal as color swatches, an optional budget range, the idea and stone, then name, email and phone) that opens WhatsApp or email; customers send reference photos in the chat. The piece, email and phone are required, so the team can always reach the buyer. Country, size and date are optional. A stone chosen with "Set in jewelry" is pre-filled |
 | Learn | What a CVD laboratory-grown diamond is, how to choose one (the 4Cs), certificates explained, ring size guide, jewellery care |
-| About us | Your story, and how you cut and polish CVD rough in Surat, with photos and video of the workshop; your team |
-| Contact | WhatsApp, phone, email, Surat office address, business hours in Indian time (IST) |
-| International orders | How an order works (details confirmed on WhatsApp and email, then full payment by PayPal, Razorpay, or bank transfer), countries you ship to, couriers (the customer's choice), insured delivery times, who pays import duties and taxes, currencies |
+| About us | Your story, and how you cut and polish CVD rough in Surat, with photos and video of the workshop. No individual people are named or shown |
+| Contact | WhatsApp, phone, email, Surat office address, business hours in Indian time (IST), and an inquiry form with name, email and phone that opens WhatsApp or email |
+| International orders | How an order works (details confirmed on WhatsApp and email, then full payment by PayPal or Payoneer, or Razorpay or bank transfer in India), countries you ship to, couriers (the customer's choice), insured delivery times, who pays import duties and taxes, currencies |
 | FAQ | Common questions about quality, certificates, shipping, and returns |
 | Policies | Shipping, returns and refunds, exchange and buyback, warranty, privacy, terms of use, grievance officer, the legal notice Japanese law requires (see section 8), and your EU product safety contact |
 | Shortlist | Stones and pieces the visitor saved, sent to you in one WhatsApp message or email (no account needed) |
@@ -151,7 +168,8 @@ Full details and the reasons behind each feature are in `competitor-research.md`
 - Product pages with photos and video (video loads only when tapped), certificate number and verify link, hallmark details, and price breakdown
 - A visible "laboratory-grown diamond" label on every product
 - Enquiry on every product page:
-  - "WhatsApp" and "Email" buttons, kept at the bottom of the screen on mobile
+  - "WhatsApp" and "Email" buttons, kept at the bottom of the screen on mobile; on desktop a slim bar with the name, price and both buttons slides up once the main buttons scroll away (built 1 December 2026)
+  - a short trust row under the buttons: the IGI report (or the making or dispatch time for jewelry), free insured shipping, the reply time, and written confirmation before payment
   - the message is pre-filled with the product name, stock number, chosen options, and page link
   - one WhatsApp and phone number across the whole site, with business hours and a stated reply time
 - Shortlist: visitors save stones and pieces without an account and send the whole list in one message
@@ -268,14 +286,14 @@ Each country has its own rules, so confirm these with your export agent, CA, or 
 - [ ] Business details: legal name, GST number, address, grievance officer name and contact (phone, email and WhatsApp number received)
 - [ ] Product list in Excel: diamonds with certificate numbers, and jewellery with metal, weights, diamond details, and price. To start, 10 rows of your current stock list are enough (you can remove the prices).
 - [ ] Your export setup: the courier you use for international parcels, the countries you already ship to, and how you handle import duties
-- [ ] Photos and videos: white-background product photos, 360° stone videos, real partner portraits, and real workshop photos. Follow `brand/photo-brief.md`. AI illustrations may explain a process, but they must not be used as evidence of the real workshop, people, products, certificates or hallmarks.
+- [ ] Photos and videos: white-background product photos, 360° stone videos, and real workshop photos (no portraits of individuals). Follow `brand/photo-brief.md`. AI illustrations may explain a process, but they must not be used as evidence of the real workshop, people, products, certificates or hallmarks.
 - [ ] Certificate PDFs or report numbers
-- [ ] Your policies: returns, exchange, buyback, warranty, shipping
-- [ ] Your story for the About page: received. Still needed: each partner's area, the founding year, which stones your families have cut, and photos of the partners and the workshop
-- [ ] Your business hours, reply time, and who will answer (WhatsApp number and email received)
+- [ ] Your policies: the pages are built (1 December 2026). Received: free worldwide shipping, free return shipping, ready-to-ship dispatch in 2 to 3 business days, and damaged parcels reported within 48 hours with photos. Still needed: the return window, refund timing and fees, the exchange and buyback percentages, warranty months, record retention, the courts for disputes, and the grievance officer’s name; then a legal review
+- [ ] Your story for the About page: received, including the stones your families have cut. Still needed: the founding year, and photos of the workshop
+- [x] Business hours (Monday to Saturday, 9 a.m. to 7 p.m. IST) and reply time (within 4 business hours), received 1 December 2026
 - [ ] Not needed at launch: a payment gateway account (for example Razorpay, PayU, or Cashfree), which we'll need when online payment is added
 - [ ] A shipping partner for valuables (for example Sequel or BVC). I can help you compare.
-- [ ] Two or three websites you like, and what you like about each
+- [x] Reference websites: reference site C reviewed on 1 December 2026 (reference site B and Brand B could not be read). See `site-audit.md`
 
 ## 10. Technology (approved 30 November 2026)
 
@@ -285,7 +303,7 @@ A custom-built site rather than WordPress. The full comparison is in `competitor
 |---|---|
 | Website | Astro 7, which builds fast HTML pages with very little JavaScript |
 | Admin for products, stock, and content | Payload CMS (open source) with a PostgreSQL database and Excel/CSV import |
-| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups |
+| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups. A review copy runs on GitHub Pages at https://milankunjadiya510.github.io/seedlight-atelier/ (since 1 December 2026) |
 | Enquiries | WhatsApp (`wa.me`) and email links with pre-filled product details |
 
 Main reasons:
@@ -322,13 +340,14 @@ Most important first:
 | D17 | Answered: every diamond is sold on its own, with its own certificate |
 | D18 | Should the public site show retail prices, with trade prices sent to jewellers on request? Or should jewellers see trade prices after logging in (Phase 2)? |
 | D19 | Like a reference site's "Cut for You", do you want to offer cutting a stone to the buyer's shape and size from your CVD rough? |
-| D20 | Answered: PayPal, Razorpay, and direct bank transfer, after the order details are confirmed on WhatsApp and email |
+| D20 | Answered: international buyers pay by PayPal or Payoneer (updated 1 December 2026); buyers in India by Razorpay or direct bank transfer. Always after the order details are confirmed on WhatsApp and email |
+| D21 | Watches (15 sample designs added 1 December 2026): do you sell them? Please send the real designs, the movements and who makes them, water resistance ratings, warranty terms, any hallmark, and whether IGI jewelry reports cover them. Do you also take custom watch orders? |
 
 ## 12. Build plan
 
 1. **Milestone 1 (done, with sample data):** the diamond search and stone pages, so you can review a working version. Screenshots are in `screenshots/build/`.
 2. **Milestone 2:** the Payload admin, with Excel upload for your stock list.
-3. **Milestone 3:** jewelry pages, home page, "For jewelers", guides, and policy pages. Done so far: the jewelry listing and 30 sample product pages, the complete Learn page, the complete Contact interface, original educational illustrations, and the real-photography brief. Still needed: Custom design, For jewelers, International orders, policies, real products and media, and home page polish.
+3. **Milestone 3:** jewelry pages, home page, "For jewelers", guides, and policy pages. Done so far: the jewelry listing and 65 sample product pages (50 pieces of jewelry and 15 watches), the complete Learn page, the complete Contact page, the Custom design page, the full redesign and home page polish (1 December 2026), SEO landing pages for shapes and categories, original educational illustrations, and the real-photography brief. The For jewelers page (trade prices on request), the International orders page and 15 sample watches are also done. Policy pages are built with bracketed terms for legal review. Also done on 1 December 2026: a whole-site review and its fixes, the redesigned Custom design brief, motion and buying cues across the site, and phone layouts checked from 320 px wide (see `site-audit.md`). Still needed: confirmed policy terms, and real products and media.
 4. **Milestone 4:** domain, hosting, Google Search Console and Analytics, then launch.
 
 To keep going, I need:
@@ -356,8 +375,6 @@ Competitor and platform sources are listed in `competitor-research.md`, section 
 - [PIB: BIS hallmarking note, November 2026](https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/nov/doc_10390_20261105_13595101.pdf)
 - [Livemint: silver hallmarking is voluntary, gold hallmarking mandatory since June 2021](https://www.livemint.com/money/personal-finance/festive-season-what-is-silver-hallmarking-rules-how-to-spot-classifications-bis-customers-verify-purity-grade-jewellery/amp-11788534221270.html)
 - [ET Retail: BIS plans a phased move to mandatory silver hallmarking](https://retail.economictimes.indiatimes.com/news/apparel-fashion/jewellery/bis-plans-phased-move-towards-mandatory-silver-hallmarking/131503629)
-- [GIA: new descriptive terms for laboratory-grown diamonds](https://www.gia.edu/gia-news-press/new-descriptive-terminology-for-laboratory-grown-diamonds) and [launch date of 1 October 2025](https://my.gia.edu/gia-news-press/updated-laboratory-grown-diamond-services-to-launch-october-1)
-- [Ouros Jewels: IGI still issues full grades for laboratory-grown diamonds](https://www.ourosjewels.com/blogs/fine-jewelry/igi-vs-gia-lab-grown-diamond-certification)
 - [Economic Times: PAN required for purchases above ₹2 lakh under the 2026 rules](https://economictimes.indiatimes.com/wealth/save/pan-now-mandatory-for-big-transactions-form-97-route-restricted-check-new-rules/is-pan-required-for-buying-gold-above-rs-2-lakh/slideshow/130672285.cms)
 - [Jwero: cash and PAN limits for jewellers](https://jwero.ai/blog/cash-limit-pan-jewellery-sale)
 - [Legal500: DPDP Act and Rules compliance timeline](https://www.legal500.com/intelligence/india/privacy/dpdp-act-and-dpdp-rules-2025-compliance-checklist-for-indian-companies)

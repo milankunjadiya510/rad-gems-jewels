@@ -1,13 +1,23 @@
 ---
+import { withBase } from '../../lib/url';
 import Base from '../../layouts/Base.astro';
 import JewelryCard from '../../components/JewelryCard.astro';
+import PartnerCraft from '../../components/PartnerCraft.astro';
+import Illustration from '../../components/Illustration.astro';
+import { HERO_SIZES, PHOTOS } from '../../lib/photos';
 import { generalMessage, whatsappLink } from '../../lib/enquiry';
 import { CATEGORIES, getJewelry, type Category } from '../../lib/jewelry';
 import { breadcrumbJsonLd } from '../../lib/listing';
+import { categoryPagePath } from '../../lib/landing';
 
 const items = [...getJewelry()].sort((a, b) => a.order - b.order);
 const origin = (Astro.site ?? Astro.url).origin;
 const categories = (Object.keys(CATEGORIES) as Category[]).filter((c) => items.some((i) => i.category === c));
+const shows = [
+  ['all', 'Everything'],
+  ['new', 'New arrivals'],
+  ['ready', 'Ready to ship'],
+] as const;
 const metals = [
   ['all', 'All metals'],
   ['gold', 'Gold'],
@@ -21,20 +31,30 @@ const metals = [
   description="Engagement rings, earrings, pendants, necklaces and more, in 18K and 14K gold and 925 sterling silver, set with laboratory-grown diamonds (CVD). Prices in US$."
   jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Jewelry', '/jewelry/']], origin)]}
 >
-  <section class="wrap pt-6" data-jewelry-list>
-    <nav aria-label="Breadcrumb" class="text-xs">
-      <a href="/" class="no-underline hover:underline">Home</a> › <span aria-current="page">Jewelry</span>
-    </nav>
-    <div class="mt-6 text-center">
-      <h1 class="text-3xl sm:text-4xl">Gold and silver jewelry with laboratory-grown diamonds</h1>
-      <p class="mx-auto mt-3 max-w-2xl">
-        Rings, earrings, pendants and more, in 18K and 14K gold and 925 sterling silver, set with laboratory-grown diamonds
-        (CVD). Prices are in US$.
-      </p>
-      <p class="mx-auto mt-2 max-w-2xl text-sm">These {items.length} designs are samples for the preview. Their weights and prices are examples.</p>
+  <section class="page-hero">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page">Jewelry</span>
+        </nav>
+        <p class="eyebrow mt-8">Fine jewelry</p>
+        <h1 class="title-xl mt-4 max-w-4xl">Gold and silver jewelry with laboratory-grown diamonds</h1>
+        <p class="lede mt-5 max-w-2xl">
+          Rings, earrings, pendants, watches and more, in 18K and 14K gold and 925 sterling silver, set with laboratory-grown
+          diamonds (CVD) and crafted with our trusted manufacturing partners. Prices are in US$.
+        </p>
+        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          {categories.map((c) => <li><a class="link-line" href={categoryPagePath(c)}>{CATEGORIES[c]}</a></li>)}
+        </ul>
+      </div>
+      {/* The stones the jewelry is set with. Never a jewelry picture that could pass for a product
+          we sell (brand/photo-brief.md). */}
+      <Illustration photo={PHOTOS.looseStones} sizes={HERO_SIZES} eager class="mx-auto w-full max-w-lg" />
     </div>
+  </section>
 
-    <div class="mt-8 border-y border-line bg-white px-4 py-4">
+  <section class="wrap mt-10" data-jewelry-list>
+    <div class="border border-line bg-white px-5 py-5">
       <div class="flex flex-wrap gap-2" role="group" aria-label="Category">
         <button type="button" class="filter-btn" data-filter="category" data-value="all" aria-pressed="true">All</button>
         {
@@ -46,6 +66,15 @@ const metals = [
         }
       </div>
       <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Show">
+          {
+            shows.map(([value, label]) => (
+              <button type="button" class="filter-btn" data-filter="show" data-value={value} aria-pressed={value === 'all' ? 'true' : 'false'}>
+                {label}
+              </button>
+            ))
+          }
+        </div>
         <div class="flex flex-wrap gap-2" role="group" aria-label="Metal">
           {
             metals.map(([value, label]) => (
@@ -59,6 +88,7 @@ const metals = [
           Sort by
           <select id="jewelry-sort" class="field">
             <option value="featured">Featured</option>
+            <option value="newest">Newest</option>
             <option value="price-asc">Price, low to high</option>
             <option value="price-desc">Price, high to low</option>
           </select>
@@ -73,15 +103,18 @@ const metals = [
     <p id="jewelry-empty" class="empty" hidden>No designs match. Choose another category or metal.</p>
   </section>
 
-  <section class="wrap mt-16">
-    <div class="flex flex-wrap items-center justify-between gap-4 border border-line bg-white p-7">
+  <PartnerCraft />
+
+  <section class="wrap">
+    <div class="tile flex flex-wrap items-center justify-between gap-6 p-10" data-reveal>
       <div>
-        <h2 class="text-2xl">Want a different design?</h2>
+        <p class="eyebrow">Made for you</p>
+        <h2 class="title-lg mt-4">Want a different design?</h2>
         <p class="mt-1">Send us a photo or sketch, and choose a laboratory-grown diamond from our stock.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp us</a>
-        <a class="btn" href="/custom-design/">Custom design</a>
+        <a class="btn" href={withBase('/custom-design/')}>Custom design</a>
       </div>
     </div>
   </section>

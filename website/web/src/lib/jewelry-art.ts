@@ -1,5 +1,11 @@
 import type { Category } from './jewelry';
 
+// Sixteen stones around a watch bezel, 8.3 units from the center of the dial.
+const BEZEL_STONES = Array.from({ length: 16 }, (_, k) => {
+  const angle = (k * Math.PI) / 8;
+  return `<circle cx="${(20 + 8.3 * Math.sin(angle)).toFixed(2)}" cy="${(20 - 8.3 * Math.cos(angle)).toFixed(2)}" r="0.75"/>`;
+}).join('');
+
 // Simple line drawings on a 40 × 40 grid, one per category. They stand in for product photos.
 const ART: Record<Category, string> = {
   'engagement-rings':
@@ -21,6 +27,10 @@ const ART: Record<Category, string> = {
   'nose-pins':
     '<circle cx="16" cy="14" r="1.8"/><circle cx="20.2" cy="14" r="2.3"/><circle cx="18.1" cy="17.7" r="2.3"/><circle cx="13.9" cy="17.7" r="2.3"/><circle cx="11.8" cy="14" r="2.3"/><circle cx="13.9" cy="10.3" r="2.3"/><circle cx="18.1" cy="10.3" r="2.3"/><path d="M16 20.3 V30 C16 33.5 19.5 34.5 22 32"/>',
   mens: '<ellipse cx="20" cy="26" rx="11" ry="10"/><ellipse cx="20" cy="26" rx="8" ry="7.4"/><rect x="13.5" y="10" width="13" height="7.5" rx="1.5"/><circle cx="16.8" cy="13.75" r="0.9"/><circle cx="20" cy="13.75" r="0.9"/><circle cx="23.2" cy="13.75" r="0.9"/>',
+  // Strap, case, dial, crown and hands at ten past ten, with a stone-set bezel.
+  watches:
+    '<path d="M16 10.84 L16.8 3.2 H23.2 L24 10.84 M16 29.16 L16.8 36.8 H23.2 L24 29.16"/><circle cx="20" cy="20" r="10"/><circle cx="20" cy="20" r="6.6"/><rect x="30" y="18.7" width="1.8" height="2.6" rx="0.6"/><path d="M20 20 L16.9 18.2 M20 20 L24.3 17.5"/>' +
+    `<g fill="currentColor" stroke="none"><circle cx="20" cy="20" r="0.7"/>${BEZEL_STONES}</g>`,
 };
 
 /** Inline SVG drawing for a category. Safe to inject: built only from constants. */

@@ -1,0 +1,137 @@
+---
+import { withBase } from '../../../lib/url';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import { emptyState, sortStones } from '../../../lib/filters';
+import { whatsappLink } from '../../../lib/enquiry';
+import { money } from '../../../lib/format';
+import { SHAPE_COPY, shapePagePath } from '../../../lib/landing';
+import { breadcrumbJsonLd } from '../../../lib/listing';
+import { stoneImagePath } from '../../../lib/product-image';
+import { cardHtml } from '../../../lib/render';
+import { SHAPE_IDS, SHAPE_LABELS, shapeSvg, type Shape } from '../../../lib/shapes';
+import { forSale, getStones, stoneName, stonePath } from '../../../lib/stones';
+
+// One indexable page per shape, for searches such as "oval laboratory-grown diamond".
+export const getStaticPaths = (() => SHAPE_IDS.map((shape) => ({ params: { shape } }))) satisfies GetStaticPaths;
+
+const shape = Astro.params.shape as Shape;
+const label = SHAPE_LABELS[shape];
+const copy = SHAPE_COPY[shape];
+const origin = (Astro.site ?? Astro.url).origin;
+const stones = sortStones(
+  forSale(getStones()).filter((s) => s.shape === shape),
+  emptyState().sort,
+);
+const prices = stones.map((s) => s.priceUsd).filter((p): p is number => p !== null);
+const from = prices.length ? Math.min(...prices) : null;
+const carats = stones.map((s) => s.carat);
+const caratRange = carats.length ? `${Math.min(...carats).toFixed(2)} to ${Math.max(...carats).toFixed(2)} ct` : null;
+const path = shapePagePath(shape);
+const title = `${label} laboratory-grown diamonds (CVD)`;
+const baseDescription = `${stones.length} certified ${label.toLowerCase()} laboratory-grown diamonds (CVD), cut in Surat${
+  from !== null ? `, from US$${from.toLocaleString('en-US')}` : ''
+}.`;
+// Add the shape's first sentence only while the description stays short enough for search results.
+const withIntro = `${baseDescription} ${copy.intro.split('. ')[0]}.`;
+const description = withIntro.length <= 160 ? withIntro : baseDescription;
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: title,
+  numberOfItems: stones.length,
+  itemListElement: stones.slice(0, 30).map((s, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(stonePath(s), origin).href,
+    name: stoneName(s),
+  })),
+};
+const otherShapes = SHAPE_IDS.filter((s) => s !== shape);
+---
+
+<Base
+  title={title}
+  description={description}
+  image={stoneImagePath(shape)}
+  imageAlt={`Drawing of a ${label.toLowerCase()} laboratory-grown diamond outline`}
+  jsonLd={[
+    breadcrumbJsonLd(
+      [
+        ['Home', '/'],
+        ['Laboratory-grown diamonds', '/laboratory-grown-diamonds/'],
+        [label, path],
+      ],
+      origin,
+    ),
+    itemList,
+  ]}
+>
+  <section class="page-hero">
+    <div class="wrap grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/laboratory-grown-diamonds/')}>Laboratory-grown diamonds</a><span aria-hidden="true">/</span><span aria-current="page">{label}</span>
+        </nav>
+        <p class="eyebrow mt-8">Shape guide · {label}</p>
+        <h1 class="title-xl mt-4">{title}</h1>
+        <p class="lede mt-5 max-w-2xl">{copy.intro}</p>
+        <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          <div><dt class="filter-label">In stock</dt><dd class="text-2xl font-light text-ink">{stones.length}</dd></div>
+          {caratRange && <div><dt class="filter-label">Carat range</dt><dd class="text-2xl font-light text-ink">{caratRange}</dd></div>}
+          {from !== null && <div><dt class="filter-label">From</dt><dd class="text-2xl font-light text-ink"><span data-usd={from}>{money(from, 'USD')}</span></dd></div>}
+        </dl>
+      </div>
+      <div class="shape-stage mx-auto hidden aspect-square w-full max-w-xs md:block" set:html={shapeSvg(shape, '', 0.6)} />
+    </div>
+  </section>
+
+  <section class="wrap mt-12">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h2 class="text-2xl">{stones.length} {label.toLowerCase()} {stones.length === 1 ? 'stone' : 'stones'} available</h2>
+      <a class="needs-js btn btn-sm" href={withBase(`/laboratory-grown-diamonds/?shape=${shape}`)}>Filter by grade and price <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    {
+      stones.length ? (
+        <div class="stone-grid mt-6" set:html={stones.map((s) => cardHtml(s, origin)).join('')} />
+      ) : (
+        <p class="empty">
+          No {label.toLowerCase()} stones are in stock right now.{' '}
+          <a href={whatsappLink(`Hello, I am looking for a ${label.toLowerCase()} laboratory-grown diamond.`)} target="_blank" rel="noopener">Ask us to find one</a>.
+        </p>
+      )
+    }
+  </section>
+
+  <section class="wrap section grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <div data-reveal>
+      <p class="eyebrow">Buying advice</p>
+      <h2 class="title-lg mt-4">Choosing a {label.toLowerCase()} laboratory-grown diamond</h2>
+      <p class="mt-4 text-sm">Compare the grading report with the listing, and ask for the video before you decide.</p>
+      <a class="link-line mt-6" href={withBase('/learn/')}>Read the full buying guide <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <ol class="grid gap-4">
+      {copy.tips.map((tip, i) => (
+        <li class="tile flex gap-5 p-6" data-reveal style={`--d:${i}`}>
+          <span class="tile-num">{String(i + 1).padStart(2, '0')}</span>
+          <p>{tip}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <h2 class="eyebrow no-rule">Other shapes</h2>
+    <ul class="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
+      {otherShapes.map((s) => (
+        <li>
+          <a class="shape-tab" href={shapePagePath(s)}>
+            <Fragment set:html={shapeSvg(s, '', 1.1)} />
+            {SHAPE_LABELS[s]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

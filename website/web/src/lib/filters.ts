@@ -38,7 +38,7 @@ export interface FilterState {
   polish: FinishGrade[];
   symmetry: FinishGrade[];
   fluorescence: Fluorescence[];
-  labs: Array<'IGI' | 'GIA'>;
+  labs: Array<'IGI'>;
   treatments: Treatment[];
   ratio: Range;
   table: Range;
@@ -86,7 +86,7 @@ const LIST_KEYS = {
   polish: ['polish', FINISH_GRADES],
   symmetry: ['sym', FINISH_GRADES],
   fluorescence: ['fluor', FLUORESCENCE],
-  labs: ['lab', ['IGI', 'GIA']],
+  labs: ['lab', ['IGI']],
   treatments: ['treat', ['as-grown', 'post-growth']],
 } as const;
 

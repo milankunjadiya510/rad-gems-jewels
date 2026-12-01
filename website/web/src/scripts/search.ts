@@ -20,6 +20,7 @@ import { cardHtml, rowHtml, stonesCsv } from '../lib/render';
 import { SHAPE_LABELS } from '../lib/shapes';
 import type { Stone } from '../lib/stones';
 import { applyCurrency, getCurrency, getShortlist, setShortlist, syncShortlist } from './client';
+import { withBase } from '../lib/url';
 
 const root = document.querySelector<HTMLElement>('[data-search]');
 if (root) init(root);
@@ -33,13 +34,15 @@ function init(root: HTMLElement): void {
   const chips = root.querySelector<HTMLElement>('#active-chips')!;
   const pager = root.querySelector<HTMLElement>('#pager')!;
   const bulk = root.querySelector<HTMLElement>('#bulk')!;
-  const basePath = root.dataset.base ?? '/laboratory-grown-diamonds/';
+  const basePath = root.dataset.base ?? withBase('/laboratory-grown-diamonds/');
   const origin = location.origin;
 
   let stones: Stone[] = [];
   let state: FilterState = parseQuery(new URLSearchParams(location.search));
   const ssrPage = Number(root.dataset.ssrPage ?? '1');
-  if (ssrPage > 1 && !location.search) state.page = ssrPage;
+  // On /page/3/, keep page 3 unless the address sets filters. Tracking tags such as
+  // ?utm_source or ?fbclid (added to shared links) don't count.
+  if (ssrPage > 1 && !toQuery(state).toString()) state.page = ssrPage;
   const selected = new Set<string>();
 
   const data: Promise<Stone[]> = fetch(`${basePath}stones.json`)
@@ -264,6 +267,10 @@ function init(root: HTMLElement): void {
     const pageBtn = target.closest<HTMLElement>('[data-goto-page]');
     const clear = target.closest<HTMLElement>('[data-clear]');
     if (!preset && !remove && !pageBtn && !clear) return;
+    // The pager and chips are redrawn, so the clicked button disappears. Remember where focus was,
+    // to put keyboard users back in the same place instead of at the top of the page.
+    const hadFocus = (pageBtn ?? remove ?? clear)?.contains(document.activeElement) ?? false;
+    const chipIndex = remove ? [...chips.querySelectorAll('button')].indexOf(remove as HTMLButtonElement) : -1;
     await data;
     if (preset) {
       state = { ...state, ...PRESETS[preset.dataset.preset ?? '']?.apply, page: 1 };
@@ -283,11 +290,24 @@ function init(root: HTMLElement): void {
       state.page = Number(pageBtn.dataset.gotoPage);
       writeForm(state);
       render(true);
+      if (hadFocus) focusResults();
       return;
     }
     writeForm(state);
     render();
+    if (hadFocus) {
+      const buttons = chips.querySelectorAll<HTMLButtonElement>('button');
+      const next = chipIndex >= 0 ? buttons[Math.min(chipIndex, buttons.length - 1)] : undefined;
+      if (next) next.focus();
+      else focusResults();
+    }
   });
+
+  /** Moves focus to the result count, which also announces the new results. */
+  function focusResults(): void {
+    count.tabIndex = -1;
+    count.focus({ preventScroll: true });
+  }
 
   rows.addEventListener('change', (event) => {
     const box = event.target as HTMLInputElement;

@@ -1,7 +1,9 @@
 ---
+import { withBase } from '../lib/url';
 import { cardHtml, TABLE_HEAD } from '../lib/render';
 import { PRESETS, SORTS } from '../lib/filters';
 import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
+import { shapePagePath } from '../lib/landing';
 import { CLARITIES, COLOURS, FLUORESCENCE, type Stone } from '../lib/stones';
 import { MAX_STONES_PER_MESSAGE } from '../lib/enquiry';
 
@@ -15,13 +17,19 @@ interface Props {
 
 const { stones, page, pages, total } = Astro.props;
 const origin = (Astro.site ?? Astro.url).origin;
-const base = '/laboratory-grown-diamonds/';
+const base = withBase('/laboratory-grown-diamonds/');
 const pageHref = (p: number) => (p === 1 ? base : `${base}page/${p}/`);
 const grades = ['Excellent', 'Very good', 'Good'];
 ---
 
 <div data-search data-base={base} data-ssr-page={page}>
-  <form id="filters" class="mt-6" aria-label="Filter laboratory-grown diamonds">
+  <p class="no-js-only mt-6 text-sm">
+    The filters need JavaScript, which is turned off in your browser. Browse by shape instead:
+    {SHAPE_IDS.map((shape, i) => (
+      <Fragment>{i > 0 && ', '}<a class="text-ink underline" href={shapePagePath(shape)}>{SHAPE_LABELS[shape]}</a></Fragment>
+    ))}.
+  </p>
+  <form id="filters" class="needs-js mt-6" aria-label="Filter laboratory-grown diamonds">
     <div class="filter-bar">
       <div class="filter-group min-w-0 basis-full border-b border-line" role="group" aria-labelledby="shape-label">
         <span id="shape-label" class="filter-label">Shape</span>
@@ -41,7 +49,7 @@ const grades = ['Excellent', 'Very good', 'Good'];
       <div class="filter-group">
         <span class="filter-label">Carat</span>
         <details class="dd" data-dropdown>
-          <summary><span data-summary="carat">All</span></summary>
+          <summary><span class="sr-only">Carat: </span><span data-summary="carat">All</span></summary>
           <div class="dd-panel">
             <div class="flex items-center gap-2">
               <label class="sr-only" for="carat-min">Minimum carat</label>
@@ -57,7 +65,7 @@ const grades = ['Excellent', 'Very good', 'Good'];
       <div class="filter-group">
         <span class="filter-label">Price (US$)</span>
         <details class="dd" data-dropdown>
-          <summary><span data-summary="price">All</span></summary>
+          <summary><span class="sr-only">Price: </span><span data-summary="price">All</span></summary>
           <div class="dd-panel">
             <div class="flex items-center gap-2">
               <label class="sr-only" for="price-min">Minimum price in US dollars</label>
@@ -74,7 +82,7 @@ const grades = ['Excellent', 'Very good', 'Good'];
       <div class="filter-group">
         <span class="filter-label">Color</span>
         <details class="dd" data-dropdown>
-          <summary><span data-summary="color">All</span></summary>
+          <summary><span class="sr-only">Color: </span><span data-summary="color">All</span></summary>
           <fieldset class="dd-panel">
             <legend class="sr-only">Color</legend>
             {COLOURS.map((c) => <label class="chip"><input type="checkbox" name="color" value={c} /><span>{c}</span></label>)}
@@ -86,7 +94,7 @@ const grades = ['Excellent', 'Very good', 'Good'];
       <div class="filter-group">
         <span class="filter-label">Clarity</span>
         <details class="dd" data-dropdown>
-          <summary><span data-summary="clarity">All</span></summary>
+          <summary><span class="sr-only">Clarity: </span><span data-summary="clarity">All</span></summary>
           <fieldset class="dd-panel wide">
             <legend class="sr-only">Clarity</legend>
             {CLARITIES.map((c) => <label class="chip"><input type="checkbox" name="clarity" value={c} /><span>{c}</span></label>)}
@@ -98,7 +106,7 @@ const grades = ['Excellent', 'Very good', 'Good'];
       <div class="filter-group">
         <span class="filter-label">Cut</span>
         <details class="dd" data-dropdown>
-          <summary><span data-summary="cut">All</span></summary>
+          <summary><span class="sr-only">Cut: </span><span data-summary="cut">All</span></summary>
           <fieldset class="dd-panel">
             <legend class="sr-only">Cut grade</legend>
             {['Ideal', ...grades].map((g) => <label class="chip"><input type="checkbox" name="cut" value={g} /><span>{g}</span></label>)}
@@ -123,10 +131,6 @@ const grades = ['Excellent', 'Very good', 'Good'];
             <fieldset>
               <legend class="filter-label">Fluorescence</legend>
               {FLUORESCENCE.map((f) => <label class="chip"><input type="checkbox" name="fluor" value={f} /><span>{f}</span></label>)}
-            </fieldset>
-            <fieldset>
-              <legend class="filter-label">Certificate</legend>
-              {['IGI', 'GIA'].map((l) => <label class="chip"><input type="checkbox" name="lab" value={l} /><span>{l}</span></label>)}
             </fieldset>
             <fieldset>
               <legend class="filter-label">Treatment</legend>

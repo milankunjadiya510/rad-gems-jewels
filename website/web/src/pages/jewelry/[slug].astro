@@ -1,12 +1,16 @@
 ---
+import { withBase } from '../../lib/url';
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
+import TrustRow from '../../components/TrustRow.astro';
 import JewelryCard from '../../components/JewelryCard.astro';
+import PartnerCraft from '../../components/PartnerCraft.astro';
 import { site } from '../../config/site';
 import { emailLink, whatsappLink } from '../../lib/enquiry';
-import { orList } from '../../lib/format';
+import { orList, paymentText } from '../../lib/format';
 import {
   CATEGORIES,
+  caseSize,
   centerText,
   getJewelry,
   initialChoices,
@@ -17,11 +21,15 @@ import {
   kindText,
   metalShort,
   metalText,
+  movementName,
   optionFields,
   sideText,
+  watchDetails,
   type Jewelry,
 } from '../../lib/jewelry';
 import { jewelryArt } from '../../lib/jewelry-art';
+import { jewelryImagePath } from '../../lib/product-image';
+import { categoryPagePath } from '../../lib/landing';
 import { breadcrumbJsonLd } from '../../lib/listing';
 import { priceHtml } from '../../lib/render';
 import { caratText, treatmentText } from '../../lib/stones';
@@ -39,6 +47,18 @@ const subject = jewelrySubject(item);
 const fields = optionFields(item);
 const ready = item.availability === 'ready';
 const price = item.priceUsd;
+// Standard ring size conversions: US, UK, Europe (inside circumference in mm) and inside diameter.
+const RING_SIZE_GUIDE: Array<[string, string, string, string]> = [
+  ['4', 'H', '47', '14.9'],
+  ['5', 'J½', '49', '15.7'],
+  ['6', 'L½', '52', '16.5'],
+  ['7', 'N½', '54', '17.3'],
+  ['8', 'P½', '57', '18.1'],
+  ['9', 'R½', '59', '19.0'],
+  ['10', 'T½', '62', '19.8'],
+  ['11', 'V½', '64', '20.6'],
+  ['12', 'Y', '67', '21.4'],
+];
 
 // Up to four other designs: same category first, then the same metal.
 const others = getJewelry().filter((x) => x.code !== item.code);
@@ -51,32 +71,52 @@ const metalLabel =
   item.metal === 'gold' && item.colors.length > 1 ? `${item.karat}K gold, in ${orList(item.colors)}` : metalText(item);
 const center = centerText(item);
 const side = sideText(item);
+const watch = item.watch;
+// Gold watch cases and silver jewelry are hallmarked (confirmed 1 December 2026). Silver watch
+// cases are not confirmed yet.
+const hallmark = watch
+  ? item.metal === 'gold'
+    ? 'BIS hallmark on the gold case.'
+    : '[Hallmark on the silver case: to confirm]'
+  : item.metal === 'gold'
+    ? 'BIS hallmark with HUID. The HUID of your piece is on the invoice.'
+    : 'BIS hallmark for silver.';
+// A watch also holds a movement, a crystal and often a strap, so only its metal weight is given.
+const metalWeight = watch
+  ? `Net metal ${item.netWeightG.toFixed(2)} g (${watch.band === 'bracelet' ? 'case and bracelet' : 'case'}, without the movement)`
+  : `Gross ${item.grossWeightG.toFixed(2)} g, net metal ${item.netWeightG.toFixed(2)} g`;
 const details: Array<[string, string]> = [
   ['Design code', item.code],
   ['Category', CATEGORIES[item.category]],
   ['Metal', metalLabel],
-  ['Hallmark', item.metal === 'gold' ? 'BIS hallmark with HUID. The HUID of your piece is on the invoice.' : '[BIS hallmark for silver: to confirm]'],
-  ['Metal weight', `Gross ${item.grossWeightG.toFixed(2)} g, net metal ${item.netWeightG.toFixed(2)} g`],
+  ...(watch ? watchDetails(watch) : []),
+  ['Hallmark', hallmark],
+  ['Metal weight', metalWeight],
   ...(center ? [['Center stone' + (item.center && item.center.count > 1 ? 's' : ''), center] as [string, string]] : []),
   ...(side ? [[center ? 'Side stones' : 'Stones', side] as [string, string]] : []),
   ['Total carat weight', `${caratText(item.totalCarat)} ct`],
   ['Stone quality', `${item.quality.color} color, ${item.quality.clarity} clarity`],
   ['Growth method', 'CVD (chemical vapor deposition)'],
   ['Treatment', treatmentText(item.treatment, item.treatmentDetail)],
-  ['Certificate', 'IGI jewelry report [report number]'],
-  ['Availability', ready ? 'Ready to ship' : 'Made to order in [making time]'],
+  // Whether IGI jewelry reports cover watches is still open (D21 in website-brief.md).
+  ['Certificate', watch ? '[IGI report for watches: to confirm]' : 'IGI jewelry report [report number]'],
+  ['Availability', ready ? 'Ready to ship' : `Made to order, ${site.makingTime}`],
 ];
 
 const stonesLabel = `Laboratory-grown ${item.stoneCount === 1 ? 'diamond' : 'diamonds'}, ${caratText(item.totalCarat)} ct`;
 const breakdown: Array<[string, number]> = [
   [`${metalShort(item)}, ${item.netWeightG.toFixed(2)} g`, price.metal],
   [stonesLabel, price.stones],
+  ...(watch && price.movement ? [[`${movementName(watch)} movement`, price.movement] as [string, number]] : []),
   ['Making charges', price.making],
 ];
 
-const seoTitle = `${item.name} | ${metalShort(item)} jewelry`;
-const description =
-  item.stoneCount === 1
+const seoTitle = watch
+  ? `${item.name} | ${metalShort(item)}, laboratory-grown diamonds`
+  : `${item.name} | ${metalShort(item)} jewelry`;
+const description = watch
+  ? `${item.name} in ${metalShort(item)}: ${caseSize(watch)} case, ${watch.movement} movement, ${caratText(item.totalCarat)} ct of laboratory-grown diamonds (CVD). US$${price.total.toLocaleString('en-US')} before taxes.`
+  : item.stoneCount === 1
     ? `${item.name} in ${metalText(item)}, set with a ${caratText(item.totalCarat)} ct laboratory-grown diamond (CVD). US$${price.total.toLocaleString('en-US')} before taxes.`
     : `${item.name} in ${metalText(item)}, set with ${caratText(item.totalCarat)} ct of laboratory-grown diamonds (CVD). US$${price.total.toLocaleString('en-US')} before taxes.`;
 
@@ -85,11 +125,13 @@ const productJsonLd = {
   '@type': 'Product',
   name: jewelryTitle(item),
   sku: item.code,
+  image: [new URL(jewelryImagePath(item.category), origin).href],
   description,
   category: CATEGORIES[item.category],
   brand: { '@type': 'Brand', name: site.brand },
   material: `${metalLabel}; laboratory-grown diamonds (CVD)`,
-  weight: { '@type': 'QuantitativeValue', value: item.grossWeightG, unitCode: 'GRM' },
+  // A watch's full weight (movement and strap included) isn't known yet, so it is left out.
+  ...(watch ? {} : { weight: { '@type': 'QuantitativeValue', value: item.grossWeightG, unitCode: 'GRM' } }),
   // Placeholders in [brackets] stay out of the structured data.
   additionalProperty: details
     .filter(([, value]) => !value.includes('['))
@@ -101,6 +143,7 @@ const productJsonLd = {
     priceCurrency: 'USD',
     itemCondition: 'https://schema.org/NewCondition',
     availability: ready ? 'https://schema.org/InStock' : 'https://schema.org/MadeToOrder',
+    seller: { '@type': 'Organization', name: site.brand },
   },
 };
 // For the browser script that rewrites the message when the buyer changes an option.
@@ -112,37 +155,33 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
   description={description}
   appendBrand={false}
   bodyClass="has-sticky-cta"
+  image={jewelryImagePath(item.category)}
+  ogType="product"
   jsonLd={[
     productJsonLd,
-    breadcrumbJsonLd([['Home', '/'], ['Jewelry', '/jewelry/'], [item.name, jewelryPath(item)]], origin),
+    breadcrumbJsonLd([['Home', '/'], ['Jewelry', '/jewelry/'], [CATEGORIES[item.category], categoryPagePath(item.category)], [item.name, jewelryPath(item)]], origin),
   ]}
 >
-  <div class="wrap pt-6" data-jewelry-product data-url={url}>
+  <div class="wrap pt-8" data-jewelry-product data-url={url}>
     <script type="application/json" id="jewelry-data" set:html={itemJson} />
-    <nav aria-label="Breadcrumb" class="text-xs">
-      <a href="/" class="no-underline hover:underline">Home</a>{' › '}<a href="/jewelry/" class="no-underline hover:underline">Jewelry</a>{' › '}<span aria-current="page">{item.name}</span>
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/jewelry/')}>Jewelry</a><span aria-hidden="true">/</span><a href={categoryPagePath(item.category)}>{CATEGORIES[item.category]}</a><span aria-hidden="true">/</span><span aria-current="page">{item.name}</span>
     </nav>
 
-    <div class="mt-5 grid gap-8 lg:grid-cols-[1.15fr_1fr]">
+    <div class="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
       <div>
-        <div class="stone-media relative border border-line">
+        <div class="stone-media gallery-main">
           <Fragment set:html={jewelryArt(item.category, 'stone-art', 1)} />
-          <p class="absolute inset-x-0 bottom-3 text-center text-xs">[PHOTO and video of this piece]</p>
-        </div>
-        <div class="mt-2 grid grid-cols-4 gap-2 text-center text-[0.6875rem]">
-          {['[VIDEO]', '[PHOTO: front]', '[PHOTO: side]', '[PHOTO: worn]'].map((label) => (
-            <div class="grid aspect-square place-items-center border border-line bg-white p-1">{label}</div>
-          ))}
         </div>
       </div>
 
       <div>
         <p class="eyebrow">Design {item.code} · {ready ? 'Ready to ship' : 'Made to order'}</p>
-        <h1 class="mt-2 text-3xl">{item.name}</h1>
-        <p class="mt-2">{kindText(item)} · {caratText(item.totalCarat)} ct total</p>
+        <h1 class="title-lg mt-3">{item.name}</h1>
+        <p class="mt-2">{kindText(item)}{watch && ` · ${caseSize(watch)} · ${movementName(watch)}`} · {caratText(item.totalCarat)} ct total</p>
 
         <p class="mt-5 flex flex-wrap items-baseline gap-x-3">
-          <Fragment set:html={priceHtml(price.total, 'text-2xl text-ink')} />
+          <Fragment set:html={priceHtml(price.total, 'text-3xl font-light text-ink')} />
           <span class="text-sm">before taxes</span>
         </p>
         <table class="spec-table mt-3 text-sm">
@@ -159,7 +198,7 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
 
         {
           fields.length > 0 && (
-            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+            <div class="needs-js mt-5 grid gap-3 sm:grid-cols-2">
               {fields.map((f) => (
                 <label class="block text-sm">
                   <span class="filter-label">{f.label}</span>
@@ -175,15 +214,34 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
             </div>
           )
         }
-        {item.sizes?.ring && <p class="mt-2 text-xs">Know your Indian ring size? Tell us in your message.</p>}
+        {
+          item.sizes?.ring && (
+            <details class="mt-3 text-sm">
+              <summary class="cursor-pointer text-ink">Ring size guide</summary>
+              <div class="mt-3 overflow-x-auto">
+                <table class="spec-table min-w-[22rem] text-xs">
+                  <caption class="sr-only">Ring size conversion</caption>
+                  <thead><tr><th scope="col">US / Canada</th><th scope="col">UK / Australia</th><th scope="col">Europe</th><th scope="col">Inside diameter</th></tr></thead>
+                  <tbody>
+                    {RING_SIZE_GUIDE.map(([us, uk, eu, mm]) => (
+                      <tr><td>{us}</td><td>{uk}</td><td>{eu}</td><td>{mm} mm</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p class="mt-2 text-xs">Measure the inside of a ring that fits you well. Know your Indian ring size? Tell us in your message.</p>
+            </details>
+          )
+        }
 
         <p class="mt-5 text-sm">
           <a class="js-trade" href={whatsappLink(tradeMessage)} target="_blank" rel="noopener"><strong>Jeweler?</strong> Ask for the trade price</a>
         </p>
-        <div class="mt-3 grid grid-cols-2 gap-2">
+        <div class="mt-3 grid grid-cols-2 gap-2" data-main-cta>
           <a class="btn btn-wa js-wa" href={whatsappLink(message)} target="_blank" rel="noopener">Inquire on WhatsApp</a>
           <a class="btn js-email" href={emailLink(subject, message)}>Email us</a>
         </div>
+        <TrustRow first={['gem', ready ? 'Ready to ship: dispatched in 2 to 3 business days' : `Made to order, ${site.makingTime.replace(/ \(.*\)$/, '')}`]} />
         <details class="mt-4">
           <summary class="cursor-pointer text-sm">See the message we'll receive</summary>
           <p class="message-preview js-message mt-2">{message}</p>
@@ -193,16 +251,17 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
           <h2 id="how-heading" class="text-base text-ink">How ordering works</h2>
           <ol class="mt-1 list-decimal space-y-0.5 pl-5">
             <li>We confirm the design, size and price with you on WhatsApp and email.</li>
-            <li>Once you confirm, you pay in full by {orList(site.paymentMethods)}.</li>
+            <li>Once you confirm, you pay in full by {paymentText()}.</li>
             <li>We ship by insured courier, using the service you prefer.</li>
           </ol>
-          <p class="mt-1">Import duties and taxes in your country are paid by the buyer. <a href="/international-orders/">International orders</a></p>
+          <p class="mt-1">Import duties and taxes in your country are paid by the buyer. <a href={withBase('/international-orders/')}>International orders</a></p>
         </section>
+        <PartnerCraft variant="compact" class="mt-6" />
       </div>
     </div>
 
     <section class="mt-12" aria-labelledby="details-heading">
-      <h2 id="details-heading" class="text-2xl">Details</h2>
+      <h2 id="details-heading" class="title-lg">Details</h2>
       <table class="spec-table mt-4 max-w-3xl">
         {details.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
       </table>
@@ -211,7 +270,7 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
     {
       similar.length > 0 && (
         <section class="mt-14" aria-labelledby="similar-heading">
-          <h2 id="similar-heading" class="text-2xl">Similar designs</h2>
+          <h2 id="similar-heading" class="title-lg">Similar designs</h2>
           <div class="stone-grid mt-4">
             {similar.map((s) => <JewelryCard item={s} />)}
           </div>
@@ -221,6 +280,10 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
   </div>
 
   <div class="sticky-cta">
+    <p class="sticky-info">
+      <span class="sticky-name">{item.name}</span>
+      <Fragment set:html={priceHtml(price.total)} />
+    </p>
     <a class="btn btn-wa js-wa" href={whatsappLink(message)} target="_blank" rel="noopener">WhatsApp</a>
     <a class="btn js-email" href={emailLink(subject, message)}>Email</a>
   </div>

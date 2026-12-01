@@ -1,0 +1,12 @@
+// Cloudflare hosting for the live site (Workers static assets, built by Workers Builds).
+// The site is fully static: Cloudflare serves the files that `npm run build` writes to dist/,
+// and no server code runs. The Worker name in the Cloudflare dashboard must match "name".
+{
+  "name": "seedlight-atelier",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Addresses that don't exist get dist/404.html, with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}

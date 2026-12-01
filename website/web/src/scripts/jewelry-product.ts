@@ -20,4 +20,8 @@ if (root && data?.textContent) {
     document.querySelectorAll<HTMLElement>('.js-message').forEach((p) => (p.textContent = message));
   };
   for (const s of selects) s.addEventListener('change', update);
+  // Browsers keep the chosen options after a reload or on Back, so match the links to them now
+  // instead of leaving the server's default message in place.
+  update();
+  window.addEventListener('pageshow', update);
 }

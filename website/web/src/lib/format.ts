@@ -1,4 +1,4 @@
-import { currencies, type Currency, type CurrencyCode } from '../config/site';
+import { currencies, site, type Currency, type CurrencyCode } from '../config/site';
 
 const formatters = new Map<string, Intl.NumberFormat>();
 
@@ -26,6 +26,10 @@ export function money(usd: number, code: CurrencyCode | string = 'USD'): string 
 
 export const isApprox = (code: string): boolean => code !== 'USD';
 
-/** "PayPal, Razorpay or bank transfer". */
+/** ["a", "b", "c"] becomes "a, b or c". */
 export const orList = (items: readonly string[]): string =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`;
+
+/** "PayPal or Payoneer (Razorpay or bank transfer for buyers in India)". */
+export const paymentText = (): string =>
+  `${orList(site.paymentMethods.international)} (${orList(site.paymentMethods.india)} for buyers in India)`;

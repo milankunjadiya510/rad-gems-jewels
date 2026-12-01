@@ -1,0 +1,262 @@
+---
+import { withBase } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import { HERO_SIZES, PHOTOS } from '../lib/photos';
+import { currencies, site } from '../config/site';
+import { emailLink, whatsappLink } from '../lib/enquiry';
+import { orList, paymentText } from '../lib/format';
+import { breadcrumbJsonLd } from '../lib/listing';
+
+// How international orders work. Only confirmed facts are stated: inquiry, written confirmation,
+// full advance payment (methods from site.paymentMethods), insured courier of the buyer's choice,
+// duties paid by the buyer, US$ pricing. Delivery times and returns terms stay in [brackets].
+const origin = (Astro.site ?? Astro.url).origin;
+const markets = ['United States', 'United Kingdom', 'Australia', 'Italy', 'Japan', 'United Arab Emirates', 'Hong Kong', 'India'];
+const steps = [
+  ['Send your inquiry', 'Message us on WhatsApp or email with the stock number or design code, and your country.'],
+  ['Get your quote', 'We confirm availability, the final price and an estimate of import duties for your country. Shipping is free.'],
+  ['Confirm in writing', 'We confirm every detail of the order with you on WhatsApp and email before you pay.'],
+  ['Pay in full', `Pay the full amount in advance by ${paymentText()}.`],
+  ['Insured delivery', 'We pack your order securely and ship it fully insured, with the courier you prefer.'],
+];
+// Payment cards come from site.paymentMethods, so they always match the rest of the site.
+// The notes explain each known method; a method added later gets a plain line.
+const methodNotes: Record<string, string> = {
+  PayPal: 'pay by card or from your PayPal balance.',
+  Payoneer: 'we send you a secure Payoneer payment request with your confirmed quote.',
+  Razorpay: 'cards, UPI and net banking through Razorpay',
+  'bank transfer': 'a direct bank transfer',
+};
+const capitalize = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+const payments = [
+  ...site.paymentMethods.international.map((m) => [
+    m,
+    `International buyers: ${methodNotes[m] ?? `pay by ${m} once your quote is confirmed.`}`,
+  ]),
+  [
+    capitalize(orList(site.paymentMethods.india)),
+    `Buyers in India: ${orList(site.paymentMethods.india.map((m) => methodNotes[m] ?? m))}.`,
+  ],
+];
+const documents = [
+  ['IGI report', 'Every laboratory-grown diamond comes with its own IGI report; verify it on igi.org.'],
+  ['Invoice', 'A detailed invoice listing each item, its value and its description, for customs.'],
+  ['Hallmark details', 'Gold jewelry carries the BIS hallmark with HUID, recorded on the invoice.'],
+];
+const faqs: Array<[string, string]> = [
+  [
+    'Which countries do you ship to?',
+    'We ship worldwide. Most of our buyers are in the United States, the United Kingdom, Australia, Italy, Japan, the UAE and Hong Kong, as well as India.',
+  ],
+  [
+    'Who pays import duties and taxes?',
+    'The buyer pays import duties and taxes in the destination country. We include an estimate in your quote, but the final amount is set by your country’s customs.',
+  ],
+  [
+    'Can I pay in my own currency?',
+    'Our prices are set in US$. You can view approximate prices in other currencies on the site; your confirmed quote gives the exact amount to pay.',
+  ],
+  [
+    'Is my order insured?',
+    'Yes. Every order is shipped fully insured, using the courier service you prefer.',
+  ],
+  [
+    'How long does delivery take?',
+    `Ready-to-ship pieces and loose stones are dispatched within 2 to 3 business days after your payment is confirmed; made-to-order pieces after the making time, ${site.makingTime}. Transit time depends on your country and the courier, and we confirm the expected delivery date in your quote.`,
+  ],
+  [
+    'Can I return or cancel an order?',
+    'Ready-to-ship pieces and loose stones can be returned within the period in our returns policy; made-to-order and custom pieces only if faulty. If you live in the UK or the EU, you may have a legal right to cancel a distance purchase within 14 days of delivery. See our returns policy for details.',
+  ],
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+
+<Base
+  title="Shipping laboratory-grown diamonds worldwide"
+  description="How to order laboratory-grown diamonds and jewelry from Surat: written confirmation, full payment in advance, insured worldwide shipping and import duties."
+  jsonLd={[faqJsonLd, breadcrumbJsonLd([['Home', '/'], ['International orders', '/international-orders/']], origin)]}
+>
+  <!-- Hero -->
+  <section class="section-dark grain on-dark overflow-hidden">
+    <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs [&_a]:!text-ivory/70">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page" class="!text-ivory">International orders</span>
+        </nav>
+        <p class="eyebrow mt-10">From Surat to the world</p>
+        <h1 class="display mt-6">International orders</h1>
+        <p class="lede mt-6 max-w-xl">
+          We ship worldwide, fully insured. Every order is confirmed with you in writing before you pay, so you know the price
+          and the delivery, with an estimate of the import duties.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn btn-gold" href={whatsappLink('Hello, I would like a quote for an international order.')} target="_blank" rel="noopener">Ask for a quote <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-light" href="#process">How it works</a>
+        </div>
+      </div>
+      {/* TEMPORARY picture for the review site: see PHOTOS.internationalTemporary in src/lib/photos.ts. */}
+      <Illustration photo={PHOTOS.internationalTemporary} sizes={HERO_SIZES} dark eager class="mx-auto w-full max-w-lg" />
+      <span hidden data-launch-blocker="international-orders-temporary"></span>
+    </div>
+  </section>
+
+  <!-- Promises strip -->
+  <section class="section-white">
+    <div class="wrap grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        ['Free worldwide shipping', 'To your door, wherever you are.'],
+        ['Fully insured', 'Every parcel, by the courier you prefer.'],
+        ['Confirmed in writing', 'Price, delivery and a duties estimate before you pay.'],
+        ['Prices in US$', `Shown in ${currencies.length} currencies for reference.`],
+      ].map(([title, text], i) => (
+        <div data-reveal style={`--d:${i}`}>
+          <span class="gold-rule"></span>
+          <h2 class="mt-4 text-xl">{title}</h2>
+          <p class="mt-1 text-sm">{text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="wrap section scroll-mt-24">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">How it works</p>
+      <h2 class="title-xl mt-4">Five steps from inquiry to delivery</h2>
+    </div>
+    <ol class="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+      {steps.map(([title, text], i) => (
+        <li class="bg-white p-7" data-reveal style={`--d:${i}`}>
+          <span class="block text-4xl font-light text-ink">{String(i + 1).padStart(2, '0')}</span>
+          <span class="gold-rule mt-5"></span>
+          <h3 class="mt-5 text-xl">{title}</h3>
+          <p class="mt-2 text-sm">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Payment -->
+  <section class="section-dark grain on-dark section">
+    <div class="wrap">
+      <div class="grid items-end gap-6 md:grid-cols-[1fr_auto]" data-reveal>
+        <div>
+          <p class="eyebrow">Payment</p>
+          <h2 class="title-xl mt-4">Pay in full, the way that suits you</h2>
+        </div>
+        <p class="max-w-sm text-sm">You pay only after we have confirmed every detail of your order with you in writing.</p>
+      </div>
+      <ul class="mt-12 grid gap-px bg-ivory/10 sm:grid-cols-3">
+        {payments.map(([title, text], i) => (
+          <li class="bg-ink p-8" data-reveal style={`--d:${i}`}>
+            <h3 class="text-2xl">{title}</h3>
+            <p class="mt-3 text-sm">{text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Shipping and duties -->
+  <section class="wrap section grid gap-12 lg:grid-cols-2">
+    <div data-reveal>
+      <p class="eyebrow">Shipping</p>
+      <h2 class="title-lg mt-4">Insured, with the courier you prefer</h2>
+      <p class="mt-4">
+        Tell us the courier service you’d like to use. We pack your order securely, insure it for its full value, and send you the
+        tracking details as soon as it ships.
+      </p>
+      <dl class="mt-6 divide-y divide-line border-y border-line text-sm">
+        <div class="flex justify-between gap-6 py-3"><dt>Dispatch, ready to ship</dt><dd class="text-right text-ink">2 to 3 business days after payment</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt>Dispatch, made to order</dt><dd class="text-right text-ink">Typically 15 to 20 business days</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt>Delivery date</dt><dd class="text-right text-ink">Confirmed in your quote</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt>Damaged parcel</dt><dd class="text-right text-ink">Report within 48 hours, with photos</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt>Insurance</dt><dd class="text-right text-ink">Full value, every order</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt>Ships from</dt><dd class="text-right text-ink">Surat, Gujarat, India</dd></div>
+      </dl>
+    </div>
+    <div data-reveal style="--d:1">
+      <p class="eyebrow">Duties and taxes</p>
+      <h2 class="title-lg mt-4">Know the costs before you pay</h2>
+      <p class="mt-4">
+        Import duties and taxes are paid by the buyer in the destination country. We include an estimate in your quote, so you
+        can plan for them. The final amount is set by your country’s customs.
+      </p>
+      <p class="mt-4 text-sm">
+        Buyers in India pay GST on top of the price, at [GST rate]. Buyers abroad pay their own import duties and taxes.
+      </p>
+    </div>
+  </section>
+
+  <!-- Documents and currencies -->
+  <section class="section-white section">
+    <div class="wrap grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
+      <div>
+        <div data-reveal>
+          <p class="eyebrow">In every parcel</p>
+          <h2 class="title-lg mt-4">The papers that come with your order</h2>
+        </div>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+          {documents.map(([title, text], i) => (
+            <li class="tile p-6" data-reveal style={`--d:${i}`}>
+              <h3 class="text-xl">{title}</h3>
+              <p class="mt-2 text-sm">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div data-reveal style="--d:1">
+        <p class="eyebrow">Currencies</p>
+        <h2 class="title-lg mt-4">Prices in US$, shown in yours</h2>
+        <p class="mt-4 text-sm">Prices are set in US$. Choose a currency at the top of any page to see approximate prices; your quote is final.</p>
+        <ul class="mt-6 grid grid-cols-2 gap-2 text-sm">
+          {currencies.map((c) => <li class="border border-line bg-ivory px-3 py-2 text-ink">{c.label}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Markets -->
+  <section class="wrap section text-center">
+    <div class="mx-auto max-w-3xl" data-reveal>
+      <p class="eyebrow no-rule">Where our buyers are</p>
+      <h2 class="title-xl mt-4">Shipping worldwide, from Surat</h2>
+      <ul class="mt-8 flex flex-wrap justify-center gap-3">
+        {markets.map((m) => <li class="filter-btn cursor-default">{m}</li>)}
+      </ul>
+      <p class="mt-6 text-sm">Don’t see your country? We ship worldwide; ask us for a quote.</p>
+      <p class="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2">
+        <a class="link-line" href={withBase('/policies/shipping/')}>Shipping policy</a>
+        <a class="link-line" href={withBase('/policies/returns/')}>Returns and refunds</a>
+        <a class="link-line" href={withBase('/policies/terms/')}>Terms of sale</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap section !pt-0 grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
+    <div data-reveal>
+      <p class="eyebrow">Questions</p>
+      <h2 class="title-lg mt-4">International order questions</h2>
+      <p class="mt-4">Need a quote or have a question about your country? Ask us.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a class="btn btn-wa" href={whatsappLink('Hello, I have a question about an international order.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <a class="btn" href={emailLink('International order question', 'Hello, I have a question about an international order.')}>Email us</a>
+      </div>
+    </div>
+    <div class="faq border-t border-line" data-reveal style="--d:1">
+      {faqs.map(([q, a]) => (
+        <details>
+          <summary>{q}</summary>
+          <p class="text-sm">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>

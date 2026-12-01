@@ -1,5 +1,6 @@
 import { emptyState, pageCount, pageSlice, sortStones } from './filters';
 import { forSale, getStones } from './stones';
+import { withBase } from './url';
 
 /** Server-rendered listing page: newest stones first, 24 per page. */
 export function listingPage(page: number) {
@@ -14,6 +15,6 @@ export const breadcrumbJsonLd = (items: Array<[string, string]>, origin: string)
     '@type': 'ListItem',
     position: i + 1,
     name,
-    item: new URL(path, origin).href,
+    item: new URL(withBase(path), origin).href,
   })),
 });

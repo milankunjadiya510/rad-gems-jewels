@@ -1,0 +1,373 @@
+---
+import { withBase } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import { HERO_SIZES, PHOTOS } from '../lib/photos';
+import PartnerCraft from '../components/PartnerCraft.astro';
+import NoJsNote from '../components/NoJsNote.astro';
+import { site } from '../config/site';
+import { BRIEF_FALLBACK, customMessage, customSubject } from '../lib/custom-message';
+import { emailLink, whatsappLink } from '../lib/enquiry';
+import { paymentText } from '../lib/format';
+import { CATEGORIES, getJewelry, type Category } from '../lib/jewelry';
+import { jewelryArt } from '../lib/jewelry-art';
+import { categoryPagePath } from '../lib/landing';
+import { breadcrumbJsonLd } from '../lib/listing';
+
+// Custom jewelry: how it works, what we make, and a brief builder that prepares a
+// WhatsApp or email message. Wording rule: every "diamond" needs "laboratory-grown" before it.
+const origin = (Astro.site ?? Astro.url).origin;
+// The site's home address, including the base folder on GitHub Pages.
+const home = new URL(withBase('/'), origin).href;
+const jewelry = getJewelry();
+// Custom watches are not offered (not confirmed by the business), so watches get no tile here.
+const pieces = (Object.keys(CATEGORIES) as Category[]).filter(
+  (c) => c !== 'watches' && jewelry.some((j) => j.category === c),
+);
+// The brief starts with nothing chosen, so the message never names a piece or metal the buyer
+// didn't pick. These fallbacks match the ones in src/scripts/custom-design.ts.
+const defaultBrief = { piece: BRIEF_FALLBACK.piece, metal: BRIEF_FALLBACK.metal };
+const defaultMessage = customMessage(defaultBrief);
+
+// Brief builder choices: [value used in the message, label, drawing].
+const briefPieces: Array<[string, string, Category | null]> = [
+  ['engagement ring', 'Engagement ring', 'engagement-rings'],
+  ['ring', 'Ring', 'rings'],
+  ['wedding band', 'Wedding band', 'wedding-bands'],
+  ['pair of earrings', 'Earrings', 'earrings'],
+  ['pendant', 'Pendant', 'pendants'],
+  ['necklace', 'Necklace', 'necklaces'],
+  ['bracelet', 'Bracelet', 'bracelets'],
+  [BRIEF_FALLBACK.piece, 'Something else', null],
+];
+// [value, label, swatch]. The swatches only hint at the metal color.
+const briefMetals: Array<[string, string, string | null]> = [
+  ['18K yellow gold', '18K yellow', 'linear-gradient(135deg,#f0d68f,#b8892f)'],
+  ['18K white gold', '18K white', 'linear-gradient(135deg,#ffffff,#c4c7cc)'],
+  ['18K rose gold', '18K rose', 'linear-gradient(135deg,#f3cdb6,#c2826a)'],
+  ['14K gold', '14K gold', 'linear-gradient(135deg,#ead7a4,#a98a45)'],
+  ['925 sterling silver', '925 silver', 'linear-gradient(135deg,#f4f5f7,#9da2aa)'],
+  [BRIEF_FALLBACK.metal, 'Not sure', null],
+];
+const briefBudgets: Array<[string, string]> = [
+  ['under US$1,000', 'Under US$1,000'],
+  ['US$1,000 to US$2,500', 'US$1,000–2,500'],
+  ['US$2,500 to US$5,000', 'US$2,500–5,000'],
+  ['over US$5,000', 'Over US$5,000'],
+];
+
+const steps = [
+  ['Share your idea', 'Send a sketch, a photo, a CAD file or simply a description. Tell us the piece, the metal and your budget.'],
+  ['Choose your stone', 'Pick a laboratory-grown diamond from our IGI-certified stock, or tell us the shape, size and grades you want.'],
+  ['Approve the details', 'We confirm the design, sizes, metal, stone and final price with you on WhatsApp and email before we begin.'],
+  ['Crafted with care', 'Our trusted manufacturing partners craft and set your piece with precision. Gold carries the BIS hallmark with HUID.'],
+  ['Insured delivery', `After full payment by ${paymentText()}, we ship by insured courier, worldwide.`],
+];
+const metals = [
+  ['18K gold', '75% gold. Rich color in yellow, white or rose. Our first choice for engagement rings.'],
+  ['14K gold', '58.5% gold. Harder than 18K gold, so it suits pieces worn every day.'],
+  ['925 sterling silver', '92.5% silver, with rhodium plating for a bright white finish. Ideal for fashion pieces.'],
+];
+const faqs: Array<[string, string]> = [
+  [
+    'Can you make a design from a photo?',
+    'Yes. Send the photo with your sizes and budget. We will tell you what is possible and confirm every detail before we begin. We do not copy another brand’s trademarked designs.',
+  ],
+  [
+    'Who makes the jewelry?',
+    'Our laboratory-grown diamonds are cut and polished in our own Surat workshop. The jewelry is crafted by trusted jewelry manufacturers we partner with, and our team manages your order from design to delivery.',
+  ],
+  [
+    'Can I choose the laboratory-grown diamond myself?',
+    'Yes. Choose any stone in our stock and press “Set in jewelry” on its page, or send us its stock number. Every stone comes with its own IGI report.',
+  ],
+  [
+    'How long does a custom piece take?',
+    'It depends on the design. We confirm the making time with your quote, before you pay.',
+  ],
+  [
+    'How do I pay?',
+    `Once you approve the design and price, you pay in full by ${paymentText()}. Buyers outside India pay their own import duties and taxes.`,
+  ],
+  [
+    'Do you make jewelry for jewelers?',
+    'Yes. With our trusted manufacturing partners, we create pieces to your design for your own customers. Mention that you are a jeweler in your message to ask for trade prices.',
+  ],
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Custom jewelry with laboratory-grown diamonds',
+  serviceType: 'Custom jewelry design and manufacturing',
+  description: 'Custom rings, earrings, pendants and more in 18K and 14K gold and 925 silver, set with IGI-certified laboratory-grown diamonds (CVD) and crafted with trusted jewelry manufacturing partners.',
+  provider: { '@type': 'Organization', name: site.brand, url: home },
+  areaServed: 'Worldwide',
+  url: new URL(withBase('/custom-design/'), origin).href,
+};
+---
+
+<Base
+  title="Custom jewelry with laboratory-grown diamonds"
+  description="Design your own ring, earrings or pendant in 18K or 14K gold or 925 silver, set with an IGI-certified laboratory-grown diamond (CVD) from our Surat workshop."
+  jsonLd={[serviceJsonLd, faqJsonLd, breadcrumbJsonLd([['Home', '/'], ['Custom design', '/custom-design/']], origin)]}
+>
+  <!-- Hero -->
+  <section class="section-dark grain on-dark overflow-hidden">
+    <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs [&_a]:!text-ivory/70">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page" class="!text-ivory">Custom design</span>
+        </nav>
+        <p class="eyebrow mt-10">Made for you</p>
+        <h1 class="display mt-6">Custom jewelry</h1>
+        <p class="lede mt-6 max-w-xl">
+          Your design, your laboratory-grown diamond, your choice of gold or silver. Crafted with our trusted manufacturing
+          partners, with one team beside you from the first sketch to insured delivery.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn btn-gold" href="#brief">Start your design <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-light" href={withBase('/laboratory-grown-diamonds/')}>Choose a stone first</a>
+        </div>
+      </div>
+      <Illustration photo={PHOTOS.designSketch} sizes={HERO_SIZES} dark eager class="mx-auto w-full max-w-lg" />
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="wrap section">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">How it works</p>
+      <h2 class="title-xl mt-4">From idea to finished piece in five steps</h2>
+    </div>
+    <ol class="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+      {steps.map(([title, text], i) => (
+        <li class="bg-white p-7" data-reveal style={`--d:${i}`}>
+          <span class="block text-4xl font-light text-ink">{String(i + 1).padStart(2, '0')}</span>
+          <span class="gold-rule mt-5"></span>
+          <h3 class="mt-5 text-xl">{title}</h3>
+          <p class="mt-2 text-sm">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- What we make -->
+  <section class="section-white section">
+    <div class="wrap">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div>
+          <p class="eyebrow">What we make</p>
+          <h2 class="title-xl mt-4">Start from one of our designs, or from scratch</h2>
+        </div>
+        <a class="link-line" href={withBase('/jewelry/')}>See all designs <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {pieces.map((c, i) => (
+          <li data-reveal style={`--d:${i % 5}`}>
+            <a class="cat-tile !aspect-square" href={categoryPagePath(c)}>
+              <span class="cat-art" set:html={jewelryArt(c, 'h-full w-full', 0.7)} />
+              <span class="cat-name text-base">{CATEGORIES[c]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Metals -->
+  <section class="wrap section grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <div data-reveal>
+      <p class="eyebrow">Metals</p>
+      <h2 class="title-lg mt-4">Gold or silver, in the color you love</h2>
+      <p class="mt-4">Every gold piece carries the BIS hallmark with HUID, and the HUID is on your invoice.</p>
+    </div>
+    <ul class="grid gap-4 sm:grid-cols-3">
+      {metals.map(([title, text], i) => (
+        <li class="tile" data-reveal style={`--d:${i}`}>
+          <h3 class="text-xl">{title}</h3>
+          <p class="mt-3 text-sm">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <PartnerCraft />
+
+  <!-- Brief builder -->
+  <section id="brief" class="section-sand section scroll-mt-24" aria-labelledby="brief-heading">
+    <div class="wrap grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+      <div class="lg:sticky lg:top-32">
+        <p class="eyebrow">Your design brief</p>
+        <h2 id="brief-heading" class="title-xl mt-4">Tell us about your piece</h2>
+        <p class="mt-4">
+          Three quick taps and a few words, about a minute. We turn them into a message for WhatsApp or email, and we
+          reply {site.replyTime} with ideas and a price.
+        </p>
+        <ul class="brief-perks mt-6">
+          <li>No account, nothing stored</li>
+          <li>Send sketches or photos in the chat</li>
+          <li>Every detail confirmed before you pay</li>
+        </ul>
+        <div id="chosen-stone" class="tile tile-static mt-8 p-6" hidden>
+          <p class="filter-label">Your chosen stone</p>
+          <p class="mt-2 text-lg font-light text-ink" data-stone-name></p>
+          <p class="mt-1 text-sm" data-stone-meta></p>
+          <a class="link-line mt-4" href={withBase('/laboratory-grown-diamonds/')} data-stone-link>View the stone <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="section-dark grain on-dark mt-8 p-7">
+          <p class="eyebrow">Prefer to talk it through?</p>
+          <p class="mt-4 text-lg font-light"><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></p>
+          <p class="mt-1 [overflow-wrap:anywhere]"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        </div>
+      </div>
+
+      <NoJsNote
+        message="Hello, I'd like a custom piece of jewelry set with a laboratory-grown diamond."
+        subject="Custom jewelry inquiry"
+        include="the piece, the metal, the stone you want, your size and budget, and any sketches or photos"
+      />
+      <form id="custom-brief" class="needs-js brief-card" aria-describedby="custom-privacy">
+        <p class="brief-required"><span aria-hidden="true">*</span> Required</p>
+        <fieldset class="brief-step" aria-describedby="piece-error">
+          <legend class="sr-only">1. What are we making? (required)</legend>
+          <p class="step-head" aria-hidden="true"><span class="step-num">1</span><span class="step-title">What are we making? <span class="req">*</span></span></p>
+          <div class="piece-grid">
+            {briefPieces.map(([value, label, art], i) => (
+              <label class="piece-opt">
+                <input type="radio" name="piece" value={value} required={i === 0} />
+                <span class="piece-card">
+                  {art ? <Fragment set:html={jewelryArt(art, 'piece-art', 1.1)} /> : <span class="piece-art piece-more" aria-hidden="true">+</span>}
+                  {label}
+                </span>
+              </label>
+            ))}
+          </div>
+          <p id="piece-error" class="field-error" hidden>Choose what we’re making.</p>
+        </fieldset>
+
+        <fieldset class="brief-step">
+          <legend class="sr-only">2. Metal</legend>
+          <p class="step-head" aria-hidden="true"><span class="step-num">2</span><span class="step-title">Pick a metal</span></p>
+          <div class="pill-grid pill-grid-3">
+            {briefMetals.map(([value, label, swatch]) => (
+              <label class="pill-opt">
+                <input type="radio" name="metal" value={value} />
+                <span>{swatch && <i class="swatch" style={`--sw:${swatch}`} aria-hidden="true"></i>}{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="brief-step">
+          <legend class="sr-only">3. Budget</legend>
+          <p class="step-head" aria-hidden="true"><span class="step-num">3</span><span class="step-title">Your budget</span><span class="step-hint">Optional</span></p>
+          <div class="pill-grid pill-grid-4">
+            {briefBudgets.map(([value, label]) => (
+              <label class="pill-opt">
+                <input type="radio" name="budget" value={value} />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="brief-step">
+          <p class="step-head"><span class="step-num" aria-hidden="true">4</span><label for="brief-idea" class="step-title">Tell us your idea</label></p>
+          <textarea id="brief-idea" name="idea" class="field mt-4 min-h-24 w-full py-3" rows="3" placeholder="Style, setting, details you love. Photos and sketches can follow in the chat."></textarea>
+          <label class="mt-4 block text-sm">
+            <span class="filter-label">Center stone (optional)</span>
+            <input name="stone" class="field w-full" type="text" autocomplete="off" placeholder="D-10234, or 1 ct oval, F, VS1" />
+          </label>
+
+          <details class="more-details mt-5">
+            <summary>Add your country, size or date <span class="text-muted">(optional)</span></summary>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <label class="block text-sm">
+                <span class="filter-label">Your country</span>
+                <input name="country" class="field w-full" type="text" autocomplete="country-name" placeholder="Country" />
+              </label>
+              <label class="block text-sm">
+                <span class="filter-label">Ring size or length</span>
+                <input name="size" class="field w-full" type="text" autocomplete="off" placeholder="US 6, or 18 in chain" />
+              </label>
+              <label class="block text-sm sm:col-span-2">
+                <span class="filter-label">Needed by</span>
+                <input name="date" class="field w-full" type="text" autocomplete="off" placeholder="For example, mid-March" />
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <fieldset class="brief-step">
+          <legend class="sr-only">5. How can we reach you?</legend>
+          <p class="step-head" aria-hidden="true"><span class="step-num">5</span><span class="step-title">How can we reach you?</span></p>
+          <p class="mt-2 text-sm">We reply with ideas and a price, so we need your email and phone number.</p>
+          <div class="mt-4 grid gap-4 sm:grid-cols-2">
+            <label class="block text-sm sm:col-span-2">
+              <span class="filter-label">Your name</span>
+              <input name="name" class="field w-full" type="text" autocomplete="name" placeholder="Full name" />
+            </label>
+            <div>
+              <label class="block text-sm">
+                <span class="filter-label">Email address <span class="req" aria-hidden="true">*</span></span>
+                <input name="email" class="field w-full" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="email-error" />
+              </label>
+              <p id="email-error" class="field-error" hidden>Enter an email address, like name@example.com.</p>
+            </div>
+            <div>
+              <label class="block text-sm">
+                <span class="filter-label">Phone or WhatsApp number <span class="req" aria-hidden="true">*</span></span>
+                <input name="phone" class="field w-full" type="tel" autocomplete="tel" inputmode="tel" placeholder="+1 555 123 4567" required aria-describedby="phone-error" />
+              </label>
+              <p id="phone-error" class="field-error" hidden>Enter your phone number with the country code, like +1 555 123 4567.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="brief-send">
+          <p id="brief-status" class="field-error mb-4" role="alert" hidden>Please fill in the fields marked above, then send again.</p>
+          <div class="grid gap-3 sm:grid-cols-2">
+            <a id="custom-wa" class="btn btn-wa" href={whatsappLink(defaultMessage)} target="_blank" rel="noopener">Send on WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
+            <a id="custom-email" class="btn" href={emailLink(customSubject(defaultBrief), defaultMessage)}>Send by email</a>
+          </div>
+          <details class="mt-4">
+            <summary class="cursor-pointer text-sm text-ink">Preview your message</summary>
+            <p id="custom-message" class="message-preview chat-bubble mt-3">{defaultMessage}</p>
+          </details>
+          <p id="custom-privacy" class="mt-4 text-xs leading-relaxed">
+            Nothing is stored on this website. Your message opens in WhatsApp or your email app, and we receive it only after
+            you press Send. Please don’t enter payment or ID details.
+          </p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap section grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
+    <div data-reveal>
+      <p class="eyebrow">Questions</p>
+      <h2 class="title-lg mt-4">Custom design questions</h2>
+      <p class="mt-4">Something else on your mind? Ask us on WhatsApp.</p>
+      <a class="btn btn-wa mt-6" href={whatsappLink('Hello, I have a question about a custom jewelry design.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
+    <div class="faq border-t border-line" data-reveal style="--d:1">
+      {faqs.map(([q, a]) => (
+        <details>
+          <summary>{q}</summary>
+          <p class="text-sm">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/custom-design';
+  </script>
+</Base>

@@ -1,5 +1,7 @@
 ---
+import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
+import NoJsNote from '../components/NoJsNote.astro';
 import ContactConversation from '../assets/editorial/contact-conversation.svg';
 import ContactConversationMobile from '../assets/editorial/contact-conversation-mobile.svg';
 import { site } from '../config/site';
@@ -7,17 +9,19 @@ import { emailLink, generalMessage, whatsappLink } from '../lib/enquiry';
 import { breadcrumbJsonLd } from '../lib/listing';
 
 const origin = (Astro.site ?? Astro.url).origin;
+// The site's home address, including the base folder on GitHub Pages.
+const home = new URL(withBase('/'), origin).href;
 const contactIncomplete = [site.legalName, site.address, site.gstin, site.iec, site.hours, site.replyTime].some((value) => value.includes('['));
 const contactPageJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   name: 'Contact Seedlight Atelier about laboratory-grown diamonds',
-  url: new URL('/contact/', origin).href,
+  url: new URL(withBase('/contact/'), origin).href,
   mainEntity: {
     '@type': 'Organization',
     name: site.brand,
     description: site.descriptor,
-    url: origin,
+    url: home,
     email: site.email,
     telephone: `+${site.whatsapp}`,
     address: {
@@ -47,16 +51,17 @@ const contactPageJsonLd = {
     breadcrumbJsonLd([['Home', '/'], ['Contact', '/contact/']], origin),
   ]}
 >
-  <div class="wrap pt-6">
-    <nav aria-label="Breadcrumb" class="text-xs">
-      <a href="/" class="no-underline hover:underline">Home</a> › <span aria-current="page">Contact</span>
+  <section class="page-hero">
+   <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span>
     </nav>
 
-    <section class="mt-7 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-      <div class="min-w-0">
+    <div class="mt-8 grid grid-cols-[minmax(0,1fr)] items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+      <div class="hero-in min-w-0">
         <p class="eyebrow">From Surat, for buyers worldwide</p>
-        <h1 class="mt-3 text-4xl sm:text-5xl">Talk directly with our team</h1>
-        <p class="mt-5 max-w-2xl text-lg">
+        <h1 class="title-xl mt-4">Talk directly with our team</h1>
+        <p class="lede mt-5 max-w-2xl">
           Ask about a loose laboratory-grown diamond, a jewelry design, a custom order or an existing order. Include the stock
           number or design code so we can answer faster.
         </p>
@@ -75,105 +80,152 @@ const contactPageJsonLd = {
         role="img"
         aria-label="Illustration of worldwide inquiries reaching the Seedlight Atelier laboratory-grown diamonds team in Surat by phone"
       />
-    </section>
+    </div>
+   </div>
+  </section>
 
+  <div class="wrap">
     <section class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Contact details">
-      <article class="border border-line bg-white p-6">
+      <article class="tile p-6" data-reveal>
         <p class="eyebrow">WhatsApp</p>
         <h2 class="mt-3 text-xl"><a href={whatsappLink(generalMessage)} target="_blank" rel="noopener">{site.phone}</a></h2>
         <p class="mt-2 text-sm">For stock, jewelry, custom and trade inquiries.</p>
       </article>
-      <article class="border border-line bg-white p-6">
+      <article class="tile p-6" data-reveal>
         <p class="eyebrow">Call</p>
         <h2 class="mt-3 text-xl"><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></h2>
-        <p class="mt-2 text-sm">Call during the confirmed business hours once they appear here.</p>
+        <p class="mt-2 text-sm">Call during business hours, India time (IST).</p>
       </article>
-      <article class="border border-line bg-white p-6">
+      <article class="tile p-6" data-reveal>
         <p class="eyebrow">Email</p>
-        <h2 class="mt-3 break-all text-xl"><a href={`mailto:${site.email}`}>{site.email}</a></h2>
+        <h2 class="mt-3 text-base [overflow-wrap:anywhere] xl:text-lg"><a href={`mailto:${site.email}`}>{site.email}</a></h2>
         <p class="mt-2 text-sm">Useful for longer requirements and attached documents.</p>
       </article>
-      <article class="border border-line bg-white p-6">
+      <article class="tile p-6" data-reveal>
         <p class="eyebrow">Surat office</p>
         <h2 class="mt-3 text-xl">Surat, Gujarat, India</h2>
-        <p class="mt-2 text-sm">There is no showroom. [Office visits: by appointment only / not available].</p>
+        <p class="mt-2 text-sm">There is no showroom. Office visits are by appointment only.</p>
       </article>
     </section>
 
-    <section class="mt-16 grid gap-10 lg:grid-cols-[0.8fr_1.2fr]" aria-labelledby="inquiry-heading">
-      <div>
+    <section class="section !pb-0 grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14" aria-labelledby="inquiry-heading">
+      <div class="lg:sticky lg:top-32">
         <p class="eyebrow">Prepare your message</p>
-        <h2 id="inquiry-heading" class="mt-2 text-3xl">Tell us what you need</h2>
+        <h2 id="inquiry-heading" class="title-lg mt-4">Tell us what you need</h2>
         <p class="mt-4">
-          This form does not submit to or store data on this website. It prepares a link for WhatsApp or your email app.
+          Fill in the form and we’ll prepare your message. Send it on WhatsApp or by email, whichever you prefer.
         </p>
-        <ul class="mt-5 space-y-2 text-sm">
-          <li><strong>Loose stone:</strong> include the stock number, preferred grades and destination country.</li>
-          <li><strong>Jewelry:</strong> include the design code, metal, size and date needed.</li>
-          <li><strong>Custom order:</strong> describe the piece and budget. Send reference images in WhatsApp or email.</li>
-          <li><strong>Existing order:</strong> include your order reference and the email address used to order.</li>
+        <ul class="mt-6 divide-y divide-line border-y border-line text-sm">
+          <li class="py-3"><strong>Loose stone:</strong> the stock number, preferred grades and destination country.</li>
+          <li class="py-3"><strong>Jewelry:</strong> the design code, metal, size and date needed.</li>
+          <li class="py-3"><strong>Custom order:</strong> the piece and budget. Send reference images in WhatsApp or email.</li>
+          <li class="py-3"><strong>Existing order:</strong> your order reference and the email address used to order.</li>
         </ul>
+        <div class="section-dark grain on-dark mt-8 p-7">
+          <p class="eyebrow">Prefer to reach us directly?</p>
+          <dl class="mt-5 space-y-4">
+            <div>
+              <dt class="text-[0.6875rem] uppercase tracking-[0.16em] text-light-gold">WhatsApp and phone</dt>
+              <dd class="mt-1 text-lg font-light"><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></dd>
+            </div>
+            <div>
+              <dt class="text-[0.6875rem] uppercase tracking-[0.16em] text-light-gold">Email</dt>
+              <dd class="mt-1 break-all text-lg font-light"><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+            </div>
+          </dl>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a class="btn btn-gold btn-sm" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-light btn-sm" href={`tel:+${site.whatsapp}`}>Call</a>
+          </div>
+        </div>
       </div>
 
-      <form id="contact-inquiry" class="border border-line bg-white p-6" aria-describedby="contact-privacy">
-        <div class="grid gap-4 sm:grid-cols-2">
-          <label class="block text-sm">
-            <span class="filter-label">I am a</span>
-            <select name="buyer" class="field w-full">
-              <option value="private buyer">Private buyer</option>
-              <option value="jeweler or trader">Jeweler or trader</option>
-            </select>
-          </label>
-          <label class="block text-sm">
-            <span class="filter-label">Topic</span>
-            <select name="topic" class="field w-full">
-              <option value="a loose laboratory-grown diamond">Loose laboratory-grown diamond</option>
-              <option value="a jewelry design">Jewelry design</option>
-              <option value="a custom jewelry order">Custom jewelry</option>
-              <option value="an existing order">Existing order</option>
-              <option value="another question">Other</option>
-            </select>
-          </label>
-          <label class="block text-sm">
-            <span class="filter-label">Your country</span>
-            <input name="country" class="field w-full" type="text" autocomplete="country-name" placeholder="Country" />
-          </label>
-          <label class="block text-sm">
-            <span class="filter-label">Stock number, design code or order reference</span>
-            <input name="reference" class="field w-full" type="text" autocomplete="off" placeholder="For example D-10240 or R-0102" />
-          </label>
-        </div>
-        <label class="mt-4 block text-sm">
-          <span class="filter-label">Your question</span>
-          <textarea name="question" class="field min-h-28 w-full py-2" rows="4" placeholder="Tell us what you need, your budget and the date needed"></textarea>
-        </label>
-        <p id="contact-privacy" class="mt-3 text-xs">
-          Opening WhatsApp sends the draft to WhatsApp as part of the link; our team receives it only after you press Send.
-          Opening Email places a draft in your email app; our team receives it only after you send. Do not enter payment
-          or identity-document details here.
-        </p>
-        <details class="mt-4">
-          <summary class="cursor-pointer text-sm">Preview the message</summary>
-          <p id="contact-message" class="message-preview mt-2" aria-live="polite">{generalMessage}</p>
+      <NoJsNote
+        message={generalMessage}
+        subject="Website inquiry"
+        include="your name, your country, the stock number or design code if you have one, and your question"
+      />
+      <form id="contact-inquiry" class="needs-js tile tile-static p-6 sm:p-10" aria-describedby="contact-privacy">
+        <fieldset>
+          <legend class="text-xl font-light text-ink">Your details</legend>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <label class="block text-sm sm:col-span-2">
+              <span class="filter-label">Your name</span>
+              <input name="name" class="field w-full" type="text" autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Email address</span>
+              <input name="email" class="field w-full" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" />
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Phone or WhatsApp number</span>
+              <input name="phone" class="field w-full" type="tel" autocomplete="tel" inputmode="tel" placeholder="With country code" />
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">I am a</span>
+              <select name="buyer" class="field w-full">
+                <option value="private buyer">Private buyer</option>
+                <option value="jeweler or trader">Jeweler or trader</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Your country</span>
+              <input name="country" class="field w-full" type="text" autocomplete="country-name" placeholder="Country" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-8 border-t border-line pt-8">
+          <legend class="sr-only">Your inquiry</legend>
+          <p class="text-xl font-light text-ink" aria-hidden="true">Your inquiry</p>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <label class="block text-sm">
+              <span class="filter-label">Topic</span>
+              <select name="topic" class="field w-full">
+                <option value="a loose laboratory-grown diamond">Loose laboratory-grown diamond</option>
+                <option value="a jewelry design">Jewelry design</option>
+                <option value="a custom jewelry order">Custom jewelry</option>
+                <option value="an existing order">Existing order</option>
+                <option value="another question">Other</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Stock no., design code or order ref.</span>
+              <input name="reference" class="field w-full" type="text" autocomplete="off" placeholder="For example D-10240 or R-0102" />
+            </label>
+            <label class="block text-sm sm:col-span-2">
+              <span class="filter-label">Your question</span>
+              <textarea name="question" class="field min-h-32 w-full py-3" rows="4" placeholder="Tell us what you need, your budget and the date needed"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <details class="mt-6">
+          <summary class="cursor-pointer text-sm text-ink">Preview the message</summary>
+          <p id="contact-message" class="message-preview mt-3" aria-live="polite">{generalMessage}</p>
         </details>
-        <div class="mt-5 flex flex-wrap gap-2">
-          <a id="contact-wa" class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Open WhatsApp</a>
-          <a id="contact-email" class="btn" href={emailLink('Website inquiry', generalMessage)}>Open email</a>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <a id="contact-wa" class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a id="contact-email" class="btn" href={emailLink('Website inquiry', generalMessage)}>Send by email</a>
         </div>
+        <p id="contact-privacy" class="mt-5 text-xs leading-relaxed">
+          Nothing is stored on this website. Your details are added to the message, which opens in WhatsApp or your email
+          app; we receive it only after you press Send. Please don’t enter payment or ID details.
+        </p>
       </form>
     </section>
 
     <section class="mt-16 grid gap-8 border-y border-line py-10 md:grid-cols-2" aria-labelledby="hours-heading">
       <div>
         <p class="eyebrow">Availability</p>
-        <h2 id="hours-heading" class="mt-2 text-2xl">Business hours and replies</h2>
+        <h2 id="hours-heading" class="title-lg mt-4">Business hours and replies</h2>
         <p class="mt-4"><strong>Hours:</strong> {site.hours}</p>
         <p class="mt-2"><strong>Expected reply:</strong> {site.replyTime}</p>
-        <p class="mt-3 text-sm">Times are in India Standard Time (UTC+5:30). Bracketed details still need confirmation.</p>
+        <p class="mt-3 text-sm">Times are in India Standard Time (UTC+5:30).</p>
       </div>
       <div>
         <p class="eyebrow">Office</p>
-        <h2 class="mt-2 text-2xl">Surat, Gujarat</h2>
+        <h2 class="title-lg mt-4">Surat, Gujarat</h2>
         <p class="mt-4">{site.address}</p>
         <p class="mt-2 text-sm">There is no showroom. Everything runs from the Surat office and polishing unit.</p>
       </div>
@@ -181,30 +233,29 @@ const contactPageJsonLd = {
 
     <section class="mt-16" aria-labelledby="next-heading">
       <p class="eyebrow">Useful next steps</p>
-      <h2 id="next-heading" class="mt-2 text-3xl">Before you contact us</h2>
+      <h2 id="next-heading" class="title-lg mt-4">Before you contact us</h2>
       <div class="mt-6 grid gap-4 md:grid-cols-3">
-        <a href="/laboratory-grown-diamonds/" class="border border-line bg-white p-6 no-underline hover:border-ink">
+        <a href={withBase('/laboratory-grown-diamonds/')} class="tile block p-6 no-underline" data-reveal>
           <h3 class="text-xl">Search loose stones</h3>
-          <p class="mt-2 text-sm">Filter by shape, carat, color, clarity, price, report laboratory and treatment.</p>
+          <p class="mt-2 text-sm">Filter by shape, carat, color, clarity, price and treatment. Every stone is IGI certified.</p>
         </a>
-        <a href="/learn/" class="border border-line bg-white p-6 no-underline hover:border-ink">
+        <a href={withBase('/learn/')} class="tile block p-6 no-underline" data-reveal>
           <h3 class="text-xl">Read the buying guide</h3>
           <p class="mt-2 text-sm">Understand CVD growth, grading reports, treatment, gold, silver and care.</p>
         </a>
-        <a href="/international-orders/" class="border border-line bg-white p-6 no-underline hover:border-ink">
+        <a href={withBase('/international-orders/')} class="tile block p-6 no-underline" data-reveal>
           <h3 class="text-xl">International orders</h3>
           <p class="mt-2 text-sm">Review payment, insured shipping, destination duties and the order process.</p>
         </a>
       </div>
     </section>
 
-    <section class="mt-16 border border-line bg-white p-7" aria-labelledby="company-heading">
+    <section class="tile mt-16 p-7 tile-static" aria-labelledby="company-heading">
       <h2 id="company-heading" class="text-2xl">Company details</h2>
-      <dl class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div><dt class="text-xs uppercase tracking-[0.12em]">Legal name</dt><dd class="mt-1 text-ink">{site.legalName}</dd></div>
-        <div><dt class="text-xs uppercase tracking-[0.12em]">GSTIN</dt><dd class="mt-1 text-ink">{site.gstin}</dd></div>
-        <div><dt class="text-xs uppercase tracking-[0.12em]">IEC</dt><dd class="mt-1 text-ink">{site.iec}</dd></div>
-        <div><dt class="text-xs uppercase tracking-[0.12em]">LinkedIn</dt><dd class="mt-1"><a href="https://www.linkedin.com/in/milan-kunjadiya/" target="_blank" rel="noopener">Milan Kunjadiya</a></dd></div>
+      <dl class="mt-5 grid gap-4 sm:grid-cols-3">
+        <div><dt class="filter-label">Legal name</dt><dd class="mt-1 text-ink">{site.legalName}</dd></div>
+        <div><dt class="filter-label">GSTIN</dt><dd class="mt-1 text-ink">{site.gstin}</dd></div>
+        <div><dt class="filter-label">IEC</dt><dd class="mt-1 text-ink">{site.iec}</dd></div>
       </dl>
     </section>
   </div>

@@ -1,114 +1,128 @@
 ---
+import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
+import GemArt from '../components/GemArt.astro';
+import Illustration from '../components/Illustration.astro';
+import PartnerCraft from '../components/PartnerCraft.astro';
 import { site } from '../config/site';
 import { emailLink, generalMessage, whatsappLink } from '../lib/enquiry';
 import { breadcrumbJsonLd } from '../lib/listing';
+import { HERO_SIZES, PHOTOS } from '../lib/photos';
 
-// Facts confirmed by the business. Anything still to confirm stays in [square brackets].
-// The 40 years are the families' cutting and polishing: never suggest 40 years of laboratory-grown diamonds.
-interface Partner {
-  name: string;
-  area: string;
-  bio: string[];
-  linkedin?: string;
-}
-const partners: Partner[] = [
-  {
-    name: 'Milan Kunjadiya',
-    area: 'finance and accounting',
-    bio: [
-      'Milan has worked in the family business since 10th grade. For the past four years, he has managed its finances and accounting on his own.',
-      'He graduated in 2024 with a BTech in information technology from Parul University. Since early 2024, he has also worked as a web developer in Surat, building business websites and making them faster and easier to find in search engines.',
-      'He is now moving into the family business full-time.',
-    ],
-    linkedin: 'https://www.linkedin.com/in/milan-kunjadiya/',
-  },
-  { name: 'Ashvin Vavadiya', area: '[AREA]', bio: ['[SHORT BIO]'] },
-];
+// The 40 years are the families' cutting and polishing in Surat: never suggest 40 years of
+// laboratory-grown diamonds. This page tells the company's story only; it names no individuals.
+// Anything still to confirm stays in [square brackets].
 const origin = (Astro.site ?? Astro.url).origin;
+// The site's home address, including the base folder on GitHub Pages.
+const home = new URL(withBase('/'), origin).href;
+const values = [
+  ['Craft', 'Every stone is planned, cut and polished in our own Surat workshop, not bought in polished from a trader.'],
+  ['Transparency', 'Each stone is sold with its own IGI report. Growth method and any post-growth treatment are always stated.'],
+  ['Direct', 'You deal directly with the workshop that cut your stone, and with a team that knows each stone it sells.'],
+  ['Care', 'Orders are confirmed with you in writing before payment, and shipped fully insured.'],
+];
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Our story',
+  url: new URL(withBase('/about/'), origin).href,
+  about: {
+    '@type': 'Organization',
+    name: site.brand,
+    description: `${site.descriptor} (CVD), cut and polished in Surat, India.`,
+    url: home,
+    address: { '@type': 'PostalAddress', addressLocality: 'Surat', addressRegion: 'Gujarat', addressCountry: 'IN' },
+  },
+};
 ---
 
 <Base
   title="Our story"
-  description="Our families have cut and polished in Surat for 40 years. The new generation now supplies laboratory-grown diamonds (CVD) and jewelry worldwide."
-  jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Our story', '/about/']], origin)]}
+  description="Our families have cut and polished in Surat for 40 years. Seedlight Atelier now supplies laboratory-grown diamonds (CVD) and fine jewelry worldwide."
+  jsonLd={[aboutJsonLd, breadcrumbJsonLd([['Home', '/'], ['Our story', '/about/']], origin)]}
 >
-  <div class="wrap pt-6">
-    <nav aria-label="Breadcrumb" class="text-xs">
-      <a href="/" class="no-underline hover:underline">Home</a> › <span aria-current="page">Our story</span>
-    </nav>
-
-    <header class="mt-8 max-w-3xl">
-      <p class="eyebrow">{site.heritage}</p>
-      <h1 class="mt-3 text-4xl sm:text-5xl">Our story</h1>
-      <p class="mt-5 text-lg">
-        Our families have cut and polished in Surat for 40 years. Now the new generation is taking the business
-        worldwide, with laboratory-grown diamonds cut and polished in our own unit.
-      </p>
-    </header>
-
-    <section class="mt-14 grid items-center gap-8 md:grid-cols-2" aria-labelledby="surat-heading">
-      <div>
-        <h2 id="surat-heading" class="text-3xl">40 years in Surat</h2>
-        <p class="mt-4">
-          Our families have run a cutting and polishing business in Surat for 40 years, with our own polishing unit.
+  <section class="section-dark grain on-dark overflow-hidden">
+    <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.3fr_1fr] lg:py-24">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs [&_a]:!text-ivory/70">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page" class="!text-ivory">Our story</span>
+        </nav>
+        <p class="eyebrow mt-10">{site.heritage}</p>
+        <h1 class="display mt-6">Our story</h1>
+        <p class="lede mt-6 max-w-xl">
+          Four decades of cutting and polishing in Surat, one of the world’s great cutting centers. Now brought to buyers
+          everywhere.
         </p>
-        <p class="mt-3">Over those 40 years, our families have cut [WHICH STONES].</p>
-        <p class="mt-3">Until now, we sold only in the local Surat market.</p>
       </div>
-      <div class="photo-slot aspect-[4/3]">[PHOTO: our polishing unit in Surat]</div>
-    </section>
+      <Illustration photo={PHOTOS.workshop} sizes={HERO_SIZES} dark eager class="mx-auto w-full max-w-lg" />
+    </div>
+  </section>
 
-    <section class="mt-14 grid items-center gap-8 md:grid-cols-2" aria-labelledby="worldwide-heading">
-      <div class="photo-slot aspect-[4/3] md:order-first">[PHOTO: cutting CVD rough in our unit]</div>
-      <div class="md:order-last">
-        <h2 id="worldwide-heading" class="text-3xl">A new generation, selling worldwide</h2>
-        <p class="mt-4">
-          Now the new generation of our families is taking the business worldwide. {site.brand} sells laboratory-grown
-          diamonds, and gold and silver jewelry set with them, to private buyers and jewelers around the world.
+  <section class="wrap section grid items-center gap-12 md:grid-cols-2" aria-labelledby="surat-heading">
+    <div data-reveal>
+      <p class="eyebrow">Where we come from</p>
+      <h2 id="surat-heading" class="title-xl mt-4">40 years in Surat</h2>
+      <p class="mt-6">Our families have run a cutting and polishing business in Surat for 40 years, with our own polishing unit.</p>
+      <p class="mt-4">Over those 40 years, our families have cut natural diamonds, and more recently laboratory-grown diamonds (CVD).</p>
+      <p class="mt-4">Until now, we sold only in the local Surat market.</p>
+    </div>
+    <div data-reveal style="--d:1">
+      <Illustration
+        photo={PHOTOS.polishingArm}
+        sizes="(min-width: 1344px) 608px, (min-width: 1024px) calc(50vw - 64px), (min-width: 768px) calc(50vw - 44px), calc(100vw - 40px)"
+        aspect="aspect-[4/5]"
+      />
+    </div>
+  </section>
+
+  <section class="section-white section" aria-labelledby="worldwide-heading">
+    <div class="wrap grid items-center gap-12 md:grid-cols-2">
+      <div class="md:order-first section-dark grain relative grid aspect-[4/5] place-items-center overflow-hidden" aria-hidden="true" data-reveal><div class="gem-halo"></div><GemArt class="relative w-3/5" /></div>
+      <div class="md:order-last" data-reveal style="--d:1">
+        <p class="eyebrow">Where we are going</p>
+        <h2 id="worldwide-heading" class="title-xl mt-4">Selling worldwide</h2>
+        <p class="mt-6">
+          {site.brand} brings that experience to buyers around the world. We sell laboratory-grown diamonds, and gold and silver
+          jewelry set with them, to private buyers and jewelers. Our jewelry is crafted with trusted manufacturing partners.
         </p>
-        <p class="mt-3">
+        <p class="mt-4">
           We buy CVD rough. Then we cut and polish every laboratory-grown diamond in our own unit. CVD (chemical vapor
           deposition) is the method used to grow the rough.
         </p>
-        <p class="mt-3">Each stone is sold on its own, with its own certificate from an independent lab.</p>
+        <p class="mt-4">Each stone is sold on its own, with its own report from IGI (International Gemological Institute).</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="mt-16" aria-labelledby="partners-heading">
-      <h2 id="partners-heading" class="text-3xl">The partners</h2>
-      <p class="mt-3">Founded in [YEAR].</p>
-      <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:max-w-4xl">
-        {
-          partners.map((p) => (
-            <li class="border border-line bg-white">
-              <div class="photo-slot aspect-[4/3] border-0 border-b">[PHOTO: {p.name}]</div>
-              <div class="p-5">
-                <h3 class="text-xl">{p.name}</h3>
-                <p class="mt-1 text-sm">Partner, looks after {p.area}</p>
-                {p.bio.map((line) => <p class="mt-3">{line}</p>)}
-                {p.linkedin && (
-                  <p class="mt-3 text-sm">
-                    <a href={p.linkedin} class="text-ink underline" target="_blank" rel="noopener">{p.name} on LinkedIn</a>
-                  </p>
-                )}
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
+  <PartnerCraft />
 
-    <section class="mt-16 flex flex-wrap items-center justify-between gap-4 border border-line bg-white p-7" aria-labelledby="talk-heading">
+  <section class="wrap section !pt-0" aria-labelledby="values-heading">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">What we stand for</p>
+      <h2 id="values-heading" class="title-xl mt-4">Four promises behind every stone</h2>
+    </div>
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map(([title, text], i) => (
+        <li class="tile" data-reveal style={`--d:${i}`}>
+          <span class="tile-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-8 text-2xl">{title}</h3>
+          <p class="mt-3 text-sm">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="talk-heading">
+    <div class="section-dark grain on-dark flex flex-wrap items-center justify-between gap-8 p-10 lg:p-14" data-reveal>
       <div>
-        <h2 id="talk-heading" class="text-2xl">Talk to us</h2>
-        <p class="mt-1">Call or WhatsApp {site.phone}, or email us. {site.hours}.</p>
+        <p class="eyebrow">Talk to us</p>
+        <h2 id="talk-heading" class="title-lg mt-4">Questions about a stone or a design?</h2>
+        <p class="mt-3">Call or WhatsApp {site.phone}, or email us. {site.hours}.</p>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp us</a>
-        <a class="btn" href={emailLink(`Question for ${site.brand}`, generalMessage)}>Email us</a>
-        <a class="btn" href="/laboratory-grown-diamonds/">Search laboratory-grown diamonds</a>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn btn-gold" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp us</a>
+        <a class="btn btn-light" href={emailLink(`Question for ${site.brand}`, generalMessage)}>Email us</a>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>

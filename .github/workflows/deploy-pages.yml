@@ -1,0 +1,63 @@
+# Builds the website and publishes it on GitHub Pages on every push to main.
+# The address is https://<owner>.github.io/<repository name>/ (for example
+# https://milankunjadiya510.github.io/seedlight-atelier/ once the repository is named
+# "seedlight-atelier"). The folder is taken from the repository name, so renaming the
+# repository needs no code change. Preview mode stays on: pages carry "noindex", so search
+# engines don't list the sample stock.
+#
+# One-time setup on GitHub: Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website/web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/web/package-lock.json
+
+      - run: npm ci
+
+      # Type check and message builder tests.
+      - run: npm run check
+
+      # Builds into dist/ and runs the wording check.
+      - run: npm run build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website/web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -2,6 +2,7 @@
 import sample from '../data/jewelry.sample.json';
 import { SHAPE_LABELS, type Shape } from './shapes';
 import { assertTreatmentInfo, caratText, type TreatmentInfo } from './stones';
+import { withBase } from './url';
 
 export const CATEGORIES = {
   'engagement-rings': 'Engagement rings',
@@ -14,10 +15,29 @@ export const CATEGORIES = {
   mangalsutras: 'Mangalsutras',
   'nose-pins': 'Nose pins',
   mens: "Men's jewelry",
+  watches: 'Watches',
 } as const;
 export type Category = keyof typeof CATEGORIES;
 
 export type GoldColor = 'yellow' | 'white' | 'rose';
+
+/** Watch details. Every design in the "watches" category has them, and no other design does. */
+export interface WatchSpec {
+  caseShape: 'round' | 'square' | 'rectangular' | 'oval' | 'cushion';
+  /** Case width in mm, or width and length for cases that are longer than they are wide. */
+  caseMm: number | [number, number];
+  thicknessMm: number;
+  movement: 'quartz' | 'automatic';
+  dial: string;
+  crystal: 'sapphire' | 'mineral';
+  /** A strap (leather, rubber or satin) or a metal bracelet. */
+  band: 'strap' | 'bracelet';
+  bandText: string;
+  /** Smallest and largest wrist the strap or bracelet fits, in cm. */
+  wristCm: [number, number];
+  /** Where the laboratory-grown diamonds are set, for example "Bezel and lugs". */
+  setOn: string;
+}
 
 interface JewelryBase {
   /** Design code, for example "R-0101". */
@@ -41,10 +61,13 @@ interface JewelryBase {
   certificate: 'IGI';
   availability: 'ready' | 'made-to-order';
   sizes: { ring?: string[]; length?: string[]; bangle?: string[]; letter?: boolean } | null;
-  /** Price in US$, before GST, split into its parts. */
-  priceUsd: { metal: number; stones: number; making: number; total: number };
+  /** Price in US$, before GST, split into its parts. Watches also list the movement. */
+  priceUsd: { metal: number; stones: number; movement?: number; making: number; total: number };
   /** Position in the "Featured" order. */
   order: number;
+  /** Recently added design, shown with a "New" badge. */
+  isNew?: boolean;
+  watch?: WatchSpec;
 }
 
 export type Jewelry = JewelryBase & TreatmentInfo;
@@ -52,11 +75,18 @@ export type Jewelry = JewelryBase & TreatmentInfo;
 /** All jewelry. Milestone 2 replaces the sample file with Payload CMS. */
 export const getJewelry = (): Jewelry[] => {
   const items = sample as unknown[];
-  items.forEach((item, index) => assertTreatmentInfo(item, `Jewelry ${(item as { code?: string })?.code ?? index}`));
+  items.forEach((item, index) => {
+    const record = item as { code?: string; category?: string; watch?: unknown };
+    const reference = `Jewelry ${record?.code ?? index}`;
+    assertTreatmentInfo(item, reference);
+    if ((record.category === 'watches') !== (record.watch !== undefined)) {
+      throw new TypeError(`${reference}: watches need watch details, and only watches can have them`);
+    }
+  });
   return items as Jewelry[];
 };
 
-export const jewelryPath = (item: Jewelry): string => `/jewelry/${item.slug}/`;
+export const jewelryPath = (item: Jewelry): string => withBase(`/jewelry/${item.slug}/`);
 
 const COLOR_LABELS: Record<GoldColor, string> = { yellow: 'yellow', white: 'white', rose: 'rose' };
 
@@ -96,9 +126,39 @@ export function sideText(item: Jewelry): string | null {
   return `${s.count} ${shapeName(s.shape)} ${stoneWord(s.count)}, ${caratText(s.caratTotal)} ct total`;
 }
 
+const CASE_SHAPES: Record<WatchSpec['caseShape'], string> = {
+  round: 'Round',
+  square: 'Square',
+  rectangular: 'Rectangular',
+  oval: 'Oval',
+  cushion: 'Cushion',
+};
+
+/** "36 mm", or "20 × 28 mm" for a long case. */
+export const caseSize = (w: WatchSpec): string =>
+  `${Array.isArray(w.caseMm) ? `${w.caseMm[0]} × ${w.caseMm[1]}` : w.caseMm} mm`;
+
+export const movementName = (w: WatchSpec): string => (w.movement === 'quartz' ? 'Quartz' : 'Automatic');
+
+/** Rows for the Details table on a watch page. Values in [brackets] are not confirmed yet. */
+export function watchDetails(w: WatchSpec): Array<[string, string]> {
+  const [min, max] = w.wristCm;
+  const inches = (cm: number) => (cm / 2.54).toFixed(1);
+  return [
+    ['Case', `${CASE_SHAPES[w.caseShape]}, ${caseSize(w)}, ${w.thicknessMm} mm thick`],
+    ['Movement', w.movement === 'quartz' ? 'Quartz (runs on a battery)' : 'Automatic (self-winding, no battery)'],
+    ['Dial', w.dial],
+    ['Crystal', w.crystal === 'sapphire' ? 'Sapphire crystal' : 'Mineral crystal'],
+    [w.band === 'strap' ? 'Strap' : 'Bracelet', w.bandText],
+    ['Fits wrists', `${min} to ${max} cm (${inches(min)} to ${inches(max)} in)`],
+    ['Stones set on', w.setOn],
+    ['Water resistance', '[Rating: to confirm]. Take the watch off before swimming or showering.'],
+  ];
+}
+
 /** Options a buyer can choose on the product page, with the value shown first. */
 export interface OptionField {
-  name: 'color' | 'size' | 'length' | 'bangle' | 'letter';
+  name: 'color' | 'size' | 'length' | 'bangle' | 'letter' | 'wrist';
   label: string;
   values: Array<{ value: string; label: string }>;
   initial: string;
@@ -143,6 +203,20 @@ export function optionFields(item: Jewelry): OptionField[] {
     const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
     fields.push({ name: 'letter', label: 'Letter', values: letters.map((l) => ({ value: l, label: l })), initial: 'A' });
   }
+  if (item.watch) {
+    // Every whole centimeter the strap or bracelet fits, so the team can size it before shipping.
+    const [min, max] = item.watch.wristCm;
+    const cms = Array.from({ length: max - min + 1 }, (_, i) => String(min + i));
+    fields.push({
+      name: 'wrist',
+      label: 'Your wrist size',
+      values: [
+        { value: '', label: 'Not sure yet' },
+        ...cms.map((cm) => ({ value: cm, label: `${cm} cm (${(Number(cm) / 2.54).toFixed(1)} in)` })),
+      ],
+      initial: '',
+    });
+  }
   return fields;
 }
 
@@ -163,11 +237,13 @@ export function choicesText(item: Jewelry, choices: Choices): string {
   const length = allowed('length');
   const bangle = allowed('bangle');
   const letter = allowed('letter');
+  const wrist = allowed('wrist');
   const parts = [metalText(item, color)];
   if (item.sizes?.ring) parts.push(size ? `US size ${size}` : 'ring size not chosen yet');
   if (length) parts.push(`${length} in long`);
   if (bangle) parts.push(`${bangle} in inside diameter`);
   if (letter) parts.push(`letter ${letter}`);
+  if (item.watch) parts.push(wrist ? `wrist size ${wrist} cm` : 'wrist size not given yet');
   return parts.join(', ');
 }
 

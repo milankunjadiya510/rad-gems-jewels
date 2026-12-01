@@ -3,6 +3,7 @@
 import { stoneMessage, whatsappLink } from './enquiry';
 import { money } from './format';
 import { shapeSvg } from './shapes';
+import { withBase } from './url';
 import {
   caratText,
   finishShort,
@@ -30,7 +31,7 @@ const heartIcon =
   '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"/></svg>';
 
 export function saveButton(s: Stone, extraClass = ''): string {
-  return `<button type="button" class="save-btn js-save ${extraClass}" data-id="${esc(s.id)}" aria-pressed="false" aria-label="Save ${esc(s.id)} to your shortlist">${heartIcon}</button>`;
+  return `<button type="button" class="needs-js save-btn js-save ${extraClass}" data-id="${esc(s.id)}" aria-pressed="false" aria-label="Save ${esc(s.id)} to your shortlist">${heartIcon}</button>`;
 }
 
 /** Card for the grid view. `origin` is the site address, used in the WhatsApp message. */
@@ -57,7 +58,7 @@ export function cardHtml(s: Stone, origin: string): string {
     <p class="stone-meta">${esc(s.lab)} certified · ${esc(treatmentShort(s.treatment, s.treatmentDetail))} · ${esc(s.id)}</p>
     <div class="stone-actions">
       <a class="btn btn-sm btn-wa" href="${esc(whatsappLink(stoneMessage(s, origin + path)))}" target="_blank" rel="noopener">Inquire</a>
-      <a class="btn btn-sm" href="/custom-design/?stone=${encodeURIComponent(s.id)}">Set in jewelry</a>
+      <a class="btn btn-sm" href="${withBase(`/custom-design/?stone=${encodeURIComponent(s.id)}`)}">Set in jewelry</a>
     </div>
   </div>
 </article>`;
@@ -71,7 +72,7 @@ export const TABLE_HEAD = `<tr>
   <th scope="col">Report no.</th><th scope="col">Treatment</th><th scope="col" class="num">Per ct</th><th scope="col" class="num">Total</th>
 </tr>`;
 
-/** Row for the jewellers' table view. */
+/** Row for the jewelers' table view. */
 export function rowHtml(s: Stone, selected: boolean): string {
   const perCt = pricePerCarat(s);
   return `<tr class="${selected ? 'is-selected' : ''}">
@@ -86,7 +87,7 @@ export function rowHtml(s: Stone, selected: boolean): string {
 </tr>`;
 }
 
-/** Spreadsheet (CSV) of stones, for jewellers who download the list. */
+/** Spreadsheet (CSV) of stones, for jewelers who download the list. */
 export function stonesCsv(stones: Stone[], origin: string): string {
   const head = [
     'Stock no.', 'Shape', 'Carat', 'Color', 'Clarity', 'Cut', 'Polish', 'Symmetry', 'Fluorescence',

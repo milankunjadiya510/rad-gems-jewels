@@ -19,12 +19,23 @@ export const site = {
   /** The same number, for calls. Shown as written here; links use the WhatsApp digits above. */
   phone: '+91 87581 50553',
   email: 'milankunjadiya4301@gmail.com',
-  /** The days and times are not confirmed yet. */
-  hours: '[Monday through Saturday, 10 a.m. to 7 p.m.] India time (IST)',
-  replyTime: '[reply time]',
-  /** Accepted after the order details are confirmed with the customer on WhatsApp and email. */
-  paymentMethods: ['PayPal', 'Razorpay', 'bank transfer'],
-  // Pages carry "noindex" and a preview banner until launch, because the stock is sample data.
+  /** Confirmed 1 December 2026. */
+  hours: 'Monday to Saturday, 9 a.m. to 7 p.m. India time (IST)',
+  replyTime: 'within 4 business hours',
+  /** Typical making time for made-to-order jewelry (confirmed 1 December 2026). */
+  makingTime: 'typically 15 to 20 business days (some pieces in 5, some up to 25)',
+  /**
+   * Accepted after the order details are confirmed with the customer on WhatsApp and email.
+   * International buyers: PayPal or Payoneer (confirmed 1 December 2026). Buyers in India:
+   * Razorpay or bank transfer.
+   */
+  paymentMethods: {
+    international: ['PayPal', 'Payoneer'],
+    india: ['Razorpay', 'bank transfer'],
+  },
+  /** Grievance officer required by India's Consumer Protection (E-Commerce) Rules, 2020. */
+  grievanceOfficer: '[Grievance officer name]',
+  // Pages carry "noindex" until launch, because the stock is sample data (no visible banner).
   preview: import.meta.env.PUBLIC_PREVIEW !== 'false',
 } as const;
 

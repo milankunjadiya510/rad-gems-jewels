@@ -1,0 +1,29 @@
+---
+// Shown in place of a message builder (Contact, Custom design, For jewelers) when JavaScript
+// doesn't run. Without scripts the builder can't put the visitor's choices into the message,
+// so we ask them to write to us directly instead of sending a default message.
+import { site } from '../config/site';
+import { emailLink, whatsappLink } from '../lib/enquiry';
+
+interface Props {
+  /** The opening line of the message, for example "Hello, I'd like a custom piece of jewelry." */
+  message: string;
+  subject: string;
+  /** What the visitor should include, for example "the piece, metal, stone and budget". */
+  include: string;
+  class?: string;
+}
+
+const { message, subject, include, class: className = '' } = Astro.props;
+---
+<div class:list={['no-js-only tile tile-static p-6 sm:p-10', className]}>
+  <p class="text-xl font-light text-ink">Write to us directly</p>
+  <p class="mt-3 text-sm leading-relaxed">
+    This form needs JavaScript, which is turned off in your browser. Send us a message on WhatsApp or by email
+    instead, with {include}. We reply {site.replyTime}.
+  </p>
+  <div class="mt-6 grid gap-3 sm:grid-cols-2">
+    <a class="btn btn-wa" href={whatsappLink(message)} target="_blank" rel="noopener">Message on WhatsApp</a>
+    <a class="btn" href={emailLink(subject, message)}>Send an email</a>
+  </div>
+</div>

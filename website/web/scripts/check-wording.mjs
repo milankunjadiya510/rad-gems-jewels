@@ -13,16 +13,21 @@ const BANNED = [
   [/\blab[\s-]?created\b/i, 'use "laboratory-created diamond" in full'],
   [/\blab[\s-]?diamonds?\b/i, 'use "laboratory-grown diamond" in full'],
   [/\bLGDs?\b/, 'abbreviation not allowed'],
-  [/\breal diamonds?\b/i, '"real" is reserved for natural diamonds'],
-  [/\bgenuine diamonds?\b/i, '"genuine" is reserved for natural diamonds'],
+  // Reserved for natural diamonds, even with the full term in between: "real laboratory-grown
+  // diamond" is still misleading.
+  [/\breal\s+(?:laboratory-(?:grown|created)\s+)?diamonds?\b/i, '"real" is reserved for natural diamonds'],
+  [/\bgenuine\s+(?:laboratory-(?:grown|created)\s+)?diamonds?\b/i, '"genuine" is reserved for natural diamonds'],
+  [/\bprecious\s+(?:laboratory-(?:grown|created)\s+)?(?:diamonds?|stones?|gems?)\b/i, '"precious" is reserved for natural diamonds'],
+  [/\bpure\b/i, 'not allowed for laboratory-grown diamonds'],
   [/\bcultured\b/i, 'not allowed for laboratory-grown diamonds'],
-  [/\bnature'?s\b/i, 'not allowed for laboratory-grown diamonds'],
+  // Straight or curly apostrophe: the site's text uses "’".
+  [/\bnature['‘’]?s\b/i, 'not allowed for laboratory-grown diamonds'],
   [/\bearth[\s-]friendly\b/i, 'not allowed for laboratory-grown diamonds'],
   [/\beco[\s-]friendly\b/i, 'avoid unless your adviser approves the claim'],
 ];
 const BARE_DIAMOND = /(?<!laboratory-grown )(?<!laboratory-grown-)(?<!laboratory-created )(?<!laboratory-created-)(?<!natural )\bdiamonds?\b/i;
 // Allowed in comparisons, but worth a human look.
-const REVIEW = [/\bnatural\b/i, /\bpure\b/i, /\bsustainab/i];
+const REVIEW = [/\bnatural\b/i, /\bsustainab/i];
 // The site uses American English. These British spellings fail the build too.
 const BRITISH = [
   [/\bjewell(?:ery|er|ers|ed)\b/i, 'jewelry, jeweler'],
@@ -62,9 +67,19 @@ let problems = 0;
 const reviews = new Map();
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
+  // Temporary content allowed on the review site only (marked data-launch-blocker). A launch
+  // build (PUBLIC_PREVIEW=false) fails until it is replaced.
+  if (process.env.PUBLIC_PREVIEW === 'false') {
+    for (const [, name] of html.matchAll(/data-launch-blocker="([^"]+)"/g)) {
+      problems++;
+      console.error(`✗ ${relative(root, file)}: "${name}" is temporary and must be replaced before launch (see src/lib/photos.ts)`);
+    }
+  }
   // Check visible text and the attributes people see (titles, descriptions, image text).
   const attrs = [...html.matchAll(/\b(?:content|alt|title|aria-label)="([^"]*)"/g)].map((m) => m[1]).join(' ');
-  const text = `${visibleText(html)} ${attrs}`;
+  // Web addresses aren't wording: a GitHub Pages folder name such as "cvd-diamond-website" in
+  // share links and must not count as a bare "diamond".
+  const text = `${visibleText(html)} ${attrs}`.replace(/\bhttps?:\/\/\S+/g, ' ').replace(/(^|\s)\/[^\s"]*/g, ' ');
   for (const [pattern, why] of BANNED) {
     const match = text.match(pattern);
     if (match) {

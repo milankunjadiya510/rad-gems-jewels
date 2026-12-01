@@ -1,11 +1,18 @@
 ---
+import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
+import GemArt from '../components/GemArt.astro';
 ---
 
 <Base title="Page not found" description="This page doesn't exist or the stone has been sold." noindex>
-  <section class="wrap py-20 text-center">
-    <h1 class="text-4xl">Page not found</h1>
-    <p class="mt-3 text-muted">The page doesn't exist, or the stone has been sold.</p>
-    <a class="btn btn-primary mt-6" href="/laboratory-grown-diamonds/">Search laboratory-grown diamonds</a>
+  <section class="wrap section text-center">
+    <div class="mx-auto w-40" aria-hidden="true"><GemArt tone="light" /></div>
+    <p class="eyebrow no-rule mt-8">Error 404</p>
+    <h1 class="title-xl mt-4">Page not found</h1>
+    <p class="mt-4">The page doesn't exist, or the stone has been sold.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a class="btn btn-primary" href={withBase('/laboratory-grown-diamonds/')}>Search laboratory-grown diamonds</a>
+      <a class="btn" href={withBase('/')}>Home</a>
+    </div>
   </section>
 </Base>

@@ -1,0 +1,59 @@
+---
+// How our jewelry is made: our laboratory-grown diamonds are cut in our own Surat workshop,
+// and the jewelry is crafted by trusted manufacturing partners. Use this everywhere jewelry
+// making is described, so the message stays the same. Never claim the jewelry is made in
+// our own workshop. "Fulfilling every order" is a commitment, not a 100% guarantee.
+interface Props {
+  /** "full" is a page section; "compact" is a short note for product pages and cards. */
+  variant?: 'full' | 'compact';
+  class?: string;
+}
+const { variant = 'full', class: className } = Astro.props;
+const pillars = [
+  ['Personalized for you', 'Your vision and your requirements come first. We design and create each piece exactly to your preferences.'],
+  ['Crafted with care', 'From custom design to fine finishing, every piece is made with precision and attention to detail.'],
+  ['Safe and reliable', 'We confirm every detail with you before work begins, and we stay with your order until it is delivered.'],
+];
+---
+
+{
+  variant === 'compact' ? (
+    <div class:list={['border-l-2 border-seed-gold bg-white px-5 py-4 text-sm', className]}>
+      <p class="text-ink">Crafted with trusted partners</p>
+      <p class="mt-1">
+        The laboratory-grown diamonds are cut and polished in our Surat workshop. The piece is crafted by our trusted
+        manufacturing partners, with care, precision and attention to detail.
+      </p>
+    </div>
+  ) : (
+    <section class:list={['wrap section', className]} aria-labelledby="partner-craft-heading">
+      <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div data-reveal>
+          <p class="eyebrow">Crafted with trusted partners</p>
+          <h2 id="partner-craft-heading" class="title-xl mt-4">Your vision, made with care</h2>
+          <p class="lede mt-6">
+            We are proudly partnered with trusted jewelry manufacturers to bring you a safe, reliable and personalized
+            jewelry-making experience.
+          </p>
+          <p class="mt-4">
+            From custom designs to fine finishing, every piece is crafted with care, precision and attention to detail. Your
+            vision, your requirements and your satisfaction are our priority. We design and create jewelry exactly to your
+            preferences, and we are committed to fulfilling every order with quality and trust you can count on.
+          </p>
+          <p class="mt-4 text-sm">Every laboratory-grown diamond we set is cut and polished in our own Surat workshop.</p>
+        </div>
+        <ul class="grid content-start gap-4">
+          {pillars.map(([title, text], i) => (
+            <li class="tile flex gap-6 p-7" data-reveal style={`--d:${i}`}>
+              <span class="tile-num pt-1">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="text-xl">{title}</h3>
+                <p class="mt-2 text-sm">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

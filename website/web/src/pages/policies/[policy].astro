@@ -1,0 +1,98 @@
+---
+import { withBase } from '../../lib/url';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config/site';
+import { generalMessage, whatsappLink } from '../../lib/enquiry';
+import { breadcrumbJsonLd } from '../../lib/listing';
+import { POLICIES, POLICIES_UPDATED, policyPath, type Policy } from '../../lib/policies';
+import KeyPoints from '../../components/KeyPoints.astro';
+
+export const getStaticPaths = (() => POLICIES.map((policy) => ({ params: { policy: policy.slug }, props: { policy } }))) satisfies GetStaticPaths;
+
+const { policy } = Astro.props as { policy: Policy };
+const origin = (Astro.site ?? Astro.url).origin;
+// The site's home address, including the base folder on GitHub Pages.
+const home = new URL(withBase('/'), origin).href;
+const path = policyPath(policy.slug);
+const others = POLICIES.filter((p) => p.slug !== policy.slug);
+const pageJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: policy.title,
+  description: policy.summary,
+  url: new URL(path, origin).href,
+  dateModified: '2026-12-01',
+  publisher: { '@type': 'Organization', name: site.brand, url: home },
+};
+---
+
+<Base
+  title={policy.title}
+  description={policy.summary}
+  jsonLd={[pageJsonLd, breadcrumbJsonLd([['Home', '/'], ['Policies', '/policies/'], [policy.title, path]], origin)]}
+>
+  <section class="page-hero">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/policies/')}>Policies</a><span aria-hidden="true">/</span><span aria-current="page">{policy.title}</span>
+        </nav>
+        <p class="eyebrow mt-8">Policies</p>
+        <h1 class="title-xl mt-4">{policy.title}</h1>
+        <p class="lede mt-4 max-w-2xl">{policy.summary}</p>
+        <p class="mt-4 text-sm">Last updated {POLICIES_UPDATED}</p>
+      </div>
+      <KeyPoints title="In brief" points={policy.keyPoints} />
+    </div>
+  </section>
+
+  <div class="wrap section !pt-12 grid gap-12 lg:grid-cols-[16rem_1fr] lg:gap-20">
+    <aside class="lg:sticky lg:top-32 lg:self-start">
+      <nav class="toc" aria-label="On this page" data-toc>
+        <p class="filter-label">On this page</p>
+        <ul class="mt-2">
+          {policy.sections.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}
+        </ul>
+      </nav>
+    </aside>
+
+    <article class="max-w-3xl">
+      {policy.sections.map((section, i) => (
+        <section id={section.id} class:list={['scroll-mt-32', i > 0 && 'mt-12 border-t border-line pt-12']} aria-labelledby={`${section.id}-heading`}>
+          <h2 id={`${section.id}-heading`} class="title-lg">{section.heading}</h2>
+          {section.body.map((block) =>
+            typeof block === 'string' ? (
+              <p class="mt-4">{block}</p>
+            ) : (
+              <ul class="mt-4 space-y-2">
+                {block.list.map((item) => (
+                  <li class="flex gap-3"><span class="mt-[0.7em] h-px w-4 flex-none bg-seed-gold" aria-hidden="true"></span><span>{item}</span></li>
+                ))}
+              </ul>
+            ),
+          )}
+        </section>
+      ))}
+
+      <aside class="tile tile-static mt-14 p-7 text-sm" aria-label="Seller details">
+        <p class="filter-label">Seller</p>
+        <p class="mt-2 text-ink">{site.legalName}, trading as {site.brand}</p>
+        <p class="mt-1">{site.address} · GSTIN {site.gstin} · IEC {site.iec}</p>
+        <p class="mt-1">Grievance officer: {site.grievanceOfficer} · <a href={`mailto:${site.email}`}>{site.email}</a> · <a href={`tel:+${site.whatsapp}`}>{site.phone}</a></p>
+      </aside>
+
+      <div class="mt-10 flex flex-wrap gap-3">
+        <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Questions? WhatsApp us</a>
+        <a class="btn" href={`mailto:${site.email}`}>Email us</a>
+      </div>
+    </article>
+  </div>
+
+  <section class="wrap">
+    <h2 class="eyebrow no-rule">Other policies</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {others.map((p) => <li><a class="filter-btn inline-block no-underline" href={policyPath(p.slug)}>{p.title}</a></li>)}
+    </ul>
+  </section>
+</Base>

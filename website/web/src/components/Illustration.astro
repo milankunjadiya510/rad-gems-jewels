@@ -1,0 +1,39 @@
+---
+// A picture that explains a process (listed in src/lib/photos.ts). The pictures are AI-made, so
+// their descriptions claim nothing about our own workshop or stock, and they are never used for
+// products, certificates or hallmarks (brand/photo-brief.md). They show no visible label (decided
+// 1 December 2026). When a real photo exists, point its entry in photos.ts at it.
+import { Picture } from 'astro:assets';
+import type { Photo } from '../lib/photos';
+
+interface Props {
+  photo: Photo;
+  /** Rendered width at each breakpoint, so phones download a small file. */
+  sizes: string;
+  /** Frame shape, a Tailwind aspect class. The picture is cropped to fill it. */
+  aspect?: string;
+  /** Extra classes for the picture, for example an object-position. */
+  imgClass?: string;
+  /** Softer border on dark sections. */
+  dark?: boolean;
+  /** Load at once: only for pictures in the first screen of a page. */
+  eager?: boolean;
+  class?: string;
+}
+
+const { photo, sizes, aspect = 'aspect-[4/3]', imgClass, dark = false, eager = false, class: className } = Astro.props;
+// Never ask for more pixels than the source has.
+const widths = [320, 480, 640, 800, 960, 1200].filter((w) => w <= photo.src.width);
+---
+
+<div class:list={[className]}>
+  <Picture
+    src={photo.src}
+    alt={photo.alt}
+    widths={widths}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    loading={eager ? 'eager' : 'lazy'}
+    class:list={['block w-full border object-cover', aspect, dark ? 'border-ivory/10' : 'border-line', imgClass]}
+  />
+</div>

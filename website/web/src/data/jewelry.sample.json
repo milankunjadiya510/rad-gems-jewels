@@ -51,7 +51,8 @@
    "making": 52,
    "total": 530
   },
-  "order": 1
+  "order": 1,
+  "isNew": false
  },
  {
   "code": "R-0102",
@@ -107,7 +108,8 @@
    "making": 91,
    "total": 725
   },
-  "order": 2
+  "order": 2,
+  "isNew": false
  },
  {
   "code": "R-0103",
@@ -165,7 +167,8 @@
    "making": 63,
    "total": 705
   },
-  "order": 3
+  "order": 3,
+  "isNew": false
  },
  {
   "code": "R-0104",
@@ -199,7 +202,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "made-to-order",
   "sizes": {
@@ -223,7 +226,8 @@
    "making": 89,
    "total": 835
   },
-  "order": 4
+  "order": 4,
+  "isNew": false
  },
  {
   "code": "R-0111",
@@ -249,7 +253,7 @@
    "clarity": "VS–SI"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": {
@@ -273,7 +277,8 @@
    "making": 25,
    "total": 45
   },
-  "order": 5
+  "order": 5,
+  "isNew": false
  },
  {
   "code": "R-0112",
@@ -325,7 +330,8 @@
    "making": 60,
    "total": 385
   },
-  "order": 6
+  "order": 6,
+  "isNew": false
  },
  {
   "code": "R-0113",
@@ -355,7 +361,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": {
@@ -379,7 +385,8 @@
    "making": 36,
    "total": 150
   },
-  "order": 7
+  "order": 7,
+  "isNew": false
  },
  {
   "code": "R-0114",
@@ -433,7 +440,8 @@
    "making": 52,
    "total": 510
   },
-  "order": 8
+  "order": 8,
+  "isNew": false
  },
  {
   "code": "R-0121",
@@ -461,7 +469,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "made-to-order",
   "sizes": {
@@ -485,7 +493,8 @@
    "making": 95,
    "total": 620
   },
-  "order": 9
+  "order": 9,
+  "isNew": false
  },
  {
   "code": "R-0122",
@@ -539,7 +548,8 @@
    "making": 62,
    "total": 365
   },
-  "order": 10
+  "order": 10,
+  "isNew": false
  },
  {
   "code": "R-0123",
@@ -565,7 +575,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": {
@@ -589,7 +599,8 @@
    "making": 28,
    "total": 55
   },
-  "order": 11
+  "order": 11,
+  "isNew": false
  },
  {
   "code": "E-0201",
@@ -629,7 +640,8 @@
    "making": 26,
    "total": 540
   },
-  "order": 12
+  "order": 12,
+  "isNew": false
  },
  {
   "code": "E-0202",
@@ -659,7 +671,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": null,
@@ -669,7 +681,8 @@
    "making": 42,
    "total": 185
   },
-  "order": 13
+  "order": 13,
+  "isNew": false
  },
  {
   "code": "E-0203",
@@ -699,7 +712,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": null,
@@ -709,7 +722,8 @@
    "making": 68,
    "total": 270
   },
-  "order": 14
+  "order": 14,
+  "isNew": false
  },
  {
   "code": "E-0204",
@@ -751,7 +765,8 @@
    "making": 42,
    "total": 430
   },
-  "order": 15
+  "order": 15,
+  "isNew": false
  },
  {
   "code": "E-0205",
@@ -777,7 +792,7 @@
    "clarity": "VS–SI"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": null,
@@ -787,7 +802,8 @@
    "making": 32,
    "total": 55
   },
-  "order": 16
+  "order": 16,
+  "isNew": false
  },
  {
   "code": "P-0301",
@@ -827,7 +843,8 @@
    "making": 19,
    "total": 295
   },
-  "order": 17
+  "order": 17,
+  "isNew": false
  },
  {
   "code": "P-0302",
@@ -857,7 +874,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": null,
@@ -867,7 +884,8 @@
    "making": 32,
    "total": 100
   },
-  "order": 18
+  "order": 18,
+  "isNew": false
  },
  {
   "code": "P-0303",
@@ -897,7 +915,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "made-to-order",
   "sizes": {
@@ -909,7 +927,8 @@
    "making": 30,
    "total": 120
   },
-  "order": 19
+  "order": 19,
+  "isNew": false
  },
  {
   "code": "P-0304",
@@ -935,7 +954,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": null,
@@ -945,7 +964,8 @@
    "making": 20,
    "total": 55
   },
-  "order": 20
+  "order": 20,
+  "isNew": false
  },
  {
   "code": "N-0401",
@@ -973,7 +993,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "made-to-order",
   "sizes": {
@@ -988,7 +1008,8 @@
    "making": 356,
    "total": 2420
   },
-  "order": 21
+  "order": 21,
+  "isNew": false
  },
  {
   "code": "N-0402",
@@ -1014,7 +1035,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": {
@@ -1029,7 +1050,8 @@
    "making": 27,
    "total": 145
   },
-  "order": 22
+  "order": 22,
+  "isNew": false
  },
  {
   "code": "B-0501",
@@ -1057,7 +1079,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "made-to-order",
   "sizes": {
@@ -1072,7 +1094,8 @@
    "making": 212,
    "total": 1245
   },
-  "order": 23
+  "order": 23,
+  "isNew": false
  },
  {
   "code": "B-0502",
@@ -1116,7 +1139,8 @@
    "making": 190,
    "total": 1090
   },
-  "order": 24
+  "order": 24,
+  "isNew": false
  },
  {
   "code": "B-0503",
@@ -1142,7 +1166,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": {
@@ -1157,7 +1181,8 @@
    "making": 29,
    "total": 75
   },
-  "order": 25
+  "order": 25,
+  "isNew": false
  },
  {
   "code": "M-0601",
@@ -1200,7 +1225,8 @@
    "making": 94,
    "total": 560
   },
-  "order": 26
+  "order": 26,
+  "isNew": false
  },
  {
   "code": "M-0602",
@@ -1226,7 +1252,7 @@
    "clarity": "VS–SI"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": {
@@ -1241,7 +1267,8 @@
    "making": 33,
    "total": 55
   },
-  "order": 27
+  "order": 27,
+  "isNew": false
  },
  {
   "code": "NP-0701",
@@ -1280,7 +1307,8 @@
    "making": 8,
    "total": 50
   },
-  "order": 28
+  "order": 28,
+  "isNew": false
  },
  {
   "code": "NP-0702",
@@ -1306,7 +1334,7 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "HPHT annealing",
+  "treatmentDetail": "Indications of post-growth treatment",
   "certificate": "IGI",
   "availability": "ready",
   "sizes": null,
@@ -1316,7 +1344,8 @@
    "making": 21,
    "total": 30
   },
-  "order": 29
+  "order": 29,
+  "isNew": false
  },
  {
   "code": "R-0131",
@@ -1367,6 +1396,1774 @@
    "making": 124,
    "total": 855
   },
-  "order": 30
+  "order": 30,
+  "isNew": false
+ },
+ {
+  "code": "R-0105",
+  "name": "Solene oval solitaire ring",
+  "slug": "solene-oval-solitaire-ring-r-0105",
+  "category": "engagement-rings",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 3.1,
+  "grossWeightG": 3.3,
+  "center": {
+   "shape": "oval",
+   "count": 1,
+   "caratEach": 1
+  },
+  "side": null,
+  "totalCarat": 1,
+  "stoneCount": 1,
+  "quality": {
+   "color": "EF",
+   "clarity": "VVS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 298,
+   "stones": 480,
+   "making": 52,
+   "total": 830
+  },
+  "order": 31,
+  "isNew": true
+ },
+ {
+  "code": "R-0106",
+  "name": "Elara pear halo ring",
+  "slug": "elara-pear-halo-ring-r-0106",
+  "category": "engagement-rings",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 3.5,
+  "grossWeightG": 3.7,
+  "center": {
+   "shape": "pear",
+   "count": 1,
+   "caratEach": 0.8
+  },
+  "side": {
+   "shape": "round",
+   "count": 20,
+   "caratTotal": 0.2
+  },
+  "totalCarat": 1,
+  "stoneCount": 21,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 336,
+   "stones": 328,
+   "making": 91,
+   "total": 755
+  },
+  "order": 32,
+  "isNew": true
+ },
+ {
+  "code": "R-0107",
+  "name": "Vera hidden-halo ring",
+  "slug": "vera-hidden-halo-ring-r-0107",
+  "category": "engagement-rings",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 3.3,
+  "grossWeightG": 3.46,
+  "center": {
+   "shape": "round",
+   "count": 1,
+   "caratEach": 0.7
+  },
+  "side": {
+   "shape": "round",
+   "count": 16,
+   "caratTotal": 0.12
+  },
+  "totalCarat": 0.82,
+  "stoneCount": 17,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 248,
+   "stones": 280,
+   "making": 82,
+   "total": 610
+  },
+  "order": 33,
+  "isNew": true
+ },
+ {
+  "code": "R-0115",
+  "name": "Arc bypass ring",
+  "slug": "arc-bypass-ring-r-0115",
+  "category": "rings",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 2.7,
+  "grossWeightG": 2.76,
+  "center": null,
+  "side": {
+   "shape": "marquise",
+   "count": 2,
+   "caratTotal": 0.3
+  },
+  "totalCarat": 0.3,
+  "stoneCount": 2,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 203,
+   "stones": 66,
+   "making": 51,
+   "total": 320
+  },
+  "order": 34,
+  "isNew": true
+ },
+ {
+  "code": "R-0124",
+  "name": "Marquise leaf band",
+  "slug": "marquise-leaf-band-r-0124",
+  "category": "wedding-bands",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 2.4,
+  "grossWeightG": 2.47,
+  "center": null,
+  "side": {
+   "shape": "marquise",
+   "count": 7,
+   "caratTotal": 0.35
+  },
+  "totalCarat": 0.35,
+  "stoneCount": 7,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 230,
+   "stones": 56,
+   "making": 49,
+   "total": 335
+  },
+  "order": 35,
+  "isNew": true
+ },
+ {
+  "code": "R-0125",
+  "name": "Contour V band",
+  "slug": "contour-v-band-r-0125",
+  "category": "wedding-bands",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 2.2,
+  "grossWeightG": 2.24,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 9,
+   "caratTotal": 0.18
+  },
+  "totalCarat": 0.18,
+  "stoneCount": 9,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "ring": [
+    "4",
+    "4.5",
+    "5",
+    "5.5",
+    "6",
+    "6.5",
+    "7",
+    "7.5",
+    "8",
+    "8.5",
+    "9"
+   ]
+  },
+  "priceUsd": {
+   "metal": 165,
+   "stones": 22,
+   "making": 53,
+   "total": 240
+  },
+  "order": 36,
+  "isNew": true
+ },
+ {
+  "code": "E-0206",
+  "name": "Emerald-cut stud earrings",
+  "slug": "emerald-cut-stud-earrings-e-0206",
+  "category": "earrings",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 1.6,
+  "grossWeightG": 1.76,
+  "center": {
+   "shape": "emerald",
+   "count": 2,
+   "caratEach": 0.4
+  },
+  "side": null,
+  "totalCarat": 0.8,
+  "stoneCount": 2,
+  "quality": {
+   "color": "EF",
+   "clarity": "VVS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 154,
+   "stones": 240,
+   "making": 31,
+   "total": 425
+  },
+  "order": 37,
+  "isNew": true
+ },
+ {
+  "code": "E-0207",
+  "name": "Cascade drop earrings",
+  "slug": "cascade-drop-earrings-e-0207",
+  "category": "earrings",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 3.1,
+  "grossWeightG": 3.19,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 30,
+   "caratTotal": 0.45
+  },
+  "totalCarat": 0.45,
+  "stoneCount": 30,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 5,
+   "stones": 54,
+   "making": 46,
+   "total": 105
+  },
+  "order": 38,
+  "isNew": true
+ },
+ {
+  "code": "E-0208",
+  "name": "Bezel charm huggies",
+  "slug": "bezel-charm-huggies-e-0208",
+  "category": "earrings",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow"
+  ],
+  "plating": null,
+  "netWeightG": 2.8,
+  "grossWeightG": 2.86,
+  "center": {
+   "shape": "oval",
+   "count": 2,
+   "caratEach": 0.1
+  },
+  "side": {
+   "shape": "round",
+   "count": 12,
+   "caratTotal": 0.12
+  },
+  "totalCarat": 0.32,
+  "stoneCount": 14,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 210,
+   "stones": 58,
+   "making": 67,
+   "total": 335
+  },
+  "order": 39,
+  "isNew": true
+ },
+ {
+  "code": "P-0305",
+  "name": "Pear bezel pendant",
+  "slug": "pear-bezel-pendant-p-0305",
+  "category": "pendants",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 1,
+  "grossWeightG": 1.08,
+  "center": {
+   "shape": "pear",
+   "count": 1,
+   "caratEach": 0.4
+  },
+  "side": null,
+  "totalCarat": 0.4,
+  "stoneCount": 1,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 96,
+   "stones": 120,
+   "making": 19,
+   "total": 235
+  },
+  "order": 40,
+  "isNew": true
+ },
+ {
+  "code": "P-0306",
+  "name": "Starburst pendant",
+  "slug": "starburst-pendant-p-0306",
+  "category": "pendants",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 2,
+  "grossWeightG": 2.04,
+  "center": {
+   "shape": "round",
+   "count": 1,
+   "caratEach": 0.1
+  },
+  "side": {
+   "shape": "round",
+   "count": 12,
+   "caratTotal": 0.12
+  },
+  "totalCarat": 0.22,
+  "stoneCount": 13,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 3,
+   "stones": 36,
+   "making": 31,
+   "total": 70
+  },
+  "order": 41,
+  "isNew": true
+ },
+ {
+  "code": "N-0403",
+  "name": "Graduated line necklace",
+  "slug": "graduated-line-necklace-n-0403",
+  "category": "necklaces",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 6.5,
+  "grossWeightG": 6.75,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 25,
+   "caratTotal": 1.25
+  },
+  "totalCarat": 1.25,
+  "stoneCount": 25,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "length": [
+    "16",
+    "18"
+   ]
+  },
+  "priceUsd": {
+   "metal": 488,
+   "stones": 200,
+   "making": 142,
+   "total": 830
+  },
+  "order": 42,
+  "isNew": true
+ },
+ {
+  "code": "N-0404",
+  "name": "Solitaire chain necklace",
+  "slug": "solitaire-chain-necklace-n-0404",
+  "category": "necklaces",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 2.4,
+  "grossWeightG": 2.46,
+  "center": {
+   "shape": "round",
+   "count": 1,
+   "caratEach": 0.3
+  },
+  "side": null,
+  "totalCarat": 0.3,
+  "stoneCount": 1,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "length": [
+    "16",
+    "18"
+   ]
+  },
+  "priceUsd": {
+   "metal": 230,
+   "stones": 90,
+   "making": 40,
+   "total": 360
+  },
+  "order": 43,
+  "isNew": true
+ },
+ {
+  "code": "B-0504",
+  "name": "Station bracelet",
+  "slug": "station-bracelet-b-0504",
+  "category": "bracelets",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 2.6,
+  "grossWeightG": 2.67,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 7,
+   "caratTotal": 0.35
+  },
+  "totalCarat": 0.35,
+  "stoneCount": 7,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "length": [
+    "6.5",
+    "7"
+   ]
+  },
+  "priceUsd": {
+   "metal": 195,
+   "stones": 56,
+   "making": 54,
+   "total": 305
+  },
+  "order": 44,
+  "isNew": true
+ },
+ {
+  "code": "B-0505",
+  "name": "Silver tennis bracelet",
+  "slug": "silver-tennis-bracelet-b-0505",
+  "category": "bracelets",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 8.5,
+  "grossWeightG": 8.77,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 45,
+   "caratTotal": 1.35
+  },
+  "totalCarat": 1.35,
+  "stoneCount": 45,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS–SI"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "length": [
+    "6.5",
+    "7"
+   ]
+  },
+  "priceUsd": {
+   "metal": 14,
+   "stones": 216,
+   "making": 70,
+   "total": 300
+  },
+  "order": 45,
+  "isNew": true
+ },
+ {
+  "code": "M-0603",
+  "name": "Solitaire mangalsutra",
+  "slug": "solitaire-mangalsutra-m-0603",
+  "category": "mangalsutras",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow"
+  ],
+  "plating": null,
+  "netWeightG": 3.8,
+  "grossWeightG": 3.85,
+  "center": {
+   "shape": "round",
+   "count": 1,
+   "caratEach": 0.25
+  },
+  "side": null,
+  "totalCarat": 0.25,
+  "stoneCount": 1,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": {
+   "length": [
+    "18",
+    "20"
+   ]
+  },
+  "priceUsd": {
+   "metal": 365,
+   "stones": 55,
+   "making": 65,
+   "total": 485
+  },
+  "order": 46,
+  "isNew": true
+ },
+ {
+  "code": "NP-0703",
+  "name": "Marquise nose pin",
+  "slug": "marquise-nose-pin-np-0703",
+  "category": "nose-pins",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 0.4,
+  "grossWeightG": 0.41,
+  "center": {
+   "shape": "marquise",
+   "count": 1,
+   "caratEach": 0.06
+  },
+  "side": null,
+  "totalCarat": 0.06,
+  "stoneCount": 1,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 38,
+   "stones": 10,
+   "making": 12,
+   "total": 60
+  },
+  "order": 47,
+  "isNew": true
+ },
+ {
+  "code": "R-0132",
+  "name": "Orion men's signet ring",
+  "slug": "orion-mens-signet-ring-r-0132",
+  "category": "mens",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 8.5,
+  "grossWeightG": 8.56,
+  "center": {
+   "shape": "princess",
+   "count": 1,
+   "caratEach": 0.3
+  },
+  "side": null,
+  "totalCarat": 0.3,
+  "stoneCount": 1,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "ring": [
+    "8",
+    "8.5",
+    "9",
+    "9.5",
+    "10",
+    "10.5",
+    "11",
+    "11.5",
+    "12"
+   ]
+  },
+  "priceUsd": {
+   "metal": 816,
+   "stones": 90,
+   "making": 139,
+   "total": 1045
+  },
+  "order": 48,
+  "isNew": true
+ },
+ {
+  "code": "E-0209",
+  "name": "Men's square stud earrings",
+  "slug": "mens-square-stud-earrings-e-0209",
+  "category": "mens",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "white",
+   "yellow"
+  ],
+  "plating": null,
+  "netWeightG": 1.2,
+  "grossWeightG": 1.28,
+  "center": {
+   "shape": "princess",
+   "count": 2,
+   "caratEach": 0.2
+  },
+  "side": null,
+  "totalCarat": 0.4,
+  "stoneCount": 2,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 90,
+   "stones": 88,
+   "making": 27,
+   "total": 205
+  },
+  "order": 49,
+  "isNew": true
+ },
+ {
+  "code": "B-0506",
+  "name": "Men's curb link bracelet",
+  "slug": "mens-curb-link-bracelet-b-0506",
+  "category": "mens",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 22,
+  "grossWeightG": 22.1,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 24,
+   "caratTotal": 0.48
+  },
+  "totalCarat": 0.48,
+  "stoneCount": 24,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": {
+   "length": [
+    "8",
+    "8.5"
+   ]
+  },
+  "priceUsd": {
+   "metal": 35,
+   "stones": 58,
+   "making": 82,
+   "total": 175
+  },
+  "order": 50,
+  "isNew": true
+ },
+ {
+  "code": "W-0801",
+  "name": "Dawn bezel watch",
+  "slug": "dawn-bezel-watch-w-0801",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 12.5,
+  "grossWeightG": 12.59,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 44,
+   "caratTotal": 0.44
+  },
+  "totalCarat": 0.44,
+  "stoneCount": 44,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 1200,
+   "stones": 53,
+   "movement": 25,
+   "making": 307,
+   "total": 1585
+  },
+  "order": 51,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 30,
+   "thicknessMm": 7.5,
+   "movement": "quartz",
+   "dial": "White dial with applied baton markers",
+   "crystal": "sapphire",
+   "band": "strap",
+   "bandText": "Black leather strap, 14 mm wide, with a pin buckle",
+   "wristCm": [
+    14,
+    18
+   ],
+   "setOn": "Bezel"
+  }
+ },
+ {
+  "code": "W-0802",
+  "name": "Ribbon bangle watch",
+  "slug": "ribbon-bangle-watch-w-0802",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "white",
+   "yellow"
+  ],
+  "plating": null,
+  "netWeightG": 24,
+  "grossWeightG": 24.14,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 60,
+   "caratTotal": 0.72
+  },
+  "totalCarat": 0.72,
+  "stoneCount": 60,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 2304,
+   "stones": 86,
+   "movement": 25,
+   "making": 515,
+   "total": 2930
+  },
+  "order": 52,
+  "isNew": true,
+  "watch": {
+   "caseShape": "oval",
+   "caseMm": [
+    22,
+    26
+   ],
+   "thicknessMm": 7,
+   "movement": "quartz",
+   "dial": "Pale gray dial without numerals",
+   "crystal": "sapphire",
+   "band": "bracelet",
+   "bandText": "Hinged bangle in 18K gold, with a push clasp",
+   "wristCm": [
+    15,
+    17
+   ],
+   "setOn": "Bezel and the front of the bangle"
+  }
+ },
+ {
+  "code": "W-0803",
+  "name": "Sora rectangular watch",
+  "slug": "sora-rectangular-watch-w-0803",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 10.5,
+  "grossWeightG": 10.56,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 28,
+   "caratTotal": 0.28
+  },
+  "totalCarat": 0.28,
+  "stoneCount": 28,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 788,
+   "stones": 34,
+   "movement": 25,
+   "making": 253,
+   "total": 1100
+  },
+  "order": 53,
+  "isNew": true,
+  "watch": {
+   "caseShape": "rectangular",
+   "caseMm": [
+    20,
+    28
+   ],
+   "thicknessMm": 7,
+   "movement": "quartz",
+   "dial": "Champagne dial with baton markers",
+   "crystal": "sapphire",
+   "band": "strap",
+   "bandText": "Brown leather strap, 14 mm wide, with a pin buckle",
+   "wristCm": [
+    14,
+    18
+   ],
+   "setOn": "Two rows along the sides of the case"
+  }
+ },
+ {
+  "code": "W-0804",
+  "name": "Nimbus cocktail watch",
+  "slug": "nimbus-cocktail-watch-w-0804",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 9,
+  "grossWeightG": 9.14,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 68,
+   "caratTotal": 0.68
+  },
+  "totalCarat": 0.68,
+  "stoneCount": 68,
+  "quality": {
+   "color": "EF",
+   "clarity": "VVS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 864,
+   "stones": 82,
+   "movement": 25,
+   "making": 289,
+   "total": 1260
+  },
+  "order": 54,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 26,
+   "thicknessMm": 7,
+   "movement": "quartz",
+   "dial": "Blush pink dial with dot markers",
+   "crystal": "sapphire",
+   "band": "strap",
+   "bandText": "Pink satin strap, 12 mm wide, with a pin buckle",
+   "wristCm": [
+    14,
+    17
+   ],
+   "setOn": "Two rows on the bezel"
+  }
+ },
+ {
+  "code": "W-0805",
+  "name": "Selene bracelet watch",
+  "slug": "selene-bracelet-watch-w-0805",
+  "category": "watches",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 38,
+  "grossWeightG": 38.1,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 52,
+   "caratTotal": 0.52
+  },
+  "totalCarat": 0.52,
+  "stoneCount": 52,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 61,
+   "stones": 62,
+   "movement": 25,
+   "making": 157,
+   "total": 305
+  },
+  "order": 55,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 30,
+   "thicknessMm": 8,
+   "movement": "quartz",
+   "dial": "Light gray sunray dial with baton markers",
+   "crystal": "sapphire",
+   "band": "bracelet",
+   "bandText": "925 silver link bracelet with a fold-over clasp",
+   "wristCm": [
+    15,
+    18
+   ],
+   "setOn": "Bezel"
+  }
+ },
+ {
+  "code": "W-0806",
+  "name": "Mira mesh watch",
+  "slug": "mira-mesh-watch-w-0806",
+  "category": "watches",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "18K yellow gold",
+  "netWeightG": 26,
+  "grossWeightG": 26.02,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 12,
+   "caratTotal": 0.12
+  },
+  "totalCarat": 0.12,
+  "stoneCount": 12,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 42,
+   "stones": 14,
+   "movement": 25,
+   "making": 99,
+   "total": 180
+  },
+  "order": 56,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 28,
+   "thicknessMm": 7,
+   "movement": "quartz",
+   "dial": "Ivory dial with 12 stone-set hour markers",
+   "crystal": "mineral",
+   "band": "bracelet",
+   "bandText": "925 silver mesh bracelet, gold plated, with a sliding clasp",
+   "wristCm": [
+    14,
+    19
+   ],
+   "setOn": "Hour markers on the dial"
+  }
+ },
+ {
+  "code": "W-0807",
+  "name": "Iris pavé dial watch",
+  "slug": "iris-pave-dial-watch-w-0807",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 13,
+  "grossWeightG": 13.4,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 348,
+   "caratTotal": 1.98
+  },
+  "totalCarat": 1.98,
+  "stoneCount": 348,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 1248,
+   "stones": 238,
+   "movement": 25,
+   "making": 774,
+   "total": 2285
+  },
+  "order": 57,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 32,
+   "thicknessMm": 8,
+   "movement": "quartz",
+   "dial": "Dial fully pavé-set with laboratory-grown diamonds, with polished hands",
+   "crystal": "sapphire",
+   "band": "strap",
+   "bandText": "Navy leather strap, 16 mm wide, with a pin buckle",
+   "wristCm": [
+    14,
+    18
+   ],
+   "setOn": "Dial and bezel"
+  }
+ },
+ {
+  "code": "W-0808",
+  "name": "Lyra tennis watch",
+  "slug": "lyra-tennis-watch-w-0808",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 16,
+  "grossWeightG": 16.43,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 80,
+   "caratTotal": 2.16
+  },
+  "totalCarat": 2.16,
+  "stoneCount": 80,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 1536,
+   "stones": 259,
+   "movement": 25,
+   "making": 420,
+   "total": 2240
+  },
+  "order": 58,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 22,
+   "thicknessMm": 6.5,
+   "movement": "quartz",
+   "dial": "White dial with Roman numerals",
+   "crystal": "sapphire",
+   "band": "bracelet",
+   "bandText": "Tennis-style bracelet in 18K white gold, set with a line of stones, with a box clasp",
+   "wristCm": [
+    15,
+    17
+   ],
+   "setOn": "Bezel and the full bracelet"
+  }
+ },
+ {
+  "code": "W-0809",
+  "name": "Meridian automatic watch",
+  "slug": "meridian-automatic-watch-w-0809",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 30,
+  "grossWeightG": 30.27,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 54,
+   "caratTotal": 1.35
+  },
+  "totalCarat": 1.35,
+  "stoneCount": 54,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 2880,
+   "stones": 162,
+   "movement": 120,
+   "making": 603,
+   "total": 3765
+  },
+  "order": 59,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 40,
+   "thicknessMm": 11,
+   "movement": "automatic",
+   "dial": "Black dial with applied baton markers and a date window at 3 o’clock",
+   "crystal": "sapphire",
+   "band": "strap",
+   "bandText": "Black leather strap, 20 mm wide, with a pin buckle",
+   "wristCm": [
+    16,
+    21
+   ],
+   "setOn": "Bezel"
+  }
+ },
+ {
+  "code": "W-0810",
+  "name": "Quasar skeleton watch",
+  "slug": "quasar-skeleton-watch-w-0810",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 32,
+  "grossWeightG": 32.36,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 60,
+   "caratTotal": 1.8
+  },
+  "totalCarat": 1.8,
+  "stoneCount": 60,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 3072,
+   "stones": 288,
+   "movement": 120,
+   "making": 645,
+   "total": 4125
+  },
+  "order": 60,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 42,
+   "thicknessMm": 12,
+   "movement": "automatic",
+   "dial": "Open skeleton dial that shows the movement",
+   "crystal": "sapphire",
+   "band": "strap",
+   "bandText": "Black rubber strap, 22 mm wide, with a pin buckle",
+   "wristCm": [
+    16,
+    21
+   ],
+   "setOn": "Bezel and lugs"
+  }
+ },
+ {
+  "code": "W-0811",
+  "name": "Horizon bracelet watch",
+  "slug": "horizon-bracelet-watch-w-0811",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "yellow",
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 82,
+  "grossWeightG": 82.28,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 56,
+   "caratTotal": 1.4
+  },
+  "totalCarat": 1.4,
+  "stoneCount": 56,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 6150,
+   "stones": 168,
+   "movement": 120,
+   "making": 1437,
+   "total": 7875
+  },
+  "order": 61,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 40,
+   "thicknessMm": 11,
+   "movement": "automatic",
+   "dial": "Deep blue sunray dial with baton markers",
+   "crystal": "sapphire",
+   "band": "bracelet",
+   "bandText": "14K gold brick-link bracelet with a fold-over clasp",
+   "wristCm": [
+    16,
+    21
+   ],
+   "setOn": "Bezel"
+  }
+ },
+ {
+  "code": "W-0812",
+  "name": "Equinox square watch",
+  "slug": "equinox-square-watch-w-0812",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 18,
+  "colors": [
+   "rose",
+   "white"
+  ],
+  "plating": null,
+  "netWeightG": 28,
+  "grossWeightG": 28.43,
+  "center": null,
+  "side": {
+   "shape": "princess",
+   "count": 72,
+   "caratTotal": 2.16
+  },
+  "totalCarat": 2.16,
+  "stoneCount": 72,
+  "quality": {
+   "color": "EF",
+   "clarity": "VS"
+  },
+  "treatment": "as-grown",
+  "treatmentDetail": null,
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 2688,
+   "stones": 346,
+   "movement": 25,
+   "making": 596,
+   "total": 3655
+  },
+  "order": 62,
+  "isNew": true,
+  "watch": {
+   "caseShape": "square",
+   "caseMm": 38,
+   "thicknessMm": 10,
+   "movement": "quartz",
+   "dial": "Black dial with Arabic numerals",
+   "crystal": "sapphire",
+   "band": "strap",
+   "bandText": "Gray rubber strap, 22 mm wide, with a pin buckle",
+   "wristCm": [
+    16,
+    21
+   ],
+   "setOn": "Bezel, in a channel setting"
+  }
+ },
+ {
+  "code": "W-0813",
+  "name": "Eclipse black dial watch",
+  "slug": "eclipse-black-dial-watch-w-0813",
+  "category": "watches",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "black rhodium",
+  "netWeightG": 48,
+  "grossWeightG": 48.3,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 60,
+   "caratTotal": 1.5
+  },
+  "totalCarat": 1.5,
+  "stoneCount": 60,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS–SI"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 77,
+   "stones": 180,
+   "movement": 25,
+   "making": 183,
+   "total": 465
+  },
+  "order": 63,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 42,
+   "thicknessMm": 12,
+   "movement": "quartz",
+   "dial": "Matte black dial with baton markers",
+   "crystal": "mineral",
+   "band": "strap",
+   "bandText": "Black rubber strap, 22 mm wide, with a pin buckle",
+   "wristCm": [
+    16,
+    21
+   ],
+   "setOn": "Bezel"
+  }
+ },
+ {
+  "code": "W-0814",
+  "name": "Comet fully set watch",
+  "slug": "comet-fully-set-watch-w-0814",
+  "category": "watches",
+  "metal": "silver",
+  "karat": null,
+  "colors": [],
+  "plating": "rhodium",
+  "netWeightG": 118,
+  "grossWeightG": 120.36,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 1180,
+   "caratTotal": 11.8
+  },
+  "totalCarat": 11.8,
+  "stoneCount": 1180,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS–SI"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "made-to-order",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 189,
+   "stones": 1416,
+   "movement": 120,
+   "making": 1330,
+   "total": 3055
+  },
+  "order": 64,
+  "isNew": true,
+  "watch": {
+   "caseShape": "round",
+   "caseMm": 40,
+   "thicknessMm": 12,
+   "movement": "automatic",
+   "dial": "Dial fully set with laboratory-grown diamonds, with polished baton hands",
+   "crystal": "sapphire",
+   "band": "bracelet",
+   "bandText": "925 silver link bracelet, fully set, with a fold-over clasp",
+   "wristCm": [
+    17,
+    21
+   ],
+   "setOn": "Case, bezel, dial and bracelet"
+  }
+ },
+ {
+  "code": "W-0815",
+  "name": "Vega cushion watch",
+  "slug": "vega-cushion-watch-w-0815",
+  "category": "watches",
+  "metal": "gold",
+  "karat": 14,
+  "colors": [
+   "white",
+   "rose"
+  ],
+  "plating": null,
+  "netWeightG": 24,
+  "grossWeightG": 24.19,
+  "center": null,
+  "side": {
+   "shape": "round",
+   "count": 48,
+   "caratTotal": 0.96
+  },
+  "totalCarat": 0.96,
+  "stoneCount": 48,
+  "quality": {
+   "color": "GH",
+   "clarity": "VS"
+  },
+  "treatment": "post-growth",
+  "treatmentDetail": "Indications of post-growth treatment",
+  "certificate": "IGI",
+  "availability": "ready",
+  "sizes": null,
+  "priceUsd": {
+   "metal": 1800,
+   "stones": 115,
+   "movement": 120,
+   "making": 500,
+   "total": 2535
+  },
+  "order": 65,
+  "isNew": true,
+  "watch": {
+   "caseShape": "cushion",
+   "caseMm": 36,
+   "thicknessMm": 9.5,
+   "movement": "automatic",
+   "dial": "Midnight blue dial with dot markers",
+   "crystal": "sapphire",
+   "band": "strap",
+   "bandText": "Brown leather strap, 18 mm wide, with a pin buckle",
+   "wristCm": [
+    15,
+    20
+   ],
+   "setOn": "Bezel"
+  }
  }
 ]

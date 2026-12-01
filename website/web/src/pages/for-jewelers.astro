@@ -1,0 +1,336 @@
+---
+import { withBase } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import { HERO_SIZES, PHOTOS } from '../lib/photos';
+import PartnerCraft from '../components/PartnerCraft.astro';
+import NoJsNote from '../components/NoJsNote.astro';
+import { site } from '../config/site';
+import { emailLink, whatsappLink } from '../lib/enquiry';
+import { paymentText } from '../lib/format';
+import { breadcrumbJsonLd } from '../lib/listing';
+import { shapePagePath } from '../lib/landing';
+import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
+import { forSale, getStones } from '../lib/stones';
+import { tradeMessage, tradeSubject } from '../lib/trade-message';
+
+// Trade page for jewelers and traders. Trade prices are sent on request (decision D18 is still
+// open; a trade login may come later). Only confirmed facts: no minimum order, matched pairs,
+// calibrated sizes or credit terms are promised until the business confirms them.
+const origin = (Astro.site ?? Astro.url).origin;
+// The site's home address, including the base folder on GitHub Pages.
+const home = new URL(withBase('/'), origin).href;
+const stones = forSale(getStones());
+const defaultInquiry = { interest: 'loose laboratory-grown diamonds', businessType: 'retail jeweler' };
+const defaultMessage = tradeMessage(defaultInquiry);
+
+const reasons = [
+  ['Direct from the cutter', 'We buy CVD rough and cut and polish every stone in our own Surat workshop. You deal with the people who made it.'],
+  ['IGI on every stone', 'Each stone is sold on its own with its own IGI report, laser-inscribed with the report number.'],
+  ['Clear disclosure', 'Growth method and any post-growth treatment are stated on every listing, in IGI’s own words.'],
+  ['Worldwide, insured', 'We ship by insured courier to the service you prefer. Buyers pay their own import duties.'],
+];
+const tools = [
+  ['Stock table', 'Compare many stones side by side: grades, measurements, ratio, report number and price per carat.', '/laboratory-grown-diamonds/?view=table', 'Open the stock table'],
+  ['Spreadsheet download', 'Download the current list, or any filtered part of it, to open in Excel.', '/laboratory-grown-diamonds/?view=table', 'Filter and download'],
+  ['Bulk trade inquiry', 'Check up to 20 stones in the table, check “I’m a jeweler” and send one message asking for trade prices.', '/laboratory-grown-diamonds/?view=table', 'Select stones'],
+  ['Jewelry to your design', 'Send your sketches or CAD files. Our trusted manufacturing partners craft the piece in gold or silver, set with our stones.', '/custom-design/', 'Custom design'],
+];
+const steps = [
+  ['Tell us about your business', 'Send the form below, or WhatsApp us, with what you buy and where you sell.'],
+  ['Get trade prices', 'We reply with trade prices and our current stock list.'],
+  ['Choose and confirm', 'Pick stones or approve your design. We confirm every detail in writing on WhatsApp and email.'],
+  ['Pay and receive', `Pay in full by ${paymentText()}. We ship insured, worldwide.`],
+];
+const faqs: Array<[string, string]> = [
+  [
+    'How do I get trade prices?',
+    'Send us a trade inquiry with your business details, by the form on this page, WhatsApp or email. We reply with trade prices and our current stock list.',
+  ],
+  [
+    'Can I see the full stock list?',
+    `Yes. The stock table shows all ${stones.length} stones currently for sale, with grades, measurements and IGI report numbers, and you can download it as a spreadsheet.`,
+  ],
+  [
+    'Are your stones laboratory-grown diamonds?',
+    'Yes. Every stone we sell is a laboratory-grown diamond grown by CVD (chemical vapor deposition), and its IGI report says so. Any post-growth treatment is disclosed.',
+  ],
+  [
+    'Do you make jewelry for my brand?',
+    'Yes. With our trusted manufacturing partners, we create pieces to your design, in gold or sterling silver, set with our laboratory-grown diamonds. Tell us your volumes and we will confirm terms.',
+  ],
+  [
+    'How do payment and shipping work?',
+    `After you confirm the order, you pay in full by ${paymentText()}. We ship by insured courier, using the service you prefer. Import duties and taxes are paid by the buyer.`,
+  ],
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const serviceJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Wholesale laboratory-grown diamonds for jewelers',
+  serviceType: 'Wholesale supply of IGI-certified laboratory-grown diamonds (CVD) and jewelry manufacturing',
+  description: 'Trade supply of IGI-certified laboratory-grown diamonds (CVD) cut in Surat, and jewelry made to your design, for jewelers and traders worldwide.',
+  provider: { '@type': 'Organization', name: site.brand, url: home },
+  areaServed: 'Worldwide',
+  audience: { '@type': 'BusinessAudience', audienceType: 'Jewelers and traders' },
+  url: new URL(withBase('/for-jewelers/'), origin).href,
+};
+---
+
+<Base
+  title="Wholesale laboratory-grown diamonds for jewelers"
+  description="Trade supply of IGI-certified laboratory-grown diamonds (CVD), cut in our Surat workshop, plus jewelry made to your design. Trade prices on request."
+  jsonLd={[serviceJsonLd, faqJsonLd, breadcrumbJsonLd([['Home', '/'], ['For jewelers', '/for-jewelers/']], origin)]}
+>
+  <!-- Hero -->
+  <section class="section-dark grain on-dark overflow-hidden">
+    <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs [&_a]:!text-ivory/70">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page" class="!text-ivory">For jewelers</span>
+        </nav>
+        <p class="eyebrow mt-10">Trade supply from Surat</p>
+        <h1 class="display mt-6">For jewelers</h1>
+        <p class="lede mt-6 max-w-xl">
+          IGI-certified laboratory-grown diamonds, cut in our own workshop, and jewelry made to your design. Trade prices on
+          request, for jewelers and traders worldwide.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn btn-gold" href="#trade">Request trade prices <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-light" href={withBase('/laboratory-grown-diamonds/?view=table')}>Open the stock table</a>
+        </div>
+      </div>
+      <Illustration photo={PHOTOS.sortingTray} sizes={HERO_SIZES} dark eager class="mx-auto w-full max-w-lg" />
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="wrap section !pb-0">
+    <div class="grid gap-10 text-center sm:grid-cols-3">
+      {[
+        [stones.length, 'Laboratory-grown diamonds in stock'],
+        [SHAPE_IDS.length, 'Shapes cut in our workshop'],
+        [40, 'Years of family cutting and polishing in Surat'],
+      ].map(([n, label], i) => (
+        <div data-reveal style={`--d:${i}`}>
+          <span class="stat-num" data-count={n}>{n}</span>
+          <span class="gold-rule mx-auto mt-5"></span>
+          <p class="mt-4 text-sm">{label}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Why buy from us -->
+  <section class="wrap section">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">Why jewelers buy from us</p>
+      <h2 class="title-xl mt-4">Supply you can stand behind</h2>
+    </div>
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {reasons.map(([title, text], i) => (
+        <li class="tile" data-reveal style={`--d:${i}`}>
+          <span class="tile-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-8 text-2xl">{title}</h3>
+          <p class="mt-3 text-sm">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Tools -->
+  <section class="section-dark grain on-dark section">
+    <div class="wrap">
+      <div class="max-w-2xl" data-reveal>
+        <p class="eyebrow">Built for trade buyers</p>
+        <h2 class="title-xl mt-4">Tools that save you time</h2>
+      </div>
+      <ul class="mt-12 grid gap-px bg-ivory/10 sm:grid-cols-2 lg:grid-cols-4">
+        {tools.map(([title, text, href, cta], i) => (
+          <li class="flex flex-col bg-ink p-8" data-reveal style={`--d:${i}`}>
+            <h3 class="text-2xl">{title}</h3>
+            <p class="mt-3 text-sm">{text}</p>
+            <a class="link-line mt-auto self-start pt-8" href={withBase(href)}>{cta} <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Shapes -->
+  <section class="wrap section">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div>
+        <p class="eyebrow">Cut in our workshop</p>
+        <h2 class="title-xl mt-4">Ten shapes in stock</h2>
+      </div>
+      <a class="link-line" href={withBase('/laboratory-grown-diamonds/?view=table')}>See all stones <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <ul class="mt-10 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-10">
+      {SHAPE_IDS.map((shape) => (
+        <li>
+          <a class="shape-tab" href={shapePagePath(shape)}>
+            <Fragment set:html={shapeSvg(shape, '', 1.1)} />
+            {SHAPE_LABELS[shape]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <PartnerCraft />
+
+  <!-- How it works -->
+  <section class="section-white section">
+    <div class="wrap">
+      <div class="max-w-2xl" data-reveal>
+        <p class="eyebrow">How trade orders work</p>
+        <h2 class="title-xl mt-4">From inquiry to delivery</h2>
+      </div>
+      <ol class="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map(([title, text], i) => (
+          <li class="bg-white p-7" data-reveal style={`--d:${i}`}>
+            <span class="block text-4xl font-light text-ink">{String(i + 1).padStart(2, '0')}</span>
+            <span class="gold-rule mt-5"></span>
+            <h3 class="mt-5 text-xl">{title}</h3>
+            <p class="mt-2 text-sm">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Trade inquiry -->
+  <section id="trade" class="section-sand section scroll-mt-24" aria-labelledby="trade-heading">
+    <div class="wrap grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+      <div class="lg:sticky lg:top-32">
+        <p class="eyebrow">Trade inquiry</p>
+        <h2 id="trade-heading" class="title-xl mt-4">Request trade prices</h2>
+        <p class="mt-4">
+          Tell us about your business and what you buy. We’ll reply with trade prices and our current stock list.
+        </p>
+        <div class="section-dark grain on-dark mt-8 p-7">
+          <p class="eyebrow">Talk to our team</p>
+          <p class="mt-4 text-lg font-light"><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></p>
+          <p class="mt-1 [overflow-wrap:anywhere]"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+          <a class="btn btn-gold btn-sm mt-6" href={whatsappLink('Hello, I am a jeweler. Please send me your trade prices and current stock list.')} target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+
+      <NoJsNote
+        message="Hello, I'm a jeweler and I'd like your trade prices for laboratory-grown diamonds."
+        subject="Trade inquiry"
+        include="your business name and country, what you need (loose stones or jewelry), the shapes and sizes, and the volume"
+      />
+      <form id="trade-inquiry" class="needs-js tile tile-static p-6 sm:p-10" aria-describedby="trade-privacy">
+        <fieldset>
+          <legend class="text-xl font-light text-ink">Your business</legend>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <label class="block text-sm">
+              <span class="filter-label">Business name</span>
+              <input name="business" class="field w-full" type="text" autocomplete="organization" placeholder="Company or store name" />
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Type of business</span>
+              <select name="businessType" class="field w-full">
+                <option value="retail jeweler">Retail jeweler</option>
+                <option value="wholesaler or trader">Wholesaler or trader</option>
+                <option value="jewelry manufacturer">Jewelry manufacturer</option>
+                <option value="jewelry designer">Jewelry designer</option>
+                <option value="online jewelry store">Online jewelry store</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Your name</span>
+              <input name="name" class="field w-full" type="text" autocomplete="name" placeholder="Full name" />
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Country</span>
+              <input name="country" class="field w-full" type="text" autocomplete="country-name" placeholder="Country" />
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Email address</span>
+              <input name="email" class="field w-full" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com" />
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Phone or WhatsApp number</span>
+              <input name="phone" class="field w-full" type="tel" autocomplete="tel" inputmode="tel" placeholder="With country code" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="mt-8 border-t border-line pt-8">
+          <legend class="sr-only">What you need</legend>
+          <p class="text-xl font-light text-ink" aria-hidden="true">What you need</p>
+          <div class="mt-5 grid gap-5 sm:grid-cols-2">
+            <label class="block text-sm sm:col-span-2">
+              <span class="filter-label">Interested in</span>
+              <select name="interest" class="field w-full">
+                <option value="loose laboratory-grown diamonds">Loose laboratory-grown diamonds</option>
+                <option value="jewelry made to my design">Jewelry made to my design</option>
+                <option value="loose laboratory-grown diamonds and jewelry made to my design">Both</option>
+              </select>
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Shapes</span>
+              <input name="shapes" class="field w-full" type="text" autocomplete="off" placeholder="e.g. round, oval, emerald" />
+            </label>
+            <label class="block text-sm">
+              <span class="filter-label">Sizes and grades</span>
+              <input name="sizes" class="field w-full" type="text" autocomplete="off" placeholder="e.g. 0.50 to 2 ct, D to G, VS+" />
+            </label>
+            <label class="block text-sm sm:col-span-2">
+              <span class="filter-label">Expected volume</span>
+              <input name="volume" class="field w-full" type="text" autocomplete="off" placeholder="e.g. 20 stones a month" />
+            </label>
+            <label class="block text-sm sm:col-span-2">
+              <span class="filter-label">Anything else</span>
+              <textarea name="message" class="field min-h-28 w-full py-3" rows="3" placeholder="Stock numbers you like, target prices, delivery dates"></textarea>
+            </label>
+          </div>
+        </fieldset>
+
+        <details class="mt-6">
+          <summary class="cursor-pointer text-sm text-ink">Preview the message</summary>
+          <p id="trade-message" class="message-preview mt-3" aria-live="polite">{defaultMessage}</p>
+        </details>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <a id="trade-wa" class="btn btn-wa" href={whatsappLink(defaultMessage)} target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a id="trade-email" class="btn" href={emailLink(tradeSubject(defaultInquiry), defaultMessage)}>Send by email</a>
+        </div>
+        <p id="trade-privacy" class="mt-5 text-xs leading-relaxed">
+          Nothing is stored on this website. Your inquiry opens in WhatsApp or your email app, and we receive it only after you
+          press Send. Please don’t enter payment or ID details.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wrap section grid gap-12 md:grid-cols-[0.8fr_1.2fr]">
+    <div data-reveal>
+      <p class="eyebrow">Questions</p>
+      <h2 class="title-lg mt-4">Trade questions</h2>
+      <p class="mt-4">Something else? Our team answers on WhatsApp and email.</p>
+      <a class="btn btn-wa mt-6" href={whatsappLink('Hello, I am a jeweler and I have a question about trade supply.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
+    <div class="faq border-t border-line" data-reveal style="--d:1">
+      {faqs.map(([q, a]) => (
+        <details>
+          <summary>{q}</summary>
+          <p class="text-sm">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/for-jewelers';
+  </script>
+</Base>

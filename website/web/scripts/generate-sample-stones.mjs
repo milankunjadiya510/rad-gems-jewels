@@ -110,7 +110,7 @@ for (let i = 0; i < count; i++) {
     reportNo: `LG000${String(n).padStart(6, '0')}`,
     growth: 'CVD',
     treatment,
-    treatmentDetail: treatment === 'post-growth' ? 'HPHT annealing' : null,
+    treatmentDetail: treatment === 'post-growth' ? 'Indications of post-growth treatment' : null,
     roughCarat: round(carat / between(0.3, 0.42), 2),
     priceUsd,
     status: i % 41 === 7 ? 'on-hold' : i % 53 === 11 ? 'sold' : 'available',
