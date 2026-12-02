@@ -17,7 +17,7 @@ Setup steps and project status are in the main `README.md`, two folders up.
 | `src/components/` | Header, footer, logo, cards, the hero gem drawing (`GemArt.astro`), the laboratory-grown diamond search, the trust row under the inquiry buttons (`TrustRow.astro`), the "Write to us directly" note shown in place of a form when JavaScript is off (`NoJsNote.astro`), and a process picture (`Illustration.astro`) |
 | `src/assets/brand/` | Logo lockups that `Logo.astro` puts in the page. Made by `scripts/brand-assets.mjs` |
 | `src/assets/editorial/` | Original CVD, IGI report and contact illustrations used by Learn and Contact |
-| `src/assets/photos/`, `src/lib/photos.ts` | AI-made pictures that explain a process, listed with their descriptions in `photos.ts`. `Illustration.astro` shows them on Home, Our story, Custom design, For jewelers and Learn. Files not listed in `photos.ts` are not used. Replace each with a real photo when one exists |
+| `src/assets/photos/`, `src/lib/photos.ts` | AI-made pictures that explain a process, listed with their descriptions in `photos.ts`. `Illustration.astro` shows them on Home, Our story, Custom design, For jewelers and Learn. Every file in the folder is listed in `photos.ts`; delete a picture rather than leave it unused. Replace each with a real photo when one exists |
 | `src/lib/` | Shared logic: stock and jewelry data, filters, card and table HTML, inquiry links and messages (`enquiry.ts`, `contact-message.ts`, `custom-message.ts`, `trade-message.ts`), landing page text (`landing.ts`), product images (`product-image.ts`), currency formatting |
 | `src/scripts/` | Small browser scripts: site-wide motion, pointer effects, the desktop inquiry bar and shortlist (`global.ts`), search, shortlist page, home shape explorer, jewelry listing and product, Contact, For jewelers and Custom design forms (the Custom design script also checks the required piece, email and phone) |
 | `src/styles/global.css` | The design system: brand colors, Jost type scale, buttons, cards, sections, animations. All motion stops when the visitor asks for reduced motion |
@@ -26,7 +26,8 @@ Setup steps and project status are in the main `README.md`, two folders up.
 | `src/data/stones.sample.json` | Sample stock, all IGI certified. Replaced by Payload CMS in Milestone 2 |
 | `src/data/jewelry.sample.json` | 65 original sample designs: 50 pieces of jewelry and 15 watches (35 flagged `isNew`, including every watch), made by `scripts/generate-sample-jewelry.mjs`. Watches carry a `watch` object with their details. Replaced by Payload CMS |
 | `public/site.webmanifest` | Web app manifest (name, colors, icons) |
-| `scripts/check-wording.mjs` | Fails the build on banned terminology, bare "diamond" wording and British spellings |
+| `scripts/check-wording.mjs` | Fails the build on banned terminology, bare "diamond" wording and British spellings, in visible text, attributes and structured data |
+| `scripts/check-site.mjs` | Runs after the wording check in every build and fails it on broken internal links (and, with `BASE_PATH`, links missing the folder), missing or repeated titles and descriptions, descriptions over 160 characters, pages without exactly one H1, repeated IDs, pictures without alt text, unsafe new-tab links, invalid structured data and sitemap entries that were not built. Long titles are a warning |
 | `scripts/check-contact.mjs` | Regression checks for the Contact, Custom design and trade inquiry message builders (including a pre-filled stock stone together with a described stone) |
 | `scripts/brand-assets.mjs` | Draws every logo file from one set of measurements (`npm run brand-assets`). Letters come from `brand-glyphs.json` (Jost outlines) |
 | `wrangler.jsonc` | Cloudflare hosting: serves `dist/` as static files. Setup steps are under "Put the site online" in the main `README.md` |
@@ -46,10 +47,11 @@ Setup steps and project status are in the main `README.md`, two folders up.
 ```
 npm install          # once
 npm run dev          # http://localhost:4321
-npm run build        # build into dist/ and run the wording check
+npm run build        # build into dist/, then run the wording check and the site check
 npm run preview      # view the built site
 npm run check        # type check and message builder tests
 
 # Test the GitHub Pages build locally (folder from BASE_PATH):
-# SITE_URL=https://milankunjadiya510.github.io BASE_PATH=/seedlight-atelier/ npm run build
+# SITE_URL=https://milankunjadiya510.github.io BASE_PATH=/seedlight/ npm run build
+# (In Windows Git Bash, put MSYS_NO_PATHCONV=1 in front, or /seedlight/ becomes a Windows path.)
 ```

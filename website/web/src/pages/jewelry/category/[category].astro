@@ -22,6 +22,13 @@ export const getStaticPaths = (() => {
 const category = Astro.params.category as Category;
 const label = CATEGORIES[category];
 const copy = CATEGORY_COPY[category];
+// The Learn guide closest to this category: [path, link text].
+const guide: [string, string] =
+  category === 'engagement-rings'
+    ? ['/learn/engagement-ring-guide/', 'Read our engagement ring guide']
+    : category === 'mangalsutras'
+      ? ['/learn/mangalsutra-guide/', 'Read our mangalsutra guide']
+      : ['/learn/gold-karats-hallmark-huid/', 'Gold karats, the BIS hallmark and HUID, explained'];
 const origin = (Astro.site ?? Astro.url).origin;
 const all = getJewelry();
 const items = all.filter((i) => i.category === category).sort((a, b) => a.order - b.order);
@@ -88,6 +95,7 @@ const itemList = {
         <p class="eyebrow">Made for you</p>
         <h2 class="title-lg mt-4">Want a different design?</h2>
         <p class="mt-3">Send us a photo or sketch, and choose a laboratory-grown diamond from our stock.</p>
+        <a class="link-line mt-5" href={withBase(guide[0])}>{guide[1]} <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="flex flex-wrap gap-3">
         <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp us</a>

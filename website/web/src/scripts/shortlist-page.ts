@@ -15,20 +15,24 @@ if (root) {
   const trade = root.querySelector<HTMLInputElement>('#shortlist-trade')!;
   const note = root.querySelector<HTMLElement>('#shortlist-note')!;
   let stones: Stone[] = [];
+  let pruned = false;
 
   const render = () => {
     const ids = getShortlist();
     const saved = ids.map((id) => stones.find((s) => s.id === id)).filter((s): s is Stone => Boolean(s));
+    // A stone removed from the stock list can't be shown or sent, so drop it from the shortlist.
+    // Otherwise the header would count it while this page leaves it out. setShortlist() fires
+    // "shortlistchange", which runs render() again with the cleaned list. Try only once: where
+    // storage can be read but not written, the list would never change and this would loop.
+    if (saved.length !== ids.length && !pruned) {
+      pruned = true;
+      setShortlist(saved.map((s) => s.id));
+      return;
+    }
     const forSale = saved.filter((s) => s.status !== 'sold');
     empty.hidden = saved.length > 0;
     actions.hidden = saved.length === 0;
-    list.innerHTML = saved
-      .map((s) =>
-        s.status === 'sold'
-          ? cardHtml(s, location.origin).replace('<article class="stone-card">', '<article class="stone-card is-sold"><p class="sold-note">Sold</p>')
-          : cardHtml(s, location.origin),
-      )
-      .join('');
+    list.innerHTML = saved.map((s) => cardHtml(s, location.origin)).join('');
     const tooMany = forSale.length > MAX_STONES_PER_MESSAGE;
     note.hidden = !tooMany;
     const disabled = tooMany || !forSale.length;

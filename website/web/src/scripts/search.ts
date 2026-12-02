@@ -16,7 +16,7 @@ import {
   type SortKey,
 } from '../lib/filters';
 import { money } from '../lib/format';
-import { cardHtml, rowHtml, stonesCsv } from '../lib/render';
+import { cardHtml, esc, rowHtml, stonesCsv } from '../lib/render';
 import { SHAPE_LABELS } from '../lib/shapes';
 import type { Stone } from '../lib/stones';
 import { applyCurrency, getCurrency, getShortlist, setShortlist, syncShortlist } from './client';
@@ -49,8 +49,7 @@ function init(root: HTMLElement): void {
     .then((r) => r.json() as Promise<Stone[]>)
     .then((all) => (stones = all));
 
-  writeForm(state);
-  updateSummaries(state);
+  // The form is filled from the address further down, once the sliders are set up.
   // Render straight away if the address already asks for filters, sorting or the table view.
   if (location.search) data.then(() => render());
 
@@ -81,6 +80,7 @@ function init(root: HTMLElement): void {
     s.ratio = range('ratio');
     s.table = range('table');
     s.depth = range('depth');
+    s.q = (form.querySelector<HTMLInputElement>('input[name="q"]')?.value ?? '').trim().slice(0, 40);
     s.sort = ((form.querySelector<HTMLSelectElement>('select[name="sort"]')?.value ?? 'newest') as SortKey);
     s.view = checked('view')[0] === 'table' ? 'table' : 'grid';
     return s;
@@ -102,7 +102,62 @@ function init(root: HTMLElement): void {
     }
     const sort = form.querySelector<HTMLSelectElement>('select[name="sort"]');
     if (sort) sort.value = s.sort;
+    const q = form.querySelector<HTMLInputElement>('input[name="q"]');
+    if (q && q.value.trim() !== s.q) q.value = s.q;
+    syncSliders();
   }
+
+  // ----- Two-handle sliders (carat, price) ------------------------------------------------
+  // The number boxes are the source of truth; the sliders mirror them. A handle at either end
+  // means "no limit", so the number box beside it is emptied.
+  const duals = [...form.querySelectorAll<HTMLElement>('[data-dual]')].map((el) => {
+    const [lo, hi] = el.querySelectorAll<HTMLInputElement>('input[type="range"]');
+    const name = el.dataset.dual!;
+    const box = (end: 'min' | 'max') => form.querySelector<HTMLInputElement>(`input[name="${name}-${end}"]`)!;
+    return { el, lo, hi, name, min: Number(lo.min), max: Number(lo.max), boxMin: box('min'), boxMax: box('max') };
+  });
+  type Dual = (typeof duals)[number];
+  function paint(d: Dual): void {
+    const pct = (v: string) => `${((Number(v) - d.min) / (d.max - d.min || 1)) * 100}%`;
+    d.el.style.setProperty('--a', pct(d.lo.value));
+    d.el.style.setProperty('--b', pct(d.hi.value));
+  }
+  function syncSliders(): void {
+    for (const d of duals) {
+      const r = range(d.name);
+      const clamp = (v: number) => Math.min(d.max, Math.max(d.min, v));
+      d.lo.value = String(clamp(r.min ?? d.min));
+      d.hi.value = String(clamp(r.max ?? d.max));
+      paint(d);
+    }
+  }
+  for (const d of duals) {
+    d.el.addEventListener('input', (event) => {
+      const moved = event.target as HTMLInputElement;
+      // Handles can meet but not cross.
+      if (Number(d.lo.value) > Number(d.hi.value)) {
+        if (moved === d.lo) d.lo.value = d.hi.value;
+        else d.hi.value = d.lo.value;
+      }
+      d.boxMin.value = Number(d.lo.value) <= d.min ? '' : d.lo.value;
+      d.boxMax.value = Number(d.hi.value) >= d.max ? '' : d.hi.value;
+      paint(d);
+      // The event goes on to the form, which reads the boxes and filters.
+    });
+  }
+
+  // ----- Phones: the Filters button opens grades, sliders and the rest ----------------------
+  const panel = form.querySelector<HTMLElement>('[data-filter-panel]');
+  const toggle = form.querySelector<HTMLButtonElement>('.fp-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    panel?.classList.toggle('is-open', open);
+  });
+
+  // Fill the form from the address (filters in a shared link) now that the sliders exist.
+  writeForm(state);
+  updateSummaries(state);
 
   // ----- Rendering ----------------------------------------------------------------------
   function render(scrollToTop = false): void {
@@ -127,6 +182,7 @@ function init(root: HTMLElement): void {
     count.textContent = `${matches.length} laboratory-grown ${matches.length === 1 ? 'diamond' : 'diamonds'}`;
     renderChips();
     updateSummaries(state);
+    syncSliders();
     renderPager(pages);
     applyCurrency(root);
     syncShortlist(root);
@@ -134,7 +190,10 @@ function init(root: HTMLElement): void {
 
     const qs = toQuery(state).toString();
     history.replaceState(null, '', basePath + (qs ? `?${qs}` : ''));
-    if (scrollToTop) root.querySelector('#results-top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (scrollToTop) {
+      const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      root.querySelector('#results-top')?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    }
   }
 
   function renderPager(pages: number): void {
@@ -162,6 +221,8 @@ function init(root: HTMLElement): void {
 
   function renderChips(): void {
     const items: Array<[string, string]> = [];
+    // Typed by the visitor (or in a shared link), so escape it before it goes into the page.
+    if (state.q) items.push(['q', `Stock or report no.: ${esc(state.q)}`]);
     state.shapes.forEach((v) => items.push([`shape:${v}`, SHAPE_LABELS[v]]));
     const listLabel = (key: string, label: string, values: string[]) => {
       if (values.length) items.push([key, `${label}: ${values.join(', ')}`]);
@@ -202,9 +263,13 @@ function init(root: HTMLElement): void {
     set('color', s.colours.length ? s.colours.join(', ') : null);
     set('clarity', s.clarities.length ? s.clarities.join(', ') : null);
     set('cut', s.cuts.length ? s.cuts.join(', ') : null);
-    const more = activeCount({ ...s, shapes: [], carat: {}, price: {}, colours: [], clarities: [], cuts: [] });
+    const more = activeCount({ ...s, shapes: [], carat: {}, price: {}, colours: [], clarities: [], cuts: [], q: '' });
     const moreEl = root.querySelector<HTMLElement>('[data-summary="more"]');
     if (moreEl) moreEl.textContent = more ? `(${more})` : '';
+    // The phones' Filters button counts everything set behind it (shapes and the search box are in view).
+    const behind = activeCount({ ...s, shapes: [], q: '' });
+    const allEl = root.querySelector<HTMLElement>('[data-summary="all"]');
+    if (allEl) allEl.textContent = behind ? `(${behind})` : '';
   }
 
   // ----- Bulk selection (table view) ----------------------------------------------------
@@ -229,13 +294,21 @@ function init(root: HTMLElement): void {
     const mail = bulk.querySelector<HTMLAnchorElement>('#bulk-email')!;
     const note = bulk.querySelector<HTMLElement>('#bulk-note')!;
     note.hidden = !tooMany;
-    for (const a of [wa, mail]) a.classList.toggle('is-disabled', tooMany);
-    if (!tooMany && list.length) {
+    // Same pattern as the Shortlist page: without an href the link can't send an old list, and
+    // aria-disabled tells screen reader users why the button does nothing.
+    const disabled = tooMany || !list.length;
+    for (const a of [wa, mail]) {
+      a.classList.toggle('is-disabled', disabled);
+      if (disabled) {
+        a.removeAttribute('href');
+        a.setAttribute('aria-disabled', 'true');
+      } else {
+        a.removeAttribute('aria-disabled');
+      }
+    }
+    if (!disabled) {
       wa.href = whatsappLink(listMessage(list, trade));
       mail.href = emailLink(listSubject(list), listMessage(list, trade));
-    } else {
-      wa.removeAttribute('href');
-      mail.removeAttribute('href');
     }
     const all = root.querySelector<HTMLInputElement>('.js-select-all');
     const boxes = [...rows.querySelectorAll<HTMLInputElement>('.js-select')];
@@ -245,16 +318,15 @@ function init(root: HTMLElement): void {
   // ----- Events ---------------------------------------------------------------------------
   let timer: number | undefined;
   const onFormChange = (event: Event) => {
-    const isText = (event.target as HTMLInputElement).type === 'number';
+    // Wait while someone types or drags; checkboxes and menus apply at once.
+    const type = (event.target as HTMLInputElement).type;
+    const delay = type === 'number' || type === 'search' ? 350 : type === 'range' ? 120 : 0;
     window.clearTimeout(timer);
-    timer = window.setTimeout(
-      async () => {
-        await data;
-        state = { ...readForm(), page: 1 };
-        render();
-      },
-      isText ? 350 : 0,
-    );
+    timer = window.setTimeout(async () => {
+      await data;
+      state = { ...readForm(), page: 1 };
+      render();
+    }, delay);
   };
   form.addEventListener('input', onFormChange);
   form.addEventListener('change', onFormChange);
@@ -277,6 +349,7 @@ function init(root: HTMLElement): void {
     } else if (remove) {
       const [key, value] = (remove.dataset.remove ?? '').split(':');
       if (key === 'shape') state.shapes = state.shapes.filter((s) => s !== value);
+      if (key === 'q') state.q = '';
       const lists: Record<string, keyof FilterState> = {
         color: 'colours', clarity: 'clarities', cut: 'cuts', polish: 'polish', sym: 'symmetry',
         fluor: 'fluorescence', lab: 'labs', treat: 'treatments',
@@ -344,8 +417,12 @@ function init(root: HTMLElement): void {
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     link.download = 'laboratory-grown-diamonds.csv';
+    // Some browsers (Safari, older Firefox) need the link in the page, and cancel the download if
+    // the file's address is released straight away, so release it a little later.
+    document.body.append(link);
     link.click();
-    URL.revokeObjectURL(link.href);
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
   });
 
   document.addEventListener('currencychange', () => updateBulk());

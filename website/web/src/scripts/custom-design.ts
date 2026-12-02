@@ -53,7 +53,13 @@ if (form) {
       .then((stones) => {
         const stone = stones.find((s) => s.id === fromUrl);
         if (!stone || !stoneCard) return;
-        const price = stone.priceUsd === null ? 'Price on request' : `<span data-usd="${stone.priceUsd}">${money(stone.priceUsd, 'USD')}</span>`;
+        // A sold stone's page hides its price, so this card does too.
+        const price =
+          stone.status === 'sold'
+            ? 'Sold: we can suggest a similar stone'
+            : stone.priceUsd === null
+              ? 'Price on request'
+              : `<span data-usd="${stone.priceUsd}">${money(stone.priceUsd, 'USD')}</span>`;
         stoneCard.querySelector('[data-stone-name]')!.textContent = `${stone.id} · ${stoneName(stone)}`;
         stoneCard.querySelector('[data-stone-meta]')!.innerHTML = `${stone.colour} color · ${stone.clarity} clarity · IGI ${stone.reportNo} · ${price}`;
         stoneCard.querySelector<HTMLAnchorElement>('[data-stone-link]')!.href = stonePath(stone);
@@ -110,9 +116,16 @@ if (form) {
   form.addEventListener('input', () => attempted && validate());
   form.addEventListener('change', () => attempted && validate());
 
-  // Budget is optional: tapping the chosen budget again clears it.
+  // Budget is optional: tapping the chosen budget again clears it, and so does Space for
+  // keyboard users (radios can't otherwise be unchecked from the keyboard).
   form.querySelectorAll<HTMLInputElement>('input[name="budget"]').forEach((radio) => {
     let wasChecked = false;
+    radio.addEventListener('keydown', (event) => {
+      if (event.key !== ' ' || !radio.checked) return;
+      event.preventDefault();
+      radio.checked = false;
+      update();
+    });
     radio.addEventListener('pointerdown', () => (wasChecked = radio.checked));
     radio.addEventListener('click', () => {
       if (wasChecked) {

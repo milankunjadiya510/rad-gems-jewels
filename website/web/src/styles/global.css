@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   Seedlight Atelier design system
+   Seedlight design system
    Brand palette: Ink, Ivory, Seed Gold, Light Gold, Slate, plus white and tints
    mixed from them. Type: Jost Light (300) and Regular (400) only.
    ========================================================================== */
@@ -910,18 +910,194 @@
   }
 
   /* ----- Filter bar ----------------------------------------------------- */
-  .filter-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 0;
+  /* Search page: every filter in view at once (shapes, grades, sliders), not in drop-downs. */
+  .filter-panel {
     border: 1px solid var(--color-line);
     background: #fff;
     box-shadow: 0 18px 40px -34px rgb(14 17 22 / 0.4);
   }
-  .filter-group {
-    padding: 0.85rem 1.1rem;
-    border-right: 1px solid var(--color-line);
+  .fp-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.9rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .fp-search {
+    display: flex;
+    flex: 1 1 16rem;
+    max-width: 26rem;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid var(--color-line);
+    padding: 0 0.75rem;
+    color: var(--color-slate);
+    transition: border-color 0.25s;
+  }
+  .fp-search:focus-within {
+    border-color: var(--color-ink);
+  }
+  .fp-search input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.55rem 0;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    background: transparent;
+    outline: none;
+  }
+  .fp-reset {
+    margin-left: auto;
+    font-size: 0.8125rem;
+  }
+  .fp-toggle {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--color-ink);
+    padding: 0.5rem 0.9rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .fp-toggle[aria-expanded="true"] {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .fp-row {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .fp-cols {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .fp-cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* Clarity has eight grades; give its column room to keep them on one line. */
+  @media (min-width: 1024px) {
+    .fp-cols {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+  }
+  .fp-hint {
+    margin-top: 0.15rem;
+    font-size: 0.75rem;
+    color: var(--color-slate);
+  }
+  .fp-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding: 0.85rem 1.25rem;
+    font-size: 0.8125rem;
+    color: var(--color-slate);
+  }
+  .fp-foot a {
+    color: var(--color-ink);
+  }
+  /* Phones: shapes stay in view; grades, sliders and the rest open with the Filters button. */
+  @media (max-width: 767px) {
+    .fp-toggle {
+      display: inline-flex;
+    }
+    .fp-search {
+      flex-basis: 100%;
+      max-width: none;
+    }
+    .filter-panel:not(.is-open) .fp-collapsible {
+      display: none;
+    }
+  }
+  /* Two-handle range: two range inputs over one track. Only the handles take the pointer. */
+  .dual-range {
+    --a: 0%;
+    --b: 100%;
+    position: relative;
+    height: 1.75rem;
+    margin-top: 0.6rem;
+    max-width: 14.5rem;
+  }
+  .dr-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    background: var(--color-line);
+    transform: translateY(-50%);
+  }
+  .dr-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--a);
+    right: calc(100% - var(--b));
+    background: var(--color-ink);
+  }
+  .dual-range input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    margin: 0;
+    background: none;
+    pointer-events: none;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .dual-range input[type="range"]::-webkit-slider-runnable-track {
+    background: none;
+  }
+  .dual-range input[type="range"]::-webkit-slider-thumb {
+    pointer-events: auto;
+    -webkit-appearance: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+    background: #fff;
+    cursor: grab;
+  }
+  .dual-range input[type="range"]::-moz-range-thumb {
+    pointer-events: auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    border: 1px solid var(--color-ink);
+    border-radius: 50%;
+    background: #fff;
+    cursor: grab;
+  }
+  .dual-range input[type="range"]::-moz-range-track {
+    background: none;
+  }
+  .dual-range input[type="range"]:focus-visible {
+    outline: none;
+  }
+  .dual-range input[type="range"]:focus-visible::-webkit-slider-thumb {
+    outline: 2px solid var(--color-seed-gold);
+    outline-offset: 2px;
+  }
+  .dual-range input[type="range"]:focus-visible::-moz-range-thumb {
+    outline: 2px solid var(--color-seed-gold);
+    outline-offset: 2px;
+  }
+  /* Card line with the measurements, depth and table. */
+  .stone-spec {
+    font-size: 0.75rem;
+    color: var(--color-slate);
+  }
+  /* Footer: payment methods as words. */
+  .pay-chip {
+    border: 1px solid rgb(246 243 236 / 0.25);
+    padding: 0.25rem 0.6rem;
+    color: var(--color-ivory);
   }
   .filter-label {
     display: block;
@@ -1319,14 +1495,14 @@
     fill: currentColor;
     animation: sparkle-bump 0.45s var(--ease-lux);
   }
-  .stone-card.is-sold {
-    opacity: 0.6;
+  /* Sold stones keep full-contrast text; only the drawing is faded. */
+  .stone-card.is-sold .stone-art {
+    opacity: 0.35;
   }
-  .sold-note {
-    background: var(--color-ink);
+  .badge-sold {
     color: var(--color-ivory);
-    font-size: 0.75rem;
-    padding: 0.25rem 0.6rem;
+    border-color: var(--color-ink);
+    background: var(--color-ink);
   }
   .empty {
     padding: 3rem 1rem;
@@ -1375,6 +1551,103 @@
   }
   .stock-table .num {
     text-align: right;
+  }
+  /* Learn guides: readable prose, lists, notes and tables. */
+  .guide-body {
+    max-width: 46rem;
+  }
+  .guide-body > section + section {
+    margin-top: 3.5rem;
+  }
+  .guide-body p,
+  .guide-body ul,
+  .guide-body ol,
+  .guide-body .table-scroll,
+  .guide-body .guide-note {
+    margin-top: 1.1rem;
+  }
+  .guide-body ul,
+  .guide-body ol {
+    padding-left: 1.3rem;
+  }
+  .guide-body ul {
+    list-style: disc;
+  }
+  .guide-body ol {
+    list-style: decimal;
+  }
+  .guide-body li + li {
+    margin-top: 0.5rem;
+  }
+  .guide-body li::marker {
+    color: var(--color-seed-gold);
+  }
+  .guide-body strong {
+    font-weight: 400;
+    color: var(--color-ink);
+  }
+  .guide-note {
+    border-left: 2px solid var(--color-seed-gold);
+    background: #fff;
+    padding: 1.1rem 1.25rem;
+    font-size: 0.9375rem;
+  }
+  .guide-table th,
+  .guide-table td {
+    white-space: normal;
+    vertical-align: top;
+    min-width: 7rem;
+  }
+  .guide-table tbody th {
+    position: static;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-line);
+  }
+  /* Trade price list: merged cells (one weight for several sieve sizes) sit in the middle. */
+  .price-table td[rowspan] {
+    vertical-align: middle;
+  }
+  .price-table tbody th {
+    position: static;
+    vertical-align: middle;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--color-ink);
+    border-bottom: 1px solid var(--color-line);
+    border-right: 1px solid var(--color-line);
+  }
+  /* Phones: wrap the headers and tighten the cells, so the price columns are in view. */
+  @media (max-width: 640px) {
+    .price-table th {
+      white-space: normal;
+      letter-spacing: 0.04em;
+      padding: 0.55rem 0.4rem;
+      vertical-align: bottom;
+    }
+    .price-table td,
+    .price-table tbody th {
+      padding: 0.5rem 0.4rem;
+    }
+  }
+  @media (max-width: 360px) {
+    .price-table {
+      font-size: 0.75rem;
+    }
+    .price-table th {
+      font-size: 0.625rem;
+      padding-inline: 0.3rem;
+    }
+    .price-table td,
+    .price-table tbody th {
+      padding-inline: 0.3rem;
+    }
+  }
+  .price-table td[rowspan]:not([rowspan="1"]):not(:last-child) {
+    border-right: 1px solid var(--color-line);
   }
   .stock-table tr.is-selected td {
     background: color-mix(in srgb, var(--color-light-gold) 18%, #fff);

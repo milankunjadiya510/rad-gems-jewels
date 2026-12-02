@@ -1,0 +1,895 @@
+// Learn guides (/learn/<slug>/): the twelve buying guides planned in competitor-research.md 6.3,
+// with "exchange and buyback" replaced by "post-growth treatment" until the buyback terms are
+// confirmed. Text rules: the full term "laboratory-grown diamond" wherever "diamond" appears,
+// no other lab named, no "real", "pure", "precious" or eco claims, American English.
+// Inline markup in text: **bold** and [link text](/path/) (internal paths get withBase).
+import { site } from '../config/site';
+import { CATEGORIES } from './jewelry';
+import { SHAPE_IDS, SHAPE_LABELS, type Shape } from './shapes';
+import { forSale, getStones, IGI_AS_GROWN, type Stone } from './stones';
+
+export type Block =
+  | string
+  | { list: string[] }
+  | { steps: string[] }
+  | { note: string }
+  | { table: { caption: string; head: string[]; rows: string[][] } };
+
+export interface Guide {
+  slug: string;
+  /** Page title (search results). The brand is added by the layout. */
+  title: string;
+  /** Meta description, 160 characters or fewer. */
+  description: string;
+  /** Short name for cards and the Learn hub. */
+  short: string;
+  eyebrow: string;
+  intro: string;
+  /** YYYY-MM-DD. */
+  updated: string;
+  sections: Array<{ id: string; heading: string; blocks: Block[] }>;
+  faqs: Array<[string, string]>;
+  /** Links to the stock this guide is about: [label, path, one line]. */
+  shop: Array<[string, string, string]>;
+  related: string[];
+}
+
+const WRITTEN = '2026-12-02';
+const usd = (n: number) => `US$${Math.round(n).toLocaleString('en-US')}`;
+const median = (v: number[]) => {
+  const s = [...v].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+};
+
+/** Price rows for the 1-carat guide, from the stones for sale between 0.90 and 1.19 ct. */
+function oneCaratPrices() {
+  const stones = forSale(getStones()).filter((s) => s.carat >= 0.9 && s.carat <= 1.19 && s.priceUsd !== null);
+  const row = (label: string, group: Stone[]): string[] | null => {
+    if (group.length < 3) return null; // too few to call a range
+    const prices = group.map((s) => s.priceUsd as number);
+    return [label, String(group.length), usd(Math.min(...prices)), usd(median(prices)), usd(Math.max(...prices))];
+  };
+  const by = (pairs: Array<[string, (s: Stone) => boolean]>) =>
+    pairs.map(([label, test]) => row(label, stones.filter(test))).filter((r): r is string[] => r !== null);
+  const colors = by([
+    ['D to F (colorless)', (s) => 'DEF'.includes(s.colour)],
+    ['G to J (near colorless)', (s) => 'GHIJ'.includes(s.colour)],
+  ]);
+  const clarities = by([
+    ['FL, IF and VVS', (s) => ['FL', 'IF', 'VVS1', 'VVS2'].includes(s.clarity)],
+    ['VS', (s) => ['VS1', 'VS2'].includes(s.clarity)],
+    ['SI', (s) => ['SI1', 'SI2'].includes(s.clarity)],
+  ]);
+  const treatments = by([
+    ['As grown', (s) => s.treatment === 'as-grown'],
+    ['Post-growth treated', (s) => s.treatment === 'post-growth'],
+  ]);
+  const shapes = by(SHAPE_IDS.map((shape): [string, (s: Stone) => boolean] => [SHAPE_LABELS[shape], (s) => s.shape === shape]));
+  const all = row('All 0.90 to 1.19 ct stones', stones);
+  return { count: stones.length, all, colors, clarities, treatments, shapes };
+}
+
+const head = ['Group', 'Stones', 'Lowest', 'Middle', 'Highest'];
+const shapeLink = (shape: Shape) => `[${SHAPE_LABELS[shape]}](/laboratory-grown-diamonds/shape/${shape}/)`;
+
+export function getGuides(): Guide[] {
+  const p = oneCaratPrices();
+  const today = new Date().toISOString().slice(0, 10);
+
+  return [
+    // 1 ---------------------------------------------------------------------------------------
+    {
+      slug: 'what-is-a-cvd-laboratory-grown-diamond',
+      title: 'What is a CVD laboratory-grown diamond?',
+      description: 'How a CVD laboratory-grown diamond is grown from a seed, cut and graded, and why it must always be named in full. A plain guide from our Surat workshop.',
+      short: 'What is a CVD laboratory-grown diamond?',
+      eyebrow: 'The basics',
+      intro: 'A CVD laboratory-grown diamond is grown from carbon on a small seed, in a chamber, over a few weeks. Here is how it is made, how it is cut and graded, and how to tell what you are buying.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'meaning',
+          heading: 'What the words mean',
+          blocks: [
+            'A **laboratory-grown diamond** is grown by people in a controlled process, not mined from the earth. Its carbon atoms sit in the same crystal structure as those of a natural diamond, so it has the same hardness and the same way of bending and returning light.',
+            '**CVD** stands for chemical vapor deposition. It is one of the two ways laboratory-grown diamonds are grown; the other is HPHT (high pressure, high temperature). Every stone we sell is grown by CVD.',
+            { note: 'In India, the BIS standard IS 19469:2025 says these stones must be called “laboratory-grown diamond” or “laboratory-created diamond”, written in full. Short forms are not allowed, and the unqualified word is reserved for natural diamonds. That is why you will always see the full term on this site.' },
+          ],
+        },
+        {
+          id: 'growing',
+          heading: 'How a CVD crystal grows',
+          blocks: [
+            { steps: [
+              '**The seed.** A thin, flat plate of laboratory-grown diamond is placed in a sealed chamber. The new crystal copies its structure.',
+              '**The gas.** The chamber is filled with a carbon-rich gas, usually methane mixed with hydrogen.',
+              '**The plasma.** Energy, often from microwaves, turns the gas into a glowing plasma. Carbon is freed from the gas.',
+              '**The layers.** The carbon settles on the seed, atom by atom, and the crystal grows upward in layers. This takes a few weeks.',
+              '**The rough.** The result is a flat, square block of rough crystal. It is often slightly brownish, which is why some stones receive a treatment after growth to improve their color.',
+            ] },
+            'Our families have cut and polished in Surat for 40 years. We buy this CVD rough and cut and polish every stone in our own workshop.',
+          ],
+        },
+        {
+          id: 'cutting',
+          heading: 'From rough to a polished stone',
+          blocks: [
+            'Each rough crystal is studied and marked to get the best stone from it. It is then sawn, shaped, and polished facet by facet, the same craft used for natural diamonds. A round brilliant has 57 or 58 facets.',
+            'The polished stone is sent to IGI (International Gemological Institute), which grades it, confirms it is laboratory-grown, states the growth method and any treatment, and laser-inscribes the report number on its girdle.',
+          ],
+        },
+        {
+          id: 'buying',
+          heading: 'What to check when you buy',
+          blocks: [
+            { list: [
+              'The full name on the listing and the invoice: “laboratory-grown diamond”, with the growth method.',
+              'A grading report you can verify on the lab’s own website. See [how to read an IGI report](/learn/how-to-read-an-igi-report/).',
+              'The treatment statement: as grown, or treated after growth. See [post-growth treatment, explained](/learn/post-growth-treatment-explained/).',
+              'The 4Cs: carat, color, clarity and cut. See [the 4Cs guide](/learn/the-4cs/).',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['Is a CVD laboratory-grown diamond a simulant?', 'No. Simulants such as cubic zirconia or moissanite are different materials that only look similar. A laboratory-grown diamond has the same crystal structure and hardness as a natural diamond, but it must always be sold under its full name.'],
+        ['How long does it take to grow one?', 'Usually a few weeks in the chamber, depending on the size of the crystal. Cutting, polishing and grading then take more time.'],
+        ['Can you tell it from a natural diamond by eye?', 'No. Telling them apart needs specialized laboratory instruments. That is why an independent grading report and full disclosure matter.'],
+      ],
+      shop: [
+        ['Search our stock', '/laboratory-grown-diamonds/', 'Every stone in our stock with its own IGI report.'],
+        ['Our story', '/about/', '40 years of cutting and polishing in Surat.'],
+      ],
+      related: ['cvd-vs-hpht', 'laboratory-grown-vs-natural-diamonds', 'how-to-read-an-igi-report'],
+    },
+
+    // 2 ---------------------------------------------------------------------------------------
+    {
+      slug: 'cvd-vs-hpht',
+      title: 'CVD vs HPHT laboratory-grown diamonds',
+      description: 'CVD and HPHT are the two ways laboratory-grown diamonds are grown. How they differ, why HPHT is also a treatment, and what matters more when you choose.',
+      short: 'CVD vs HPHT',
+      eyebrow: 'Growth methods',
+      intro: 'Laboratory-grown diamonds are grown in one of two ways: CVD or HPHT. Both grow the same carbon crystal as a natural diamond. The method is worth knowing, but it tells you less about a stone than its grading report does.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'two-methods',
+          heading: 'Two ways to grow the crystal',
+          blocks: [
+            '**CVD (chemical vapor deposition)** grows the crystal from a carbon-rich gas. In a low-pressure chamber, a plasma frees carbon from the gas, and it settles on a flat seed plate in layers. See [how a CVD crystal grows](/learn/what-is-a-cvd-laboratory-grown-diamond/).',
+            '**HPHT (high pressure, high temperature)** copies the conditions deep in the earth. A large press squeezes a carbon source and a small seed at very high pressure and heat, with molten metal helping the carbon move onto the seed.',
+          ],
+        },
+        {
+          id: 'compared',
+          heading: 'Side by side',
+          blocks: [
+            { table: {
+              caption: 'CVD and HPHT growth compared',
+              head: ['', 'CVD', 'HPHT'],
+              rows: [
+                ['How it works', 'Carbon from a gas settles on a seed plate', 'A press dissolves carbon in molten metal and grows it on a seed'],
+                ['Conditions', 'Low pressure, a plasma', 'Very high pressure and heat'],
+                ['Rough crystal', 'Flat, square, grown in layers', 'Blocky, with many crystal faces'],
+                ['Typical features', 'Can grow slightly brownish; color is often improved after growth', 'Can contain tiny metallic inclusions from the molten metal'],
+                ['On the IGI report', 'Growth method stated in the comments', 'Growth method stated in the comments'],
+              ],
+            } },
+          ],
+        },
+        {
+          id: 'hpht-treatment',
+          heading: 'HPHT is also a treatment',
+          blocks: [
+            'This is where buyers often get confused. HPHT is not only a way to grow a crystal; the same high pressure and heat can also be applied to a finished CVD crystal for a short time to improve its color. That is a **post-growth treatment**, and the grading report must say so.',
+            'So a stone can be “grown by CVD” and also “HPHT treated”. Both facts are disclosed, separately. Read more in [post-growth treatment, explained](/learn/post-growth-treatment-explained/).',
+          ],
+        },
+        {
+          id: 'which',
+          heading: 'Which is better?',
+          blocks: [
+            'Neither method is better in itself. Both can produce excellent stones and weak ones. Judge each stone by its grading report: color, clarity, cut, polish and symmetry, and its treatment statement.',
+            'We grow nothing ourselves: we buy CVD rough and cut and polish it in our Surat workshop, so every stone in our stock is a CVD laboratory-grown diamond.',
+          ],
+        },
+      ],
+      faqs: [
+        ['Do CVD and HPHT stones look different?', 'Not to the eye. Once cut and polished, the growth method can only be identified with laboratory instruments, which is why the grading report states it.'],
+        ['Is an HPHT-treated CVD stone worse?', 'Not necessarily. The treatment improves color and must be disclosed. Some buyers prefer as-grown stones, so compare grades, treatment and price together.'],
+      ],
+      shop: [
+        ['As-grown stones', '/laboratory-grown-diamonds/?treat=as-grown', 'Stones whose IGI report states no post-growth treatment.'],
+        ['All stones', '/laboratory-grown-diamonds/', 'Filter by treatment, grades and price.'],
+      ],
+      related: ['post-growth-treatment-explained', 'what-is-a-cvd-laboratory-grown-diamond', 'how-to-read-an-igi-report'],
+    },
+
+    // 3 ---------------------------------------------------------------------------------------
+    {
+      slug: 'laboratory-grown-vs-natural-diamonds',
+      title: 'Laboratory-grown vs natural diamonds',
+      description: 'Laboratory-grown and natural diamonds compared: what is the same, what is different, how they are identified and named, and what to think about before buying.',
+      short: 'Laboratory-grown vs natural',
+      eyebrow: 'Know the difference',
+      intro: 'A laboratory-grown diamond and a natural diamond are the same material, made in very different ways. Here is what is the same, what is not, and how the law expects them to be named.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'same',
+          heading: 'What is the same',
+          blocks: [
+            'Both are carbon atoms in the same crystal structure. So both have the same hardness (10 on the Mohs scale), the same way of bending light, and the same sparkle once cut well. Both are graded on the same 4Cs.',
+          ],
+        },
+        {
+          id: 'different',
+          heading: 'What is different',
+          blocks: [
+            { table: {
+              caption: 'Laboratory-grown and natural diamonds compared',
+              head: ['', 'Laboratory-grown diamond', 'Natural diamond'],
+              rows: [
+                ['Origin', 'Grown in weeks, by CVD or HPHT', 'Formed in the earth over a very long time, then mined'],
+                ['Price', 'Much lower for the same grades', 'Much higher for the same grades'],
+                ['Supply', 'Not limited by mining', 'Limited by what is mined'],
+                ['Identification', 'Laboratory instruments; stated on the report', 'Laboratory instruments; stated on the report'],
+                ['Name in India', '“Laboratory-grown diamond” in full', 'The unqualified word, or “natural diamond”'],
+              ],
+            } },
+            'Because they cannot be told apart by eye, the difference must always be disclosed. Every stone in our stock has an IGI report that identifies it as laboratory-grown and states its growth method.',
+          ],
+        },
+        {
+          id: 'naming',
+          heading: 'How they must be named',
+          blocks: [
+            'India’s BIS standard IS 19469:2025, based on the international standard ISO 18323, reserves the unqualified word for natural diamonds. A laboratory-grown stone must be called “laboratory-grown diamond” or “laboratory-created diamond”, in full, and words such as “real”, “genuine”, “natural” and “precious” are reserved for natural diamonds. Any treatment must be disclosed.',
+            'If a seller uses short forms or vague names, ask for the full description in writing.',
+          ],
+        },
+        {
+          id: 'choosing',
+          heading: 'Things to think about',
+          blocks: [
+            { list: [
+              '**Budget.** For the same budget, a laboratory-grown diamond can be larger or higher in grade.',
+              '**Resale.** The resale market for laboratory-grown diamonds is limited, and prices change as growing improves. Buy for beauty and wear, not as an investment.',
+              '**Proof.** Ask for an independent grading report and check it on the lab’s own website.',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['Is a laboratory-grown diamond as hard as a natural diamond?', 'Yes. Both have the same carbon crystal structure and rate 10 on the Mohs hardness scale, so they wear the same way in jewelry.'],
+        ['Will a jeweler know it is laboratory-grown?', 'Not by eye. Gem labs use special instruments. The laser-inscribed report number on the girdle links the stone to its report.'],
+        ['Does a laboratory-grown diamond keep its value?', 'Its beauty lasts, but resale prices for laboratory-grown diamonds are low and change with the market. Check our exchange and buyback policy before you buy.'],
+      ],
+      shop: [
+        ['Search our stock', '/laboratory-grown-diamonds/', 'Every stone in our stock with its own IGI report.'],
+        ['Exchange and buyback', '/policies/exchange-and-buyback/', 'Our terms, before you buy.'],
+      ],
+      related: ['what-is-a-cvd-laboratory-grown-diamond', 'how-to-read-an-igi-report', 'one-carat-laboratory-grown-diamond-price'],
+    },
+
+    // 4 ---------------------------------------------------------------------------------------
+    {
+      slug: 'how-to-read-an-igi-report',
+      title: 'How to read an IGI report',
+      description: 'What each part of an IGI report for a laboratory-grown diamond means, how to check it on IGI’s website, and how the girdle inscription links stone and report.',
+      short: 'How to read an IGI report',
+      eyebrow: 'Grading reports',
+      intro: 'Every stone in our stock comes with its own report from IGI (International Gemological Institute). Here is what each part means, and how to check that the report and the stone belong together.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'parts',
+          heading: 'What is on the report',
+          blocks: [
+            { table: {
+              caption: 'The main parts of an IGI report',
+              head: ['Part', 'What it tells you'],
+              rows: [
+                ['Report number', 'The stone’s identity. It is also laser-inscribed on the girdle.'],
+                ['Description', 'That the stone is laboratory-grown.'],
+                ['Shape and cutting style', 'For example round brilliant, or oval modified brilliant.'],
+                ['Measurements', 'Length × width × depth in millimeters. Compare these with the listing.'],
+                ['Carat weight', 'The weight, to two decimal places. One carat is 0.2 grams.'],
+                ['Color grade', 'From D (no color) down the alphabet.'],
+                ['Clarity grade', 'From FL (flawless) to I (included), seen under 10× magnification.'],
+                ['Cut grade', 'For round brilliants: how well the cut returns light.'],
+                ['Polish and symmetry', 'The quality of the finish, for every shape.'],
+                ['Fluorescence', 'Whether the stone glows under ultraviolet light, and how strongly.'],
+                ['Comments', 'The growth method (for example CVD) and the treatment statement.'],
+              ],
+            } },
+          ],
+        },
+        {
+          id: 'treatment-line',
+          heading: 'The treatment line',
+          blocks: [
+            `Look for one of two statements. **“${IGI_AS_GROWN}”** means the lab found no sign of treatment after growth. **“Indications of post-growth treatment”** means the stone was treated after growth, usually to improve its color.`,
+            'If a report says neither, ask the seller before you assume the stone is as grown. More in [post-growth treatment, explained](/learn/post-growth-treatment-explained/).',
+          ],
+        },
+        {
+          id: 'verify',
+          heading: 'How to check a report',
+          blocks: [
+            { steps: [
+              'Find the report number on the listing. On our stone pages it links straight to IGI’s report check.',
+              'Or open [IGI’s report check](https://www.igi.org/Verify-Your-Report/) and enter the number yourself.',
+              'Compare IGI’s record with the listing: shape, weight, measurements, color, clarity, growth method and treatment must all match.',
+              'When you have the stone, look at its girdle with a loupe or ask a jeweler: the inscribed number must be the report number.',
+            ] },
+          ],
+        },
+        {
+          id: 'grades',
+          heading: 'Reading the grades together',
+          blocks: [
+            'No single grade makes a stone. A well-cut G color can look brighter than a poorly cut D. Read the [4Cs guide](/learn/the-4cs/) to weigh them, and use the stock filters to compare stones side by side.',
+          ],
+        },
+      ],
+      faqs: [
+        ['Does every stone come with an IGI report?', 'Every stone in our stock does, and its stone page links to IGI’s own record. Small sizes sold to jewelers by sieve come without individual certificates.'],
+        ['What if the inscription is hard to see?', 'It is very small. Use a 10× loupe, or ask any jeweler to read it under magnification.'],
+      ],
+      shop: [
+        ['Stones with reports', '/laboratory-grown-diamonds/', 'Every stone page links to its IGI record.'],
+        ['The full buying guide', '/learn/#reports', 'More on reports and verification.'],
+      ],
+      related: ['the-4cs', 'post-growth-treatment-explained', 'what-is-a-cvd-laboratory-grown-diamond'],
+    },
+
+    // 5 ---------------------------------------------------------------------------------------
+    {
+      slug: 'the-4cs',
+      title: 'The 4Cs of a laboratory-grown diamond',
+      description: 'Carat, color, clarity and cut, explained simply for laboratory-grown diamonds, with the grade ranges most buyers choose and how to weigh one against another.',
+      short: 'The 4Cs',
+      eyebrow: 'Carat, color, clarity, cut',
+      intro: 'The 4Cs are how every laboratory-grown diamond is graded and priced. Each one is simple on its own. The skill is in weighing them against each other for your budget.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'carat',
+          heading: 'Carat: weight, not size',
+          blocks: [
+            'One carat is 0.2 grams, divided into 100 points: a 0.75 ct stone is “75 points”. Carat is weight, so two stones of the same weight can look different in size if one is cut deeper. Always compare the measurements in millimeters too.',
+            'Prices per carat often step up at round weights such as 0.50, 1.00 and 1.50 ct. A stone just under, for example 0.95 ct, can look almost the same size for less.',
+          ],
+        },
+        {
+          id: 'color',
+          heading: 'Color: from D down the alphabet',
+          blocks: [
+            { table: {
+              caption: 'Color grades',
+              head: ['Grades', 'What you see'],
+              rows: [
+                ['D, E, F', 'Colorless. Differences can only be seen side by side, by a trained eye.'],
+                ['G, H', 'Near colorless. Looks white face up for most people, especially in white metal.'],
+                ['I, J', 'Near colorless, with a faint warmth. Can look lovely in yellow or rose gold.'],
+              ],
+            } },
+            'Color shows more in step cuts (emerald, asscher) and in the pointed tips of pears and marquises than in round brilliants.',
+          ],
+        },
+        {
+          id: 'clarity',
+          heading: 'Clarity: features under magnification',
+          blocks: [
+            { table: {
+              caption: 'Clarity grades',
+              head: ['Grades', 'What it means'],
+              rows: [
+                ['FL, IF', 'Flawless, or internally flawless. No features inside at 10×.'],
+                ['VVS1, VVS2', 'Very, very slightly included. Very hard to see even at 10×.'],
+                ['VS1, VS2', 'Very slightly included. Usually clean to the eye.'],
+                ['SI1, SI2', 'Slightly included. Often clean to the eye in brilliant cuts; check the stone.'],
+              ],
+            } },
+            'Step cuts have large, open facets that show inclusions more, so choose VS or better for emerald and asscher shapes.',
+          ],
+        },
+        {
+          id: 'cut',
+          heading: 'Cut, polish and symmetry',
+          blocks: [
+            'Cut decides how much light a stone returns, and it is the C you notice most. IGI gives a cut grade (Ideal, Excellent, Very good, Good) to round brilliants. For other shapes, look at polish and symmetry, which are graded on every stone, and at the proportions.',
+            'For round brilliants, many buyers look for a table of about 54 to 60% and a depth of about 59 to 63%. Our filters let you set both.',
+          ],
+        },
+        {
+          id: 'balance',
+          heading: 'Weighing them for your budget',
+          blocks: [
+            { list: [
+              '**Put cut first.** A well-cut stone looks brighter and larger than a poorly cut one of higher color or clarity.',
+              '**Go eye-clean, not flawless.** VS clarity is clean to the eye for most shapes.',
+              '**Match color to metal.** G or H often looks as white as D in a setting, and I or J suits yellow and rose gold.',
+              '**Check the treatment line too.** It is not a C, but it is part of what you are buying.',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['Which C matters most?', 'Cut, because it decides the sparkle. Then choose the color and clarity that look right to you within your budget.'],
+        ['Is fluorescence bad?', 'Not usually. Faint fluorescence rarely shows. Strong fluorescence can make a stone look slightly hazy in daylight in some cases, so compare videos or ask us.'],
+      ],
+      shop: [
+        ['Most brilliant', '/laboratory-grown-diamonds/?cut=Ideal,Excellent&polish=Excellent&sym=Excellent', 'Top cut, polish and symmetry.'],
+        ['Best value', '/laboratory-grown-diamonds/?color=F,G,H&clarity=VS1,VS2,SI1', 'Grades that look excellent for less.'],
+      ],
+      related: ['choosing-a-shape', 'how-to-read-an-igi-report', 'one-carat-laboratory-grown-diamond-price'],
+    },
+
+    // 6 ---------------------------------------------------------------------------------------
+    {
+      slug: 'one-carat-laboratory-grown-diamond-price',
+      title: '1-carat laboratory-grown diamond prices',
+      description: 'What a 1-carat laboratory-grown diamond (CVD) costs in our stock, by color, clarity, shape and treatment, worked out from the stones for sale today.',
+      short: '1-carat prices',
+      eyebrow: 'Prices from our stock',
+      intro: `What does a 1-carat laboratory-grown diamond cost? These ranges come straight from the ${p.count} stones of 0.90 to 1.19 ct in our stock, updated whenever our stock list changes. Prices are in US$.`,
+      updated: today,
+      sections: [
+        {
+          id: 'overall',
+          heading: 'The overall range',
+          blocks: [
+            p.all
+              ? { table: { caption: 'Prices of 0.90 to 1.19 ct stones in our stock', head, rows: [p.all] } }
+              : 'We have too few stones of this size in stock right now to show a range. Ask us and we will check our stock and rough.',
+            '“Middle” is the median: half the stones cost less, half cost more. Each stone’s exact price is on its page, and stones marked “price on request” are not counted.',
+          ],
+        },
+        {
+          id: 'by-color',
+          heading: 'By color',
+          blocks: p.colors.length ? [{ table: { caption: 'Prices by color', head, rows: p.colors } }] : ['Too few stones to compare right now.'],
+        },
+        {
+          id: 'by-clarity',
+          heading: 'By clarity',
+          blocks: p.clarities.length ? [{ table: { caption: 'Prices by clarity', head, rows: p.clarities } }] : ['Too few stones to compare right now.'],
+        },
+        {
+          id: 'by-shape',
+          heading: 'By shape and treatment',
+          blocks: [
+            ...(p.shapes.length ? [{ table: { caption: 'Prices by shape (shapes with at least three stones)', head, rows: p.shapes } } as Block] : []),
+            ...(p.treatments.length ? [{ table: { caption: 'Prices by treatment', head, rows: p.treatments } } as Block] : []),
+            'Shapes with fewer than three stones of this size are left out, so a single stone never stands in for a range.',
+          ],
+        },
+        {
+          id: 'what-moves-price',
+          heading: 'What moves the price',
+          blocks: [
+            { list: [
+              '**Color and clarity**, most of all at the top grades.',
+              '**Cut quality**: Ideal and Excellent cuts cost more and look brighter.',
+              '**Weight steps**: stones at 1.00 ct and above often cost more per carat than stones just under.',
+              '**Treatment**: some buyers pay more for an as-grown stone.',
+            ] },
+            'A laboratory-grown diamond costs much less than a natural diamond of the same grades. Jewelers buying in volume can see our [trade price list](/for-jewelers/#trade-prices).',
+          ],
+        },
+      ],
+      faqs: [
+        ['Why do two 1-carat stones cost different amounts?', 'Because of color, clarity, cut, polish, symmetry, fluorescence and treatment. Compare those on each stone page.'],
+        ['Are the prices final?', 'They are our listed prices in US$. Other currencies on the site are approximate, and your written quote confirms the final price before you pay.'],
+      ],
+      shop: [
+        ['All 0.90 to 1.19 ct stones', '/laboratory-grown-diamonds/?carat=0.9-1.19', 'Every stone in this size, with its price.'],
+        ['Under 1 carat', '/laboratory-grown-diamonds/?carat=0.9-0.99', 'Nearly the same size, often for less.'],
+      ],
+      related: ['the-4cs', 'choosing-a-shape', 'engagement-ring-guide'],
+    },
+
+    // 7 ---------------------------------------------------------------------------------------
+    {
+      slug: 'choosing-a-shape',
+      title: 'Choosing a laboratory-grown diamond shape',
+      description: 'The ten laboratory-grown diamond shapes we cut, compared: how each looks, the length-to-width ratios to look for, and how shape changes color and clarity.',
+      short: 'Choosing a shape',
+      eyebrow: 'Ten shapes',
+      intro: 'Shape changes everything: how big a stone looks, how it sparkles, and which grades you need. Here are the ten shapes we cut, and what to look for in each.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'families',
+          heading: 'Brilliant cuts and step cuts',
+          blocks: [
+            '**Brilliant cuts** (round, oval, pear, marquise, heart, cushion, princess, radiant) have many small, angled facets that break light into sparkle. They hide small inclusions and a little color well.',
+            '**Step cuts** (emerald, asscher) have long, flat facets in rows, like stairs. They give a calm, mirror-like flash and show the inside of the stone clearly, so choose higher clarity.',
+          ],
+        },
+        {
+          id: 'shapes',
+          heading: 'The ten shapes',
+          blocks: [
+            { table: {
+              caption: 'Shapes compared',
+              head: ['Shape', 'Looks', 'Length to width', 'Tip'],
+              rows: [
+                [shapeLink('round'), 'The most sparkle', 'About 1.00', 'The only shape with a cut grade'],
+                [shapeLink('oval'), 'Long, looks larger for its weight', '1.30 to 1.50', 'Check for a dark “bow tie” across the middle'],
+                [shapeLink('pear'), 'A soft drop', '1.45 to 1.75', 'Protect the point with a prong'],
+                [shapeLink('marquise'), 'Long and slim, the most spread', '1.85 to 2.10', 'Color can show in the tips'],
+                [shapeLink('heart'), 'Romantic, bold', '0.90 to 1.10', 'Best from about 0.70 ct, so the shape reads'],
+                [shapeLink('cushion'), 'Soft square, gentle sparkle', '1.00 to 1.10 (or longer)', 'Shows a little more color'],
+                [shapeLink('princess'), 'Sharp square, bright', '1.00 to 1.05', 'Protect the corners'],
+                [shapeLink('radiant'), 'Trimmed corners, lots of sparkle', '1.00 to 1.35', 'Hides inclusions well'],
+                [shapeLink('emerald'), 'Long step cut, elegant flash', '1.30 to 1.50', 'Choose VS or better'],
+                [shapeLink('asscher'), 'Square step cut, deco look', '1.00 to 1.05', 'Choose VS or better, higher color'],
+              ],
+            } },
+          ],
+        },
+        {
+          id: 'size',
+          heading: 'Which shapes look biggest',
+          blocks: [
+            'For the same weight, long shapes (marquise, oval, pear) spread more across the finger than round or square ones. Deep cuts hide weight underneath, so compare the length and width in millimeters on each stone page, and use the L/W filter to find the outline you like.',
+          ],
+        },
+      ],
+      faqs: [
+        ['Which shape sparkles most?', 'The round brilliant, closely followed by radiant, oval and pear. Step cuts flash rather than sparkle.'],
+        ['Which shape hides inclusions best?', 'Brilliant cuts with many facets, such as round, radiant and cushion. Step cuts show them most.'],
+      ],
+      shop: SHAPE_IDS.slice(0, 4).map((shape): [string, string, string] => [
+        `${SHAPE_LABELS[shape]} stones`,
+        `/laboratory-grown-diamonds/shape/${shape}/`,
+        `Every ${SHAPE_LABELS[shape].toLowerCase()} laboratory-grown diamond in our stock.`,
+      ]),
+      related: ['the-4cs', 'engagement-ring-guide', 'one-carat-laboratory-grown-diamond-price'],
+    },
+
+    // 8 ---------------------------------------------------------------------------------------
+    {
+      slug: 'gold-karats-hallmark-huid',
+      title: 'Gold karats, the BIS hallmark and HUID',
+      description: 'What 18K and 14K gold mean, how yellow, white and rose gold differ, and how to read and check the BIS hallmark and 6-digit HUID on gold jewelry in India.',
+      short: 'Gold karats, hallmark and HUID',
+      eyebrow: 'Jewelry metals',
+      intro: 'Our gold jewelry is made in 18K and 14K gold and carries India’s BIS hallmark with an HUID. Here is what those marks mean and how to check them yourself.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'karats',
+          heading: 'What a karat means',
+          blocks: [
+            'Karat (K) tells you how much of the metal is gold, out of 24 parts. The rest is other metals that make it harder and set its color.',
+            { table: {
+              caption: 'Gold karats and gold content',
+              head: ['Karat', 'Gold content', 'Hallmark grade', 'Notes'],
+              rows: [
+                ['24K', '99.9%', '–', 'Too soft for set jewelry'],
+                ['22K', '91.6%', '22K916', 'Traditional in India; soft for stone settings'],
+                ['18K', '75.0%', '18K750', 'Rich color, holds stones well'],
+                ['14K', '58.5%', '14K585', 'Harder and more affordable'],
+              ],
+            } },
+          ],
+        },
+        {
+          id: 'colors',
+          heading: 'Yellow, white and rose gold',
+          blocks: [
+            { list: [
+              '**Yellow gold** is gold mixed with silver and copper. Warm, classic, and kind to I and J colors.',
+              '**White gold** is gold mixed with white metals, then usually rhodium plated for a bright white finish. The plating can wear over the years and can be renewed.',
+              '**Rose gold** has more copper, for a soft pink tone.',
+            ] },
+          ],
+        },
+        {
+          id: 'hallmark',
+          heading: 'The BIS hallmark and HUID',
+          blocks: [
+            'In India, gold jewelry must be hallmarked by the Bureau of Indian Standards (BIS). A hallmark has three parts:',
+            { list: [
+              '**The BIS mark**, a triangle logo.',
+              '**The purity grade**, for example 18K750.',
+              '**The HUID**, a 6-character code unique to that piece (Hallmark Unique Identification).',
+            ] },
+            'Our gold jewelry carries the BIS hallmark with its HUID, and the HUID is on your invoice. Gold watch cases are hallmarked too; India’s hallmarking order exempts watches, so a watch’s marks are confirmed with its quote.',
+          ],
+        },
+        {
+          id: 'check',
+          heading: 'How to check an HUID',
+          blocks: [
+            { steps: [
+              'Install the free **BIS CARE** app from the Bureau of Indian Standards.',
+              'Choose “Verify HUID” and enter the 6-character code from the piece or the invoice.',
+              'The app shows the jeweler, the article type, the purity and the hallmarking center on record. They must match your piece.',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['Is 18K or 14K better?', '18K has more gold and a richer color; 14K is harder and costs less. Both hold laboratory-grown diamonds securely.'],
+        ['Will white gold turn yellow?', 'Over years the rhodium plating can wear and show a faint warm tone. Replating restores the bright white.'],
+      ],
+      shop: [
+        ['Gold jewelry', '/jewelry/?metal=gold', 'Every design in 18K and 14K gold.'],
+        ['Custom design', '/custom-design/', 'Choose the karat and gold color for your piece.'],
+      ],
+      related: ['silver-jewelry-with-laboratory-grown-diamonds', 'engagement-ring-guide', 'mangalsutra-guide'],
+    },
+
+    // 9 ---------------------------------------------------------------------------------------
+    {
+      slug: 'silver-jewelry-with-laboratory-grown-diamonds',
+      title: 'Silver jewelry with laboratory-grown diamonds',
+      description: '925 sterling silver set with laboratory-grown diamonds: what 925 means, plating, hallmarks, tarnish and care, and why silver is a smart everyday choice.',
+      short: 'Silver jewelry',
+      eyebrow: '925 sterling silver',
+      intro: 'Silver lets you wear laboratory-grown diamonds every day at a gentler price. Here is what 925 silver is, how it is finished and marked, and how to keep it bright.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'what',
+          heading: 'What 925 sterling silver is',
+          blocks: [
+            '925 sterling silver is 92.5% silver, with 7.5% other metals, usually copper, to make it strong enough to wear and to hold stones. The “925” stamp tells you the silver content.',
+          ],
+        },
+        {
+          id: 'finish',
+          heading: 'Plating and finish',
+          blocks: [
+            'Silver can darken (tarnish) when it meets air, moisture, sweat and chemicals. Many silver pieces are rhodium plated: a thin, bright layer that slows tarnish and gives a white shine that suits laboratory-grown diamonds. Each design page states its plating.',
+          ],
+        },
+        {
+          id: 'hallmark',
+          heading: 'Hallmarks on silver',
+          blocks: [
+            'In India, hallmarking of silver is voluntary for now, but since 1 September 2025 any hallmarked silver must carry an HUID, like gold. Our silver jewelry carries the BIS hallmark. See [gold karats, the BIS hallmark and HUID](/learn/gold-karats-hallmark-huid/) for how to check one.',
+          ],
+        },
+        {
+          id: 'care',
+          heading: 'Care',
+          blocks: [
+            { list: [
+              'Put it on last: after perfume, lotion and hair spray.',
+              'Take it off for swimming, cleaning and exercise.',
+              'Store it dry, in its pouch or a closed box.',
+              'Wipe it with a soft cloth. For a deeper clean, mild soap and warm water, then dry well.',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['Is silver strong enough for laboratory-grown diamonds?', 'Yes, for everyday pieces such as pendants, earrings and fashion rings. For a ring worn every day for years, gold holds stones more firmly.'],
+        ['Can plating be renewed?', 'Yes. A jeweler can replate rhodium when it wears.'],
+      ],
+      shop: [
+        ['Silver jewelry', '/jewelry/?metal=silver', 'Every design in 925 sterling silver.'],
+        ['All jewelry', '/jewelry/', 'Gold and silver, set with laboratory-grown diamonds.'],
+      ],
+      related: ['gold-karats-hallmark-huid', 'the-4cs', 'mangalsutra-guide'],
+    },
+
+    // 10 --------------------------------------------------------------------------------------
+    {
+      slug: 'engagement-ring-guide',
+      title: 'How to choose an engagement ring',
+      description: 'How to choose an engagement ring with a laboratory-grown diamond: setting the budget, choosing the stone, the setting and metal, and getting the size right.',
+      short: 'Engagement rings',
+      eyebrow: 'Engagement rings',
+      intro: 'An engagement ring is two choices: the stone and the setting. Here is a simple order to make them in, and how to get the size right the first time.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'budget',
+          heading: '1. Set the budget',
+          blocks: [
+            'Decide the total first, then split it between the stone and the setting. A laboratory-grown diamond lets the same budget buy a larger stone or better grades. Our [1-carat price guide](/learn/one-carat-laboratory-grown-diamond-price/) shows what our stock costs today.',
+          ],
+        },
+        {
+          id: 'stone',
+          heading: '2. Choose the stone',
+          blocks: [
+            { list: [
+              '**Shape first**: it sets the look of the ring. See [choosing a shape](/learn/choosing-a-shape/).',
+              '**Cut next**: the biggest effect on sparkle.',
+              '**Then color and clarity**: G to H and VS are clean and white to the eye for most people.',
+              '**Check the report** and its treatment line. See [how to read an IGI report](/learn/how-to-read-an-igi-report/).',
+            ] },
+          ],
+        },
+        {
+          id: 'setting',
+          heading: '3. Choose the setting',
+          blocks: [
+            { table: {
+              caption: 'Common engagement ring settings',
+              head: ['Setting', 'Look', 'Good to know'],
+              rows: [
+                ['Solitaire', 'One stone, nothing to distract', 'Four prongs show more stone; six hold it more securely'],
+                ['Halo', 'A ring of small stones around the center', 'Makes the center stone look larger'],
+                ['Three-stone', 'A center stone with one on each side', 'Side stones can be a different shape'],
+                ['Pavé band', 'Small stones set along the band', 'Adds sparkle; harder to resize'],
+              ],
+            } },
+            'Choose the metal to suit the stone and the wearer: 18K for a richer color, 14K for extra hardness. See [gold karats, the BIS hallmark and HUID](/learn/gold-karats-hallmark-huid/).',
+          ],
+        },
+        {
+          id: 'size',
+          heading: '4. Get the size right',
+          blocks: [
+            'Measure a ring that fits the wearer’s ring finger well, at the end of the day when fingers are largest. Each ring page has a size guide that converts US, UK and European sizes; you can also tell us an Indian ring size.',
+          ],
+        },
+        {
+          id: 'order',
+          heading: 'How ordering works with us',
+          blocks: [
+            { steps: [
+              'Choose a stone from our stock and press “Set in jewelry”, or pick a ring design.',
+              'Tell us the metal, the size and any changes in the design brief.',
+              `We confirm every detail in writing. Made-to-order rings take ${site.makingTime}.`,
+              'You pay in full, and we ship by insured courier.',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['How big should the stone be?', 'There is no rule. Many buyers choose between 0.70 and 1.50 ct. Compare sizes in millimeters, and remember long shapes look larger.'],
+        ['Can I design my own ring?', 'Yes. Send a sketch or a photo through our custom design brief, and our manufacturing partners make it in gold or silver.'],
+      ],
+      shop: [
+        ['Engagement rings', `/jewelry/category/engagement-rings/`, `Our ${CATEGORIES['engagement-rings'].toLowerCase()}, with a ring size guide.`],
+        ['Design your own', '/custom-design/', 'Choose a stone and describe your ring.'],
+      ],
+      related: ['choosing-a-shape', 'the-4cs', 'gold-karats-hallmark-huid'],
+    },
+
+    // 11 --------------------------------------------------------------------------------------
+    {
+      slug: 'mangalsutra-guide',
+      title: 'Choosing a mangalsutra with laboratory-grown diamonds',
+      description: 'How to choose a mangalsutra set with laboratory-grown diamonds: traditional and everyday styles, chain length, black beads, gold and hallmark, and care.',
+      short: 'Mangalsutras',
+      eyebrow: 'Mangalsutras',
+      intro: 'A mangalsutra is a necklace that many married women in India wear every day. Today’s designs range from traditional long strands to light pieces for work. Here is how to choose one set with laboratory-grown diamonds.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'styles',
+          heading: 'Traditional and everyday styles',
+          blocks: [
+            'A mangalsutra traditionally pairs black beads with gold, often with a pendant, and styles differ from region to region. Everyday designs keep the black beads and the meaning, but use a finer chain and a small pendant that sits well with office and casual clothes.',
+          ],
+        },
+        {
+          id: 'length',
+          heading: 'Chain length',
+          blocks: [
+            { list: [
+              '**About 40 to 45 cm (16 to 18 inches)**: sits near the collarbone. A popular length for daily wear.',
+              '**About 50 to 60 cm (20 to 24 inches)**: falls lower, for necklines and festive wear.',
+              '**Longer traditional strands** hang further, closer to classic designs.',
+            ] },
+            'Tell us the length you want in your message; it is part of the quote.',
+          ],
+        },
+        {
+          id: 'pendant',
+          heading: 'The pendant and stones',
+          blocks: [
+            'For a pendant worn every day, choose secure settings such as bezel or claw settings with a low profile, so it does not catch on clothes. Small laboratory-grown diamonds in G to H color and VS clarity look bright and white in gold.',
+          ],
+        },
+        {
+          id: 'gold',
+          heading: 'Gold and hallmark',
+          blocks: [
+            'The gold parts of a mangalsutra are hallmarked like any gold jewelry, with the BIS mark, the purity grade and an HUID. See [gold karats, the BIS hallmark and HUID](/learn/gold-karats-hallmark-huid/).',
+          ],
+        },
+        {
+          id: 'care',
+          heading: 'Care for a piece you wear every day',
+          blocks: [
+            { list: [
+              'Black beads are strung on thread or wire. Have the strand checked every year or two, and restrung if it stretches.',
+              'Take it off for swimming and heavy work.',
+              'Clean the pendant with mild soap and warm water and a soft brush; dry the beads well.',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['Can I wear a laboratory-grown diamond mangalsutra every day?', 'Yes. Laboratory-grown diamonds are as hard as natural diamonds. Choose a secure setting and have the bead strand checked from time to time.'],
+        ['Can you make a mangalsutra to my design?', 'Yes. Send a photo or sketch through our custom design brief, with the length and the gold you want.'],
+      ],
+      shop: [
+        ['Mangalsutras', '/jewelry/category/mangalsutras/', 'Our mangalsutras set with laboratory-grown diamonds.'],
+        ['Custom design', '/custom-design/', 'Your own mangalsutra, made to your design.'],
+      ],
+      related: ['gold-karats-hallmark-huid', 'silver-jewelry-with-laboratory-grown-diamonds', 'the-4cs'],
+    },
+
+    // 12 --------------------------------------------------------------------------------------
+    {
+      slug: 'post-growth-treatment-explained',
+      title: 'Post-growth treatment, explained',
+      description: 'What “as grown” and “post-growth treatment” mean on a laboratory-grown diamond report, why some CVD stones are treated, and how treatment is disclosed.',
+      short: 'Post-growth treatment',
+      eyebrow: 'Treatment and disclosure',
+      intro: 'Some laboratory-grown diamonds are treated after they are grown, usually to improve their color. Treatment is not a flaw, but it must always be disclosed. Here is how to read it.',
+      updated: WRITTEN,
+      sections: [
+        {
+          id: 'why',
+          heading: 'Why some stones are treated',
+          blocks: [
+            'CVD crystals can grow with a slight brownish tint. A short treatment at high pressure and high temperature (HPHT) after growth can reduce it and improve the color grade. Other treatments exist, mainly to create fancy colors.',
+            'HPHT treatment of a laboratory-grown diamond is generally permanent: it does not wear off in normal use.',
+          ],
+        },
+        {
+          id: 'report',
+          heading: 'How it shows on the report',
+          blocks: [
+            { table: {
+              caption: 'Treatment statements on an IGI report',
+              head: ['The report says', 'What it means'],
+              rows: [
+                [`“${IGI_AS_GROWN}”`, 'The lab found no sign of treatment after growth.'],
+                ['“Indications of post-growth treatment”', 'The stone was treated after growth, usually to improve color.'],
+              ],
+            } },
+            'If a report says neither, do not assume the stone is as grown: ask the seller to confirm in writing.',
+          ],
+        },
+        {
+          id: 'disclosure',
+          heading: 'Disclosure is the rule',
+          blocks: [
+            'India’s BIS standard IS 19469:2025 requires any treatment of a laboratory-grown diamond to be disclosed. On our site, every stone in our stock shows its treatment on its card and in the table, and its page quotes IGI’s own words. You can filter for as-grown or treated stones.',
+          ],
+        },
+        {
+          id: 'choosing',
+          heading: 'As grown or treated?',
+          blocks: [
+            'Both are laboratory-grown diamonds, graded on the same 4Cs. Some buyers prefer as-grown stones and pay a little more; others choose a treated stone for a higher color at the same budget. What matters is that you know, and that the price reflects it.',
+          ],
+        },
+      ],
+      faqs: [
+        ['Is a treated stone less durable?', 'No. Treatment changes color, not hardness. A treated laboratory-grown diamond wears the same way.'],
+        ['How do I find as-grown stones?', 'Use the Treatment filter under “All filters” on our search, or open the as-grown link on this page.'],
+      ],
+      shop: [
+        ['As-grown stones', '/laboratory-grown-diamonds/?treat=as-grown', 'IGI states no post-growth treatment.'],
+        ['Treated stones', '/laboratory-grown-diamonds/?treat=post-growth', 'Treated after growth, disclosed in IGI’s words.'],
+      ],
+      related: ['cvd-vs-hpht', 'how-to-read-an-igi-report', 'the-4cs'],
+    },
+  ];
+}
+
+export const guidePath = (slug: string): string => `/learn/${slug}/`;
+
+/** Rough reading time: about 200 words a minute. */
+export function readMinutes(g: Guide): number {
+  const text = [g.intro, ...g.sections.flatMap((s) => s.blocks.map((b) => JSON.stringify(b))), ...g.faqs.flat()].join(' ');
+  return Math.max(2, Math.round(text.split(/\s+/).length / 200));
+}

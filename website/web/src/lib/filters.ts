@@ -43,6 +43,8 @@ export interface FilterState {
   ratio: Range;
   table: Range;
   depth: Range;
+  /** Stock number or IGI report number, or part of one. */
+  q: string;
   sort: SortKey;
   view: 'grid' | 'table';
   page: number;
@@ -63,6 +65,7 @@ export const emptyState = (): FilterState => ({
   ratio: {},
   table: {},
   depth: {},
+  q: '',
   sort: 'newest',
   view: 'grid',
   page: 1,
@@ -113,6 +116,7 @@ export function parseQuery(params: URLSearchParams): FilterState {
     const [min, max] = raw.split('-');
     (state as unknown as Record<string, Range>)[field] = { min: toNumber(min), max: toNumber(max) };
   }
+  state.q = (params.get('q') ?? '').trim().slice(0, 40);
   const sort = params.get('sort');
   if (sort && sort in SORTS) state.sort = sort as SortKey;
   if (params.get('view') === 'table') state.view = 'table';
@@ -132,6 +136,7 @@ export function toQuery(state: FilterState): URLSearchParams {
     const r = (state as unknown as Record<string, Range>)[field];
     if (r.min !== undefined || r.max !== undefined) params.set(key, `${r.min ?? ''}-${r.max ?? ''}`);
   }
+  if (state.q) params.set('q', state.q);
   if (state.sort !== 'newest') params.set('sort', state.sort);
   if (state.view === 'table') params.set('view', 'table');
   if (state.page > 1) params.set('page', String(state.page));
@@ -152,14 +157,20 @@ export function activeCount(state: FilterState): number {
   for (const field of Object.keys(RANGE_KEYS)) {
     if (hasRange((state as unknown as Record<string, Range>)[field])) n++;
   }
+  if (state.q) n++;
   return n;
 }
 
+/** "D-10 234" and "d10234" both become "d10234", so a typed number matches however it's written. */
+const compact = (v: string): string => v.toLowerCase().replace(/[\s-]/g, '');
+
 /** Stones for sale that match every filter. Sold stones never appear in search. */
 export function applyFilters(stones: Stone[], s: FilterState): Stone[] {
+  const q = compact(s.q);
   return stones.filter(
     (x) =>
       x.status !== 'sold' &&
+      (!q || compact(x.id).includes(q) || compact(x.reportNo).includes(q)) &&
       (!s.shapes.length || s.shapes.includes(x.shape)) &&
       inRange(x.carat, s.carat) &&
       // Stones with "price on request" are left out once a price range is set.

@@ -63,6 +63,14 @@ const visibleText = (html) =>
     .replace(/&[a-z#0-9]+;/gi, ' ')
     .replace(/\s+/g, ' ');
 
+/** Every string value in a parsed JSON-LD block. */
+const jsonStrings = (value) =>
+  typeof value === 'string'
+    ? [value]
+    : value && typeof value === 'object'
+      ? Object.values(value).flatMap(jsonStrings)
+      : [];
+
 let problems = 0;
 const reviews = new Map();
 for (const file of files) {
@@ -77,9 +85,14 @@ for (const file of files) {
   }
   // Check visible text and the attributes people see (titles, descriptions, image text).
   const attrs = [...html.matchAll(/\b(?:content|alt|title|aria-label)="([^"]*)"/g)].map((m) => m[1]).join(' ');
+  // Structured data too: search engines can show its product names, descriptions and FAQ
+  // answers in results, and CMS text typed by staff reaches it as well.
+  const structured = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((m) => jsonStrings(JSON.parse(m[1])))
+    .join(' ');
   // Web addresses aren't wording: a GitHub Pages folder name such as "cvd-diamond-website" in
   // share links and must not count as a bare "diamond".
-  const text = `${visibleText(html)} ${attrs}`.replace(/\bhttps?:\/\/\S+/g, ' ').replace(/(^|\s)\/[^\s"]*/g, ' ');
+  const text = `${visibleText(html)} ${attrs} ${structured}`.replace(/\bhttps?:\/\/\S+/g, ' ').replace(/(^|\s)\/[^\s"]*/g, ' ');
   for (const [pattern, why] of BANNED) {
     const match = text.match(pattern);
     if (match) {

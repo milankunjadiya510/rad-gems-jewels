@@ -1,7 +1,7 @@
 // Business details shown across the site.
 // Values in [brackets] are placeholders until the business confirms them.
 export const site = {
-  brand: 'Seedlight Atelier',
+  brand: 'Seedlight',
   /** Shown wherever the brand name appears (brand guide wording rule). Part of the logo lockup. */
   descriptor: 'Laboratory-grown diamonds',
   tagline: 'From seed to light.',

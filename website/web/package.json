@@ -7,10 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-wording.mjs",
+    "build": "astro build && node scripts/check-wording.mjs && node scripts/check-site.mjs",
     "preview": "astro preview",
     "check": "astro check && node --experimental-strip-types scripts/check-contact.mjs",
     "check:wording": "node scripts/check-wording.mjs",
+    "check:site": "node scripts/check-site.mjs",
     "sample-data": "node scripts/generate-sample-stones.mjs",
     "sample-jewelry": "node scripts/generate-sample-jewelry.mjs",
     "brand-assets": "node scripts/brand-assets.mjs"

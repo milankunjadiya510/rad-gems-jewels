@@ -15,7 +15,7 @@ const contactIncomplete = [site.legalName, site.address, site.gstin, site.iec, s
 const contactPageJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  name: 'Contact Seedlight Atelier about laboratory-grown diamonds',
+  name: 'Contact Seedlight about laboratory-grown diamonds',
   url: new URL(withBase('/contact/'), origin).href,
   mainEntity: {
     '@type': 'Organization',
@@ -43,8 +43,8 @@ const contactPageJsonLd = {
 ---
 
 <Base
-  title="Contact Seedlight Atelier about laboratory-grown diamonds"
-  description="Call or WhatsApp Seedlight Atelier in Surat at +91 87581 50553, or email questions about laboratory-grown diamonds, jewelry and custom orders."
+  title="Contact Seedlight about laboratory-grown diamonds"
+  description="Call or WhatsApp Seedlight in Surat at +91 87581 50553, or email questions about laboratory-grown diamonds, jewelry and custom orders."
   noindex={contactIncomplete}
   jsonLd={[
     contactPageJsonLd,
@@ -73,12 +73,12 @@ const contactPageJsonLd = {
       <ContactConversation
         class="hidden min-w-0 max-w-full rounded-sm border border-line bg-white sm:block"
         role="img"
-        aria-label="Illustration of worldwide inquiries reaching the Seedlight Atelier laboratory-grown diamonds team in Surat by phone, WhatsApp and email"
+        aria-label="Illustration of worldwide inquiries reaching the Seedlight laboratory-grown diamonds team in Surat by phone, WhatsApp and email"
       />
       <ContactConversationMobile
         class="min-w-0 max-w-full rounded-sm border border-line bg-white sm:hidden"
         role="img"
-        aria-label="Illustration of worldwide inquiries reaching the Seedlight Atelier laboratory-grown diamonds team in Surat by phone"
+        aria-label="Illustration of worldwide inquiries reaching the Seedlight laboratory-grown diamonds team in Surat by phone"
       />
     </div>
    </div>
@@ -237,7 +237,7 @@ const contactPageJsonLd = {
       <div class="mt-6 grid gap-4 md:grid-cols-3">
         <a href={withBase('/laboratory-grown-diamonds/')} class="tile block p-6 no-underline" data-reveal>
           <h3 class="text-xl">Search loose stones</h3>
-          <p class="mt-2 text-sm">Filter by shape, carat, color, clarity, price and treatment. Every stone is IGI certified.</p>
+          <p class="mt-2 text-sm">Filter by shape, carat, color, clarity, price and treatment. Every stone in our stock is IGI certified.</p>
         </a>
         <a href={withBase('/learn/')} class="tile block p-6 no-underline" data-reveal>
           <h3 class="text-xl">Read the buying guide</h3>

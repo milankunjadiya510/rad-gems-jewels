@@ -11,7 +11,7 @@ Website project for a Surat business that cuts CVD rough into laboratory-grown d
 | `page-layouts.md` | Notes on the page layouts, and what we take from a reference site's diamond listing |
 | `site-audit.md` | Site audit (30 November 2026) and the log of the 1 December 2026 redesign, SEO and content changes, the whole-site review fixes, the Custom design form, motion and the phone layout checks |
 | `wireframes/` | Grey layout drawings as HTML files. Open any `.html` file in a browser |
-| `brand/` | Seedlight Atelier logo files (`logo/`, SVG) and exports such as the 1080 px profile picture (`exports/`). Redraw them with `npm run brand-assets` |
+| `brand/` | Seedlight logo files (`logo/`, SVG) and exports such as the 1080 px profile picture (`exports/`). Redraw them with `npm run brand-assets` |
 | `screenshots/` | Competitor screenshots, a reference site reference, wireframe pictures, and screenshots of the working build |
 | `website/web/` | The website code (Astro), with sample stock and sample jewelry |
 | `.kiro/steering/` | Project rules that Kiro reads automatically in every session |
@@ -21,8 +21,8 @@ Website project for a Surat business that cuts CVD rough into laboratory-grown d
 You don't need XAMPP for this project. It runs on Node.js, not on Apache or PHP. Keeping the folder in `D:\xampp\htdocs` is fine.
 
 1. Install **Node.js** (the LTS version, 22.23.4 or newer) from https://nodejs.org.
-2. Get the project so you have `D:\xampp\htdocs\seedlight-atelier\`, for example with `git clone https://github.com/milankunjadiya510/seedlight-atelier.git` inside `D:\xampp\htdocs`.
-3. In Kiro IDE, open the folder `D:\xampp\htdocs\seedlight-atelier`.
+2. Get the project so you have `D:\xampp\htdocs\seedlight\`, for example with `git clone https://github.com/milankunjadiya510/seedlight.git` inside `D:\xampp\htdocs`.
+3. In Kiro IDE, open the folder `D:\xampp\htdocs\seedlight`.
 4. Open a terminal in Kiro IDE and run:
 
    ```
@@ -37,7 +37,7 @@ Other commands (run them inside `website\web`):
 
 | Command | What it does |
 |---|---|
-| `npm run build` | Builds the site into `website\web\dist` and runs the wording check |
+| `npm run build` | Builds the site into `website\web\dist`, then runs the wording check and the site check (links, titles, descriptions, headings, IDs, alt text, structured data, sitemap) |
 | `npm run preview` | Shows the built site at http://localhost:4321 |
 | `npm run check` | Type-checks the code and tests the Contact, Custom design and trade inquiry message builders |
 | `npm run sample-data` | Regenerates the sample stock in `src\data\stones.sample.json` |
@@ -52,22 +52,22 @@ If http://localhost:4321/ says "This site can't be reached", the dev server isn'
 
 ## Put the site online (Cloudflare)
 
-Cloudflare hosts the site on its free plan and builds it from this GitHub repository. After the first setup, every push to `main` goes live within a few minutes. A build that fails the wording check is not published. `website/web/wrangler.jsonc` tells Cloudflare to serve the built pages as static files.
+Cloudflare hosts the site on its free plan and builds it from this GitHub repository. After the first setup, every push to `main` goes live within a few minutes. A build that fails the wording check or the site check is not published. `website/web/wrangler.jsonc` tells Cloudflare to serve the built pages as static files.
 
 First-time setup:
 
 1. Create a free account at https://dash.cloudflare.com/sign-up.
-2. Open **Workers & Pages**, select **Create application**, then **GitHub**. Allow Cloudflare to read the `seedlight-atelier` repository.
+2. Open **Workers & Pages**, select **Create application**, then **GitHub**. Allow Cloudflare to read the `seedlight` repository.
 3. Select the repository and enter these settings:
 
    | Setting | Value |
    |---|---|
-   | Project name | `seedlight-atelier` (it must match `name` in `wrangler.jsonc`) |
+   | Project name | `seedlight` (it must match `name` in `wrangler.jsonc`) |
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` (the default) |
    | Advanced settings > Path | `website/web` |
 
-4. Select **Save and Deploy**. When the build finishes, Cloudflare shows the site's address, for example `https://seedlight-atelier.<your-subdomain>.workers.dev`.
+4. Select **Save and Deploy**. When the build finishes, Cloudflare shows the site's address, for example `https://seedlight.<your-subdomain>.workers.dev`.
 5. In the project, open **Settings** > **Build** > **Variables and secrets**, add `SITE_URL` with that address, and save. Then start a new build: retry the latest build under **Deployments** > **View build history**, or push any change to `main`. Until `SITE_URL` is set, canonical links, share images and the page links inside WhatsApp and email inquiries point to example.com.
 
 At launch, connect the real domain to the project in Cloudflare, change `SITE_URL` to it, and add `PUBLIC_PREVIEW` with the value `false` so search engines can index the site.
@@ -76,13 +76,13 @@ GitHub Pages hosts only the review copy below. The live site belongs on Cloudfla
 
 ## Review site on GitHub Pages
 
-**Live for reviewers: https://milankunjadiya510.github.io/seedlight-atelier/** (since 1 December 2026)
+**Live for reviewers: https://milankunjadiya510.github.io/seedlight/** (live since 1 December 2026; at this address since 2 December 2026. The old `/seedlight-atelier/` address no longer works)
 
-The workflow `.github/workflows/deploy-pages.yml` runs the type check, the message tests, the build and the wording check, then publishes the site on GitHub Pages. It runs on every push to `main`, and the site updates about two minutes later. If a check fails, nothing is published. Follow the runs in the repository's **Actions** tab; **Run workflow** there starts one by hand.
+The workflow `.github/workflows/deploy-pages.yml` runs the type check, the message tests, the build, the wording check and the site check, then publishes the site on GitHub Pages. It runs on every push to `main`, and the site updates about two minutes later. If a check fails, nothing is published. Follow the runs in the repository's **Actions** tab; **Run workflow** there starts one by hand.
 
-The repository is `https://github.com/milankunjadiya510/seedlight-atelier` (renamed from `cvd-diamond-website`; the local folder is `D:\xampp\htdocs\seedlight-atelier`, renamed to match). The Pages folder comes from the repository name, so a rename needs no code change, only a new run with **Run workflow** (not "Re-run", which keeps the old name). Pages is set to **Settings > Pages > Source: GitHub Actions**; "Deploy from a branch" would publish the README instead of the site.
+The repository is `https://github.com/milankunjadiya510/seedlight` (renamed from `cvd-diamond-website` on 1 December 2026, then from `seedlight-atelier` on 2 December 2026; the local folder is `D:\xampp\htdocs\seedlight`, renamed to match). The Pages folder comes from the repository name, so a rename needs no code change, only a new run with **Run workflow** (not "Re-run", which keeps the old name). Pages is set to **Settings > Pages > Source: GitHub Actions**; "Deploy from a branch" would publish the README instead of the site.
 
-The site stays in preview mode: every page carries `noindex`, so friends can review it but search engines won't list the sample stock. Internal links must go through `withBase()` in `website/web/src/lib/url.ts`, so they work in the `/seedlight-atelier/` folder and at a domain root.
+The site stays in preview mode: every page carries `noindex`, so friends can review it but search engines won't list the sample stock. Internal links must go through `withBase()` in `website/web/src/lib/url.ts`, so they work in the `/seedlight/` folder and at a domain root.
 
 ## Status
 
@@ -93,7 +93,8 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - currency switcher (US$ base)
   - shortlist
   - one page per stone
-  - wording check against BIS IS 19469:2025, including the full-term and American English rules
+  - wording check against BIS IS 19469:2025, including the full-term and American English rules (visible text, attributes and structured data)
+  - site check after every build: broken links, titles, descriptions, one H1, repeated IDs, alt text, structured data and sitemap (added 2 December 2026)
 - **Milestone 2 (next):** Payload CMS admin with Excel upload for the real stock list.
 - **Milestone 3:** jewelry pages, "For jewelers", guides, policy pages, home page polish.
   - Done: the jewelry listing (`/jewelry/`) and one page per design, with 65 sample designs in gold and silver (50 pieces of jewelry and 15 watches; 35 marked as new arrivals), New arrivals and Ready to ship filters, and a ring size guide.
@@ -107,12 +108,19 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - Done (1 December 2026): motion and buying cues: the home tagline rises word by word, headings rise out of a mask, cards cascade and lean toward the pointer, dark sections glow under the pointer, a trust row sits under every inquiry button, and on desktop an inquiry bar slides up as you scroll. All of it stops under reduced motion.
   - Done (1 December 2026): phone layouts checked on every page type at 320, 375, 414 and 768 px; the jewelry category tiles and the For jewelers shape grid no longer overlap on phones.
   - Done (1 December 2026): pictures that explain the process on Home, Our story, Custom design, For jewelers and Learn, until real photos replace them.
+  - Done (2 December 2026): a whole-site check (build, links, search settings, layouts from 320 to 1440 px, browser errors, accessibility names and the main features) found no problems. Unused pictures, comments and imports were removed. See `site-audit.md`.
+  - Done (2 December 2026): the brand name became "Seedlight" (no "Atelier") across the site, and every logo file was redrawn with a short gold line in place of "ATELIER".
+  - Done (2 December 2026): review fixes, and a site check that runs after every build (broken links, titles, descriptions, headings, alt text, structured data, sitemap).
+  - Done (2 December 2026): from two reference sites (Reference site A and Reference site B), a search panel with every filter in view, a stock and IGI report number search, carat and price sliders, measurements on stone cards, "The 4Cs in brief" under the results, and a "Ways to pay" row in the footer. See `site-audit.md`.
+  - Done (2 December 2026): a new logo mark and favicon, "From seed to light.": a gold seed in the base of a diamond, with one cut rising from it to the top point. The wordmark, colors and typeface are unchanged. Every logo file was redrawn with `npm run brand-assets`. See `site-audit.md`.
+  - Done (2 December 2026): the trade price list for jewelers on the For jewelers page (US$ per carat by size, D to F color, orders of US$5,000 or more), with an Excel download, linked from the search page, every stone page and the home page. To change prices, edit `website/web/src/lib/trade-prices.ts`.
+  - Done (2 December 2026): twelve Learn guides at `/learn/<guide>/` (CVD, CVD vs HPHT, laboratory-grown vs natural, IGI reports, the 4Cs, 1-carat prices from our stock, shapes, gold and hallmark, silver, engagement rings, mangalsutras, treatment), each linked to the matching stock. Text in `website/web/src/lib/guides.ts`.
   - Still to do: real product photos and videos, and the confirmed policy terms.
-- **Milestone 4:** domain, hosting, Google Search Console and Analytics, launch.
+- **Milestone 4:** domain, hosting, Google Search Console and Analytics, launch. seedlight.com is taken; seedlightexport.com is planned for the company and trade side, and the customer domain is still to choose.
 
 ## Key decisions
 
-- **Every stone is IGI certified** (confirmed 1 December 2026). The site names no other lab. Treatment is shown in IGI's own words: "As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment".
+- **Every stone in our stock is IGI certified** (confirmed 1 December 2026). The site names no other lab. Small sizes sold to jewelers by sieve (0.002 to 0.17 ct) come without individual certificates (confirmed 2 December 2026); their treatment is still to confirm. Treatment is shown in IGI's own words: "As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment".
 - **No people on the site** (decided 1 December 2026). The site tells the company's story only: no partner or founder names, bios, photos or LinkedIn links.
 - **No preview banner or sample notices** are shown, but the site still asks search engines not to index it until `PUBLIC_PREVIEW=false` is set at launch.
 - **Original products only.** Never copy another brand's products, names, photos or prices.
@@ -124,4 +132,4 @@ The sample stones, jewelry weights, watch details and prices are examples. Place
 
 ## Git
 
-Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `seedlight-atelier`). There are no other branches and no tags. The history has one commit per day (30 November and 1 December 2026), and the Cloudflare hosting branch was merged into `main` before the commits were combined.
+Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `seedlight`). There are no other branches and no tags. The history has **one commit per day** (30 November, 1 December and 2 December 2026), each with a short message that says what the day changed. Work during a day can be committed as it goes; at the end of the day those commits are combined into the day's one commit and pushed with `git push --force-with-lease`.

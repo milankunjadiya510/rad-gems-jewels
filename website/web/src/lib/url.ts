@@ -1,5 +1,5 @@
 // Site paths that work both at the top of a domain and in a subfolder (GitHub Pages serves this
-// site from /seedlight-atelier/, the repository name). The subfolder comes from the BASE_PATH build variable, which
+// site from /seedlight/, the repository name). The subfolder comes from the BASE_PATH build variable, which
 // astro.config.mjs passes to Astro as `base`; locally and on Cloudflare it is just "/".
 // Always write internal links as withBase('/jewelry/') rather than a bare '/jewelry/'.
 

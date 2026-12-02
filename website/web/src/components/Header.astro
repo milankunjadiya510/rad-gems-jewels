@@ -7,11 +7,11 @@ import { generalMessage, whatsappLink } from '../lib/enquiry';
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 const plainPath = withoutBase(path);
-// The rows leave the logo its clear space (one facet's height, 48% of the logo height) above and below.
+// The rows leave the logo its clear space (the seed's height, 44% of the logo height) above and below.
 // The full menu needs about 1,280 px, so narrower screens use the menu button.
 const announcements = [
   'Cut and polished in our Surat workshop',
-  'Every stone IGI certified',
+  'Every stone in our stock IGI certified',
   'Free insured shipping worldwide',
   'Prices in US$, with eight display currencies',
   'Trade supply for jewelers',
@@ -52,7 +52,7 @@ const announcements = [
         <a class="btn mt-3 w-full" href={withBase('/contact/')}>Contact</a>
       </nav>
     </details>
-    <a href={withBase('/')} class="flex flex-1 justify-center xl:flex-none xl:justify-start" aria-label="Seedlight Atelier home">
+    <a href={withBase('/')} class="flex flex-1 justify-center xl:flex-none xl:justify-start" aria-label="Seedlight home">
       <Logo height={32} class="h-8 w-auto lg:h-9" />
     </a>
     <nav class="hidden flex-1 justify-center xl:flex" aria-label="Main">

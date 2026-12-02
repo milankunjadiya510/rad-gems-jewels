@@ -34,18 +34,31 @@ export function saveButton(s: Stone, extraClass = ''): string {
   return `<button type="button" class="needs-js save-btn js-save ${extraClass}" data-id="${esc(s.id)}" aria-pressed="false" aria-label="Save ${esc(s.id)} to your shortlist">${heartIcon}</button>`;
 }
 
-/** Card for the grid view. `origin` is the site address, used in the WhatsApp message. */
+/**
+ * Card for the grid view. `origin` is the site address, used in the WhatsApp message.
+ * Sold stones only reach a card on the Shortlist page. Like the sold stone's own page, their card
+ * hides the price and the inquiry buttons, and links to the page, which lists similar stones.
+ */
 export function cardHtml(s: Stone, origin: string): string {
   const path = stonePath(s);
+  const sold = s.status === 'sold';
   const perCt = pricePerCarat(s);
   const third = s.cut
     ? `<div><dt>Cut</dt><dd>${esc(s.cut)}</dd></div>`
     : `<div><dt>Polish</dt><dd>${esc(finishShort(s.polish))}</dd></div>`;
   const badges = [
-    s.hasVideo ? '<span class="badge">360° video</span>' : '',
+    sold ? '<span class="badge badge-sold">Sold</span>' : '',
+    s.hasVideo && !sold ? '<span class="badge">360° video</span>' : '',
     s.status === 'on-hold' ? '<span class="badge badge-hold">On hold</span>' : '',
   ].join('');
-  return `<article class="stone-card">
+  const price = sold
+    ? 'Sold'
+    : `${priceHtml(s.priceUsd)}${perCt === null ? '' : ` <span class="per-ct">${priceHtml(perCt)}/ct</span>`}`;
+  const actions = sold
+    ? `<a class="btn btn-sm" href="${path}">See similar stones</a>`
+    : `<a class="btn btn-sm btn-wa" href="${esc(whatsappLink(stoneMessage(s, origin + path)))}" target="_blank" rel="noopener">Inquire</a>
+      <a class="btn btn-sm" href="${withBase(`/custom-design/?stone=${encodeURIComponent(s.id)}`)}">Set in jewelry</a>`;
+  return `<article class="stone-card${sold ? ' is-sold' : ''}">
   <a class="stone-media" href="${path}" tabindex="-1" aria-hidden="true">${shapeSvg(s.shape, 'stone-art')}${badges}</a>
   <div class="stone-body">
     <div class="stone-head">
@@ -53,12 +66,12 @@ export function cardHtml(s: Stone, origin: string): string {
       ${saveButton(s)}
     </div>
     <p class="stone-kind">Laboratory-grown diamond (CVD)</p>
-    <p class="stone-price">${priceHtml(s.priceUsd)}${perCt === null ? '' : ` <span class="per-ct">${priceHtml(perCt)}/ct</span>`}</p>
+    <p class="stone-price">${price}</p>
     <dl class="stone-grades"><div><dt>Color</dt><dd>${esc(s.colour)}</dd></div><div><dt>Clarity</dt><dd>${esc(s.clarity)}</dd></div>${third}</dl>
+    <p class="stone-spec">${esc(measurementsText(s))} · Depth ${s.depthPct}% · Table ${s.tablePct}%</p>
     <p class="stone-meta">${esc(s.lab)} certified · ${esc(treatmentShort(s.treatment, s.treatmentDetail))} · ${esc(s.id)}</p>
     <div class="stone-actions">
-      <a class="btn btn-sm btn-wa" href="${esc(whatsappLink(stoneMessage(s, origin + path)))}" target="_blank" rel="noopener">Inquire</a>
-      <a class="btn btn-sm" href="${withBase(`/custom-design/?stone=${encodeURIComponent(s.id)}`)}">Set in jewelry</a>
+      ${actions}
     </div>
   </div>
 </article>`;

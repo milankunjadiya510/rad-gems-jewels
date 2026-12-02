@@ -1,0 +1,142 @@
+---
+// Trade price list for jewelers (For jewelers page). All prices come from src/lib/trade-prices.ts.
+// The sheet's merged cells become rowspans, so it reads like the business's own list.
+import { withBase } from '../lib/url';
+import { whatsappLink } from '../lib/enquiry';
+import { DIAMETER_ROWS, GROUP_ROWS, MIN_ORDER_USD, PRICE_LIST_DATE, SIEVE_ROWS, SMALL_SIZE_TREATMENT, WEIGHT_ROWS, dash } from '../lib/trade-prices';
+
+const date = new Date(`${PRICE_LIST_DATE}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const minOrder = `US$${MIN_ORDER_USD.toLocaleString('en-US')}`;
+const quote = whatsappLink(
+  `Hello, I'm a jeweler. I'd like a quote from your trade price list of ${date} for laboratory-grown diamonds: sizes ___, clarity ___, quantity ___.`,
+);
+const facts = [`Price list of ${date}`, 'D, E and F color', 'US$ per carat', `Orders of ${minOrder} or more`];
+const blank = (v: string | undefined) => (v ? v : '–');
+---
+
+<section id="trade-prices" class="section-white section scroll-mt-24" aria-labelledby="trade-prices-heading">
+  <div class="wrap">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div class="max-w-2xl">
+        <p class="eyebrow">Trade price list</p>
+        <h2 id="trade-prices-heading" class="title-xl mt-4">Our prices for jewelers</h2>
+        <p class="mt-4">
+          Laboratory-grown diamonds (CVD) in D, E and F color, cut and polished in our Surat workshop. Prices are in US$ per
+          carat, for orders of {minOrder} or more. Your written quote confirms the final price.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn" href={withBase('/for-jewelers/trade-price-list.csv')} download="seedlight-trade-price-list.csv">Download the list (Excel)</a>
+        <a class="btn btn-wa" href={quote} target="_blank" rel="noopener">Ask for a quote</a>
+      </div>
+    </div>
+    <ul class="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm">
+      {facts.map((f) => <li class="flex items-center gap-3"><span class="h-px w-5 bg-seed-gold" aria-hidden="true"></span>{f}</li>)}
+    </ul>
+
+    <div class="mt-10 grid items-start gap-10 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <h3 class="text-xl font-light text-ink">Small sizes, by sieve</h3>
+        <p class="mt-1 text-sm">
+          0.002 to 0.17 ct per stone, VVS to VS and SI clarity. Sold by size, without individual certificates.
+          Growth method: CVD. Post-growth treatment: {SMALL_SIZE_TREATMENT}.
+        </p>
+        <div class="table-scroll mt-4">
+          <table class="stock-table price-table">
+            <caption class="sr-only">Small sizes by sieve: weight per stone, sieve size, diameter, and price in US$ per carat for VVS to VS and SI clarity</caption>
+            <thead>
+              <tr>
+                <th scope="col">Weight per stone (ct)</th><th scope="col">Sieve size</th><th scope="col">Diameter (mm)</th>
+                <th scope="col" class="num">VVS–VS, US$/ct</th><th scope="col" class="num">SI, US$/ct</th>
+              </tr>
+            </thead>
+            <tbody>
+              {SIEVE_ROWS.map((r) => (
+                <tr>
+                  {r.wSpan !== 0 && <td rowspan={r.wSpan ?? 1}>{blank(r.weight)}</td>}
+                  <td>{r.sieve}</td>
+                  {r.mmSpan !== 0 && (
+                    <Fragment>
+                      <td rowspan={r.mmSpan ?? 1}>{dash(r.mm ?? '')}</td>
+                      <td rowspan={r.mmSpan ?? 1} class="num">{r.vvsVs}</td>
+                      <td rowspan={r.mmSpan ?? 1} class="num">{r.si}</td>
+                    </Fragment>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="space-y-10">
+        <div>
+          <h3 class="text-xl font-light text-ink">Size groups</h3>
+          <p class="mt-1 text-sm">From 1/5 to 3/8 carat, VVS to VS clarity.</p>
+          <div class="table-scroll mt-4">
+            <table class="stock-table price-table">
+              <caption class="sr-only">Size groups: group, weight per stone, diameter and price in US$ per carat for VVS to VS clarity</caption>
+              <thead>
+                <tr><th scope="col">Group</th><th scope="col">Weight per stone (ct)</th><th scope="col">Diameter (mm)</th><th scope="col" class="num">VVS–VS, US$/ct</th></tr>
+              </thead>
+              {GROUP_ROWS.map((g) => (
+                <tbody>
+                  {g.rows.map(([w, mm, price], i) => (
+                    <tr>
+                      {i === 0 && <th scope="rowgroup" rowspan={g.rows.length}>{g.group} ct</th>}
+                      <td>{blank(w)}</td>
+                      <td>{mm}</td>
+                      <td class="num">{price}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-light text-ink">By diameter</h3>
+          <div class="table-scroll mt-4">
+            <table class="stock-table price-table">
+              <caption class="sr-only">By diameter: range in millimeters and price in US$ per carat for VVS to VS clarity</caption>
+              <thead><tr><th scope="col">Diameter (mm)</th><th scope="col" class="num">VVS–VS, US$/ct</th></tr></thead>
+              <tbody>
+                {DIAMETER_ROWS.map(([mm, price]) => <tr><td>{dash(mm)}</td><td class="num">{price}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xl font-light text-ink">By weight</h3>
+          <div class="table-scroll mt-4">
+            <table class="stock-table price-table">
+              <caption class="sr-only">By weight: weight per stone in carats and price in US$ per carat for VVS to VS clarity</caption>
+              <thead><tr><th scope="col">Weight per stone (ct)</th><th scope="col" class="num">VVS–VS, US$/ct</th></tr></thead>
+              <tbody>
+                {WEIGHT_ROWS.map(([w, price, note]) => (
+                  <tr>
+                    <td>{dash(w)}{note && <span class="ml-2 text-xs text-muted">[{note}]</span>}</td>
+                    <td class="num">{price}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-8 max-w-3xl space-y-2 text-xs leading-relaxed">
+      <p>
+        Weights are per stone; sieve sizes follow the usual trade sieve plates. Prices change with the market, so the list carries
+        its date, and your written quote confirms the price before you pay.
+      </p>
+      <p>
+        Each stone in our <a class="underline" href={withBase('/laboratory-grown-diamonds/?view=table')}>stock table</a> comes with
+        its own IGI report. Small sizes bought by sieve (0.002 to 0.17 ct) come without individual certificates.
+      </p>
+    </div>
+  </div>
+</section>

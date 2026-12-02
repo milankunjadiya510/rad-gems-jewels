@@ -1,0 +1,112 @@
+// Checks the built pages for the problems a release must not have: broken internal links and
+// files, missing or repeated titles and descriptions, pages without exactly one main heading,
+// repeated IDs, pictures without alt text, unsafe new-tab links, invalid structured data and
+// sitemap entries that lead nowhere. Runs after every build; the build fails if it finds any.
+// Usage: node scripts/check-site.mjs [folder]   (default: dist)
+// With BASE_PATH set (the GitHub Pages build), internal links must include that folder.
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
+
+const root = process.argv[2] ?? 'dist';
+const basePath = process.env.BASE_PATH?.trim();
+const base = basePath ? `/${basePath.replace(/^\/+|\/+$/g, '')}/` : '/';
+const MAX_DESCRIPTION = 160;
+const LONG_TITLE = 65;
+
+const files = [];
+const walk = (dir) => {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) walk(path);
+    else files.push(path);
+  }
+};
+walk(root);
+const pages = files.filter((f) => f.endsWith('.html'));
+const pageName = (file) => `/${relative(root, file).split(sep).join('/')}`;
+
+const problems = [];
+const warnings = [];
+const fail = (page, message) => problems.push(`✗ ${page}: ${message}`);
+
+/** True if a site path (with the base folder) points to a built file or page. */
+function resolves(url) {
+  let path = decodeURI(url.split(/[?#]/)[0]);
+  if (base !== '/') {
+    if (!path.startsWith(base)) return false; // would 404 inside the GitHub Pages folder
+    path = `/${path.slice(base.length)}`;
+  }
+  const file = join(root, path);
+  return path.endsWith('/')
+    ? existsSync(join(file, 'index.html'))
+    : existsSync(file) || existsSync(join(file, 'index.html'));
+}
+
+const titles = new Map();
+const descriptions = new Map();
+for (const file of pages) {
+  const page = pageName(file);
+  const html = readFileSync(file, 'utf8');
+
+  const h1s = (html.match(/<h1[\s>]/g) ?? []).length;
+  if (h1s !== 1) fail(page, `${h1s} main headings (h1); a page needs exactly one`);
+
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.trim();
+  if (!title) fail(page, 'no title');
+  else {
+    titles.set(title, [...(titles.get(title) ?? []), page]);
+    if (title.length > LONG_TITLE) warnings.push(`• ${page}: title is ${title.length} characters; search results cut it off`);
+  }
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1]?.trim();
+  if (!description) fail(page, 'no description');
+  else {
+    descriptions.set(description, [...(descriptions.get(description) ?? []), page]);
+    if (description.length > MAX_DESCRIPTION) fail(page, `description is ${description.length} characters (limit ${MAX_DESCRIPTION})`);
+  }
+  if (!/<link rel="canonical" href="[^"]+"/.test(html)) fail(page, 'no canonical link');
+
+  const ids = new Set();
+  for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) {
+    if (ids.has(id)) fail(page, `id "${id}" is used twice`);
+    ids.add(id);
+  }
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    if (!/\salt="/.test(tag)) fail(page, `picture without alt text: ${tag.slice(0, 80)}`);
+  }
+  for (const [tag] of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
+    if (!/\srel="[^"]*noopener/.test(tag)) fail(page, `new-tab link without rel="noopener": ${tag.slice(0, 80)}`);
+  }
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      JSON.parse(json);
+    } catch {
+      fail(page, 'structured data (JSON-LD) does not parse');
+    }
+  }
+
+  // Internal links and files: href and src, plus every candidate in srcset.
+  const urls = [...html.matchAll(/\s(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
+  for (const [, set] of html.matchAll(/\ssrcset="([^"]*)"/g)) urls.push(...set.split(',').map((c) => c.trim().split(/\s+/)[0]));
+  for (const url of new Set(urls)) {
+    if (!url.startsWith('/') || url.startsWith('//')) continue; // external, mailto:, tel:, #anchor
+    if (!resolves(url)) fail(page, `broken internal link ${url}`);
+  }
+}
+
+for (const [title, where] of titles) if (where.length > 1) fail(where.join(', '), `share the title "${title}"`);
+for (const [, where] of descriptions) if (where.length > 1) fail(where.join(', '), 'share the same description');
+
+// Every sitemap entry must be a built page.
+for (const file of files.filter((f) => /sitemap-\d+\.xml$/.test(f))) {
+  for (const [, loc] of readFileSync(file, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    if (!resolves(new URL(loc).pathname)) fail(pageName(file), `lists ${loc}, which was not built`);
+  }
+}
+
+for (const w of warnings) console.log(w);
+if (problems.length) {
+  for (const p of problems) console.error(p);
+  console.error(`\nSite check failed: ${problems.length} problem(s) in ${pages.length} pages.`);
+  process.exit(1);
+}
+console.log(`✓ Site check passed for ${pages.length} pages (links, titles, descriptions, headings, IDs, alt text, structured data, sitemap).`);

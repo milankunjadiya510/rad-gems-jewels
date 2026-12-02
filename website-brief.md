@@ -1,8 +1,8 @@
 # Website brief: laboratory-grown (CVD) diamonds and jewellery
 
-- Status: Draft 6 (platform approved; brand decided; build started)
-- Date: 30 November 2026
-- Brand: Seedlight Atelier (decided 30 November 2026; see "Brand" below). Legal company name: to be confirmed
+- Status: Draft 7 (platform approved; brand decided; site built with sample data, see `site-audit.md`)
+- Date: 30 November 2026 (last updated 2 December 2026)
+- Brand: Seedlight (decided 30 November 2026 as "Seedlight Atelier"; "Atelier" dropped on 2 December 2026; see "Brand" below). Legal company name: to be confirmed (the owner is considering "Seedlight Exports" for the company and trade side)
 
 ## 1. What we are building
 
@@ -25,7 +25,7 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 - Prices are set in US$ on the website.
 - Main markets after India: USA, UK, Australia, Italy, Japan, UAE (Dubai), and Hong Kong.
 - The jewelry is crafted by trusted jewelry manufacturing partners (confirmed 1 December 2026). The laboratory-grown diamonds are cut and polished in your own Surat workshop.
-- Every diamond is sold on its own, with its own IGI Laboratory-Grown Diamond Report. Every stone is IGI certified (confirmed 1 December 2026).
+- Every diamond in stock is sold on its own, with its own IGI Laboratory-Grown Diamond Report. Every stone in stock is IGI certified (confirmed 1 December 2026). For jewelers, small sizes are also sold by sieve (0.002 to 0.17 ct) without individual certificates (confirmed 2 December 2026).
 - Before any payment, your team confirms the order details with the customer on WhatsApp and email. Once the customer confirms, they pay in full, in advance: international buyers by PayPal or Payoneer (confirmed 1 December 2026), buyers in India by Razorpay or direct bank transfer.
 - You ship worldwide by courier, using the service the customer prefers.
 - The site will be built custom: Astro for the website and Payload CMS for the admin.
@@ -38,10 +38,10 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 
 | Part | Decision |
 |---|---|
-| Name | Seedlight Atelier |
+| Name | Seedlight ("Atelier" dropped 2 December 2026: overused, implies the jewelry is made in-house, and made the lockup long) |
 | Descriptor | "Laboratory-grown diamonds". It appears wherever the name appears, and is part of the logo |
 | Tagline | "From seed to light." |
-| Logo | A diamond mark cut into four facets: the top-right facet is Seed Gold, the other three are Ink, with a gold seed dot in the centre. Then "SEEDLIGHT", "ATELIER" in gold, and the descriptor. Horizontal on light backgrounds, reversed on dark ones. Files in `brand/logo/` |
+| Logo | Redrawn 2 December 2026: a diamond whose base is a small Seed Gold diamond, the seed. The stone rises from it in two Ink facets, parted by one vertical cut from the seed to the top point, which reads as a facet line, a sprout and a beam of light: "From seed to light." Then "SEEDLIGHT", a short gold line and the descriptor. Horizontal on light backgrounds, reversed on dark ones. Files in `brand/logo/` |
 | Colours | Ink #0E1116, Ivory #F6F3EC, Seed Gold #A57A2F, Light Gold #D9B877, Slate #5B616B |
 | Typeface | Jost: Light (300) for the name and headings, Regular (400) for body text. Self-hosted, no other fonts |
 
@@ -281,8 +281,8 @@ Each country has its own rules, so confirm these with your export agent, CA, or 
 
 ## 9. What we need from you
 
-- [x] Business name and logo: Seedlight Atelier (brand guide, 30 November 2026)
-- [ ] Domain name, if you already own one. Since you sell worldwide, a .com address is better than .in, which tells search engines the site is mainly for India.
+- [x] Business name and logo: Seedlight (brand guide, 30 November 2026; "Atelier" dropped and the logo redrawn on 2 December 2026)
+- [ ] Domain name. Since you sell worldwide, a .com address is better than .in, which tells search engines the site is mainly for India. seedlight.com is taken; seedlightexport.com is planned for company email, invoices and the trade side, and a customer address such as seedlightjewelry.com is still to choose (avoid "lab", "lgd" and "diamonds" on its own, per BIS).
 - [ ] Business details: legal name, GST number, address, grievance officer name and contact (phone, email and WhatsApp number received)
 - [ ] Product list in Excel: diamonds with certificate numbers, and jewellery with metal, weights, diamond details, and price. To start, 10 rows of your current stock list are enough (you can remove the prices).
 - [ ] Your export setup: the courier you use for international parcels, the countries you already ship to, and how you handle import duties
@@ -303,7 +303,7 @@ A custom-built site rather than WordPress. The full comparison is in `competitor
 |---|---|
 | Website | Astro 7, which builds fast HTML pages with very little JavaScript |
 | Admin for products, stock, and content | Payload CMS (open source) with a PostgreSQL database and Excel/CSV import |
-| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups. A review copy runs on GitHub Pages at https://milankunjadiya510.github.io/seedlight-atelier/ (since 1 December 2026) |
+| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups. A review copy runs on GitHub Pages at https://milankunjadiya510.github.io/seedlight/ (live since 1 December 2026; at this address since 2 December 2026) |
 | Enquiries | WhatsApp (`wa.me`) and email links with pre-filled product details |
 
 Main reasons:
@@ -338,7 +338,7 @@ Most important first:
 | D15 | How large is your silver range with laboratory-grown diamonds? None of the top five competitors sells this, so it could be a lead category. |
 | D16 | Answered: prices set in US$; main markets after India are the USA, UK, Australia, Italy, Japan, UAE (Dubai), and Hong Kong |
 | D17 | Answered: every diamond is sold on its own, with its own certificate |
-| D18 | Should the public site show retail prices, with trade prices sent to jewellers on request? Or should jewellers see trade prices after logging in (Phase 2)? |
+| D18 | Partly answered 2 December 2026: the trade price list (US$ per carat by size, D to F color, orders of US$5,000 or more) is published on the For jewelers page, with an Excel download. Answered the same day: small sizes by sieve come without certificates, and the weight ranges are 0.74–0.79 and 1.11–1.21 ct. Still open: a jeweler login later, and the post-growth treatment of small sizes |
 | D19 | Like a reference site's "Cut for You", do you want to offer cutting a stone to the buyer's shape and size from your CVD rough? |
 | D20 | Answered: international buyers pay by PayPal or Payoneer (updated 1 December 2026); buyers in India by Razorpay or direct bank transfer. Always after the order details are confirmed on WhatsApp and email |
 | D21 | Watches (15 sample designs added 1 December 2026): do you sell them? Please send the real designs, the movements and who makes them, water resistance ratings, warranty terms, any hallmark, and whether IGI jewelry reports cover them. Do you also take custom watch orders? |

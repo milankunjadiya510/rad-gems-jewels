@@ -17,7 +17,7 @@ const NOINDEX = [
 const siteUrl = process.env.SITE_URL?.trim();
 
 // The folder the site lives in. Leave BASE_PATH unset for a domain root (local, Cloudflare, the
-// real domain). GitHub Pages serves this project from /<repository name>/ (seedlight-atelier), and
+// real domain). GitHub Pages serves this project from /<repository name>/ (seedlight), and
 // its workflow sets BASE_PATH from the repository name. Internal links go through withBase() in src/lib/url.ts.
 const basePath = process.env.BASE_PATH?.trim();
 const base = basePath ? `/${basePath.replace(/^\/+|\/+$/g, '')}/` : '/';

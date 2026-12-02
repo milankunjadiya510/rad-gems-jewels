@@ -2,12 +2,12 @@
 import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import DiamondSearch from './DiamondSearch.astro';
-import { site } from '../config/site';
-import { generalMessage, whatsappLink } from '../lib/enquiry';
+import { whatsappLink } from '../lib/enquiry';
 import { paymentText } from '../lib/format';
 import { breadcrumbJsonLd, listingPage } from '../lib/listing';
 import { shapePagePath } from '../lib/landing';
 import { SHAPE_IDS, SHAPE_LABELS } from '../lib/shapes';
+import { CLARITIES, COLOURS, forSale, getStones } from '../lib/stones';
 
 interface Props {
   page: number;
@@ -16,7 +16,6 @@ interface Props {
 const { page } = Astro.props;
 const listing = listingPage(page);
 const origin = (Astro.site ?? Astro.url).origin;
-const suffix = page > 1 ? ` (page ${page})` : '';
 const description =
   page > 1
     ? `Browse page ${page} of IGI-certified laboratory-grown diamonds (CVD), cut and polished in Surat. Compare carat, color, clarity, treatment and price.`
@@ -45,9 +44,42 @@ const faqs = [
   ],
   [
     'Do you sell to jewelers?',
-    'Yes. Switch to the table view, check the stones you want, and check “I’m a jeweler” to ask for trade prices in one message.',
+    'Yes. Our trade price list, in US$ per carat by size, is on the For jewelers page. To ask about particular stones, switch to the table view, check the stones you want, and check “I’m a jeweler” to ask for trade prices in one message.',
   ],
 ];
+// The grade ranges come from the stock, so they stay true when the real stock list arrives.
+const inStock = forSale(getStones());
+const spread = <T extends string>(order: readonly T[], present: T[]) => {
+  const found = order.filter((g) => present.includes(g));
+  return found.length > 1 ? `${found[0]} to ${found[found.length - 1]}` : (found[0] ?? '');
+};
+const colorRange = spread(COLOURS, inStock.map((s) => s.colour));
+const clarityRange = spread(CLARITIES, inStock.map((s) => s.clarity));
+
+// [title, explanation, the grades in our stock]. Plain words; the full guide is on Learn.
+const fourCs: Array<[string, string, string]> = [
+  [
+    'Cut',
+    'How well the stone is cut and polished to return light. IGI gives a cut grade on round stones; for other shapes, look at polish, symmetry and proportions.',
+    'Polish and symmetry are graded on every stone',
+  ],
+  [
+    'Color',
+    'Graded on a scale from D, with no color, down the alphabet. D to F are colorless; G to J are near colorless and usually look white once set.',
+    `In our stock now: ${colorRange}`,
+  ],
+  [
+    'Clarity',
+    'How few and how small the inclusions are under 10× magnification. FL and IF show none; VS stones usually look clean to the eye.',
+    `In our stock now: ${clarityRange}`,
+  ],
+  [
+    'Carat',
+    'Weight, not size: 1 carat is 0.2 grams. Stones of the same weight can face up at different sizes, so compare the measurements in millimeters.',
+    'Measurements, depth and table are on every card',
+  ],
+];
+
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -56,7 +88,7 @@ const faqJsonLd = {
 ---
 
 <Base
-  title={`IGI-certified laboratory-grown diamonds (CVD), cut in Surat${suffix}`}
+  title={page > 1 ? `IGI-certified laboratory-grown diamonds (CVD), page ${page}` : 'IGI-certified laboratory-grown diamonds (CVD), cut in Surat'}
   appendBrand={false}
   description={description}
   jsonLd={[breadcrumbJsonLd(breadcrumbItems, origin), ...(page === 1 ? [faqJsonLd] : [])]}
@@ -81,9 +113,12 @@ const faqJsonLd = {
           </p>
         </div>
         <ul class="grid gap-2 text-sm sm:grid-cols-2">
-          {['Cut by us from CVD rough', 'IGI report on every stone', 'Free insured shipping worldwide', 'Trade prices for jewelers'].map((t) => (
+          {['Cut by us from CVD rough', 'IGI report on every stone', 'Free insured shipping worldwide'].map((t) => (
             <li class="flex items-center gap-3"><span class="h-px w-5 bg-seed-gold" aria-hidden="true"></span>{t}</li>
           ))}
+          <li class="flex items-center gap-3">
+            <span class="h-px w-5 bg-seed-gold" aria-hidden="true"></span><a class="underline" href={withBase('/for-jewelers/#trade-prices')}>Trade prices for jewelers</a>
+          </li>
         </ul>
       </div>
     </div>
@@ -95,6 +130,25 @@ const faqJsonLd = {
   {
     page === 1 && (
       <Fragment>
+        <section class="wrap section !pb-0" aria-labelledby="four-cs-brief">
+          <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+            <div>
+              <p class="eyebrow">Choosing a stone</p>
+              <h2 id="four-cs-brief" class="title-lg mt-4">The 4Cs in brief</h2>
+            </div>
+            <a class="link-line" href={withBase('/learn/the-4cs/')}>Read the full 4Cs guide <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {fourCs.map(([title, text, scale], i) => (
+              <li class="tile tile-static flex flex-col p-6" data-reveal style={`--d:${i}`}>
+                <span class="step-num" aria-hidden="true">0{i + 1}</span>
+                <h3 class="mt-3 text-lg font-light text-ink">{title}</h3>
+                <p class="mt-2 flex-1 text-sm">{text}</p>
+                <p class="mt-4 border-t border-line pt-3 text-xs text-muted">{scale}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
         <section class="wrap section !pb-0">
           <h2 class="eyebrow no-rule">Browse by shape</h2>
           <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2">

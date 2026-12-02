@@ -1,4 +1,4 @@
-# Seedlight Atelier photography brief
+# Seedlight photography brief
 
 The site uses original diagrams for education and contact pages. Do not use an invented AI image as proof of the workshop, a product or a certificate. The site shows no photos of individual people (decided 1 December 2026). Those trust images must show the real business.
 
@@ -9,7 +9,7 @@ The site uses original diagrams for education and contact pages. Do not use an i
 - **Shot:** a wide, horizontal photograph inside the real Surat polishing unit. Show one craftsperson and the polishing wheel, with the work surface and safety equipment visible. Keep faces natural and do not stage machinery that is not normally used.
 - **Light:** soft side light, neutral white balance. Avoid a dark luxury-advertising look.
 - **Composition:** leave clear space on the left or right for text. Do not put a loose stone close to the lens; the workshop must remain identifiable.
-- **Alt text draft:** `A craftsperson polishing a stone in the Seedlight Atelier unit in Surat.`
+- **Alt text draft:** `A craftsperson polishing a stone in the Seedlight unit in Surat.`
 
 ## CVD rough, planning and polishing
 

@@ -1,4 +1,4 @@
-// Draws the Seedlight Atelier logo from one set of measurements, then writes every logo file:
+// Draws the Seedlight logo from one set of measurements, then writes every logo file:
 //   brand/logo/      SVG masters (text converted to paths), light and reversed
 //   brand/exports/   profile picture for WhatsApp Business, Instagram and LinkedIn
 //   public/          favicon, app icon, logo PNG for structured data, share image
@@ -28,41 +28,56 @@ const TONES = {
   reversed: { facet: IVORY, lit: LIGHT_GOLD, name: IVORY, gold: LIGHT_GOLD, descriptor: IVORY, descriptorOpacity: 0.72 },
 };
 
-// The mark: a diamond 100 units tall, cut into four facets, with a seed at the centre.
+// The mark (redrawn 2 December 2026): "From seed to light."
+// A diamond 100 units tall. In its base sits the seed, a small gold diamond that shares the
+// bottom point. The stone rises up and out from it in two facets, parted by one vertical cut
+// from the seed's tip to the top point. That cut reads three ways: the stone's facets, a sprout
+// rising from the seed, and a beam of light running from the seed to the top.
+// CVD laboratory-grown diamonds really do grow up from a seed plate.
 const MARK = 100;
-const GAP = 4; // width of the cuts between facets
-const SEED = 4.4; // radius of the seed dot
-// Clear space around the logo is the height of one facet: MARK / 2 - GAP / 2 = 48% of the mark.
+const GAP = 4; // width of the cuts
+const SEED = 44; // the seed's height (and width), as a share of the mark
+// Clear space around the logo is the seed's height: 44% of the mark.
 
 const NAME = 'SEEDLIGHT';
-const SUB = 'ATELIER';
 const DESCRIPTOR = 'LABORATORY-GROWN DIAMONDS';
 // Letter spacing, in em.
 const NAME_TRACKING = 0.3;
-const SUB_TRACKING = 0.42;
 const DESCRIPTOR_TRACKING = 0.16;
 
 const n = (value) => String(Math.round(value * 100) / 100);
 
-/** The four facets and the seed, for a mark whose top-left corner is at (x, y). */
-function mark(x, y, size, tone) {
-  const k = size / MARK;
+/**
+ * The two facets and the seed, for a mark whose top-left corner is at (x, y).
+ * `gap` is the cut width in the drawing's own units (the favicon uses a whole pixel).
+ */
+function markPaths(x, y, size, { gap = (GAP * size) / MARK, seed = (SEED * size) / MARK } = {}) {
   const cx = x + size / 2;
-  const cy = y + size / 2;
-  const r = (MARK / 2) * k;
-  const h = (GAP / 2) * k;
-  const c = (SEED + GAP / 2) * k; // the facets stop short of the seed by one cut width
-  const s = Math.sqrt(c * c - h * h);
-  const facet = (sx, sy) => {
-    const p = (dx, dy) => `${n(cx + sx * dx)} ${n(cy + sy * dy)}`;
-    const sweep = sx * sy < 0 ? 0 : 1;
-    return `M${p(h, s)}L${p(h, r - h)}L${p(r - h, h)}L${p(s, h)}A${n(c)} ${n(c)} 0 0 ${sweep} ${p(h, s)}Z`;
+  const bottom = y + size;
+  const h = gap / 2;
+  // A diamond that shares the mark's bottom point, `s` tall and wide.
+  const diamond = (s) => ({ top: [cx, bottom - s], right: [cx + s / 2, bottom - s / 2], left: [cx - s / 2, bottom - s / 2] });
+  const outer = diamond(size);
+  // The facets stop one cut short of the seed. The edges run at 45 degrees, so growing the
+  // diamond by gap * sqrt(2) moves its upper edges out by exactly one cut width.
+  const inner = diamond(seed + gap * Math.SQRT2);
+  const p = ([px, py]) => `${n(px)} ${n(py)}`;
+  // Each facet: its top beside the vertical cut, the outer corner, the inner corner, and the
+  // inner top beside the cut. Moving h sideways along a 45-degree edge moves h down too.
+  const facet = (side) => {
+    const corner = side > 0 ? 'right' : 'left';
+    return `M${p([cx + side * h, outer.top[1] + h])}L${p(outer[corner])}L${p(inner[corner])}L${p([cx + side * h, inner.top[1] + h])}Z`;
   };
-  return [
-    `<path fill="${tone.facet}" d="${facet(-1, -1)}${facet(-1, 1)}${facet(1, 1)}"/>`,
-    `<path fill="${tone.lit}" d="${facet(1, -1)}"/>`,
-    `<circle fill="${tone.lit}" cx="${n(cx)}" cy="${n(cy)}" r="${n(SEED * k)}"/>`,
-  ].join('');
+  const s = diamond(seed);
+  return {
+    facets: facet(-1) + facet(1),
+    seed: `M${p(s.top)}L${p(s.right)}L${p([cx, bottom])}L${p(s.left)}Z`,
+  };
+}
+
+function mark(x, y, size, tone) {
+  const { facets, seed } = markPaths(x, y, size);
+  return `<path fill="${tone.facet}" d="${facets}"/><path fill="${tone.lit}" d="${seed}"/>`;
 }
 
 /**
@@ -158,28 +173,26 @@ const svg = (width, height, body, extra = '') =>
 const descriptorPath = (tone, d) =>
   `<path fill="${tone.descriptor}"${tone.descriptorOpacity < 1 ? ` fill-opacity="${tone.descriptorOpacity}"` : ''} d="${d}"/>`;
 
-/** Mark on the left; name, ATELIER and descriptor to its right. As tall as the mark. */
+/** Mark on the left; name, a short gold line and the descriptor to its right, centred on the mark. */
 function horizontal(toneName) {
   const tone = TONES[toneName];
-  const name = text(NAME, 300, 32, NAME_TRACKING);
-  const sub = text(SUB, 400, 12.5, SUB_TRACKING);
+  const name = text(NAME, 300, 36, NAME_TRACKING);
   const descriptor = text(DESCRIPTOR, 400, 10.7, DESCRIPTOR_TRACKING);
   const x = MARK + 46;
   const width = x + Math.max(name.width, descriptor.width);
   const body = [
     mark(0, 0, MARK, tone),
-    `<path fill="${tone.name}" d="${name.at(x, 35.5)}"/>`,
-    `<path fill="${tone.gold}" d="${sub.at(x, 68)}"/>`,
-    descriptorPath(tone, descriptor.at(x, 99.5)),
+    `<path fill="${tone.name}" d="${name.at(x, 50)}"/>`,
+    `<rect fill="${tone.gold}" x="${n(x)}" y="62" width="34" height="1.2"/>`,
+    descriptorPath(tone, descriptor.at(x, 86.5)),
   ].join('');
   return { width, height: MARK, body };
 }
 
-/** Primary logo: mark on top, then name, ATELIER, a thin line and the descriptor, centred. */
+/** Primary logo: mark on top, then name, a thin gold line and the descriptor, centred. */
 function stacked(toneName) {
   const tone = TONES[toneName];
   const name = text(NAME, 300, 24, NAME_TRACKING);
-  const sub = text(SUB, 400, 10, SUB_TRACKING);
   const descriptor = text(DESCRIPTOR, 400, 6.2, DESCRIPTOR_TRACKING);
   const width = Math.max(name.width, descriptor.width, MARK);
   const mid = width / 2;
@@ -187,11 +200,10 @@ function stacked(toneName) {
   const body = [
     mark(mid - MARK / 2, 0, MARK, tone),
     `<path fill="${tone.name}" d="${name.at(mid - name.width / 2, 164)}"/>`,
-    `<path fill="${tone.gold}" d="${sub.at(mid - sub.width / 2, 187.7)}"/>`,
-    `<rect fill="${tone.gold}" x="${n(mid - rule / 2)}" y="205.3" width="${rule}" height="0.9"/>`,
-    descriptorPath(tone, descriptor.at(mid - descriptor.width / 2, 227.6)),
+    `<rect fill="${tone.gold}" x="${n(mid - rule / 2)}" y="180.5" width="${rule}" height="0.9"/>`,
+    descriptorPath(tone, descriptor.at(mid - descriptor.width / 2, 203)),
   ].join('');
-  return { width, height: 228, body };
+  return { width, height: 203.5, body };
 }
 
 const markOnly = (toneName) => ({ width: MARK, height: MARK, body: mark(0, 0, MARK, TONES[toneName]) });
@@ -206,18 +218,17 @@ function canvas(w, h, art, artWidth, background) {
 }
 
 /**
- * Browser tab icon, drawn on a 16 px grid so the cuts land on whole pixels at 16 and 32 px.
- * The cuts are one pixel wide and the seed is the pixel where they cross. With a dark
- * browser theme it switches to the reversed colours.
+ * Browser tab icon, drawn on a 16 px grid. The mark is centred on x = 7.5, so the one-pixel
+ * vertical cut fills pixel column 7 exactly, sharp at 16 px and at 32 px. The seed is a little
+ * larger than in the logo so it still reads as a gold diamond at 16 px. With a dark browser
+ * theme it switches to the reversed colours.
  */
 function favicon() {
-  const facets = 'M7 7V.5L.5 7ZM7 8H.5L7 14.5ZM8 8V14.5L14.5 8Z';
-  const lit = 'M8 7V.5L14.5 7Z';
-  const seed = 'M7 7H8V8H7Z';
+  const { facets, seed } = markPaths(0.5, 0.5, 14, { gap: 1, seed: 6.6 });
   const light = TONES.light;
   const dark = TONES.reversed;
   const style = `<style>.f{fill:${light.facet}}.g{fill:${light.lit}}@media (prefers-color-scheme:dark){.f{fill:${dark.facet}}.g{fill:${dark.lit}}}</style>`;
-  return svg(16, 16, `${style}<path class="f" d="${facets}"/><path class="g" d="${lit}${seed}"/>`);
+  return svg(16, 16, `${style}<path class="f" d="${facets}"/><path class="g" d="${seed}"/>`);
 }
 
 function write(path, content) {

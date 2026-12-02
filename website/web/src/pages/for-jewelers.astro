@@ -13,10 +13,14 @@ import { shapePagePath } from '../lib/landing';
 import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
 import { forSale, getStones } from '../lib/stones';
 import { tradeMessage, tradeSubject } from '../lib/trade-message';
+import TradePriceList from '../components/TradePriceList.astro';
+import { MIN_ORDER_USD } from '../lib/trade-prices';
 
-// Trade page for jewelers and traders. Trade prices are sent on request (decision D18 is still
-// open; a trade login may come later). Only confirmed facts: no minimum order, matched pairs,
-// calibrated sizes or credit terms are promised until the business confirms them.
+// Trade page for jewelers and traders. Since 2 December 2026 it publishes the business's trade
+// price list (src/lib/trade-prices.ts; D18 partly answered: prices shown openly, a trade login may
+// come later). The list's prices apply to orders of US$5,000 or more. Only confirmed facts:
+// no matched pairs or credit terms are promised until the business confirms them.
+const minOrder = `US$${MIN_ORDER_USD.toLocaleString('en-US')}`;
 const origin = (Astro.site ?? Astro.url).origin;
 // The site's home address, including the base folder on GitHub Pages.
 const home = new URL(withBase('/'), origin).href;
@@ -26,7 +30,7 @@ const defaultMessage = tradeMessage(defaultInquiry);
 
 const reasons = [
   ['Direct from the cutter', 'We buy CVD rough and cut and polish every stone in our own Surat workshop. You deal with the people who made it.'],
-  ['IGI on every stone', 'Each stone is sold on its own with its own IGI report, laser-inscribed with the report number.'],
+  ['IGI-certified stock', 'Each stone in our stock table is sold on its own with its own IGI report, laser-inscribed with the report number. Small sizes by sieve come without certificates.'],
   ['Clear disclosure', 'Growth method and any post-growth treatment are stated on every listing, in IGI’s own words.'],
   ['Worldwide, insured', 'We ship by insured courier to the service you prefer. Buyers pay their own import duties.'],
 ];
@@ -38,14 +42,18 @@ const tools = [
 ];
 const steps = [
   ['Tell us about your business', 'Send the form below, or WhatsApp us, with what you buy and where you sell.'],
-  ['Get trade prices', 'We reply with trade prices and our current stock list.'],
+  ['Check prices, get a quote', 'See our trade price list below, or ask us for a quote and our current stock list.'],
   ['Choose and confirm', 'Pick stones or approve your design. We confirm every detail in writing on WhatsApp and email.'],
   ['Pay and receive', `Pay in full by ${paymentText()}. We ship insured, worldwide.`],
 ];
 const faqs: Array<[string, string]> = [
   [
     'How do I get trade prices?',
-    'Send us a trade inquiry with your business details, by the form on this page, WhatsApp or email. We reply with trade prices and our current stock list.',
+    `Our trade price list is on this page, in US$ per carat by size, and you can download it as a spreadsheet. For a quote, send us a trade inquiry by the form on this page, WhatsApp or email.`,
+  ],
+  [
+    'Is there a minimum order?',
+    `The prices in our trade price list apply to orders of ${minOrder} or more. For smaller orders, ask us for a quote.`,
   ],
   [
     'Can I see the full stock list?',
@@ -53,7 +61,11 @@ const faqs: Array<[string, string]> = [
   ],
   [
     'Are your stones laboratory-grown diamonds?',
-    'Yes. Every stone we sell is a laboratory-grown diamond grown by CVD (chemical vapor deposition), and its IGI report says so. Any post-growth treatment is disclosed.',
+    'Yes. Every stone we sell is a laboratory-grown diamond grown by CVD (chemical vapor deposition). Stones in our stock table have their own IGI report, which says so and states any post-growth treatment. Small sizes bought by sieve (0.002 to 0.17 ct) come without individual certificates; our trade price list states their growth method and treatment.',
+  ],
+  [
+    'Do small sizes come with certificates?',
+    'No. Small sizes bought by sieve, from 0.002 to 0.17 ct, are sold by size without individual certificates. Larger stones from our stock table each come with their own IGI report.',
   ],
   [
     'Do you make jewelry for my brand?',
@@ -74,8 +86,8 @@ const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Wholesale laboratory-grown diamonds for jewelers',
-  serviceType: 'Wholesale supply of IGI-certified laboratory-grown diamonds (CVD) and jewelry manufacturing',
-  description: 'Trade supply of IGI-certified laboratory-grown diamonds (CVD) cut in Surat, and jewelry made to your design, for jewelers and traders worldwide.',
+  serviceType: 'Wholesale supply of laboratory-grown diamonds (CVD), IGI-certified stones and small sizes by sieve, and jewelry manufacturing',
+  description: 'Trade supply of laboratory-grown diamonds (CVD) cut in Surat: IGI-certified stones from our stock and small sizes by sieve, and jewelry made to your design, for jewelers and traders worldwide.',
   provider: { '@type': 'Organization', name: site.brand, url: home },
   areaServed: 'Worldwide',
   audience: { '@type': 'BusinessAudience', audienceType: 'Jewelers and traders' },
@@ -85,7 +97,7 @@ const serviceJsonLd = {
 
 <Base
   title="Wholesale laboratory-grown diamonds for jewelers"
-  description="Trade supply of IGI-certified laboratory-grown diamonds (CVD), cut in our Surat workshop, plus jewelry made to your design. Trade prices on request."
+  description="Trade prices for laboratory-grown diamonds (CVD), cut in our Surat workshop: US$ per carat by size, D to F color. Plus jewelry made to your design."
   jsonLd={[serviceJsonLd, faqJsonLd, breadcrumbJsonLd([['Home', '/'], ['For jewelers', '/for-jewelers/']], origin)]}
 >
   <!-- Hero -->
@@ -98,11 +110,12 @@ const serviceJsonLd = {
         <p class="eyebrow mt-10">Trade supply from Surat</p>
         <h1 class="display mt-6">For jewelers</h1>
         <p class="lede mt-6 max-w-xl">
-          IGI-certified laboratory-grown diamonds, cut in our own workshop, and jewelry made to your design. Trade prices on
-          request, for jewelers and traders worldwide.
+          Laboratory-grown diamonds cut in our own workshop, from IGI-certified stones to small sizes by sieve, and jewelry
+          made to your design. Published trade prices, for jewelers and traders worldwide.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
-          <a class="btn btn-gold" href="#trade">Request trade prices <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="#trade-prices">See trade prices <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-light" href="#trade">Request a quote</a>
           <a class="btn btn-light" href={withBase('/laboratory-grown-diamonds/?view=table')}>Open the stock table</a>
         </div>
       </div>
@@ -143,6 +156,8 @@ const serviceJsonLd = {
       ))}
     </ul>
   </section>
+
+  <TradePriceList />
 
   <!-- Tools -->
   <section class="section-dark grain on-dark section">
@@ -211,9 +226,10 @@ const serviceJsonLd = {
     <div class="wrap grid items-start gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
       <div class="lg:sticky lg:top-32">
         <p class="eyebrow">Trade inquiry</p>
-        <h2 id="trade-heading" class="title-xl mt-4">Request trade prices</h2>
+        <h2 id="trade-heading" class="title-xl mt-4">Request a quote</h2>
         <p class="mt-4">
-          Tell us about your business and what you buy. We’ll reply with trade prices and our current stock list.
+          Tell us about your business and what you buy. We’ll reply with a quote and our current stock list.
+          <a class="underline" href="#trade-prices">See the trade price list</a>.
         </p>
         <div class="section-dark grain on-dark mt-8 p-7">
           <p class="eyebrow">Talk to our team</p>

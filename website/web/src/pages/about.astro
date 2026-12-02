@@ -17,7 +17,7 @@ const origin = (Astro.site ?? Astro.url).origin;
 const home = new URL(withBase('/'), origin).href;
 const values = [
   ['Craft', 'Every stone is planned, cut and polished in our own Surat workshop, not bought in polished from a trader.'],
-  ['Transparency', 'Each stone is sold with its own IGI report. Growth method and any post-growth treatment are always stated.'],
+  ['Transparency', 'Each stone in our stock is sold with its own IGI report. Growth method and any post-growth treatment are always stated.'],
   ['Direct', 'You deal directly with the workshop that cut your stone, and with a team that knows each stone it sells.'],
   ['Care', 'Orders are confirmed with you in writing before payment, and shipped fully insured.'],
 ];
@@ -38,7 +38,7 @@ const aboutJsonLd = {
 
 <Base
   title="Our story"
-  description="Our families have cut and polished in Surat for 40 years. Seedlight Atelier now supplies laboratory-grown diamonds (CVD) and fine jewelry worldwide."
+  description="Our families have cut and polished in Surat for 40 years. Seedlight now supplies laboratory-grown diamonds (CVD) and fine jewelry worldwide."
   jsonLd={[aboutJsonLd, breadcrumbJsonLd([['Home', '/'], ['Our story', '/about/']], origin)]}
 >
   <section class="section-dark grain on-dark overflow-hidden">
@@ -89,7 +89,7 @@ const aboutJsonLd = {
           We buy CVD rough. Then we cut and polish every laboratory-grown diamond in our own unit. CVD (chemical vapor
           deposition) is the method used to grow the rough.
         </p>
-        <p class="mt-4">Each stone is sold on its own, with its own report from IGI (International Gemological Institute).</p>
+        <p class="mt-4">Each stone in our stock is sold on its own, with its own report from IGI (International Gemological Institute). For jewelers, we also sell small sizes by sieve.</p>
       </div>
     </div>
   </section>
