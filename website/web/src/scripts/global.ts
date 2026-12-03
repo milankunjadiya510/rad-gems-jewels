@@ -1,6 +1,17 @@
 // Runs on every page: currency switcher, shortlist buttons, drop-down panels, and the
 // motion layer (scroll reveal, header state, progress bar, counters, back-to-top, toasts).
-import { applyCurrency, getCurrency, getShortlist, setCurrency, syncShortlist, toggleShortlist } from './client';
+import {
+  applyCurrency,
+  getCompare,
+  getCurrency,
+  getShortlist,
+  MAX_COMPARE,
+  setCurrency,
+  syncCompare,
+  syncShortlist,
+  toggleCompare,
+  toggleShortlist,
+} from './client';
 import { withBase } from '../lib/url';
 
 declare global {
@@ -27,6 +38,7 @@ currencySelects.forEach((select) => {
 });
 applyCurrency(document);
 syncShortlist(document);
+syncCompare(document);
 
 // ----- Toasts -----------------------------------------------------------------------------
 const toastRegion = document.querySelector<HTMLElement>('.js-toast-region');
@@ -44,16 +56,31 @@ document.addEventListener('click', (event) => {
   if (!btn?.dataset.id) return;
   const saved = toggleShortlist(btn.dataset.id);
   const count = getShortlist().length;
+  // Jewelry is stored as "j:" and its code, so the toast uses the readable name. Escaped, because
+  // names will come from the CMS in Milestone 2 and the toast is HTML.
+  const name = (btn.dataset.name ?? btn.dataset.id).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   toast(
     saved
-      ? `Saved ${btn.dataset.id} to your shortlist · <a href="${withBase('/shortlist/')}">View (${count})</a>`
-      : `Removed ${btn.dataset.id} from your shortlist`,
+      ? `Saved ${name} to your shortlist · <a href="${withBase('/shortlist/')}">View (${count})</a>`
+      : `Removed ${name} from your shortlist`,
   );
   document.querySelectorAll<HTMLElement>('.js-shortlist-count').forEach((el) => {
     el.classList.remove('bump');
     void el.offsetWidth; // restart the animation
     el.classList.add('bump');
   });
+});
+
+// Compare buttons, including ones added later by the search page.
+document.addEventListener('click', (event) => {
+  const btn = (event.target as Element | null)?.closest<HTMLButtonElement>('.js-compare');
+  if (!btn?.dataset.id) return;
+  const id = btn.dataset.id;
+  const result = toggleCompare(id);
+  const link = (text: string) => `<a href="${withBase('/compare/')}">${text}</a>`;
+  if (result === 'added') toast(`Added ${id} to compare · ${link(`Compare (${getCompare().length})`)}`);
+  else if (result === 'removed') toast(`Removed ${id} from compare`);
+  else toast(`You can compare up to ${MAX_COMPARE} stones. ${link('Open your comparison')} to remove one.`);
 });
 
 // ----- Drop-down panels -------------------------------------------------------------------

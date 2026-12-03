@@ -11,7 +11,7 @@ const plainPath = withoutBase(path);
 // The full menu needs about 1,280 px, so narrower screens use the menu button.
 const announcements = [
   'Cut and polished in our Surat workshop',
-  'Every stone in our stock IGI certified',
+  'IGI report on request, included in the price',
   'Free insured shipping worldwide',
   'Prices in US$, with eight display currencies',
   'Trade supply for jewelers',
@@ -39,6 +39,11 @@ const announcements = [
           <li>
             <a class="menu-link" href={withBase('/shortlist/')}>
               <span>Shortlist <span class="count-badge js-shortlist-count" hidden>0</span></span><span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="js-compare-link" hidden>
+            <a class="menu-link" href={withBase('/compare/')}>
+              <span>Compare <span class="count-badge js-compare-count">0</span></span><span aria-hidden="true">→</span>
             </a>
           </li>
         </ul>
@@ -71,6 +76,10 @@ const announcements = [
       <select id="currency-desktop" class="currency-select js-currency hidden max-w-[7.5rem] sm:block">
         {currencies.map((c) => <option value={c.code}>{c.label}</option>)}
       </select>
+      <a href={withBase('/compare/')} class="js-compare-link compare-link icon-btn" aria-label="Compare stones" hidden>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>
+        <span class="count-badge js-compare-count">0</span>
+      </a>
       <a href={withBase('/shortlist/')} class="icon-btn hidden sm:inline-flex" aria-label="Your shortlist">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"/></svg>
         <span class="count-badge js-shortlist-count" hidden>0</span>

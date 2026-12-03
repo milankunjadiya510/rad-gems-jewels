@@ -14,33 +14,37 @@ const origin = (Astro.site ?? Astro.url).origin;
 const newest = sortStones(forSale(getStones()), emptyState().sort).slice(0, 4);
 ---
 
-<Base title="Your shortlist" description="Stones you saved. Send them to us in one WhatsApp message or email." noindex>
+<Base title="Your shortlist" description="Stones and jewelry you saved. Send them to us in one WhatsApp message or email." noindex>
   <section class="page-hero">
     <div class="wrap grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
       <div class="hero-in">
-        <p class="eyebrow">Saved stones</p>
+        <p class="eyebrow">Saved stones and jewelry</p>
         <h1 class="title-xl mt-4">Your shortlist</h1>
         <p class="lede mt-4">Saved on this device only. Send the whole list to us in one message.</p>
       </div>
       <KeyPoints
         title="How it works"
         points={[
-          'Tap the heart on any laboratory-grown diamond to save it',
-          'Compare your saved stones here, on this device',
-          `Send up to ${MAX_STONES_PER_MESSAGE} stones in one WhatsApp message or email`,
+          'Tap the heart on any laboratory-grown diamond or jewelry design to save it',
+          'Compare up to four saved stones side by side',
+          `Send up to ${MAX_STONES_PER_MESSAGE} items in one WhatsApp message or email`,
         ]}
       />
     </div>
   </section>
   <section class="wrap pt-8" data-shortlist>
+    <p id="shortlist-error" class="tile tile-static p-6 text-sm" role="alert" hidden>
+      Your saved items could not load. Please check your connection and reload the page. Your shortlist is still saved on this device.
+    </p>
 
     <div id="shortlist-actions" class="mt-5 flex flex-wrap items-center gap-3" hidden>
       <a id="shortlist-wa" class="btn btn-wa" target="_blank" rel="noopener">Send list on WhatsApp</a>
       <a id="shortlist-email" class="btn">Email the list</a>
+      <button id="shortlist-compare" type="button" class="btn" hidden>Compare these stones</button>
       <label class="flex items-center gap-2 text-sm"><input id="shortlist-trade" type="checkbox" /> I'm a jeweler: ask for trade prices</label>
       <button id="shortlist-clear" type="button" class="link-btn">Clear shortlist</button>
       <p id="shortlist-note" class="w-full text-sm text-muted" hidden>
-        One message can list up to {MAX_STONES_PER_MESSAGE} stones. Remove some, or email us the stock numbers.
+        One message can list up to {MAX_STONES_PER_MESSAGE} items. Remove some, or email us the stock numbers and design codes.
       </p>
     </div>
 
@@ -48,9 +52,12 @@ const newest = sortStones(forSale(getStones()), emptyState().sort).slice(0, 4);
       <div class="tile tile-static flex flex-wrap items-center justify-between gap-6 p-8">
         <div>
           <h2 class="text-2xl">Nothing saved yet</h2>
-          <p class="mt-2 text-sm">Tap the heart on any stone to add it. Start with our newest stones below, or browse by shape.</p>
+          <p class="mt-2 text-sm">Tap the heart on any stone or jewelry design to add it. Start with our newest stones below, or browse by shape.</p>
         </div>
-        <a class="btn btn-primary" href={withBase('/laboratory-grown-diamonds/')}>Search laboratory-grown diamonds <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={withBase('/laboratory-grown-diamonds/')}>Search laboratory-grown diamonds <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href={withBase('/jewelry/')}>Browse jewelry</a>
+        </div>
       </div>
       <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2" aria-label="Browse by shape">
         {SHAPE_IDS.map((shape) => <li><a class="link-line" href={shapePagePath(shape)}>{SHAPE_LABELS[shape]}</a></li>)}
@@ -58,7 +65,10 @@ const newest = sortStones(forSale(getStones()), emptyState().sort).slice(0, 4);
       <h2 class="mt-12 text-2xl">New in stock</h2>
       <div class="stone-grid mt-6" set:html={newest.map((s) => cardHtml(s, origin)).join('')} />
     </div>
+    <h2 id="shortlist-stones-heading" class="mt-10 text-2xl" hidden>Laboratory-grown diamonds</h2>
     <div id="shortlist-items" class="stone-grid mt-6"></div>
+    <h2 id="shortlist-jewelry-heading" class="mt-12 text-2xl" hidden>Jewelry</h2>
+    <div id="shortlist-jewelry" class="stone-grid mt-6" hidden></div>
   </section>
   <script>
     import '../scripts/shortlist-page';

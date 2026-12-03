@@ -36,11 +36,18 @@ These AI-made pictures are on the site (listed in `website/web/src/lib/photos.ts
 
 | Where | Illustration now | Real photo to take |
 |---|---|---|
-| Our story, top | A polishing room | The workshop hero above |
+| Our story, top | A real photograph (public domain, Wikimedia Commons "Diamond Polisher" by Andere Andre): a hand on a polishing arm at a spinning scaife, cropped so no face shows. Not our workshop | The workshop hero above |
+| Our story, "Selling worldwide" | A gold solitaire in an ivory box and two loose stones in front of a globe | Our real packaging with a stone or piece from our range |
 | Our story, "40 years in Surat" | A hand on a polishing arm | Polishing a stone at the real unit, hands only |
 | Home, steps 01 to 03 | Rough in tweezers, marking the rough, a stone on the wheel | CVD rough, planning and polishing above |
 | Home, step 04 "The proof" | A round stone in tweezers, with an oval and an emerald cut | A stone from our stock in tweezers, ideally with its girdle inscription under a loupe |
 | Custom design, top | A ring sketch with a loupe and a stone | A real design sketch or CAD drawing |
 | For jewelers, top | Stones in a sorting tray | Stones from our stock in a sorting tray |
-| Jewelry listing, top | The loose stones in tweezers (same as home step 04) | Real pieces from our range, or stones from our stock, on the off-white background |
+| Jewelry listing, top | A gold pendant, a silver band and gold studs on ivory linen | Real pieces from our range on the off-white background |
+| Home, top | A polished round stone on a dark surface | A stone from our stock, photographed on the same dark surface |
+| Home, the two audience cards | A gold solitaire on linen; stones on a parcel paper with a loupe and tweezers | A real engagement ring from our range; our own parcel papers and stones |
+| International orders, top | A gift box, a ring box, a shipping carton and a globe | Our real packaging, ready to ship |
+| Shape pages, top | A loose stone of the page's shape on a pale stone surface | A stone of that shape from our stock, on the off-white background |
+| Jewelry category pages, top | Typical pieces of the category on ivory linen | Pieces from our range in that category |
+| Guides, top | A picture of the guide's subject (rough crystals, stones, bands, rings) | Real rough, stones and pieces from our stock where it helps |
 | Learn, the 4Cs | A round stone face up and from the side, loupes on a bench, a polishing wheel | The same subjects, with real stones and tools |

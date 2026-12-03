@@ -36,7 +36,7 @@ export const POLICIES: Policy[] = [
     slug: 'shipping',
     title: 'Shipping policy',
     summary: 'Free, fully insured worldwide shipping with the courier you prefer. Dispatch times, tracking, duties and delivery issues.',
-    keyPoints: ['Free, fully insured shipping worldwide, with the courier you prefer', 'Ready-to-ship orders dispatched within 2 to 3 business days of payment', 'Report any damage within 48 hours of delivery, with photos'],
+    keyPoints: ['Free, fully insured shipping worldwide, with the courier you prefer', `Ready-to-ship orders dispatched within ${site.dispatchTime} of payment`, 'Report any damage within 48 hours of delivery, with photos'],
     sections: [
       {
         id: 'where',
@@ -51,7 +51,7 @@ export const POLICIES: Policy[] = [
         body: [
           {
             list: [
-              'Ready-to-ship pieces and loose laboratory-grown diamonds: dispatched within 2 to 3 business days after your payment is confirmed.',
+              `Ready-to-ship pieces and loose laboratory-grown diamonds: dispatched within ${site.dispatchTime} after your payment is confirmed.`,
               `Made-to-order and custom pieces: dispatched after the making time, ${site.makingTime}. Your quote confirms it.`,
               'We tell you the expected delivery date in your quote, before you pay.',
             ],
@@ -96,7 +96,7 @@ export const POLICIES: Policy[] = [
     slug: 'returns',
     title: 'Returns and refunds',
     summary: 'How to cancel or return an order, what can be returned, and how refunds are paid.',
-    keyPoints: ['Cancel at no cost before you pay', 'Return ready-to-ship pieces and loose stones within [number] days of delivery', 'We arrange and pay for insured return shipping'],
+    keyPoints: ['Cancel at no cost before you pay', `Refund or exchange of laboratory-grown diamonds and jewelry within ${site.returnWindow} of delivery, for a valid reason`, 'We arrange and pay for insured return shipping'],
     sections: [
       {
         id: 'cancel',
@@ -111,15 +111,14 @@ export const POLICIES: Policy[] = [
         id: 'returns',
         heading: 'Returns',
         body: [
-          'Ready-to-ship pieces and loose laboratory-grown diamonds can be returned within [number] days of delivery if they are:',
+          `Loose laboratory-grown diamonds and jewelry can be returned for a refund, or exchanged, within ${site.returnWindow} of delivery, for a valid and acceptable reason. Tell us the reason when you contact us; we confirm in writing whether the return is accepted before you send the item. The item must be:`,
           {
             list: [
               'unworn, unaltered and undamaged',
-              'returned with the original IGI report, invoice and packaging',
-              'the same stone as the report: we check the laser inscription when the item arrives',
+              'returned with the invoice and packaging, and the original IGI report if it came with one',
+              'the item we sent: for a stone with an IGI report, we check the laser inscription when it arrives',
             ],
           },
-          'Made-to-order, custom, resized and engraved pieces cannot be returned unless they are faulty.',
         ],
       },
       {
@@ -156,13 +155,13 @@ export const POLICIES: Policy[] = [
     slug: 'exchange-and-buyback',
     title: 'Exchange and buyback',
     summary: 'Exchange or sell back a laboratory-grown diamond bought from us, and the conditions that apply.',
-    keyPoints: ['Exchange credit of [x]% of the stone value on your invoice', 'Buyback at [x]% of the stone value on your invoice', 'Bring the original invoice and IGI report'],
+    keyPoints: [`Exchange within ${site.returnWindow} of delivery, for a valid reason`, 'Buyback at [x]% of the stone value on your invoice', 'Bring the original invoice and IGI report'],
     sections: [
       {
         id: 'exchange',
-        heading: 'Lifetime exchange',
+        heading: 'Exchange',
         body: [
-          'You can exchange a laboratory-grown diamond bought from us for another stone or piece from our stock. We credit [x]% of the laboratory-grown diamond value shown on your invoice.',
+          `You can exchange a laboratory-grown diamond or piece of jewelry bought from us for another stone or piece from our stock, within ${site.returnWindow} of delivery, for a valid and acceptable reason, on the conditions in our returns policy. We credit [x]% of the value shown on your invoice.`,
         ],
       },
       {
@@ -232,7 +231,7 @@ export const POLICIES: Policy[] = [
     slug: 'privacy',
     title: 'Privacy policy',
     summary: 'What information we collect, why we use it, who we share it with, and your rights.',
-    keyPoints: ['No account needed, and our forms store nothing on our servers', 'Your shortlist and currency stay in your own browser', 'No advertising or analytics cookies at present'],
+    keyPoints: ['No account needed, and our forms store nothing on our servers', 'Your shortlist, comparison, recently viewed items and currency stay in your own browser', 'No advertising or analytics cookies at present'],
     sections: [
       {
         id: 'who',
@@ -246,7 +245,7 @@ export const POLICIES: Policy[] = [
         heading: 'What this website collects',
         body: [
           'You do not need an account to use this website. Our inquiry forms do not send or store anything on our servers: they only prepare a message that opens in WhatsApp or your email app.',
-          'Your currency choice and your shortlist are saved in your own browser, on your device only. We cannot see them. You can clear them at any time in your browser settings.',
+          'Your currency choice, your shortlist, the stones you compare and the items you recently viewed are saved in your own browser, on your device only. We cannot see them. You can clear them at any time in your browser settings.',
           'This website does not use advertising or analytics cookies at present. If we add analytics, we will update this policy and ask for your consent where the law requires it.',
           'Our hosting provider may process technical data, such as your IP address, to deliver and protect the website.',
         ],
@@ -288,7 +287,7 @@ export const POLICIES: Policy[] = [
         id: 'products',
         heading: 'Our products',
         body: [
-          'Every stone we sell is a laboratory-grown diamond grown by CVD (chemical vapor deposition). Each stone in our stock has its own IGI report, and its growth method and any post-growth treatment are stated on its page and its report. Small sizes sold to jewelers by sieve (0.002 to 0.17 ct) come without individual certificates; their growth method and treatment are stated in our trade price list.',
+          'Every stone we sell is a laboratory-grown diamond grown by CVD (chemical vapor deposition). A stone in our stock either has its own IGI report or is graded in our workshop, with an IGI report available on request, included in the price. Its growth method and any post-growth treatment are stated on its page, and on its IGI report when it has one. Small sizes sold to jewelers by sieve (0.002 to 0.17 ct) come without individual certificates; their growth method and treatment are stated in our trade price list.',
           'Website images may be illustrations. The IGI report and your confirmed quote describe the exact item you buy.',
           'Our jewelry is crafted by trusted manufacturing partners. Weights and measurements can vary slightly from the figures shown; your quote confirms them.',
         ],
@@ -340,7 +339,7 @@ export const POLICIES: Policy[] = [
 /** The facts every buyer asks about first, for the top of the Policies page. All confirmed. */
 export const KEY_FACTS = [
   'Free, fully insured shipping worldwide',
-  'Ready-to-ship orders dispatched within 2 to 3 business days',
+  `Ready-to-ship orders dispatched within ${site.dispatchTime}`,
   'Any damage reported within 48 hours of delivery, with photos',
   'Every order confirmed with you in writing before you pay',
 ];

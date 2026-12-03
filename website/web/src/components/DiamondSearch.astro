@@ -144,6 +144,12 @@ const askMessage = 'Hello, I am looking for a laboratory-grown diamond you donâ€
                     {FLUORESCENCE.map((f) => <label class="chip"><input type="checkbox" name="fluor" value={f} /><span>{f}</span></label>)}
                   </fieldset>
                   <fieldset>
+                    <legend class="filter-label">Certificate</legend>
+                    <label class="chip"><input type="checkbox" name="cert" value="igi" /><span>IGI certified</span></label>
+                    <label class="chip"><input type="checkbox" name="cert" value="none" /><span>No IGI report yet</span></label>
+                    <p class="fp-hint">Any stone can be IGI certified on request, included in the price.</p>
+                  </fieldset>
+                  <fieldset>
                     <legend class="filter-label">Treatment</legend>
                     <label class="chip"><input type="checkbox" name="treat" value="as-grown" /><span>As grown</span></label>
                     <label class="chip"><input type="checkbox" name="treat" value="post-growth" /><span>Post-growth treated</span></label>
@@ -223,6 +229,7 @@ const askMessage = 'Hello, I am looking for a laboratory-grown diamond you donâ€
         <a id="bulk-wa" class="btn btn-sm btn-wa" target="_blank" rel="noopener">Inquire on WhatsApp</a>
         <a id="bulk-email" class="btn btn-sm">Email the list</a>
         <button id="bulk-save" type="button" class="btn btn-sm">Add to shortlist</button>
+        <button id="bulk-compare" type="button" class="btn btn-sm">Compare selected</button>
         <button id="bulk-clear" type="button" class="link-btn text-white">Clear selection</button>
       </div>
       <p id="bulk-note" class="w-full text-xs" hidden>

@@ -3,6 +3,7 @@ import sample from '../data/jewelry.sample.json';
 import { SHAPE_LABELS, type Shape } from './shapes';
 import { assertTreatmentInfo, caratText, type TreatmentInfo } from './stones';
 import { withBase } from './url';
+import type { JewelryCardData } from './jewelry-card';
 
 export const CATEGORIES = {
   'engagement-rings': 'Engagement rings',
@@ -170,8 +171,9 @@ export function optionFields(item: Jewelry): OptionField[] {
     fields.push({
       name: 'color',
       label: 'Gold color',
-      values: item.colors.map((c) => ({ value: c, label: `${item.karat}K ${COLOR_LABELS[c]} gold` })),
-      initial: item.colors[0],
+      // Nothing is chosen for the buyer: the message says what is still to choose.
+      values: [{ value: '', label: 'Choose a gold color' }, ...item.colors.map((c) => ({ value: c, label: `${item.karat}K ${COLOR_LABELS[c]} gold` }))],
+      initial: '',
     });
   }
   const sizes = item.sizes;
@@ -187,21 +189,21 @@ export function optionFields(item: Jewelry): OptionField[] {
     fields.push({
       name: 'length',
       label: 'Length',
-      values: sizes.length.map((l) => ({ value: l, label: `${l} in (${Math.round(Number(l) * 2.54)} cm)` })),
-      initial: sizes.length[sizes.length.length - 1],
+      values: [{ value: '', label: 'Not sure yet' }, ...sizes.length.map((l) => ({ value: l, label: `${l} in (${Math.round(Number(l) * 2.54)} cm)` }))],
+      initial: '',
     });
   }
   if (sizes?.bangle) {
     fields.push({
       name: 'bangle',
       label: 'Inside diameter',
-      values: sizes.bangle.map((d) => ({ value: d, label: `${d} in (${(Number(d) * 2.54).toFixed(1)} cm)` })),
-      initial: sizes.bangle[0],
+      values: [{ value: '', label: 'Not sure yet' }, ...sizes.bangle.map((d) => ({ value: d, label: `${d} in (${(Number(d) * 2.54).toFixed(1)} cm)` }))],
+      initial: '',
     });
   }
   if (sizes?.letter) {
     const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-    fields.push({ name: 'letter', label: 'Letter', values: letters.map((l) => ({ value: l, label: l })), initial: 'A' });
+    fields.push({ name: 'letter', label: 'Letter', values: [{ value: '', label: 'Choose a letter' }, ...letters.map((l) => ({ value: l, label: l }))], initial: '' });
   }
   if (item.watch) {
     // Every whole centimeter the strap or bracelet fits, so the team can size it before shipping.
@@ -239,10 +241,12 @@ export function choicesText(item: Jewelry, choices: Choices): string {
   const letter = allowed('letter');
   const wrist = allowed('wrist');
   const parts = [metalText(item, color)];
+  // Say what the buyer hasn't chosen yet, so the message never claims a choice they didn't make.
+  if (item.metal === 'gold' && item.colors.length > 1 && !color) parts.push('gold color not chosen yet');
   if (item.sizes?.ring) parts.push(size ? `US size ${size}` : 'ring size not chosen yet');
-  if (length) parts.push(`${length} in long`);
-  if (bangle) parts.push(`${bangle} in inside diameter`);
-  if (letter) parts.push(`letter ${letter}`);
+  if (item.sizes?.length) parts.push(length ? `${length} in long` : 'length not chosen yet');
+  if (item.sizes?.bangle) parts.push(bangle ? `${bangle} in inside diameter` : 'bangle size not chosen yet');
+  if (item.sizes?.letter) parts.push(letter ? `letter ${letter}` : 'letter not chosen yet');
   if (item.watch) parts.push(wrist ? `wrist size ${wrist} cm` : 'wrist size not given yet');
   return parts.join(', ');
 }
@@ -255,3 +259,20 @@ export function jewelryMessage(item: Jewelry, choices: Choices, pageUrl: string,
 }
 
 export const jewelrySubject = (item: Jewelry): string => `Inquiry: ${item.code} ${item.name}`;
+
+/** The facts a jewelry card and a shortlist message need (src/lib/jewelry-card.ts). */
+export const jewelryCardData = (item: Jewelry): JewelryCardData => ({
+  code: item.code,
+  name: item.name,
+  path: jewelryPath(item),
+  category: item.category,
+  categoryLabel: CATEGORIES[item.category],
+  kind: kindText(item),
+  metal: item.metal,
+  price: item.priceUsd.total,
+  order: item.order,
+  isNew: Boolean(item.isNew),
+  ready: item.availability === 'ready',
+  carat: item.totalCarat,
+  shape: item.center?.shape ?? '',
+});

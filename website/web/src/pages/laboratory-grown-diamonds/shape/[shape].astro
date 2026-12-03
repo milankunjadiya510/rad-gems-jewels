@@ -2,6 +2,8 @@
 import { withBase } from '../../../lib/url';
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
+import Illustration from '../../../components/Illustration.astro';
+import { shapePhoto, SIDE_SIZES } from '../../../lib/photos';
 import { emptyState, sortStones } from '../../../lib/filters';
 import { whatsappLink } from '../../../lib/enquiry';
 import { money } from '../../../lib/format';
@@ -10,7 +12,7 @@ import { breadcrumbJsonLd } from '../../../lib/listing';
 import { stoneImagePath } from '../../../lib/product-image';
 import { cardHtml } from '../../../lib/render';
 import { SHAPE_IDS, SHAPE_LABELS, shapeSvg, type Shape } from '../../../lib/shapes';
-import { forSale, getStones, stoneName, stonePath } from '../../../lib/stones';
+import { forSale, getStones, isCertified, stoneName, stonePath } from '../../../lib/stones';
 
 // One indexable page per shape, for searches such as "oval laboratory-grown diamond".
 export const getStaticPaths = (() => SHAPE_IDS.map((shape) => ({ params: { shape } }))) satisfies GetStaticPaths;
@@ -29,9 +31,17 @@ const carats = stones.map((s) => s.carat);
 const caratRange = carats.length ? `${Math.min(...carats).toFixed(2)} to ${Math.max(...carats).toFixed(2)} ct` : null;
 const path = shapePagePath(shape);
 const title = `${label} laboratory-grown diamonds (CVD)`;
-const baseDescription = `${stones.length} certified ${label.toLowerCase()} laboratory-grown diamonds (CVD), cut in Surat${
+// Stock is mixed: say how many have an IGI report rather than calling them all certified.
+const withReport = stones.filter((s) => isCertified(s)).length;
+const reportText =
+  withReport === stones.length
+    ? 'each with an IGI report'
+    : withReport
+      ? `${withReport} with an IGI report, IGI on request for the rest`
+      : 'IGI report on request';
+const baseDescription = `${stones.length} ${label.toLowerCase()} laboratory-grown diamonds (CVD), cut in Surat${
   from !== null ? `, from US$${from.toLocaleString('en-US')}` : ''
-}.`;
+}; ${reportText}.`;
 // Add the shape's first sentence only while the description stays short enough for search results.
 const withIntro = `${baseDescription} ${copy.intro.split('. ')[0]}.`;
 const description = withIntro.length <= 160 ? withIntro : baseDescription;
@@ -83,7 +93,7 @@ const otherShapes = SHAPE_IDS.filter((s) => s !== shape);
           {from !== null && <div><dt class="filter-label">From</dt><dd class="text-2xl font-light text-ink"><span data-usd={from}>{money(from, 'USD')}</span></dd></div>}
         </dl>
       </div>
-      <div class="shape-stage mx-auto hidden aspect-square w-full max-w-xs md:block" set:html={shapeSvg(shape, '', 0.6)} />
+      <Illustration photo={shapePhoto(shape)} sizes={SIDE_SIZES} aspect="aspect-square" eager class="mx-auto hidden w-full max-w-xs md:block" />
     </div>
   </section>
 

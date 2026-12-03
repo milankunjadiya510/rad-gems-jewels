@@ -4,6 +4,7 @@ import {
   COLOURS,
   FINISH_GRADES,
   FLUORESCENCE,
+  isCertified,
   type Clarity,
   type Colour,
   type FinishGrade,
@@ -38,7 +39,8 @@ export interface FilterState {
   polish: FinishGrade[];
   symmetry: FinishGrade[];
   fluorescence: Fluorescence[];
-  labs: Array<'IGI'>;
+  /** Certificate: 'igi' (has an IGI report) or 'none' (graded in-house; IGI on request). */
+  certs: Array<'igi' | 'none'>;
   treatments: Treatment[];
   ratio: Range;
   table: Range;
@@ -60,7 +62,7 @@ export const emptyState = (): FilterState => ({
   polish: [],
   symmetry: [],
   fluorescence: [],
-  labs: [],
+  certs: [],
   treatments: [],
   ratio: {},
   table: {},
@@ -89,7 +91,7 @@ const LIST_KEYS = {
   polish: ['polish', FINISH_GRADES],
   symmetry: ['sym', FINISH_GRADES],
   fluorescence: ['fluor', FLUORESCENCE],
-  labs: ['lab', ['IGI']],
+  certs: ['cert', ['igi', 'none']],
   treatments: ['treat', ['as-grown', 'post-growth']],
 } as const;
 
@@ -170,7 +172,7 @@ export function applyFilters(stones: Stone[], s: FilterState): Stone[] {
   return stones.filter(
     (x) =>
       x.status !== 'sold' &&
-      (!q || compact(x.id).includes(q) || compact(x.reportNo).includes(q)) &&
+      (!q || compact(x.id).includes(q) || compact(x.reportNo ?? '').includes(q)) &&
       (!s.shapes.length || s.shapes.includes(x.shape)) &&
       inRange(x.carat, s.carat) &&
       // Stones with "price on request" are left out once a price range is set.
@@ -182,7 +184,7 @@ export function applyFilters(stones: Stone[], s: FilterState): Stone[] {
       (!s.polish.length || s.polish.includes(x.polish)) &&
       (!s.symmetry.length || s.symmetry.includes(x.symmetry)) &&
       (!s.fluorescence.length || s.fluorescence.includes(x.fluorescence)) &&
-      (!s.labs.length || s.labs.includes(x.lab)) &&
+      (!s.certs.length || s.certs.includes(isCertified(x) ? 'igi' : 'none')) &&
       (!s.treatments.length || s.treatments.includes(x.treatment)) &&
       inRange(x.ratio, s.ratio) &&
       inRange(x.tablePct, s.table) &&

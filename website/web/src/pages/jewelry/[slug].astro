@@ -31,8 +31,10 @@ import { jewelryArt } from '../../lib/jewelry-art';
 import { jewelryImagePath } from '../../lib/product-image';
 import { categoryPagePath } from '../../lib/landing';
 import { breadcrumbJsonLd } from '../../lib/listing';
-import { priceHtml } from '../../lib/render';
-import { caratText, treatmentText } from '../../lib/stones';
+import { cardHtml, heartButton, priceHtml } from '../../lib/render';
+import RecentlyViewed from '../../components/RecentlyViewed.astro';
+import { JEWELRY_PREFIX } from '../../lib/jewelry-card';
+import { caratText, forSale, getStones, shapeLabel, treatmentText } from '../../lib/stones';
 
 export const getStaticPaths = (() =>
   getJewelry().map((item) => ({ params: { slug: item.slug }, props: { item } }))) satisfies GetStaticPaths;
@@ -66,6 +68,19 @@ const similar = [
   ...others.filter((x) => x.category === item.category),
   ...others.filter((x) => x.category !== item.category && x.metal === item.metal),
 ].slice(0, 4);
+
+// A design made around one center stone can carry another stone from our stock: show the
+// closest ones by weight (85% to 125% of the design's stone) and link to the full search.
+const single = !item.watch && item.center && item.center.count === 1 ? item.center : null;
+const caratMin = single ? Math.floor(single.caratEach * 0.85 * 100) / 100 : 0;
+const caratMax = single ? Math.ceil(single.caratEach * 1.25 * 100) / 100 : 0;
+const centerMatches = single
+  ? forSale(getStones()).filter((s) => s.shape === single.shape && s.carat >= caratMin && s.carat <= caratMax)
+  : [];
+const centerPicks = [...centerMatches]
+  .sort((a, b) => Math.abs(a.carat - single!.caratEach) - Math.abs(b.carat - single!.caratEach))
+  .slice(0, 4);
+const centerSearch = single ? withBase(`/laboratory-grown-diamonds/?shape=${single.shape}&carat=${caratMin}-${caratMax}`) : '';
 
 const metalLabel =
   item.metal === 'gold' && item.colors.length > 1 ? `${item.karat}K gold, in ${orList(item.colors)}` : metalText(item);
@@ -114,11 +129,13 @@ const breakdown: Array<[string, number]> = [
 const seoTitle = watch
   ? `${item.name} | ${metalShort(item)}, laboratory-grown diamonds`
   : `${item.name} | ${metalShort(item)} jewelry`;
-const description = watch
+// The shipping promise is added when it fits in a search snippet (160 characters).
+const withShipping = (text: string) => (text.length + 33 <= 160 ? `${text} Free insured shipping worldwide.` : text);
+const description = withShipping(watch
   ? `${item.name} in ${metalShort(item)}: ${caseSize(watch)} case, ${watch.movement} movement, ${caratText(item.totalCarat)} ct of laboratory-grown diamonds (CVD). US$${price.total.toLocaleString('en-US')} before taxes.`
   : item.stoneCount === 1
     ? `${item.name} in ${metalText(item)}, set with a ${caratText(item.totalCarat)} ct laboratory-grown diamond (CVD). US$${price.total.toLocaleString('en-US')} before taxes.`
-    : `${item.name} in ${metalText(item)}, set with ${caratText(item.totalCarat)} ct of laboratory-grown diamonds (CVD). US$${price.total.toLocaleString('en-US')} before taxes.`;
+    : `${item.name} in ${metalText(item)}, set with ${caratText(item.totalCarat)} ct of laboratory-grown diamonds (CVD). US$${price.total.toLocaleString('en-US')} before taxes.`);
 
 const productJsonLd = {
   '@context': 'https://schema.org',
@@ -241,7 +258,11 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
           <a class="btn btn-wa js-wa" href={whatsappLink(message)} target="_blank" rel="noopener">Inquire on WhatsApp</a>
           <a class="btn js-email" href={emailLink(subject, message)}>Email us</a>
         </div>
-        <TrustRow first={['gem', ready ? 'Ready to ship: dispatched in 2 to 3 business days' : `Made to order, ${site.makingTime.replace(/ \(.*\)$/, '')}`]} />
+        <p class="needs-js mt-3 inline-flex items-center gap-1 text-sm">
+          <Fragment set:html={heartButton(`${JEWELRY_PREFIX}${item.code}`, `${item.code} ${item.name}`)} />
+          <span class="js-save-label">Add to shortlist</span>
+        </p>
+        <TrustRow first={['gem', ready ? `Ready to ship: dispatched in ${site.dispatchTime}` : `Made to order, ${site.makingTime.replace(/ \(.*\)$/, '')}`]} />
         <details class="mt-4">
           <summary class="cursor-pointer text-sm">See the message we'll receive</summary>
           <p class="message-preview js-message mt-2">{message}</p>
@@ -277,6 +298,30 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
         </section>
       )
     }
+
+    {
+      single && centerPicks.length > 0 && (
+        <section class="mt-14" aria-labelledby="center-heading">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="max-w-2xl">
+              <h2 id="center-heading" class="title-lg">Choose your center stone</h2>
+              <p class="mt-2 text-sm text-muted">
+                The price above includes a {caratText(single.caratEach)} ct {shapeLabel(single.shape).toLowerCase()} laboratory-grown diamond. You can choose
+                another from our stock instead: mention its stock number in your message, and we confirm the price with you before you pay.
+              </p>
+            </div>
+            {centerMatches.length > centerPicks.length && (
+              <a class="btn btn-sm" href={centerSearch}>
+                See all {centerMatches.length} stones <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+          <div class="stone-grid mt-4" set:html={centerPicks.map((s) => cardHtml(s, origin)).join('')} />
+        </section>
+      )
+    }
+
+    <RecentlyViewed current={JEWELRY_PREFIX + item.code} />
   </div>
 
   <div class="sticky-cta">

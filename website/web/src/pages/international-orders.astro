@@ -40,7 +40,7 @@ const payments = [
   ],
 ];
 const documents = [
-  ['IGI report', 'Every laboratory-grown diamond comes with its own IGI report; verify it on igi.org.'],
+  ['IGI report', 'The stone’s IGI report, or one we get for you on request, included in the price; verify it on igi.org.'],
   ['Invoice', 'A detailed invoice listing each item, its value and its description, for customs.'],
   ['Hallmark details', 'Gold jewelry carries the BIS hallmark with HUID, recorded on the invoice.'],
 ];
@@ -63,11 +63,11 @@ const faqs: Array<[string, string]> = [
   ],
   [
     'How long does delivery take?',
-    `Ready-to-ship pieces and loose stones are dispatched within 2 to 3 business days after your payment is confirmed; made-to-order pieces after the making time, ${site.makingTime}. Transit time depends on your country and the courier, and we confirm the expected delivery date in your quote.`,
+    `Ready-to-ship pieces and loose stones are dispatched within ${site.dispatchTime} after your payment is confirmed; made-to-order pieces after the making time, ${site.makingTime}. Transit time depends on your country and the courier, and we confirm the expected delivery date in your quote.`,
   ],
   [
     'Can I return or cancel an order?',
-    'Ready-to-ship pieces and loose stones can be returned within the period in our returns policy; made-to-order and custom pieces only if faulty. If you live in the UK or the EU, you may have a legal right to cancel a distance purchase within 14 days of delivery. See our returns policy for details.',
+    `Loose stones and jewelry can be returned for a refund, or exchanged, within ${site.returnWindow} of delivery, for a valid and acceptable reason that we confirm in writing first. If you live in the UK or the EU, you may have a legal right to cancel a distance purchase within 14 days of delivery. See our returns policy for details.`,
   ],
 ];
 const faqJsonLd = {
@@ -100,9 +100,7 @@ const faqJsonLd = {
           <a class="btn btn-light" href="#process">How it works</a>
         </div>
       </div>
-      {/* TEMPORARY picture for the review site: see PHOTOS.internationalTemporary in src/lib/photos.ts. */}
-      <Illustration photo={PHOTOS.internationalTemporary} sizes={HERO_SIZES} dark eager class="mx-auto w-full max-w-lg" />
-      <span hidden data-launch-blocker="international-orders-temporary"></span>
+      <Illustration photo={PHOTOS.internationalOrders} sizes={HERO_SIZES} dark eager class="mx-auto w-full max-w-lg" />
     </div>
   </section>
 
@@ -173,8 +171,8 @@ const faqJsonLd = {
         tracking details as soon as it ships.
       </p>
       <dl class="mt-6 divide-y divide-line border-y border-line text-sm">
-        <div class="flex justify-between gap-6 py-3"><dt>Dispatch, ready to ship</dt><dd class="text-right text-ink">2 to 3 business days after payment</dd></div>
-        <div class="flex justify-between gap-6 py-3"><dt>Dispatch, made to order</dt><dd class="text-right text-ink">Typically 15 to 20 business days</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt>Dispatch, ready to ship</dt><dd class="text-right text-ink">{site.dispatchTime} after payment</dd></div>
+        <div class="flex justify-between gap-6 py-3"><dt>Dispatch, made to order</dt><dd class="text-right text-ink">{site.makingTime[0].toUpperCase() + site.makingTime.slice(1)}</dd></div>
         <div class="flex justify-between gap-6 py-3"><dt>Delivery date</dt><dd class="text-right text-ink">Confirmed in your quote</dd></div>
         <div class="flex justify-between gap-6 py-3"><dt>Damaged parcel</dt><dd class="text-right text-ink">Report within 48 hours, with photos</dd></div>
         <div class="flex justify-between gap-6 py-3"><dt>Insurance</dt><dd class="text-right text-ink">Full value, every order</dd></div>

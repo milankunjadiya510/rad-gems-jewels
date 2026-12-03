@@ -12,6 +12,7 @@ Website project for a Surat business that cuts CVD rough into laboratory-grown d
 | `site-audit.md` | Site audit (30 November 2026) and the log of the 1 December 2026 redesign, SEO and content changes, the whole-site review fixes, the Custom design form, motion and the phone layout checks |
 | `wireframes/` | Grey layout drawings as HTML files. Open any `.html` file in a browser |
 | `brand/` | Seedlight logo files (`logo/`, SVG) and exports such as the 1080 px profile picture (`exports/`). Redraw them with `npm run brand-assets` |
+| `stock/` | `seedlight-stock-template.xlsx`, the Excel template your team fills in with the real stock list (see "Import your stock list" below) |
 | `screenshots/` | Competitor screenshots, a reference site reference, wireframe pictures, and screenshots of the working build |
 | `website/web/` | The website code (Astro), with sample stock and sample jewelry |
 | `.kiro/steering/` | Project rules that Kiro reads automatically in every session |
@@ -43,6 +44,20 @@ Other commands (run them inside `website\web`):
 | `npm run sample-data` | Regenerates the sample stock in `src\data\stones.sample.json` |
 | `npm run sample-jewelry` | Regenerates the 65 sample designs (50 pieces of jewelry and 15 watches) in `src\data\jewelry.sample.json` |
 | `npm run brand-assets` | Redraws the logo files, favicon, app icon, share image and profile picture |
+| `npm run import-stock -- "C:\path\to\stock.xlsx"` | Checks your stock list and, if every row is right, makes it the site's stock. Add `--check` to check only |
+| `npm run stock-template` | Redraws the Excel template in `stock\` (only needed if the columns change) |
+
+## Import your stock list
+
+Until you import a stock list, the site shows 120 sample stones. To put your real stock on the site:
+
+1. Copy `stock\seedlight-stock-template.xlsx` and open the copy in Excel. The "How to fill" sheet explains every column.
+2. On the "Stones" sheet, fill one row per stone from row 3, copying each grade and number from the stone's own IGI report, or, for a stone with no report yet, leaving the report number empty and entering our own grading. Row 2 is an example; it is never imported. Most columns have drop-down lists. A CSV with the same headings works too.
+3. Check it: `npm run import-stock -- "C:\path\to\your-copy.xlsx" --check` (inside `website\web`). It lists every problem with its row number and what to change. Nothing is imported while any row has a problem.
+4. Import it: run the same command without `--check`. It writes `website\web\src\data\stones.json`; from then on the site shows your stones instead of the samples.
+5. Run `npm run build`, look at the site with `npm run dev`, then commit and push. The review site updates in a couple of minutes.
+
+To change stock later, edit your sheet and import it again. Stones keep the "Date added" from their first import unless the sheet gives one. The importer refuses: a treatment that isn't IGI's exact statement ("As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment"), a duplicate stock number or IGI report number, a stock number that isn't letters then digits (such as D-10234), values outside the lists, numbers out of range, and wording such as "lab grown", "LGD" or "real diamond". The build checks the imported file again, so a stone the site can't show stops the build instead of reaching the site.
 
 The site downloads its font (Jost) the first time you run `npm run dev` or `npm run build`, so it needs an internet connection then.
 
@@ -115,12 +130,18 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - Done (2 December 2026): a new logo mark and favicon, "From seed to light.": a gold seed in the base of a diamond, with one cut rising from it to the top point. The wordmark, colors and typeface are unchanged. Every logo file was redrawn with `npm run brand-assets`. See `site-audit.md`.
   - Done (2 December 2026): the trade price list for jewelers on the For jewelers page (US$ per carat by size, D to F color, orders of US$5,000 or more), with an Excel download, linked from the search page, every stone page and the home page. To change prices, edit `website/web/src/lib/trade-prices.ts`.
   - Done (2 December 2026): twelve Learn guides at `/learn/<guide>/` (CVD, CVD vs HPHT, laboratory-grown vs natural, IGI reports, the 4Cs, 1-carat prices from our stock, shapes, gold and hallmark, silver, engagement rings, mangalsutras, treatment), each linked to the matching stock. Text in `website/web/src/lib/guides.ts`.
+  - Done (3 December 2026): sitemap "last updated" dates where they are known, no canonical link on the 404 page, and longer 1-carat prices, 4Cs and CVD vs HPHT guides.
+  - Done (3 December 2026): stone comparison at `/compare/`: up to four stones side by side, added from cards, stone pages, the jewelers' table or the Shortlist.
+  - Done (3 December 2026): jewelry in the shortlist (hearts on cards and design pages, one message for stones and jewelry), and price, total carat and center stone shape filters on the jewelry listing.
+  - Done (3 December 2026): the stock list Excel template (`stock/`) and `npm run import-stock`, which checks it and makes it the site's stock. See "Import your stock list" above.
+  - Done (3 December 2026): review fixes (no preselected jewelry options, "Exchange" instead of "Lifetime exchange", making and dispatch times from one setting, refunds or exchanges within 10 business days for a valid reason, the Excel download of only the checked stones, load errors on the Shortlist and search) and an SEO pass (fuller jewelry descriptions, "How ordering works" on jewelry category pages, shape pages counting the stones with an IGI report). See `site-audit.md`.
+  - Done (3 December 2026): recently viewed items (stone, design and home pages), "Set this stone in jewelry" on stone pages, "Choose your center stone" on design pages, and a one-of-a-kind note on stone pages. No reviews, countdowns or stock counters until they can be real. See `site-audit.md`.
   - Still to do: real product photos and videos, and the confirmed policy terms.
 - **Milestone 4:** domain, hosting, Google Search Console and Analytics, launch. seedlight.com is taken; seedlightexport.com is planned for the company and trade side, and the customer domain is still to choose.
 
 ## Key decisions
 
-- **Every stone in our stock is IGI certified** (confirmed 1 December 2026). The site names no other lab. Small sizes sold to jewelers by sieve (0.002 to 0.17 ct) come without individual certificates (confirmed 2 December 2026); their treatment is still to confirm. Treatment is shown in IGI's own words: "As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment".
+- **Stones with or without an IGI report** (decided 3 December 2026; before that, every stone was IGI certified). A stone without a report shows our own grading, states its treatment as our disclosure, and can be IGI certified on request, included in the price. The site names no lab other than IGI. Small sizes sold to jewelers by sieve (0.002 to 0.17 ct) come without individual certificates (confirmed 2 December 2026); their treatment is still to confirm. Treatment is shown in IGI's own words: "As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment".
 - **No people on the site** (decided 1 December 2026). The site tells the company's story only: no partner or founder names, bios, photos or LinkedIn links.
 - **No preview banner or sample notices** are shown, but the site still asks search engines not to index it until `PUBLIC_PREVIEW=false` is set at launch.
 - **Original products only.** Never copy another brand's products, names, photos or prices.
@@ -132,4 +153,4 @@ The sample stones, jewelry weights, watch details and prices are examples. Place
 
 ## Git
 
-Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `seedlight`). There are no other branches and no tags. The history has **one commit per day** (30 November, 1 December and 2 December 2026), each with a short message that says what the day changed. Work during a day can be committed as it goes; at the end of the day those commits are combined into the day's one commit and pushed with `git push --force-with-lease`.
+Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `seedlight`). There are no other branches and no tags. The history has **one commit per day of work** (from 30 November 2026), each with a short message that says what the day changed. During the day, each change is committed and pushed separately, with its own short message. Only when the day is complete (or before the first commit of the next day) are that day's commits combined into the day's one commit, pushed with `git push --force-with-lease`.

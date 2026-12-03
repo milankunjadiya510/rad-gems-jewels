@@ -3,6 +3,8 @@
 // engines; the author is the company, because the site names no people.
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
+import Illustration from '../../components/Illustration.astro';
+import { guidePhoto } from '../../lib/photos';
 import { site } from '../../config/site';
 import { generalMessage, whatsappLink } from '../../lib/enquiry';
 import { getGuides, guidePath, readMinutes, type Block, type Guide } from '../../lib/guides';
@@ -13,6 +15,7 @@ import { withBase } from '../../lib/url';
 export const getStaticPaths = (() => getGuides().map((guide) => ({ params: { guide: guide.slug }, props: { guide } }))) satisfies GetStaticPaths;
 
 const { guide } = Astro.props as { guide: Guide };
+const photo = guidePhoto(guide.slug);
 const all = getGuides();
 const related = guide.related.map((slug) => all.find((g) => g.slug === slug)).filter((g): g is Guide => Boolean(g));
 const origin = (Astro.site ?? Astro.url).origin;
@@ -63,7 +66,12 @@ const appendBrand = guide.title.length + 3 + suffix.length <= 65;
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: guide.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  // Search engines get the answers as plain text, without the link and bold markup.
+  mainEntity: guide.faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1') },
+  })),
 };
 ---
 
@@ -75,14 +83,17 @@ const faqJsonLd = {
   jsonLd={[articleJsonLd, faqJsonLd, breadcrumbJsonLd([['Home', '/'], ['Learn', '/learn/'], [guide.short, guidePath(guide.slug)]], origin)]}
 >
   <section class="page-hero">
-    <div class="wrap hero-in">
-      <nav aria-label="Breadcrumb" class="crumbs">
-        <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/learn/')}>Learn</a><span aria-hidden="true">/</span><span aria-current="page">{guide.short}</span>
-      </nav>
-      <p class="eyebrow mt-8">{guide.eyebrow}</p>
-      <h1 class="title-xl mt-4 max-w-4xl">{guide.title}</h1>
-      <p class="lede mt-5 max-w-3xl">{guide.intro}</p>
-      <p class="mt-6 text-sm text-muted">{readMinutes(guide)} min read · Updated {dateText(guide.updated)}</p>
+    <div class:list={['wrap grid items-center gap-10', { 'md:grid-cols-[1.4fr_1fr]': photo }]}>
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/learn/')}>Learn</a><span aria-hidden="true">/</span><span aria-current="page">{guide.short}</span>
+        </nav>
+        <p class="eyebrow mt-8">{guide.eyebrow}</p>
+        <h1 class="title-xl mt-4 max-w-4xl">{guide.title}</h1>
+        <p class="lede mt-5 max-w-3xl">{guide.intro}</p>
+        <p class="mt-6 text-sm text-muted">{readMinutes(guide)} min read · Updated {dateText(guide.updated)}</p>
+      </div>
+      {photo && <Illustration photo={photo} sizes="(min-width: 1280px) 460px, (min-width: 768px) 36vw, 100vw" eager class="mx-auto hidden w-full max-w-md md:block" />}
     </div>
   </section>
 
@@ -110,7 +121,7 @@ const faqJsonLd = {
           {guide.faqs.map(([q, a]) => (
             <details>
               <summary>{q}</summary>
-              <p class="text-sm">{a}</p>
+              <p class="text-sm" set:html={inline(a)} />
             </details>
           ))}
         </div>

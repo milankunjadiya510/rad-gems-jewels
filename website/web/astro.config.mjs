@@ -1,4 +1,5 @@
 // @ts-check
+import { readFileSync } from 'node:fs';
 import { defineConfig, fontProviders } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
@@ -6,6 +7,7 @@ import sitemap from '@astrojs/sitemap';
 // Pages kept out of the sitemap (they carry "noindex").
 const NOINDEX = [
   '/shortlist/',
+  '/compare/',
   // Keep Contact out of the sitemap until legal details, address, hours and reply time are confirmed.
   '/contact/',
 ];
@@ -21,6 +23,21 @@ const siteUrl = process.env.SITE_URL?.trim();
 // its workflow sets BASE_PATH from the repository name. Internal links go through withBase() in src/lib/url.ts.
 const basePath = process.env.BASE_PATH?.trim();
 const base = basePath ? `/${basePath.replace(/^\/+|\/+$/g, '')}/` : '/';
+
+// "Last updated" dates for the sitemap, from src/pages/sitemap-dates.json.ts. The sitemap is
+// written after the pages, so the file is already in dist/ when it is read (once, on first use).
+/** @type {Record<string, string> | undefined} */
+let sitemapDates;
+const lastmod = (/** @type {string} */ path) => {
+  if (!sitemapDates) {
+    try {
+      sitemapDates = JSON.parse(readFileSync(new URL('./dist/sitemap-dates.json', import.meta.url), 'utf8'));
+    } catch {
+      sitemapDates = {}; // no dates rather than a failed build
+    }
+  }
+  return sitemapDates?.[path];
+};
 
 export default defineConfig({
   site: siteUrl ? (/^https?:\/\//.test(siteUrl) ? siteUrl : `https://${siteUrl}`) : 'https://www.example.com',
@@ -47,6 +64,10 @@ export default defineConfig({
         const pathname = new URL(page).pathname;
         const plain = base !== '/' && pathname.startsWith(base) ? `/${pathname.slice(base.length)}` : pathname;
         return !NOINDEX.includes(plain);
+      },
+      serialize: (item) => {
+        const date = lastmod(new URL(item.url).pathname);
+        return date ? { ...item, lastmod: date } : item;
       },
     }),
   ],

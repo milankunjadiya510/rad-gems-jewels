@@ -61,7 +61,7 @@ if (form) {
               ? 'Price on request'
               : `<span data-usd="${stone.priceUsd}">${money(stone.priceUsd, 'USD')}</span>`;
         stoneCard.querySelector('[data-stone-name]')!.textContent = `${stone.id} · ${stoneName(stone)}`;
-        stoneCard.querySelector('[data-stone-meta]')!.innerHTML = `${stone.colour} color · ${stone.clarity} clarity · IGI ${stone.reportNo} · ${price}`;
+        stoneCard.querySelector('[data-stone-meta]')!.innerHTML = `${stone.colour} color · ${stone.clarity} clarity · ${stone.reportNo ? `IGI ${stone.reportNo}` : 'our grading, IGI report on request'} · ${price}`;
         stoneCard.querySelector<HTMLAnchorElement>('[data-stone-link]')!.href = stonePath(stone);
         stoneCard.hidden = false;
         applyCurrency(stoneCard);

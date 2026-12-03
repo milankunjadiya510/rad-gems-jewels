@@ -30,7 +30,7 @@ const defaultMessage = tradeMessage(defaultInquiry);
 
 const reasons = [
   ['Direct from the cutter', 'We buy CVD rough and cut and polish every stone in our own Surat workshop. You deal with the people who made it.'],
-  ['IGI-certified stock', 'Each stone in our stock table is sold on its own with its own IGI report, laser-inscribed with the report number. Small sizes by sieve come without certificates.'],
+  ['IGI reports', 'Stones in our stock table come with their IGI report, laser-inscribed with its number, or with one on request, included in the price. Small sizes by sieve come without certificates.'],
   ['Clear disclosure', 'Growth method and any post-growth treatment are stated on every listing, in IGI’s own words.'],
   ['Worldwide, insured', 'We ship by insured courier to the service you prefer. Buyers pay their own import duties.'],
 ];
@@ -61,11 +61,11 @@ const faqs: Array<[string, string]> = [
   ],
   [
     'Are your stones laboratory-grown diamonds?',
-    'Yes. Every stone we sell is a laboratory-grown diamond grown by CVD (chemical vapor deposition). Stones in our stock table have their own IGI report, which says so and states any post-growth treatment. Small sizes bought by sieve (0.002 to 0.17 ct) come without individual certificates; our trade price list states their growth method and treatment.',
+    'Yes. Every stone we sell is a laboratory-grown diamond grown by CVD (chemical vapor deposition). A stone with an IGI report has it say so and state any post-growth treatment; a stone without one states them on its page, and we get an IGI report on request. Small sizes bought by sieve (0.002 to 0.17 ct) come without individual certificates; our trade price list states their growth method and treatment.',
   ],
   [
     'Do small sizes come with certificates?',
-    'No. Small sizes bought by sieve, from 0.002 to 0.17 ct, are sold by size without individual certificates. Larger stones from our stock table each come with their own IGI report.',
+    'No. Small sizes bought by sieve, from 0.002 to 0.17 ct, are sold by size without individual certificates. Larger stones from our stock table come with an IGI report, or one on request, included in the price.',
   ],
   [
     'Do you make jewelry for my brand?',
@@ -86,8 +86,8 @@ const serviceJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
   name: 'Wholesale laboratory-grown diamonds for jewelers',
-  serviceType: 'Wholesale supply of laboratory-grown diamonds (CVD), IGI-certified stones and small sizes by sieve, and jewelry manufacturing',
-  description: 'Trade supply of laboratory-grown diamonds (CVD) cut in Surat: IGI-certified stones from our stock and small sizes by sieve, and jewelry made to your design, for jewelers and traders worldwide.',
+  serviceType: 'Wholesale supply of laboratory-grown diamonds (CVD), with or without an IGI report, small sizes by sieve, and jewelry manufacturing',
+  description: 'Trade supply of laboratory-grown diamonds (CVD) cut in Surat: stones with or without an IGI report, small sizes by sieve, and jewelry made to your design, for jewelers and traders worldwide.',
   provider: { '@type': 'Organization', name: site.brand, url: home },
   areaServed: 'Worldwide',
   audience: { '@type': 'BusinessAudience', audienceType: 'Jewelers and traders' },
@@ -110,7 +110,7 @@ const serviceJsonLd = {
         <p class="eyebrow mt-10">Trade supply from Surat</p>
         <h1 class="display mt-6">For jewelers</h1>
         <p class="lede mt-6 max-w-xl">
-          Laboratory-grown diamonds cut in our own workshop, from IGI-certified stones to small sizes by sieve, and jewelry
+          Laboratory-grown diamonds cut in our own workshop, with or without an IGI report, small sizes by sieve, and jewelry
           made to your design. Published trade prices, for jewelers and traders worldwide.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">

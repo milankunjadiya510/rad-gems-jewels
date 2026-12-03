@@ -19,7 +19,7 @@ import { money } from '../lib/format';
 import { cardHtml, esc, rowHtml, stonesCsv } from '../lib/render';
 import { SHAPE_LABELS } from '../lib/shapes';
 import type { Stone } from '../lib/stones';
-import { applyCurrency, getCurrency, getShortlist, setShortlist, syncShortlist } from './client';
+import { applyCurrency, getCurrency, getShortlist, MAX_COMPARE, setCompare, setShortlist, syncCompare, syncShortlist } from './client';
 import { withBase } from '../lib/url';
 
 const root = document.querySelector<HTMLElement>('[data-search]');
@@ -46,8 +46,15 @@ function init(root: HTMLElement): void {
   const selected = new Set<string>();
 
   const data: Promise<Stone[]> = fetch(`${basePath}stones.json`)
-    .then((r) => r.json() as Promise<Stone[]>)
+    .then((r) => {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json() as Promise<Stone[]>;
+    })
     .then((all) => (stones = all));
+  // Without the stock list the filters can't work: say so instead of showing a wrong count.
+  data.catch(() => {
+    count.textContent = 'The stock list could not load. Please check your connection and reload the page.';
+  });
 
   // The form is filled from the address further down, once the sliders are set up.
   // Render straight away if the address already asks for filters, sorting or the table view.
@@ -73,7 +80,7 @@ function init(root: HTMLElement): void {
     s.polish = checked('polish') as FilterState['polish'];
     s.symmetry = checked('sym') as FilterState['symmetry'];
     s.fluorescence = checked('fluor') as FilterState['fluorescence'];
-    s.labs = checked('lab') as FilterState['labs'];
+    s.certs = checked('cert') as FilterState['certs'];
     s.treatments = checked('treat') as FilterState['treatments'];
     s.carat = range('carat');
     s.price = range('price');
@@ -88,7 +95,7 @@ function init(root: HTMLElement): void {
   function writeForm(s: FilterState): void {
     const lists: Record<string, string[]> = {
       shape: s.shapes, color: s.colours, clarity: s.clarities, cut: s.cuts, polish: s.polish,
-      sym: s.symmetry, fluor: s.fluorescence, lab: s.labs, treat: s.treatments, view: [s.view],
+      sym: s.symmetry, fluor: s.fluorescence, cert: s.certs, treat: s.treatments, view: [s.view],
     };
     form.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]').forEach((input) => {
       if (input.name in lists) input.checked = lists[input.name].includes(input.value);
@@ -186,6 +193,7 @@ function init(root: HTMLElement): void {
     renderPager(pages);
     applyCurrency(root);
     syncShortlist(root);
+    syncCompare(root);
     updateBulk();
 
     const qs = toQuery(state).toString();
@@ -233,7 +241,7 @@ function init(root: HTMLElement): void {
     listLabel('polish', 'Polish', state.polish);
     listLabel('sym', 'Symmetry', state.symmetry);
     listLabel('fluor', 'Fluorescence', state.fluorescence);
-    listLabel('lab', 'Lab', state.labs);
+    listLabel('cert', 'Certificate', state.certs.map((c) => (c === 'igi' ? 'IGI certified' : 'No IGI report yet')));
     listLabel('treat', 'Treatment', state.treatments.map((t) => (t === 'as-grown' ? 'As grown' : 'Treated')));
     const ranged: Array<[string, string, Range, (n: number) => string]> = [
       ['carat', 'Carat', state.carat, (n) => n.toFixed(2)],
@@ -277,8 +285,12 @@ function init(root: HTMLElement): void {
     return stones.filter((s) => selected.has(s.id));
   }
 
+  const csvButton = root.querySelector<HTMLButtonElement>('#download-csv');
+  const csvUsesSelection = () => state.view === 'table' && selected.size > 0;
+
   function updateBulk(): void {
     const list = selectedStones();
+    if (csvButton) csvButton.textContent = csvUsesSelection() ? `Download ${list.length} selected (Excel)` : 'Download list (Excel)';
     bulk.hidden = state.view !== 'table' || list.length === 0;
     const summary = bulk.querySelector<HTMLElement>('#bulk-summary')!;
     const carats = list.reduce((sum, s) => sum + s.carat, 0);
@@ -313,6 +325,13 @@ function init(root: HTMLElement): void {
     const all = root.querySelector<HTMLInputElement>('.js-select-all');
     const boxes = [...rows.querySelectorAll<HTMLInputElement>('.js-select')];
     if (all) all.checked = boxes.length > 0 && boxes.every((b) => b.checked);
+    // Compare takes two to four stones; the button says why when it can't.
+    const compareBtn = bulk.querySelector<HTMLButtonElement>('#bulk-compare');
+    if (compareBtn) {
+      const ok = list.length >= 2 && list.length <= MAX_COMPARE;
+      compareBtn.disabled = !ok;
+      compareBtn.textContent = ok ? `Compare ${list.length} stones` : list.length > MAX_COMPARE ? `Compare: choose up to ${MAX_COMPARE}` : 'Compare: choose 2 or more';
+    }
   }
 
   // ----- Events ---------------------------------------------------------------------------
@@ -352,7 +371,7 @@ function init(root: HTMLElement): void {
       if (key === 'q') state.q = '';
       const lists: Record<string, keyof FilterState> = {
         color: 'colours', clarity: 'clarities', cut: 'cuts', polish: 'polish', sym: 'symmetry',
-        fluor: 'fluorescence', lab: 'labs', treat: 'treatments',
+        fluor: 'fluorescence', cert: 'certs', treat: 'treatments',
       };
       if (key in lists) (state[lists[key]] as string[]) = [];
       if (['carat', 'price', 'ratio', 'table', 'depth'].includes(key)) (state[key as 'carat'] as Range) = {};
@@ -409,10 +428,17 @@ function init(root: HTMLElement): void {
     selected.clear();
     render();
   });
+  bulk.querySelector('#bulk-compare')?.addEventListener('click', () => {
+    if (selected.size < 2 || selected.size > MAX_COMPARE) return;
+    setCompare([...selected]);
+    location.href = withBase('/compare/');
+  });
 
-  root.querySelector('#download-csv')?.addEventListener('click', async () => {
+  csvButton?.addEventListener('click', async () => {
     await data;
-    const matches = sortStones(applyFilters(stones, state), state.sort);
+    // Checked stones (table view) download on their own; otherwise every stone that matches.
+    const picked = csvUsesSelection() ? selectedStones() : applyFilters(stones, state);
+    const matches = sortStones(picked, state.sort);
     const blob = new Blob([stonesCsv(matches, origin)], { type: 'text/csv;charset=utf-8' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);

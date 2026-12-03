@@ -59,6 +59,51 @@ export function toggleShortlist(id: string): boolean {
   return !saved;
 }
 
+// ----- Compare: up to four stones side by side (/compare/) ---------------------------------
+const COMPARE_KEY = 'compare';
+export const MAX_COMPARE = 4;
+
+export function getCompare(): string[] {
+  try {
+    const parsed: unknown = JSON.parse(read(COMPARE_KEY) ?? '[]');
+    return Array.isArray(parsed) ? parsed.filter((v): v is string => typeof v === 'string').slice(0, MAX_COMPARE) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function setCompare(ids: string[]): void {
+  write(COMPARE_KEY, JSON.stringify([...new Set(ids)].slice(0, MAX_COMPARE)));
+  syncCompare(document);
+  document.dispatchEvent(new CustomEvent('comparechange'));
+}
+
+/** Adds or removes a stone. Returns 'added', 'removed' or 'full' (four already chosen). */
+export function toggleCompare(id: string): 'added' | 'removed' | 'full' {
+  const ids = getCompare();
+  if (ids.includes(id)) {
+    setCompare(ids.filter((x) => x !== id));
+    return 'removed';
+  }
+  if (ids.length >= MAX_COMPARE) return 'full';
+  setCompare([...ids, id]);
+  return 'added';
+}
+
+/** Updates compare buttons, their labels, the counters and the links to /compare/. */
+export function syncCompare(root: ParentNode): void {
+  const ids = new Set(getCompare());
+  root.querySelectorAll<HTMLButtonElement>('.js-compare').forEach((btn) => {
+    const on = ids.has(btn.dataset.id ?? '');
+    btn.setAttribute('aria-pressed', String(on));
+    const label = btn.parentElement?.querySelector('.js-compare-label');
+    if (label) label.textContent = on ? 'In your comparison' : 'Add to compare';
+  });
+  document.querySelectorAll<HTMLElement>('.js-compare-count').forEach((el) => (el.textContent = String(ids.size)));
+  // The header and menu links only show once there is something to compare.
+  document.querySelectorAll<HTMLElement>('.js-compare-link').forEach((el) => (el.hidden = ids.size === 0));
+}
+
 /** Updates heart buttons and the header counter to match the stored shortlist. */
 export function syncShortlist(root: ParentNode): void {
   const ids = new Set(getShortlist());

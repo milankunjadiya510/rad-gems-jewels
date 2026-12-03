@@ -30,6 +30,10 @@ Setup steps and project status are in the main `README.md`, two folders up.
 | `scripts/check-site.mjs` | Runs after the wording check in every build and fails it on broken internal links (and, with `BASE_PATH`, links missing the folder), missing or repeated titles and descriptions, descriptions over 160 characters, pages without exactly one H1, repeated IDs, pictures without alt text, unsafe new-tab links, invalid structured data and sitemap entries that were not built. Long titles are a warning |
 | `scripts/check-contact.mjs` | Regression checks for the Contact, Custom design and trade inquiry message builders (including a pre-filled stock stone together with a described stone) |
 | `scripts/brand-assets.mjs` | Draws every logo file from one set of measurements (`npm run brand-assets`). Letters come from `brand-glyphs.json` (Jost outlines) |
+| `scripts/stock-columns.mjs` | The stock list's columns and allowed values, shared by the template and the importer |
+| `scripts/stock-template.mjs` | Writes the Excel template `../../stock/seedlight-stock-template.xlsx` (`npm run stock-template`) |
+| `scripts/import-stock.mjs` | Checks a filled template (or CSV) and writes `src/data/stones.json` (`npm run import-stock -- file.xlsx [--check]`); all or nothing. Uses `exceljs` (dev only; its `uuid` is pinned to a fixed version in `overrides`) and its streaming reader, which copes with cell notes saved by any program |
+| `src/data/stones.json` | Your real stock list once imported; `getStones()` uses it instead of `stones.sample.json` and checks every stone at build time |
 | `wrangler.jsonc` | Cloudflare hosting: serves `dist/` as static files. Setup steps are under "Put the site online" in the main `README.md` |
 
 ## Design and motion
@@ -50,6 +54,7 @@ npm run dev          # http://localhost:4321
 npm run build        # build into dist/, then run the wording check and the site check
 npm run preview      # view the built site
 npm run check        # type check and message builder tests
+npm run import-stock -- "C:\path\to\stock.xlsx" --check   # check a stock list (drop --check to import)
 
 # Test the GitHub Pages build locally (folder from BASE_PATH):
 # SITE_URL=https://milankunjadiya510.github.io BASE_PATH=/seedlight/ npm run build

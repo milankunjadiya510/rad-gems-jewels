@@ -1,0 +1,18 @@
+---
+// Items seen on this device (src/scripts/recent.ts). Hidden until there is something to show,
+// so first-time visitors and crawlers never see an empty block.
+interface Props {
+  /** The item on this page, recorded as seen: a stone's stock number or "j:" and a design code. */
+  current?: string;
+  class?: string;
+}
+const { current, class: className = 'mt-14' } = Astro.props;
+---
+
+<section class={className} data-recent data-current={current} aria-labelledby="recent-heading" hidden>
+  <h2 id="recent-heading" class="title-lg">Recently viewed</h2>
+  <div class="stone-grid mt-4" data-recent-grid></div>
+</section>
+<script>
+  import '../scripts/recent';
+</script>

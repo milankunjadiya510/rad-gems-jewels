@@ -18,8 +18,8 @@ const listing = listingPage(page);
 const origin = (Astro.site ?? Astro.url).origin;
 const description =
   page > 1
-    ? `Browse page ${page} of IGI-certified laboratory-grown diamonds (CVD), cut and polished in Surat. Compare carat, color, clarity, treatment and price.`
-    : 'Search IGI-certified laboratory-grown diamonds (CVD), cut and polished in Surat. Filter by shape, carat, color, clarity, treatment and price.';
+    ? `Browse page ${page} of our laboratory-grown diamonds (CVD), cut and polished in Surat, with IGI reports on request. Compare carat, color, clarity and price.`
+    : 'Search laboratory-grown diamonds (CVD) cut and polished in Surat, with an IGI report or one on request. Filter by shape, carat, color, clarity and price.';
 const breadcrumbItems: Array<[string, string]> = [
   ['Home', '/'],
   ['Laboratory-grown diamonds', '/laboratory-grown-diamonds/'],
@@ -32,7 +32,7 @@ const faqs = [
   ],
   [
     'How do I check a certificate?',
-    'Every stone has its own IGI report. Each stone page shows the report number with a link to IGI’s own report check. Compare the shape, weight, grades and growth method in the report with our listing.',
+    'A stone with an IGI report shows its number on its page, with a link to IGI’s own report check: compare the shape, weight, grades and growth method with our listing. A stone without one is graded in our workshop, and we get an IGI report for you on request, included in the price.',
   ],
   [
     'Do you ship to my country?',
@@ -88,7 +88,7 @@ const faqJsonLd = {
 ---
 
 <Base
-  title={page > 1 ? `IGI-certified laboratory-grown diamonds (CVD), page ${page}` : 'IGI-certified laboratory-grown diamonds (CVD), cut in Surat'}
+  title={page > 1 ? `Laboratory-grown diamonds (CVD) cut in Surat, page ${page}` : 'Laboratory-grown diamonds (CVD), cut and polished in Surat'}
   appendBrand={false}
   description={description}
   jsonLd={[breadcrumbJsonLd(breadcrumbItems, origin), ...(page === 1 ? [faqJsonLd] : [])]}
@@ -109,11 +109,11 @@ const faqJsonLd = {
           <p class="eyebrow">The collection</p>
           <h1 class="title-xl mt-4">Laboratory-grown diamonds (CVD){page > 1 ? `, page ${page}` : ''}</h1>
           <p class="lede mt-4 max-w-2xl">
-            Every stone is cut and polished in our Surat workshop and sold with its own IGI report. Prices are in US$.
+            Every stone is cut and polished in our Surat workshop. It comes with its IGI report, or with our grading and an IGI report on request, included in the price. Prices are in US$.
           </p>
         </div>
         <ul class="grid gap-2 text-sm sm:grid-cols-2">
-          {['Cut by us from CVD rough', 'IGI report on every stone', 'Free insured shipping worldwide'].map((t) => (
+          {['Cut by us from CVD rough', 'IGI report on request, included', 'Free insured shipping worldwide'].map((t) => (
             <li class="flex items-center gap-3"><span class="h-px w-5 bg-seed-gold" aria-hidden="true"></span>{t}</li>
           ))}
           <li class="flex items-center gap-3">

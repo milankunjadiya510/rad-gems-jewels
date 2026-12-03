@@ -15,6 +15,7 @@ const columns = [
       ['Search all stones', '/laboratory-grown-diamonds/'],
       ...SHAPE_IDS.slice(0, 6).map((s) => [`${SHAPE_LABELS[s]} cut`, shapePagePath(s)]),
       ['Your shortlist', '/shortlist/'],
+      ['Compare stones', '/compare/'],
     ],
   },
   {
@@ -93,7 +94,7 @@ const year = new Date().getFullYear();
     <h2 class="text-[0.6875rem] font-normal uppercase tracking-[0.2em]">Ways to pay</h2>
     <ul class="flex flex-wrap gap-2" aria-label="Payment methods, accepted after we confirm your order">
       {site.paymentMethods.international.map((m) => <li class="pay-chip">{m}</li>)}
-      {site.paymentMethods.india.map((m) => <li class="pay-chip">{m[0].toUpperCase() + m.slice(1)} <span class="text-ivory/60">(India)</span></li>)}
+      {site.paymentMethods.india.map((m) => <li class="pay-chip">{m[0].toUpperCase() + m.slice(1)}</li>)}
     </ul>
     <a class="sm:ml-auto" href={withBase('/international-orders/')}>Full payment in advance, after we confirm your order <span aria-hidden="true">→</span></a>
   </div>

@@ -1,0 +1,75 @@
+---
+// Compare up to four stones side by side. The choice is kept in this browser (like the
+// shortlist), so the page is built in the browser from stones.json and kept out of search.
+import { withBase } from '../lib/url';
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Compare laboratory-grown diamonds"
+  description="Compare up to four laboratory-grown diamonds (CVD) from our stock side by side: price, grades, measurements, treatment and IGI report."
+  noindex
+>
+  <section class="page-hero">
+    <div class="wrap hero-in">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/laboratory-grown-diamonds/')}>Laboratory-grown diamonds</a><span aria-hidden="true">/</span><span aria-current="page">Compare</span>
+      </nav>
+      <p class="eyebrow mt-8">Side by side</p>
+      <h1 class="title-xl mt-4">Compare laboratory-grown diamonds</h1>
+      <p class="lede mt-5 max-w-2xl">
+        Up to four stones from our stock, side by side. Your choice is kept on this device only.
+      </p>
+    </div>
+  </section>
+
+  <section class="wrap pt-8" data-compare>
+    <p class="no-js-only text-sm">
+      Comparing needs JavaScript, which is turned off in your browser. Each
+      <a class="underline" href={withBase('/laboratory-grown-diamonds/')}>stone page</a> shows its full details.
+    </p>
+
+    <div id="compare-empty" class="needs-js" hidden>
+      <div class="tile tile-static flex flex-wrap items-center justify-between gap-6 p-8">
+        <div class="max-w-xl">
+          <h2 class="text-2xl">Nothing to compare yet</h2>
+          <p class="mt-2 text-sm">
+            Press the compare button (two arrows) on any stone, or on its page, to add it here. You can compare up to four.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn btn-primary" href={withBase('/laboratory-grown-diamonds/')}>Search stones</a>
+          <a class="btn" href={withBase('/shortlist/')}>Your shortlist</a>
+        </div>
+      </div>
+    </div>
+
+    <div id="compare-wrap" class="needs-js" hidden>
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p id="compare-count" class="text-sm font-semibold text-ink" aria-live="polite"></p>
+        <div class="flex flex-wrap items-center gap-4 text-sm">
+          <label class="flex items-center gap-2"><input id="compare-diff" type="checkbox" /> Show only differences</label>
+          <button id="compare-clear" type="button" class="link-btn">Clear all</button>
+        </div>
+      </div>
+      <p class="mt-2 text-xs text-muted md:hidden">Swipe the table sideways to see every stone.</p>
+      <p id="compare-more" class="mt-2 text-sm" hidden>
+        Add more: <a class="underline" href={withBase('/laboratory-grown-diamonds/')}>search stones</a> and press the compare button.
+      </p>
+      <div class="table-scroll mt-4">
+        <table id="compare-table" class="stock-table compare-table">
+          <caption class="sr-only">The stones you chose, side by side</caption>
+        </table>
+      </div>
+      <div id="compare-actions" class="mt-6 flex flex-wrap items-center gap-3">
+        <a id="compare-wa" class="btn btn-wa" target="_blank" rel="noopener">Ask about these on WhatsApp</a>
+        <a id="compare-email" class="btn">Email us about these</a>
+        <label class="flex items-center gap-2 text-sm"><input id="compare-trade" type="checkbox" /> I'm a jeweler: ask for trade prices</label>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/compare-page';
+  </script>
+</Base>

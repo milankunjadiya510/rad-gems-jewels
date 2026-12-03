@@ -106,11 +106,14 @@ for (let i = 0; i < count; i++) {
     ratio,
     tablePct,
     depthPct,
-    lab: 'IGI',
-    reportNo: `LG000${String(n).padStart(6, '0')}`,
+    // Mixed stock (3 December 2026): every fourth sample stone has no IGI report yet; it is
+    // graded in our workshop and states its treatment in our own words. Chosen by position, not
+    // by a random draw, so every other sample value stays the same.
+    lab: i % 4 === 1 ? null : 'IGI',
+    reportNo: i % 4 === 1 ? null : `LG000${String(n).padStart(6, '0')}`,
     growth: 'CVD',
     treatment,
-    treatmentDetail: treatment === 'post-growth' ? 'Indications of post-growth treatment' : null,
+    treatmentDetail: treatment === 'post-growth' ? (i % 4 === 1 ? 'Post-growth treated' : 'Indications of post-growth treatment') : null,
     roughCarat: round(carat / between(0.3, 0.42), 2),
     priceUsd,
     status: i % 41 === 7 ? 'on-hold' : i % 53 === 11 ? 'sold' : 'available',

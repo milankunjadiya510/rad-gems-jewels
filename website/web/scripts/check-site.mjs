@@ -63,7 +63,8 @@ for (const file of pages) {
     descriptions.set(description, [...(descriptions.get(description) ?? []), page]);
     if (description.length > MAX_DESCRIPTION) fail(page, `description is ${description.length} characters (limit ${MAX_DESCRIPTION})`);
   }
-  if (!/<link rel="canonical" href="[^"]+"/.test(html)) fail(page, 'no canonical link');
+  // The 404 page is served at addresses that don't exist, so it has no canonical link on purpose.
+  if (page !== '/404.html' && !/<link rel="canonical" href="[^"]+"/.test(html)) fail(page, 'no canonical link');
 
   const ids = new Set();
   for (const [, id] of html.matchAll(/\sid="([^"]+)"/g)) {

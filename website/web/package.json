@@ -14,7 +14,9 @@
     "check:site": "node scripts/check-site.mjs",
     "sample-data": "node scripts/generate-sample-stones.mjs",
     "sample-jewelry": "node scripts/generate-sample-jewelry.mjs",
-    "brand-assets": "node scripts/brand-assets.mjs"
+    "brand-assets": "node scripts/brand-assets.mjs",
+    "stock-template": "node scripts/stock-template.mjs",
+    "import-stock": "node scripts/import-stock.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
@@ -24,8 +26,14 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "exceljs": "^4.4.0",
     "sharp": "^0.35.6",
     "typescript": "^6.0.3"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "exceljs": {
+      "uuid": "^11.1.1"
+    }
+  }
 }

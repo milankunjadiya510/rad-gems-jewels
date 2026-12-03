@@ -9,6 +9,7 @@ import { generalMessage, whatsappLink } from '../../lib/enquiry';
 import { CATEGORIES, getJewelry, type Category } from '../../lib/jewelry';
 import { breadcrumbJsonLd } from '../../lib/listing';
 import { categoryPagePath } from '../../lib/landing';
+import { SHAPE_IDS, SHAPE_LABELS } from '../../lib/shapes';
 
 const items = [...getJewelry()].sort((a, b) => a.order - b.order);
 const origin = (Astro.site ?? Astro.url).origin;
@@ -23,6 +24,15 @@ const metals = [
   ['gold', 'Gold'],
   ['silver', 'Silver'],
 ] as const;
+// Price and carat sliders end at the catalog's own lowest and highest values.
+const prices = items.map((i) => i.priceUsd.total);
+const carats = items.map((i) => i.totalCarat);
+const ranges = [
+  { name: 'price', label: 'Price (US$)', unit: 'price in US dollars', min: Math.floor(Math.min(...prices) / 50) * 50, max: Math.ceil(Math.max(...prices) / 50) * 50, step: '10', mode: 'numeric' },
+  { name: 'carat', label: 'Total carat', unit: 'total carat weight', min: Math.floor(Math.min(...carats) * 10) / 10, max: Math.ceil(Math.max(...carats) * 10) / 10, step: '0.01', mode: 'decimal' },
+] as const;
+// Center stone shapes that designs actually use, in the usual shape order.
+const shapes = SHAPE_IDS.filter((s) => items.some((i) => i.center?.shape === s));
 ---
 
 <Base
@@ -49,7 +59,7 @@ const metals = [
       </div>
       {/* The stones the jewelry is set with. Never a jewelry picture that could pass for a product
           we sell (brand/photo-brief.md). */}
-      <Illustration photo={PHOTOS.looseStones} sizes={HERO_SIZES} eager class="mx-auto w-full max-w-lg" />
+      <Illustration photo={PHOTOS.jewelryOnLinen} sizes={HERO_SIZES} eager class="mx-auto w-full max-w-lg" />
     </div>
   </section>
 
@@ -94,13 +104,44 @@ const metals = [
           </select>
         </label>
       </div>
+      <div class="needs-js mt-4 grid gap-6 border-t border-line pt-4 md:grid-cols-[1fr_1fr_auto] md:items-start">
+        {
+          ranges.map((r) => (
+            <fieldset>
+              <legend class="filter-label">{r.label}</legend>
+              <div class="flex items-center gap-2">
+                <label class="sr-only" for={`j-${r.name}-min`}>Minimum {r.unit}</label>
+                <input id={`j-${r.name}-min`} class="num-input" type="number" data-range={r.name} data-end="min" min="0" step={r.step} placeholder={String(r.min)} inputmode={r.mode} />
+                <span aria-hidden="true">–</span>
+                <label class="sr-only" for={`j-${r.name}-max`}>Maximum {r.unit}</label>
+                <input id={`j-${r.name}-max`} class="num-input" type="number" data-range={r.name} data-end="max" min="0" step={r.step} placeholder={String(r.max)} inputmode={r.mode} />
+              </div>
+              <div class="dual-range" data-dual={r.name}>
+                <span class="dr-track" aria-hidden="true"><span class="dr-fill"></span></span>
+                <input type="range" min={r.min} max={r.max} step={r.step} value={r.min} data-end="min" aria-label={`Minimum ${r.unit}, slider`} />
+                <input type="range" min={r.min} max={r.max} step={r.step} value={r.max} data-end="max" aria-label={`Maximum ${r.unit}, slider`} />
+              </div>
+            </fieldset>
+          ))
+        }
+        <div class="flex flex-wrap items-end gap-4">
+          <label class="block text-sm">
+            <span class="filter-label">Center stone</span>
+            <select id="jewelry-shape" class="field">
+              <option value="all">Any shape</option>
+              {shapes.map((s) => <option value={s}>{SHAPE_LABELS[s]}</option>)}
+            </select>
+          </label>
+          <button type="button" id="jewelry-reset" class="link-btn mb-2 text-sm">Reset filters</button>
+        </div>
+      </div>
     </div>
 
     <p id="jewelry-count" class="mt-4 text-sm text-ink" aria-live="polite">{items.length} designs</p>
     <div id="jewelry-grid" class="stone-grid mt-4">
       {items.map((item) => <JewelryCard item={item} headingLevel="h2" />)}
     </div>
-    <p id="jewelry-empty" class="empty" hidden>No designs match. Choose another category or metal.</p>
+    <p id="jewelry-empty" class="empty" hidden>No designs match. Change a filter, or reset them all.</p>
   </section>
 
   <PartnerCraft />

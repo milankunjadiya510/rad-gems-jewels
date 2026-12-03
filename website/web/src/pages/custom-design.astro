@@ -58,7 +58,7 @@ const briefBudgets: Array<[string, string]> = [
 
 const steps = [
   ['Share your idea', 'Send a sketch, a photo, a CAD file or simply a description. Tell us the piece, the metal and your budget.'],
-  ['Choose your stone', 'Pick a laboratory-grown diamond from our IGI-certified stock, or tell us the shape, size and grades you want.'],
+  ['Choose your stone', 'Pick a laboratory-grown diamond from our stock, or tell us the shape, size and grades you want.'],
   ['Approve the details', 'We confirm the design, sizes, metal, stone and final price with you on WhatsApp and email before we begin.'],
   ['Crafted with care', 'Our trusted manufacturing partners craft and set your piece with precision. Gold carries the BIS hallmark with HUID.'],
   ['Insured delivery', `After full payment by ${paymentText()}, we ship by insured courier, worldwide.`],
@@ -79,7 +79,7 @@ const faqs: Array<[string, string]> = [
   ],
   [
     'Can I choose the laboratory-grown diamond myself?',
-    'Yes. Choose any stone in our stock and press “Set in jewelry” on its page, or send us its stock number. Every stone comes with its own IGI report.',
+    'Yes. Choose any stone in our stock and press “Set in jewelry” on its page, or send us its stock number. Every stone comes with its IGI report, or one on request, included in the price.',
   ],
   [
     'How long does a custom piece take?',
@@ -105,7 +105,7 @@ const serviceJsonLd = {
   '@type': 'Service',
   name: 'Custom jewelry with laboratory-grown diamonds',
   serviceType: 'Custom jewelry design and manufacturing',
-  description: 'Custom rings, earrings, pendants and more in 18K and 14K gold and 925 silver, set with IGI-certified laboratory-grown diamonds (CVD) and crafted with trusted jewelry manufacturing partners.',
+  description: 'Custom rings, earrings, pendants and more in 18K and 14K gold and 925 silver, set with laboratory-grown diamonds (CVD) and crafted with trusted jewelry manufacturing partners.',
   provider: { '@type': 'Organization', name: site.brand, url: home },
   areaServed: 'Worldwide',
   url: new URL(withBase('/custom-design/'), origin).href,
@@ -114,7 +114,7 @@ const serviceJsonLd = {
 
 <Base
   title="Custom jewelry with laboratory-grown diamonds"
-  description="Design your own ring, earrings or pendant in 18K or 14K gold or 925 silver, set with an IGI-certified laboratory-grown diamond (CVD) from our Surat workshop."
+  description="Design your own ring, earrings or pendant in 18K or 14K gold or 925 silver, set with a laboratory-grown diamond (CVD) from our Surat workshop."
   jsonLd={[serviceJsonLd, faqJsonLd, breadcrumbJsonLd([['Home', '/'], ['Custom design', '/custom-design/']], origin)]}
 >
   <!-- Hero -->

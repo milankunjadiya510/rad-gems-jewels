@@ -4,6 +4,7 @@
 // no other lab named, no "real", "pure", "precious" or eco claims, American English.
 // Inline markup in text: **bold** and [link text](/path/) (internal paths get withBase).
 import { site } from '../config/site';
+import { paymentText } from './format';
 import { CATEGORIES } from './jewelry';
 import { SHAPE_IDS, SHAPE_LABELS, type Shape } from './shapes';
 import { forSale, getStones, IGI_AS_GROWN, type Stone } from './stones';
@@ -67,7 +68,39 @@ function oneCaratPrices() {
   ]);
   const shapes = by(SHAPE_IDS.map((shape): [string, (s: Stone) => boolean] => [SHAPE_LABELS[shape], (s) => s.shape === shape]));
   const all = row('All 0.90 to 1.19 ct stones', stones);
-  return { count: stones.length, all, colors, clarities, treatments, shapes };
+
+  // Price per carat by size band, across all priced stones for sale.
+  const priced = forSale(getStones()).filter((s) => s.priceUsd !== null);
+  const bands: Array<[string, number, number]> = [
+    ['0.50 to 0.69 ct', 0.5, 0.69],
+    ['0.70 to 0.89 ct', 0.7, 0.89],
+    ['0.90 to 1.19 ct', 0.9, 1.19],
+    ['1.20 to 1.49 ct', 1.2, 1.49],
+    ['1.50 to 1.99 ct', 1.5, 1.99],
+    ['2.00 ct and over', 2, Number.POSITIVE_INFINITY],
+  ];
+  const perCarat = bands
+    .map(([label, lo, hi]) => {
+      const group = priced.filter((s) => s.carat >= lo && s.carat <= hi);
+      if (group.length < 3) return null;
+      return [label, String(group.length), usd(median(group.map((s) => (s.priceUsd as number) / s.carat))), usd(median(group.map((s) => s.priceUsd as number)))];
+    })
+    .filter((r): r is string[] => r !== null);
+
+  // Face-up size near 1 carat, per shape: the middle length and width of the 0.90 to 1.19 ct stones.
+  const sizes = SHAPE_IDS.map((shape) => {
+    const group = forSale(getStones()).filter((s) => s.shape === shape && s.carat >= 0.9 && s.carat <= 1.19);
+    if (group.length < 3) return null;
+    const mm = (v: number) => v.toFixed(1);
+    return [
+      shapeLink(shape),
+      String(group.length),
+      `${mm(median(group.map((s) => s.lengthMm)))} × ${mm(median(group.map((s) => s.widthMm)))} mm`,
+      `${median(group.map((s) => s.carat)).toFixed(2)} ct`,
+    ];
+  }).filter((r): r is string[] => r !== null);
+
+  return { count: stones.length, all, colors, clarities, treatments, shapes, perCarat, sizes };
 }
 
 const head = ['Group', 'Stones', 'Lowest', 'Middle', 'Highest'];
@@ -138,7 +171,7 @@ export function getGuides(): Guide[] {
         ['Can you tell it from a natural diamond by eye?', 'No. Telling them apart needs specialized laboratory instruments. That is why an independent grading report and full disclosure matter.'],
       ],
       shop: [
-        ['Search our stock', '/laboratory-grown-diamonds/', 'Every stone in our stock with its own IGI report.'],
+        ['Search our stock', '/laboratory-grown-diamonds/', 'With an IGI report, or one on request at no extra cost.'],
         ['Our story', '/about/', '40 years of cutting and polishing in Surat.'],
       ],
       related: ['cvd-vs-hpht', 'laboratory-grown-vs-natural-diamonds', 'how-to-read-an-igi-report'],
@@ -152,7 +185,7 @@ export function getGuides(): Guide[] {
       short: 'CVD vs HPHT',
       eyebrow: 'Growth methods',
       intro: 'Laboratory-grown diamonds are grown in one of two ways: CVD or HPHT. Both grow the same carbon crystal as a natural diamond. The method is worth knowing, but it tells you less about a stone than its grading report does.',
-      updated: WRITTEN,
+      updated: '2026-12-03',
       sections: [
         {
           id: 'two-methods',
@@ -188,6 +221,33 @@ export function getGuides(): Guide[] {
           ],
         },
         {
+          id: 'history',
+          heading: 'A short history',
+          blocks: [
+            'HPHT growth came first: it was achieved in the 1950s, and for decades it made mostly small crystals for industry, such as cutting and drilling tools. CVD was developed later. As both methods improved, they began to produce larger, clearer crystals, and by the 2010s colorless laboratory-grown diamonds from both methods were being cut for jewelry in large numbers.',
+            'Today both methods are used side by side. Many of the colorless laboratory-grown diamonds cut in India are grown by CVD.',
+          ],
+        },
+        {
+          id: 'telling-apart',
+          heading: 'How labs tell them apart',
+          blocks: [
+            'The growth method leaves traces that a gem lab can read, though you cannot see them with your eyes or a loupe:',
+            { list: [
+              '**CVD** crystals grow in layers, and the layers can show as fine, parallel growth lines under special lighting.',
+              '**HPHT** crystals grow outward from the seed in sectors, which can show as a cross-like pattern. Some contain tiny metallic inclusions, and some glow for a moment after ultraviolet light is switched off.',
+            ] },
+            'Labs use spectroscopy (reading how the stone absorbs light) and fluorescence imaging to confirm the method, then state it on the report.',
+          ],
+        },
+        {
+          id: 'in-common',
+          heading: 'What they have in common',
+          blocks: [
+            'Both methods usually grow type IIa crystal: carbon with almost no nitrogen, a type that is rare among natural diamonds. Both make stones with the same hardness and the same way of handling light, and both are graded on the same 4Cs. Both must be sold as laboratory-grown diamonds, with the growth method and any treatment disclosed.',
+          ],
+        },
+        {
           id: 'which',
           heading: 'Which is better?',
           blocks: [
@@ -195,10 +255,25 @@ export function getGuides(): Guide[] {
             'We grow nothing ourselves: we buy CVD rough and cut and polish it in our Surat workshop, so every stone in our stock is a CVD laboratory-grown diamond.',
           ],
         },
+        {
+          id: 'when-buying',
+          heading: 'What it means when you buy',
+          blocks: [
+            { list: [
+              'Read the **growth method** and the **treatment line** on the report: they are two separate facts.',
+              'Choose on **cut, color and clarity**, not on the method.',
+              'If you prefer an untreated stone, filter for **as grown**.',
+              'Check the report on the lab’s own website. See [how to read an IGI report](/learn/how-to-read-an-igi-report/).',
+            ] },
+          ],
+        },
       ],
       faqs: [
         ['Do CVD and HPHT stones look different?', 'Not to the eye. Once cut and polished, the growth method can only be identified with laboratory instruments, which is why the grading report states it.'],
         ['Is an HPHT-treated CVD stone worse?', 'Not necessarily. The treatment improves color and must be disclosed. Some buyers prefer as-grown stones, so compare grades, treatment and price together.'],
+        ['Are HPHT-grown stones magnetic?', 'Some can be weakly drawn to a strong magnet because of tiny metallic inclusions from growth. It does not affect how they look or wear.'],
+        ['Do you sell HPHT-grown stones?', 'No. Every stone in our stock is grown by CVD: its IGI report says so, or its page does if it has no report yet. Some of our stones are HPHT treated after growth, and their pages (and reports) say that too.'],
+        ['Does the growth method change the price?', 'Not by itself. Price follows the 4Cs and treatment. See our [1-carat price guide](/learn/one-carat-laboratory-grown-diamond-price/) for how our stock is priced.'],
       ],
       shop: [
         ['As-grown stones', '/laboratory-grown-diamonds/?treat=as-grown', 'Stones whose IGI report states no post-growth treatment.'],
@@ -239,7 +314,7 @@ export function getGuides(): Guide[] {
                 ['Name in India', '“Laboratory-grown diamond” in full', 'The unqualified word, or “natural diamond”'],
               ],
             } },
-            'Because they cannot be told apart by eye, the difference must always be disclosed. Every stone in our stock has an IGI report that identifies it as laboratory-grown and states its growth method.',
+            'Because they cannot be told apart by eye, the difference must always be disclosed. A stone in our stock with an IGI report has it identify the stone as laboratory-grown and state its growth method; for any other stone, we get an IGI report on request, included in the price.',
           ],
         },
         {
@@ -268,7 +343,7 @@ export function getGuides(): Guide[] {
         ['Does a laboratory-grown diamond keep its value?', 'Its beauty lasts, but resale prices for laboratory-grown diamonds are low and change with the market. Check our exchange and buyback policy before you buy.'],
       ],
       shop: [
-        ['Search our stock', '/laboratory-grown-diamonds/', 'Every stone in our stock with its own IGI report.'],
+        ['Search our stock', '/laboratory-grown-diamonds/', 'With an IGI report, or one on request at no extra cost.'],
         ['Exchange and buyback', '/policies/exchange-and-buyback/', 'Our terms, before you buy.'],
       ],
       related: ['what-is-a-cvd-laboratory-grown-diamond', 'how-to-read-an-igi-report', 'one-carat-laboratory-grown-diamond-price'],
@@ -281,7 +356,7 @@ export function getGuides(): Guide[] {
       description: 'What each part of an IGI report for a laboratory-grown diamond means, how to check it on IGI’s website, and how the girdle inscription links stone and report.',
       short: 'How to read an IGI report',
       eyebrow: 'Grading reports',
-      intro: 'Every stone in our stock comes with its own report from IGI (International Gemological Institute). Here is what each part means, and how to check that the report and the stone belong together.',
+      intro: 'Stones in our stock come with their own report from IGI (International Gemological Institute), or we get one for you on request, included in the price. Here is what each part means, and how to check that the report and the stone belong together.',
       updated: WRITTEN,
       sections: [
         {
@@ -336,7 +411,7 @@ export function getGuides(): Guide[] {
         },
       ],
       faqs: [
-        ['Does every stone come with an IGI report?', 'Every stone in our stock does, and its stone page links to IGI’s own record. Small sizes sold to jewelers by sieve come without individual certificates.'],
+        ['Does every stone come with an IGI report?', 'Not every one. Each stone page says whether the stone has an IGI report and links to IGI’s own record when it does. A stone without one is graded in our workshop, and we get an IGI report for you on request, included in the price. Small sizes sold to jewelers by sieve come without individual certificates.'],
         ['What if the inscription is hard to see?', 'It is very small. Use a 10× loupe, or ask any jeweler to read it under magnification.'],
       ],
       shop: [
@@ -354,14 +429,26 @@ export function getGuides(): Guide[] {
       short: 'The 4Cs',
       eyebrow: 'Carat, color, clarity, cut',
       intro: 'The 4Cs are how every laboratory-grown diamond is graded and priced. Each one is simple on its own. The skill is in weighing them against each other for your budget.',
-      updated: WRITTEN,
+      updated: '2026-12-03',
       sections: [
         {
           id: 'carat',
           heading: 'Carat: weight, not size',
           blocks: [
             'One carat is 0.2 grams, divided into 100 points: a 0.75 ct stone is “75 points”. Carat is weight, so two stones of the same weight can look different in size if one is cut deeper. Always compare the measurements in millimeters too.',
-            'Prices per carat often step up at round weights such as 0.50, 1.00 and 1.50 ct. A stone just under, for example 0.95 ct, can look almost the same size for less.',
+            { table: {
+              caption: 'Common weights',
+              head: ['Weight', 'Also called', 'Grams'],
+              rows: [
+                ['0.25 ct', '25 points, a quarter carat', '0.05 g'],
+                ['0.50 ct', '50 points, half a carat', '0.10 g'],
+                ['0.75 ct', '75 points, three quarters', '0.15 g'],
+                ['1.00 ct', 'One carat', '0.20 g'],
+                ['1.50 ct', 'One and a half carats', '0.30 g'],
+                ['2.00 ct', 'Two carats', '0.40 g'],
+              ],
+            } },
+            'Prices per carat often step up at round weights such as 0.50, 1.00 and 1.50 ct. A stone just under, for example 0.95 ct, can look almost the same size for less. Our [1-carat price guide](/learn/one-carat-laboratory-grown-diamond-price/) shows how this works in our stock.',
           ],
         },
         {
@@ -395,6 +482,7 @@ export function getGuides(): Guide[] {
               ],
             } },
             'Step cuts have large, open facets that show inclusions more, so choose VS or better for emerald and asscher shapes.',
+            'The features themselves are usually tiny crystals, pinpoints, small feathers (fine breaks inside the stone) and clouds of pinpoints. Laboratory-grown diamonds can also show their own growth features, such as small dark specks of graphite. What matters is not only the grade but where a feature sits and how dark it is: a dark crystal under the table is easier to see than a white pinpoint near the edge, where a prong may cover it.',
           ],
         },
         {
@@ -402,7 +490,42 @@ export function getGuides(): Guide[] {
           heading: 'Cut, polish and symmetry',
           blocks: [
             'Cut decides how much light a stone returns, and it is the C you notice most. IGI gives a cut grade (Ideal, Excellent, Very good, Good) to round brilliants. For other shapes, look at polish and symmetry, which are graded on every stone, and at the proportions.',
-            'For round brilliants, many buyers look for a table of about 54 to 60% and a depth of about 59 to 63%. Our filters let you set both.',
+            { table: {
+              caption: 'Proportions many buyers look for in a round brilliant',
+              head: ['Measure', 'Range many buyers look for', 'Why it matters'],
+              rows: [
+                ['Table', '54 to 60%', 'The top facet. Too large gives less fire; too small, less brightness.'],
+                ['Depth', '59 to 63%', 'Too deep hides weight underneath and looks smaller; too shallow leaks light.'],
+                ['Crown angle', 'About 34 to 35°', 'Balances brightness and fire.'],
+                ['Pavilion angle', 'About 40.6 to 41°', 'Sends light back up through the top.'],
+                ['Girdle', 'Thin to slightly thick', 'Too thin chips easily; too thick adds hidden weight.'],
+                ['Culet', 'None or very small', 'A large culet shows as a dark dot in the center.'],
+              ],
+            } },
+            'These are guides, not rules: the cut grade already weighs them together. For fancy shapes there is no cut grade, so look for Excellent polish and symmetry, a depth under about 65% so weight is not hidden underneath, and a length-to-width ratio you like. Our filters let you set the table, the depth and the ratio.',
+          ],
+        },
+        {
+          id: 'fluorescence',
+          heading: 'Fluorescence',
+          blocks: [
+            'Some stones glow, usually blue, under ultraviolet light such as a black light. IGI grades it as None, Faint, Medium or Strong. In normal light it almost never shows. In rare cases, strong fluorescence can make a stone look slightly hazy in bright daylight, so with a strong grade, ask us for a video.',
+          ],
+        },
+        {
+          id: 'starting-points',
+          heading: 'Good starting points',
+          blocks: [
+            { table: {
+              caption: 'Starting points for three goals',
+              head: ['If you want', 'Start with', 'Why'],
+              rows: [
+                ['The best value', 'G to H color, VS2 to SI1 clarity (eye-clean), Excellent cut', 'Looks white and clean once set, for much less than the top grades'],
+                ['A balanced ring stone', 'F to G color, VS1 to VS2 clarity, Ideal or Excellent cut', 'Bright and clean, with a comfortable margin'],
+                ['The top grades', 'D to E color, IF to VVS clarity, Ideal cut', 'For buyers who want the highest grades on the report'],
+              ],
+            } },
+            'In step cuts (emerald, asscher), move one step up in clarity and color from these starting points.',
           ],
         },
         {
@@ -417,10 +540,26 @@ export function getGuides(): Guide[] {
             ] },
           ],
         },
+        {
+          id: 'beyond',
+          heading: 'Beyond the 4Cs',
+          blocks: [
+            'Two stones with the same four grades can still differ. Before you choose, also check:',
+            { list: [
+              '**The report itself**: that it matches the stone and checks out on the lab’s own website. See [how to read an IGI report](/learn/how-to-read-an-igi-report/).',
+              '**Treatment**: as grown, or treated after growth. See [post-growth treatment, explained](/learn/post-growth-treatment-explained/).',
+              '**Proportions and ratio**: for fancy shapes, the outline you like matters more than any grade.',
+              '**Where the inclusions sit**: ask us for a closer look if a stone’s clarity is SI.',
+            ] },
+          ],
+        },
       ],
       faqs: [
         ['Which C matters most?', 'Cut, because it decides the sparkle. Then choose the color and clarity that look right to you within your budget.'],
         ['Is fluorescence bad?', 'Not usually. Faint fluorescence rarely shows. Strong fluorescence can make a stone look slightly hazy in daylight in some cases, so compare videos or ask us.'],
+        ['Is a D color worth it?', 'Only if you want the top grade on the report. Once set, most people cannot tell D from F, or F from G, so many buyers put the difference into cut or size instead.'],
+        ['What does “eye-clean” mean?', 'That no inclusion can be seen without magnification, from a normal viewing distance. Most VS stones are eye-clean; many SI1 stones are too, depending on where the inclusions sit.'],
+        ['Do the 4Cs work the same for laboratory-grown and natural diamonds?', 'Yes. Both are graded on the same scales for carat, color, clarity and cut. The report also states that the stone is laboratory-grown, its growth method and any treatment.'],
       ],
       shop: [
         ['Most brilliant', '/laboratory-grown-diamonds/?cut=Ideal,Excellent&polish=Excellent&sym=Excellent', 'Top cut, polish and symmetry.'],
@@ -469,22 +608,75 @@ export function getGuides(): Guide[] {
           ],
         },
         {
+          id: 'per-carat',
+          heading: 'How price per carat grows with size',
+          blocks: [
+            'Price per carat is the stone’s price divided by its weight. It is the fairest way to compare stones of different sizes, because a heavier stone is not simply a lighter one multiplied: larger rough is harder to grow and to cut well, so each carat usually costs more as the stone gets heavier.',
+            ...(p.perCarat.length
+              ? [{ table: { caption: 'Middle price per carat and middle price, by size, across our stock', head: ['Size', 'Stones', 'Middle per carat', 'Middle price'], rows: p.perCarat } } as Block]
+              : []),
+            'Read across the rows to see where a step up in size costs the most. If two sizes are close in price per carat, the larger stone may be the better use of your budget; if the jump is steep, a stone just below the step can give you nearly the same look for less.',
+          ],
+        },
+        {
+          id: 'size',
+          heading: 'How big a 1-carat stone looks',
+          blocks: [
+            'Carat is weight, so the same weight faces up at different sizes in different shapes. Long shapes spread their weight across the finger; deep cuts keep some of it underneath, where you cannot see it.',
+            ...(p.sizes.length
+              ? [{ table: { caption: 'Typical face-up size near 1 carat, by shape, measured from our stock', head: ['Shape', 'Stones', 'Length × width', 'Typical weight'], rows: p.sizes } } as Block]
+              : []),
+            'These are the middle measurements of the stones between 0.90 and 1.19 ct in our stock. Every stone page shows its own length, width and depth, so compare the millimeters, not only the carats.',
+          ],
+        },
+        {
           id: 'what-moves-price',
           heading: 'What moves the price',
           blocks: [
             { list: [
-              '**Color and clarity**, most of all at the top grades.',
-              '**Cut quality**: Ideal and Excellent cuts cost more and look brighter.',
+              '**Color and clarity**, most of all at the top grades. The step from G to D, or from VS to VVS, often costs more than it changes the look.',
+              '**Cut quality**: Ideal and Excellent cuts cost more and look brighter. This is the C you see most.',
               '**Weight steps**: stones at 1.00 ct and above often cost more per carat than stones just under.',
-              '**Treatment**: some buyers pay more for an as-grown stone.',
+              '**Shape**: shapes that keep more of the rough, or are in high demand, are priced differently. Compare within one shape first.',
+              '**Treatment**: some buyers pay more for an as-grown stone. See [post-growth treatment, explained](/learn/post-growth-treatment-explained/).',
             ] },
             'A laboratory-grown diamond costs much less than a natural diamond of the same grades. Jewelers buying in volume can see our [trade price list](/for-jewelers/#trade-prices).',
+          ],
+        },
+        {
+          id: 'budget',
+          heading: 'Getting the most for your budget',
+          blocks: [
+            { steps: [
+              '**Choose the shape first.** It changes the look and the size more than any grade. See [choosing a shape](/learn/choosing-a-shape/).',
+              '**Keep the cut high.** Ideal or Excellent for rounds; Excellent polish and symmetry for other shapes.',
+              '**Then choose color and clarity you cannot tell apart from the top grades.** For most people, G to H and VS look white and clean once set.',
+              '**Look just under the round weights.** A 0.95 ct stone faces up almost like a 1.00 ct stone.',
+              '**Compare price per carat**, not only the total, when you weigh two sizes.',
+              '**Check the report** and its treatment line before you decide. See [how to read an IGI report](/learn/how-to-read-an-igi-report/).',
+            ] },
+          ],
+        },
+        {
+          id: 'included',
+          heading: 'What the price includes',
+          blocks: [
+            { list: [
+              '**An IGI report**: the stone’s own, which you can check on IGI’s website before you pay, or, for a stone without one, a report we get for you before dispatch, included in the price.',
+              '**Free, fully insured shipping** worldwide, by the courier service you prefer.',
+              '**Import duties and taxes are not included.** The buyer pays them in their own country, and your quote includes an estimate.',
+              `**Payment** in full, after we confirm the order with you in writing: ${paymentText()}.`,
+            ] },
+            'Prices are set in US$. The other currencies on the site are approximate conversions for display only; your written quote confirms the final price.',
           ],
         },
       ],
       faqs: [
         ['Why do two 1-carat stones cost different amounts?', 'Because of color, clarity, cut, polish, symmetry, fluorescence and treatment. Compare those on each stone page.'],
         ['Are the prices final?', 'They are our listed prices in US$. Other currencies on the site are approximate, and your written quote confirms the final price before you pay.'],
+        ['Is a 0.95 ct stone a good buy?', 'Often, yes. It faces up almost the same as a 1.00 ct stone, and stones just under a round weight usually cost less per carat. Compare the millimeters on both stone pages.'],
+        ['Can you find a 1-carat stone you do not list?', 'Tell us the shape and grades you want. We check our stock and our rough, and reply with what we can offer.'],
+        ['Do jewelers get different prices?', 'Yes. Our trade price list, in US$ per carat by size, is on the For jewelers page, for orders of US$5,000 or more.'],
       ],
       shop: [
         ['All 0.90 to 1.19 ct stones', '/laboratory-grown-diamonds/?carat=0.9-1.19', 'Every stone in this size, with its price.'],
@@ -862,7 +1054,7 @@ export function getGuides(): Guide[] {
           id: 'disclosure',
           heading: 'Disclosure is the rule',
           blocks: [
-            'India’s BIS standard IS 19469:2025 requires any treatment of a laboratory-grown diamond to be disclosed. On our site, every stone in our stock shows its treatment on its card and in the table, and its page quotes IGI’s own words. You can filter for as-grown or treated stones.',
+            'India’s BIS standard IS 19469:2025 requires any treatment of a laboratory-grown diamond to be disclosed. On our site, every stone in our stock shows its treatment on its card and in the table. With an IGI report, its page quotes IGI’s own words; without one, the page states our own disclosure and says so. You can filter for as-grown or treated stones.',
           ],
         },
         {

@@ -25,7 +25,7 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 - Prices are set in US$ on the website.
 - Main markets after India: USA, UK, Australia, Italy, Japan, UAE (Dubai), and Hong Kong.
 - The jewelry is crafted by trusted jewelry manufacturing partners (confirmed 1 December 2026). The laboratory-grown diamonds are cut and polished in your own Surat workshop.
-- Every diamond in stock is sold on its own, with its own IGI Laboratory-Grown Diamond Report. Every stone in stock is IGI certified (confirmed 1 December 2026). For jewelers, small sizes are also sold by sieve (0.002 to 0.17 ct) without individual certificates (confirmed 2 December 2026).
+- Every diamond in stock is sold on its own. Stock is mixed (decided 3 December 2026): a stone comes with its own IGI Laboratory-Grown Diamond Report, or has none yet; then it shows our own grading and treatment disclosure, and an IGI report is available on request, included in the price. (Until 3 December 2026, every stone was IGI certified.) For jewelers, small sizes are also sold by sieve (0.002 to 0.17 ct) without individual certificates (confirmed 2 December 2026).
 - Before any payment, your team confirms the order details with the customer on WhatsApp and email. Once the customer confirms, they pay in full, in advance: international buyers by PayPal or Payoneer (confirmed 1 December 2026), buyers in India by Razorpay or direct bank transfer.
 - You ship worldwide by courier, using the service the customer prefers.
 - The site will be built custom: Astro for the website and Payload CMS for the admin.
@@ -90,7 +90,7 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 | Rough weight (optional) | 3.10 ct CVD rough. A buyer can see the crystal this stone was cut from in your workshop |
 | Status | Available, on hold, or sold |
 
-Certificates: every stone is IGI certified (confirmed 1 December 2026), so the site names no other lab. IGI reports give full colour and clarity grades, state the growth method (CVD) in the comments, and word the treatment as "As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment". The report number is laser-inscribed on the girdle. The site shows the treatment exactly as the report words it.
+Certificates: a stone has an IGI report, or none yet with an IGI report on request, included in the price (decided 3 December 2026). The site names no lab other than IGI. IGI reports give full colour and clarity grades, state the growth method (CVD) in the comments, and word the treatment as "As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment". The report number is laser-inscribed on the girdle. The site shows the treatment exactly as the report words it.
 
 ### 4.2 Gold and silver jewellery
 
@@ -136,7 +136,7 @@ The site has 15 sample watches in 18K and 14K gold and 925 sterling silver, set 
 | Page | What it shows |
 |---|---|
 | Home | Main banner, shop by category, featured products, reasons to buy from you, customer reviews |
-| Laboratory-grown diamonds | Diamond search with filters: shape, carat, colour, clarity, cut, price, treatment (every stone is IGI certified). Plus one landing page per shape |
+| Laboratory-grown diamonds | Diamond search with filters: shape, carat, colour, clarity, cut, price, treatment and certificate (with or without an IGI report). Plus one landing page per shape |
 | Diamond page | Photos and 360° video, full details, certificate with verify link, growth method and treatment, price or "price on request", WhatsApp and email enquiry buttons |
 | Jewellery | Listings with filters: category, metal, new arrivals, ready to ship (later: karat, metal colour, price, diamond weight). Plus one landing page per category |
 | Jewellery product page | Photos and video, options (metal colour, size), price breakdown, hallmark and certificate details, delivery time |
@@ -159,12 +159,12 @@ Full details and the reasons behind each feature are in `competitor-research.md`
 ### Phase 1: launch
 
 - Mobile-first design, since most jewellery shoppers browse on their phones
-- Loose-diamond search with filters for shape, carat, price, colour, clarity, cut, polish, symmetry, fluorescence, certificate lab, and "as grown" or "treated"; side-by-side comparison of up to four stones
+- Loose-diamond search with filters for shape, carat, price, colour, clarity, cut, polish, symmetry, fluorescence, certificate lab, and "as grown" or "treated"; side-by-side comparison of up to four stones (built 3 December 2026, at /compare/)
 - A table view of the search results for jewellers: tick several stones and enquire about all of them in one message, or download the list as Excel
 - Prices in US$, with a currency selector for approximate prices in ₹, £, A$, €, ¥, AED, and HK$, updated daily
 - Business hours shown in Indian time (IST) next to the WhatsApp button, since buyers in the USA, UK, and Japan write at different hours
 - "For jewellers" section and an "International orders" page (shipping, duties, currencies)
-- Jewellery listings with filters for category, metal, price, total carat weight, shape, and ready-to-ship
+- Jewellery listings with filters for category, metal, price, total carat weight, shape, and ready-to-ship (all built by 3 December 2026)
 - Product pages with photos and video (video loads only when tapped), certificate number and verify link, hallmark details, and price breakdown
 - A visible "laboratory-grown diamond" label on every product
 - Enquiry on every product page:
@@ -172,7 +172,7 @@ Full details and the reasons behind each feature are in `competitor-research.md`
   - a short trust row under the buttons: the IGI report (or the making or dispatch time for jewelry), free insured shipping, the reply time, and written confirmation before payment
   - the message is pre-filled with the product name, stock number, chosen options, and page link
   - one WhatsApp and phone number across the whole site, with business hours and a stated reply time
-- Shortlist: visitors save stones and pieces without an account and send the whole list in one message
+- Shortlist: visitors save stones and pieces without an account and send the whole list in one message (jewelry added 3 December 2026)
 - "Price on request" option for high-value stones
 - Admin panel:
   - add and edit products, including bulk upload from Excel or CSV

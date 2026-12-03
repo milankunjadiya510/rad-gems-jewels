@@ -1491,6 +1491,66 @@
   .save-btn[aria-pressed="true"] {
     color: var(--color-seed-gold);
   }
+  /* Compare: chosen stones show an Ink disc with an Ivory icon (the arrows are open lines, so no fill). */
+  .compare-btn {
+    border-radius: 999px;
+    transition: color 0.25s, background-color 0.25s, transform 0.25s var(--ease-lux);
+  }
+  .save-btn.compare-btn[aria-pressed="true"] {
+    color: var(--color-ivory);
+    background: var(--color-ink);
+  }
+  .save-btn.compare-btn[aria-pressed="true"] svg {
+    fill: none;
+    animation: none;
+  }
+  /* Compare page: stones as columns; the first column stays in view when the table scrolls. */
+  .compare-table {
+    min-width: 100%;
+  }
+  .compare-table th[scope="row"] {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: #fff;
+    min-width: 8.5rem;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 0.8125rem;
+    color: var(--color-slate);
+    border-bottom: 1px solid var(--color-line);
+    border-right: 1px solid var(--color-line);
+  }
+  .compare-table td {
+    min-width: 11rem;
+    white-space: normal;
+    vertical-align: top;
+  }
+  .compare-table thead th {
+    position: static;
+    vertical-align: top;
+    white-space: normal;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+  }
+  .compare-table thead th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+  }
+  .compare-table .compare-art svg {
+    width: 4.5rem;
+    height: 4.5rem;
+    color: color-mix(in srgb, var(--color-slate) 70%, var(--color-ivory));
+  }
+  .compare-table tr.is-same {
+    color: var(--color-slate);
+  }
+  .compare-only-diff .compare-table tr.is-same {
+    display: none;
+  }
   .save-btn[aria-pressed="true"] svg {
     fill: currentColor;
     animation: sparkle-bump 0.45s var(--ease-lux);

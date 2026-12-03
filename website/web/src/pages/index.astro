@@ -1,9 +1,9 @@
 ---
 import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
-import GemArt from '../components/GemArt.astro';
 import Illustration from '../components/Illustration.astro';
 import PartnerCraft from '../components/PartnerCraft.astro';
+import RecentlyViewed from '../components/RecentlyViewed.astro';
 import { site, currencies } from '../config/site';
 import { generalMessage, whatsappLink } from '../lib/enquiry';
 import { emptyState, sortStones } from '../lib/filters';
@@ -11,7 +11,7 @@ import { money } from '../lib/format';
 import { CATEGORIES, getJewelry, type Category } from '../lib/jewelry';
 import { jewelryArt } from '../lib/jewelry-art';
 import { categoryPagePath, SHAPE_COPY, shapePagePath } from '../lib/landing';
-import { PHOTOS, type Photo } from '../lib/photos';
+import { HERO_SIZES, PHOTOS, type Photo } from '../lib/photos';
 import { cardHtml } from '../lib/render';
 import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
 import { forSale, getStones } from '../lib/stones';
@@ -71,8 +71,10 @@ const steps: [title: string, text: string, photo?: Photo][] = [
   ['The seed', 'We buy CVD rough: laboratory-grown diamond crystal formed in layers on a thin seed plate.', PHOTOS.roughInTweezers],
   ['The plan', 'Each crystal is mapped and planned for the best balance of weight, outline and light.', PHOTOS.roughMarking],
   ['The cut', 'Our craftspeople in Surat cut and polish every facet in our own workshop.', PHOTOS.stoneOnWheel],
-  ['The proof', 'IGI grades every stone in our stock. The report number goes on its page so you can verify it with IGI.', PHOTOS.looseStones],
+  ['The proof', 'IGI grades our stones, or any stone you choose, on request. The report number goes on its page so you can verify it with IGI.', PHOTOS.looseStones],
 ];
+// Width of an audience tile's picture: half the .wrap from 768 px (gap-5), else the full width.
+const tileImageSizes = '(min-width: 1344px) 630px, (min-width: 768px) calc(50vw - 50px), calc(100vw - 40px)';
 // Width of a step's illustration: the card's inner width at each breakpoint (.wrap padding, p-8, 1 px gaps).
 const stepImageSizes =
   '(min-width: 1344px) 251px, (min-width: 1024px) calc(25vw - 85px), (min-width: 640px) calc(50vw - 85px), calc(100vw - 104px)';
@@ -80,7 +82,7 @@ const stepImageSizes =
 
 <Base
   title={`${site.brand}: laboratory-grown diamonds (CVD), cut in Surat`}
-  description="IGI-certified laboratory-grown diamonds (CVD), cut and polished in our Surat workshop, and gold and silver jewelry for private buyers and jewelers worldwide."
+  description="Laboratory-grown diamonds (CVD) cut and polished in our Surat workshop, IGI certified on request, and gold and silver jewelry for buyers and jewelers worldwide."
   jsonLd={[organization, website]}
 >
   <!-- Hero -->
@@ -97,7 +99,7 @@ const stepImageSizes =
         </p>
         <h1 class="mt-6 max-w-xl text-xl font-light sm:text-2xl">Laboratory-grown diamonds, cut and polished in our own Surat workshop.</h1>
         <p class="lede mt-5 max-w-xl">
-          Certified loose stones and fine gold and silver jewelry, for private buyers and jewelers worldwide. Every inquiry is
+          Loose stones, with an IGI report or one on request, and fine gold and silver jewelry, for private buyers and jewelers worldwide. Every inquiry is
           answered by our team on WhatsApp or email.
         </p>
         <div class="mt-9 flex flex-wrap gap-3">
@@ -107,7 +109,7 @@ const stepImageSizes =
       </div>
       <div class="relative mx-auto w-full max-w-[34rem]">
         <div class="gem-halo" aria-hidden="true"></div>
-        <GemArt class="relative" />
+        <Illustration photo={PHOTOS.heroRound} sizes={HERO_SIZES} aspect="aspect-square" dark eager class="relative" />
       </div>
     </div>
   </section>
@@ -198,6 +200,7 @@ const stepImageSizes =
         <a class="link-line" href={withBase('/laboratory-grown-diamonds/')}>See every stone <span class="arrow" aria-hidden="true">→</span></a>
       </div>
       <div class="stone-grid mt-10" data-reveal style="--d:1" set:html={newest.map((s) => cardHtml(s, origin)).join('')} />
+      <RecentlyViewed class="mt-20" />
     </div>
   </section>
 
@@ -231,7 +234,7 @@ const stepImageSizes =
     <div class="wrap">
       <div class="max-w-2xl" data-reveal>
         <p class="eyebrow">From seed to light</p>
-        <h2 class="title-xl mt-4">From CVD rough to a certified laboratory-grown diamond</h2>
+        <h2 class="title-xl mt-4">From CVD rough to a polished laboratory-grown diamond</h2>
       </div>
       <ol class="mt-14 grid gap-px bg-ivory/10 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map(([title, text, photo], i) => (
@@ -253,6 +256,7 @@ const stepImageSizes =
   <!-- Two audiences -->
   <section class="wrap section grid gap-5 md:grid-cols-2">
     <div class="tile flex flex-col p-10" data-reveal>
+      <Illustration photo={PHOTOS.solitaireOnLinen} sizes={tileImageSizes} aspect="aspect-[16/9]" class="-mx-10 -mt-10 mb-8" />
       <p class="eyebrow">For private buyers</p>
       <h2 class="title-lg mt-5">Engagement rings and custom jewelry</h2>
       <p class="mt-4">Choose a laboratory-grown diamond from our stock, then a gold or silver setting, or send us your own design.</p>
@@ -262,9 +266,10 @@ const stepImageSizes =
       </div>
     </div>
     <div class="tile flex flex-col p-10" data-reveal style="--d:1">
+      <Illustration photo={PHOTOS.parcelPaper} sizes={tileImageSizes} aspect="aspect-[16/9]" class="-mx-10 -mt-10 mb-8" />
       <p class="eyebrow">For jewelers and traders</p>
       <h2 class="title-lg mt-5">Wholesale stones, direct from the cutter</h2>
-      <p class="mt-4">Certified stones from our own stock, a published trade price list, a table view for comparing many stones, a spreadsheet download, and jewelry made to your design.</p>
+      <p class="mt-4">Stones from our own stock, with IGI reports on request, a published trade price list, a table view for comparing many stones, a spreadsheet download, and jewelry made to your design.</p>
       <div class="mt-auto flex flex-wrap gap-3 pt-8">
         <a class="btn btn-primary" href={withBase('/for-jewelers/#trade-prices')}>See trade prices</a>
         <a class="btn" href={withBase('/laboratory-grown-diamonds/?view=table')}>Open the stock table</a>
@@ -276,7 +281,7 @@ const stepImageSizes =
   <section class="section-white section !py-16">
     <div class="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
       {[
-        ['IGI report on every stone', 'Every stone in our stock has its own IGI report, with a link to IGI’s own report check on its page.', 'M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4Z'],
+        ['IGI report on request', 'A stone with an IGI report links to IGI’s own report check; for any other, we get one before dispatch, included in the price.', 'M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4Z'],
         ['Cut in our own workshop', 'We buy CVD rough and cut and polish every stone in Surat.', 'M6 3h12l3 6-9 12L3 9l3-6ZM3 9h18M9 3l3 18M15 3l-3 18'],
         ['Insured worldwide shipping', 'By the courier you prefer. Import duties are explained before you order.', 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z'],
         ['Talk to a person', 'WhatsApp or email our team in Surat directly, before and after you buy.', 'M4 5h16v11H8l-4 4V5Z'],

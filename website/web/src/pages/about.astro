@@ -1,7 +1,6 @@
 ---
 import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
-import GemArt from '../components/GemArt.astro';
 import Illustration from '../components/Illustration.astro';
 import PartnerCraft from '../components/PartnerCraft.astro';
 import { site } from '../config/site';
@@ -17,7 +16,7 @@ const origin = (Astro.site ?? Astro.url).origin;
 const home = new URL(withBase('/'), origin).href;
 const values = [
   ['Craft', 'Every stone is planned, cut and polished in our own Surat workshop, not bought in polished from a trader.'],
-  ['Transparency', 'Each stone in our stock is sold with its own IGI report. Growth method and any post-growth treatment are always stated.'],
+  ['Transparency', 'Each stone comes with its IGI report, or with an IGI report on request, included in the price. Growth method and any post-growth treatment are always stated.'],
   ['Direct', 'You deal directly with the workshop that cut your stone, and with a team that knows each stone it sells.'],
   ['Care', 'Orders are confirmed with you in writing before payment, and shipped fully insured.'],
 ];
@@ -54,7 +53,7 @@ const aboutJsonLd = {
           everywhere.
         </p>
       </div>
-      <Illustration photo={PHOTOS.workshop} sizes={HERO_SIZES} dark eager class="mx-auto w-full max-w-lg" />
+      <Illustration photo={PHOTOS.scaifePolishing} sizes={HERO_SIZES} dark eager class="mx-auto w-full max-w-lg" />
     </div>
   </section>
 
@@ -77,7 +76,13 @@ const aboutJsonLd = {
 
   <section class="section-white section" aria-labelledby="worldwide-heading">
     <div class="wrap grid items-center gap-12 md:grid-cols-2">
-      <div class="md:order-first section-dark grain relative grid aspect-[4/5] place-items-center overflow-hidden" aria-hidden="true" data-reveal><div class="gem-halo"></div><GemArt class="relative w-3/5" /></div>
+      <div class="md:order-first" data-reveal>
+        <Illustration
+          photo={PHOTOS.ringWithGlobe}
+          sizes="(min-width: 1344px) 608px, (min-width: 1024px) calc(50vw - 64px), (min-width: 768px) calc(50vw - 44px), calc(100vw - 40px)"
+          aspect="aspect-[4/5]"
+        />
+      </div>
       <div class="md:order-last" data-reveal style="--d:1">
         <p class="eyebrow">Where we are going</p>
         <h2 id="worldwide-heading" class="title-xl mt-4">Selling worldwide</h2>
@@ -89,7 +94,7 @@ const aboutJsonLd = {
           We buy CVD rough. Then we cut and polish every laboratory-grown diamond in our own unit. CVD (chemical vapor
           deposition) is the method used to grow the rough.
         </p>
-        <p class="mt-4">Each stone in our stock is sold on its own, with its own report from IGI (International Gemological Institute). For jewelers, we also sell small sizes by sieve.</p>
+        <p class="mt-4">Each stone in our stock is sold on its own, with its own report from IGI (International Gemological Institute) or, if it has none yet, with one on request, included in the price. For jewelers, we also sell small sizes by sieve.</p>
       </div>
     </div>
   </section>

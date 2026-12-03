@@ -24,6 +24,10 @@ export const site = {
   replyTime: 'within 4 business hours',
   /** Typical making time for made-to-order jewelry (confirmed 1 December 2026). */
   makingTime: 'typically 15 to 20 business days (some pieces in 5, some up to 25)',
+  /** Ready-to-ship pieces and loose stones: dispatch after payment is confirmed (confirmed 1 December 2026). */
+  dispatchTime: '2 to 3 business days',
+  /** Refund or exchange of diamonds and jewelry, for a valid and acceptable reason (confirmed 3 December 2026). */
+  returnWindow: '10 business days',
   /**
    * Accepted after the order details are confirmed with the customer on WhatsApp and email.
    * International buyers: PayPal or Payoneer (confirmed 1 December 2026). Buyers in India:
