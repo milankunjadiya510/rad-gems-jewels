@@ -1,0 +1,150 @@
+---
+// Printable ring sizer: a strip to wrap around the finger and circles to lay a ring on, drawn in real
+// millimeters (an SVG sized in mm prints at true size at 100% scale). A 50 mm check line tells the
+// buyer whether the printer kept the scale. Sizes come from src/lib/ring-sizes.ts, like the guide.
+import Base from '../../../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../../../lib/listing';
+import { RING_SIZE_GUIDE_PATH, RING_SIZER_PATH, RING_SIZES } from '../../../lib/ring-sizes';
+import { withBase } from '../../../lib/url';
+
+const origin = (Astro.site ?? Astro.url).origin;
+
+// Sheet layout, in mm.
+const W = 180;
+const STRIP_X = 10;
+const STRIP_Y = 38;
+const STRIP_LEN = 80; // longer than the largest circumference (68.5 mm)
+const STRIP_H = 14;
+const COLS = 5;
+const CELL_W = W / COLS;
+const CELL_H = 33;
+const CIRCLES_Y = 80;
+const circles = RING_SIZES;
+const H = CIRCLES_Y + Math.ceil(circles.length / COLS) * CELL_H + 4;
+---
+
+<Base
+  title="Printable ring sizer"
+  description="Print our ring sizer at home: a paper strip to wrap around your finger and circles to lay a ring on, with US, UK, European and Indian sizes."
+  jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Learn', '/learn/'], ['Ring size guide', RING_SIZE_GUIDE_PATH], ['Printable ring sizer', RING_SIZER_PATH]], origin)]}
+>
+  <section class="page-hero no-print">
+    <div class="wrap hero-in">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/learn/')}>Learn</a><span aria-hidden="true">/</span><a href={withBase(RING_SIZE_GUIDE_PATH)}>Ring size guide</a><span aria-hidden="true">/</span><span aria-current="page">Printable sizer</span>
+      </nav>
+      <p class="eyebrow mt-8">Ring sizes</p>
+      <h1 class="title-xl mt-4">Printable ring sizer</h1>
+      <p class="lede mt-5 max-w-3xl">Print this page, check the 5 cm line with a ruler, then measure with the strip or a ring you own.</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <button type="button" class="btn btn-primary js-print">Print the sizer</button>
+        <a class="btn" href={withBase(RING_SIZE_GUIDE_PATH)}>Back to the ring size guide</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section grid gap-12 lg:grid-cols-[1fr_1.1fr]">
+    <div class="no-print prose-guide">
+      <h2 class="title-lg">How to use it</h2>
+      <ol class="mt-6 list-decimal space-y-3 pl-5">
+        <li>Print at <strong>100% scale</strong> (“Actual size”), not “Fit to page”.</li>
+        <li>Measure the line at the top of the sheet with a ruler. It must be exactly <strong>5 cm</strong>; if not, check the scale and print again.</li>
+        <li><strong>With a ring:</strong> lay a ring that fits on the circles. The circle that sits just inside the ring, touching its inner edge, is your size.</li>
+        <li><strong>With the strip:</strong> cut it out, wrap it around the base of your finger with the numbers outside, and read the size where the start of the strip meets the marks. It should slide over the knuckle.</li>
+        <li>Between two sizes, choose the larger. Tell us the size in your message: we confirm it with you before your ring is made.</li>
+      </ol>
+      <p class="mt-6 text-sm">The sizes are approximate and vary slightly from maker to maker. See the full chart in the <a class="underline" href={withBase(RING_SIZE_GUIDE_PATH)}>ring size guide</a>.</p>
+    </div>
+
+    <div class="print-sheet border border-line bg-white p-4">
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        width={`${W}mm`}
+        height={`${H}mm`}
+        class="h-auto w-full max-w-full"
+        role="img"
+        aria-label="Printable ring sizer: a 5 cm check line, a paper strip marked with ring sizes, and circles for ring sizes US 3 to 12½"
+        font-family="Jost, Arial, sans-serif"
+        fill="#0e1116"
+      >
+        <text x="0" y="6" font-size="4.2">Seedlight ring sizer · print at 100% (actual size)</text>
+        <line x1="0" y1="14" x2="50" y2="14" stroke="#0e1116" stroke-width="0.4" />
+        <line x1="0" y1="11.5" x2="0" y2="16.5" stroke="#0e1116" stroke-width="0.4" />
+        <line x1="50" y1="11.5" x2="50" y2="16.5" stroke="#0e1116" stroke-width="0.4" />
+        <text x="54" y="15.3" font-size="3.4">This line must measure 5 cm. If it does not, check the print scale.</text>
+
+        <text x="0" y={STRIP_Y - 6} font-size="3.6" font-weight="500">1. Ring size strip</text>
+        <text x="0" y={STRIP_Y - 2} font-size="2.8" fill="#5b616b">Cut along the outline, wrap around your finger, and read the size where the start (0) meets the marks.</text>
+        <rect x={STRIP_X} y={STRIP_Y} width={STRIP_LEN} height={STRIP_H} fill="none" stroke="#0e1116" stroke-width="0.3" stroke-dasharray="1.2 0.8" />
+        <line x1={STRIP_X} y1={STRIP_Y} x2={STRIP_X} y2={STRIP_Y + STRIP_H} stroke="#a57a2f" stroke-width="0.6" />
+        <text x={STRIP_X + 1} y={STRIP_Y + STRIP_H + 4} font-size="2.6">0 · start</text>
+        {RING_SIZES.map((r) => {
+          const x = STRIP_X + r.circumferenceMm;
+          const whole = !r.us.includes('½');
+          // Whole sizes are only about 2.5 mm apart, so odd and even labels sit on two rows.
+          const low = whole && Number(r.us) % 2 === 1;
+          return (
+            <g>
+              <line x1={x} y1={STRIP_Y} x2={x} y2={STRIP_Y + (whole ? (low ? 8.6 : 5.6) : 3.2)} stroke="#0e1116" stroke-width="0.2" />
+              {whole && <text x={x} y={STRIP_Y + (low ? 12.4 : 8.6)} font-size="2.3" text-anchor="middle">{r.us}</text>}
+            </g>
+          );
+        })}
+        <text x={STRIP_X + STRIP_LEN + 3} y={STRIP_Y + 6} font-size="2.6">US sizes (short marks: half sizes)</text>
+        <text x={STRIP_X + STRIP_LEN + 3} y={STRIP_Y + 10} font-size="2.4" fill="#5b616b">See the circles below</text>
+        <text x={STRIP_X + STRIP_LEN + 3} y={STRIP_Y + 13.4} font-size="2.4" fill="#5b616b">for UK, EU and Indian sizes</text>
+
+        <text x="0" y={CIRCLES_Y - 12} font-size="3.6" font-weight="500">2. Ring circles</text>
+        <text x="0" y={CIRCLES_Y - 8} font-size="2.8" fill="#5b616b">Lay a ring that fits on the circles: your size is the circle that touches its inner edge.</text>
+        {circles.map((r, i) => {
+          const cx = (i % COLS) * CELL_W + CELL_W / 2;
+          const cy = CIRCLES_Y + Math.floor(i / COLS) * CELL_H + 12;
+          return (
+            <g>
+              <circle cx={cx} cy={cy} r={r.diameterMm / 2} fill="none" stroke="#0e1116" stroke-width="0.25" />
+              <text x={cx} y={cy + 1} font-size="3.2" text-anchor="middle" font-weight="500">US {r.us}</text>
+              <text x={cx} y={cy + 15.5} font-size="2.4" text-anchor="middle" fill="#5b616b">UK {r.uk} · EU {r.eu} · IN {r.india}</text>
+              <text x={cx} y={cy + 18.6} font-size="2.2" text-anchor="middle" fill="#5b616b">{r.diameterMm.toFixed(1)} mm</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  @media print {
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    html,
+    body {
+      background: #fff !important;
+    }
+    body * {
+      visibility: hidden;
+    }
+    .print-sheet,
+    .print-sheet * {
+      visibility: visible;
+    }
+    .print-sheet {
+      position: absolute;
+      inset: 0 auto auto 0;
+      border: 0;
+      padding: 0;
+    }
+    /* Print at true size: the SVG's own width and height are in millimeters. */
+    .print-sheet svg {
+      width: 180mm !important;
+      height: auto !important;
+      max-width: none !important;
+    }
+  }
+</style>
+
+<script>
+  document.querySelector('.js-print')?.addEventListener('click', () => window.print());
+</script>

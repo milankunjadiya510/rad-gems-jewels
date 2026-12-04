@@ -31,6 +31,7 @@ const columns = [
     title: 'Help',
     links: [
       ['Buying guide', '/learn/'],
+      ['Ring size guide', '/learn/ring-size-guide/'],
       ['International orders', '/international-orders/'],
       ['For jewelers', '/for-jewelers/'],
       ['Contact', '/contact/'],
@@ -104,8 +105,8 @@ const year = new Date().getFullYear();
       <p>Every stone we sell is a laboratory-grown diamond (CVD), cut and polished in our Surat workshop.</p>
     </div>
     <p class="lg:text-right">
-      Call or WhatsApp <a href={`tel:+${site.whatsapp}`}>{site.phone}</a><br />
-      Email <a href={`mailto:${site.email}`}>{site.email}</a> · {site.hours}
+      Call or WhatsApp <a class="underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory" href={`tel:+${site.whatsapp}`}>{site.phone}</a><br />
+      Email <a class="underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory" href={`mailto:${site.email}`}>{site.email}</a> · {site.hours}
     </p>
   </div>
 </footer>

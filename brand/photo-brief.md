@@ -1,6 +1,6 @@
 # Seedlight photography brief
 
-The site uses original diagrams for education and contact pages. Do not use an invented AI image as proof of the workshop, a product or a certificate. The site shows no photos of individual people (decided 1 December 2026). Those trust images must show the real business.
+The site uses original diagrams for education and contact pages. Do not use an invented image as proof of the workshop, a product or a certificate. The site shows no photos of individual people (decided 1 December 2026). Those trust images must show the real business.
 
 ## Workshop hero
 
@@ -26,17 +26,17 @@ The site uses original diagrams for education and contact pages. Do not use an i
 - **Accuracy:** photograph the exact stock item. The page's stock number or design code must match the file name and certificate.
 - **Jewelry:** show the actual metal color; no color replacement in editing.
 
-## If an AI image is used
+## If a stand-in picture is used
 
-AI artwork may explain an abstract process, as the site's CVD chamber diagram does. Label it as an illustration. Never use AI artwork as evidence of the real workshop, people, stock, certification, hallmark, or finished product.
+A made picture may explain an abstract process, as the site's CVD chamber diagram does. Never use a stand-in picture as evidence of the real workshop, people, stock, certification, hallmark, or finished product.
 
 ## Illustrations in use until real photos arrive (1 December 2026)
 
-These AI-made pictures are on the site (listed in `website/web/src/lib/photos.ts`). Unlike the rule above, they show no visible label (decided 1 December 2026), so replace each with a real photo of the same subject as soon as one exists.
+These stand-in pictures are on the site (listed in `website/web/src/lib/photos.ts`). Unlike the rule above, they show no visible label (decided 1 December 2026), so replace each with a real photo of the same subject as soon as one exists.
 
 | Where | Illustration now | Real photo to take |
 |---|---|---|
-| Our story, top | A real photograph (public domain, Wikimedia Commons "Diamond Polisher" by Andere Andre): a hand on a polishing arm at a spinning scaife, cropped so no face shows. Not our workshop | The workshop hero above |
+| Our story, top | Our own photo (4 December 2026): two scaife benches in our Surat polishing unit, cropped so no face shows. A sharper original camera file would improve it | Done |
 | Our story, "Selling worldwide" | A gold solitaire in an ivory box and two loose stones in front of a globe | Our real packaging with a stone or piece from our range |
 | Our story, "40 years in Surat" | A hand on a polishing arm | Polishing a stone at the real unit, hands only |
 | Home, steps 01 to 03 | Rough in tweezers, marking the rough, a stone on the wheel | CVD rough, planning and polishing above |

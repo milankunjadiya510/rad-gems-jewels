@@ -92,6 +92,10 @@ const shareAlt = imageAlt ?? (image ? title : `${site.brand}, ${site.descriptor.
     <link rel="manifest" href={withBase('/site.webmanifest')} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     {jsonLd.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
+    {/* Cloudflare Web Analytics: only when its token is set. No cookies; see the privacy policy. */}
+    {site.analyticsToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
+    )}
   </head>
   <body class={bodyClass}>
     <div class="scroll-progress" aria-hidden="true"></div>

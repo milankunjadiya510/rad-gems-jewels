@@ -1,5 +1,5 @@
-// Illustrations on the site, with the text that describes each one. They are AI-made and explain a
-// process (see brand/photo-brief.md). The descriptions say what the picture shows; they never claim
+// Pictures on the site, with the text that describes each one. They are stand-ins until real photos
+// arrive (see brand/photo-brief.md). The descriptions say what the picture shows; they never claim
 // it is our workshop, a stone from our stock, a report or a finished piece. Pages import the
 // pictures from here, so a real photo can replace one in one place.
 import type { ImageMetadata } from 'astro';
@@ -21,7 +21,7 @@ import internationalOrders from '../assets/photos/insured-international-jewelry-
 import heroRound from '../assets/photos/round-brilliant-laboratory-grown-diamond-on-dark-stone.webp';
 import solitaireOnLinen from '../assets/photos/gold-solitaire-engagement-ring.webp';
 import parcelPaper from '../assets/photos/wholesale-laboratory-grown-diamonds-on-parcel-paper.webp';
-import scaifePolishing from '../assets/photos/diamond-polishing-tang-on-scaife-wheel.webp';
+import ourBenches from '../assets/photos/laboratory-grown-diamond-polishing-benches-surat.webp';
 import ringWithGlobe from '../assets/photos/gold-solitaire-ring-and-loose-stones-with-globe.webp';
 import jewelryOnLinen from '../assets/photos/gold-and-silver-laboratory-grown-diamond-jewelry.webp';
 
@@ -43,16 +43,15 @@ export const PHOTOS = {
   designSketch: { src: designSketch, alt: 'A hand sketching a ring design beside a loupe and a loose stone' },
   sortingTray: { src: sortingTray, alt: 'Loose stones in a white sorting tray, one lifted with tweezers' },
   looseStones: { src: looseStones, alt: 'A polished round stone held in tweezers, with an oval and an emerald-cut stone beside it' },
-  // Section pictures (3 December 2026, made in Figma AI). They set the mood of a section; they are
+  // Section pictures (3 December 2026, stand-ins). They set the mood of a section; they are
   // never used on a product page or card, and their descriptions never call them our stock.
   internationalOrders: {
     src: internationalOrders,
     alt: 'A ribboned gift box, a ring box holding a round stone, a shipping carton and a globe on a dark table',
   },
-  // A real photograph, not AI (3 December 2026): "Diamond Polisher" by Andere Andre, Wikimedia Commons,
-  // public domain (https://commons.wikimedia.org/wiki/File:Diamond_Polisher.jpg), cropped to the hands
-  // and the wheel so no face shows. It is not our workshop; replace it with a photo of ours when one exists.
-  scaifePolishing: { src: scaifePolishing, alt: 'A hand setting a polishing arm on a spinning scaife wheel, with tools on the bench' },
+  // Our own polishing unit in Surat (photo from the business, 4 December 2026), cropped to two benches
+  // so no face shows. A real photo, so its description may say it is our workshop.
+  ourBenches: { src: ourBenches, alt: 'Two scaife polishing benches in our Surat workshop, with polishing arms and tools' },
   ringWithGlobe: { src: ringWithGlobe, alt: 'A gold solitaire ring in an ivory box and two loose round stones in front of a globe' },
   heroRound: { src: heroRound, alt: 'A polished round stone catching warm light on a dark surface' },
   solitaireOnLinen: { src: solitaireOnLinen, alt: 'A gold solitaire ring on ivory linen' },
@@ -63,7 +62,7 @@ export const PHOTOS = {
 /** Width of a top-section illustration (at most 32rem, beside the text from 1024 px), for srcset. */
 export const HERO_SIZES = '(min-width: 1280px) 512px, (min-width: 1024px) calc(44vw - 56px), (min-width: 552px) 512px, calc(100vw - 40px)';
 
-// Page-top pictures for the shape, jewelry category and guide pages (3 December 2026, Figma AI, one
+// Page-top pictures for the shape, jewelry category and guide pages (3 December 2026, stand-ins in one
 // series on ivory). Like the section pictures above, they set the page's mood: never a stone or design
 // for sale. File names describe the picture; the maps below link each page to its file.
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.webp', { eager: true });
@@ -139,6 +138,7 @@ const GUIDE_PHOTOS: Record<string, [file: string, alt: string]> = {
   'silver-jewelry-with-laboratory-grown-diamonds': ['sterling-silver-jewelry-with-laboratory-grown-diamonds', 'A silver ring, silver stud earrings and a silver pendant set with stones on ivory linen'],
   'engagement-ring-guide': ['engagement-ring-styles-solitaire-halo-three-stone', 'Three engagement ring styles in a row: a solitaire, a halo and a three-stone ring'],
   'mangalsutra-guide': ['gold-mangalsutra-with-laboratory-grown-diamond-pendant', CATEGORY_ALT.mangalsutras],
+  'ring-size-guide': ['yellow-rose-and-white-gold-bands', 'Three plain bands in yellow, rose and white gold, each set with one small stone'],
   'post-growth-treatment-explained': ['round-stone-on-grading-tray-under-daylight-lamp', 'A polished round stone on a white grading tray under a daylight lamp, with a loupe'],
 };
 /** The guide's top picture, or undefined for a new guide without one yet. */

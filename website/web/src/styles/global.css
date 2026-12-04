@@ -2726,7 +2726,8 @@ html.js .no-js-only {
     color: var(--color-ink);
   }
   .toc-pills a .toc-num {
-    color: var(--color-seed-gold);
+    /* Seed Gold is too light for small text on white (3.9:1); this darker gold is 6.4:1. */
+    color: color-mix(in srgb, var(--color-seed-gold) 70%, var(--color-ink));
     letter-spacing: 0.04em;
   }
   .toc-pills a.is-active {

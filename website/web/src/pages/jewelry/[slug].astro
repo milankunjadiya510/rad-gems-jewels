@@ -2,6 +2,7 @@
 import { withBase } from '../../lib/url';
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
+import { RING_SIZE_GUIDE_PATH, RING_SIZES_WHOLE } from '../../lib/ring-sizes';
 import TrustRow from '../../components/TrustRow.astro';
 import JewelryCard from '../../components/JewelryCard.astro';
 import PartnerCraft from '../../components/PartnerCraft.astro';
@@ -49,18 +50,6 @@ const subject = jewelrySubject(item);
 const fields = optionFields(item);
 const ready = item.availability === 'ready';
 const price = item.priceUsd;
-// Standard ring size conversions: US, UK, Europe (inside circumference in mm) and inside diameter.
-const RING_SIZE_GUIDE: Array<[string, string, string, string]> = [
-  ['4', 'H', '47', '14.9'],
-  ['5', 'J½', '49', '15.7'],
-  ['6', 'L½', '52', '16.5'],
-  ['7', 'N½', '54', '17.3'],
-  ['8', 'P½', '57', '18.1'],
-  ['9', 'R½', '59', '19.0'],
-  ['10', 'T½', '62', '19.8'],
-  ['11', 'V½', '64', '20.6'],
-  ['12', 'Y', '67', '21.4'],
-];
 
 // Up to four other designs: same category first, then the same metal.
 const others = getJewelry().filter((x) => x.code !== item.code);
@@ -236,17 +225,17 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
             <details class="mt-3 text-sm">
               <summary class="cursor-pointer text-ink">Ring size guide</summary>
               <div class="mt-3 overflow-x-auto">
-                <table class="spec-table min-w-[22rem] text-xs">
+                <table class="spec-table min-w-[26rem] text-xs">
                   <caption class="sr-only">Ring size conversion</caption>
-                  <thead><tr><th scope="col">US / Canada</th><th scope="col">UK / Australia</th><th scope="col">Europe</th><th scope="col">Inside diameter</th></tr></thead>
+                  <thead><tr><th scope="col">US / Canada</th><th scope="col">UK / Australia</th><th scope="col">Europe</th><th scope="col">India</th><th scope="col">Inside diameter</th></tr></thead>
                   <tbody>
-                    {RING_SIZE_GUIDE.map(([us, uk, eu, mm]) => (
-                      <tr><td>{us}</td><td>{uk}</td><td>{eu}</td><td>{mm} mm</td></tr>
+                    {RING_SIZES_WHOLE.map((r) => (
+                      <tr><td>{r.us}</td><td>{r.uk}</td><td>{r.eu}</td><td>{r.india}</td><td>{r.diameterMm.toFixed(1)} mm</td></tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-              <p class="mt-2 text-xs">Measure the inside of a ring that fits you well. Know your Indian ring size? Tell us in your message.</p>
+              <p class="mt-2 text-xs">Measure the inside of a ring that fits you well, or see <a class="underline" href={withBase(RING_SIZE_GUIDE_PATH)}>how to find your ring size</a> and print our sizer. We confirm your size before making the ring.</p>
             </details>
           )
         }

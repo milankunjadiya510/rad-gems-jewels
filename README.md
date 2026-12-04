@@ -87,6 +87,8 @@ First-time setup:
 
 At launch, connect the real domain to the project in Cloudflare, change `SITE_URL` to it, and add `PUBLIC_PREVIEW` with the value `false` so search engines can index the site.
 
+To count visits, open **Analytics & Logs** > **Web Analytics** in Cloudflare, add the site, copy its token, and add it under the same build variables as `PUBLIC_CF_ANALYTICS_TOKEN`; then build again. Every page then loads Cloudflare's beacon, and the privacy policy switches to its analytics paragraph by itself. Cloudflare Web Analytics uses no cookies, so no cookie banner is needed. It counts page views, not clicks on the WhatsApp and email buttons; counting those needs a tool with events (Plausible, or Google Analytics with a consent banner).
+
 GitHub Pages hosts only the review copy below. The live site belongs on Cloudflare: GitHub's terms say Pages shouldn't be used mainly to run an online business. The same code works on both, because every internal link goes through `withBase()`.
 
 ## Review site on GitHub Pages
@@ -136,7 +138,10 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - Done (3 December 2026): the stock list Excel template (`stock/`) and `npm run import-stock`, which checks it and makes it the site's stock. See "Import your stock list" above.
   - Done (3 December 2026): review fixes (no preselected jewelry options, "Exchange" instead of "Lifetime exchange", making and dispatch times from one setting, refunds or exchanges within 10 business days for a valid reason, the Excel download of only the checked stones, load errors on the Shortlist and search) and an SEO pass (fuller jewelry descriptions, "How ordering works" on jewelry category pages, shape pages counting the stones with an IGI report). See `site-audit.md`.
   - Done (3 December 2026): recently viewed items (stone, design and home pages), "Set this stone in jewelry" on stone pages, "Choose your center stone" on design pages, and a one-of-a-kind note on stone pages. No reviews, countdowns or stock counters until they can be real. See `site-audit.md`.
-  - Still to do: real product photos and videos, and the confirmed policy terms.
+  - Done (3 December 2026): stand-in pictures across the site: the home top and audience cards, the jewelry listing, International orders (its temporary picture with an imitation IGI report and a DHL logo is gone), every shape, jewelry category and guide page, and "Selling worldwide" on Our story. Product pages and cards keep their drawings: stand-ins are never used for a stone or design for sale. The top of Our story is a real photo of our own Surat polishing unit (4 December 2026), cropped so no face shows. Every picture has a plain descriptive file name. See `site-audit.md` and `brand/photo-brief.md`.
+  - Done (3 December 2026): the footer's payment list no longer says "(India)" after Razorpay and bank transfer; the privacy policy still says Razorpay is for orders in India.
+  - Done (4 December 2026): a speed and accessibility check of the built site (phone settings: 85 to 100 for speed, about 1 second to show the main content, no layout shift; accessibility now 100 after underlining the footer phone and email links and darkening the small gold guide numbers); Cloudflare Web Analytics, off until its token is set (see the hosting steps above); and a ring size guide at `/learn/ring-size-guide/` with a US, UK, European and Indian chart and a printable sizer at `/learn/ring-size-guide/printable-sizer/`, linked from ring pages and the footer.
+  - Still to do: real product photos and videos, a photo of our own polishing unit, and the confirmed policy terms.
 - **Milestone 4:** domain, hosting, Google Search Console and Analytics, launch. seedlight.com is taken; seedlightexport.com is planned for the company and trade side, and the customer domain is still to choose.
 
 ## Key decisions

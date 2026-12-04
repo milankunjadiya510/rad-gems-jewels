@@ -1,10 +1,11 @@
 // Learn guides (/learn/<slug>/): the twelve buying guides planned in competitor-research.md 6.3,
 // with "exchange and buyback" replaced by "post-growth treatment" until the buyback terms are
-// confirmed. Text rules: the full term "laboratory-grown diamond" wherever "diamond" appears,
+// confirmed, and a ring size guide (4 December 2026). Text rules: the full term "laboratory-grown diamond" wherever "diamond" appears,
 // no other lab named, no "real", "pure", "precious" or eco claims, American English.
 // Inline markup in text: **bold** and [link text](/path/) (internal paths get withBase).
 import { site } from '../config/site';
 import { paymentText } from './format';
+import { RING_SIZER_PATH, RING_SIZES } from './ring-sizes';
 import { CATEGORIES } from './jewelry';
 import { SHAPE_IDS, SHAPE_LABELS, type Shape } from './shapes';
 import { forSale, getStones, IGI_AS_GROWN, type Stone } from './stones';
@@ -924,7 +925,7 @@ export function getGuides(): Guide[] {
           id: 'size',
           heading: '4. Get the size right',
           blocks: [
-            'Measure a ring that fits the wearer’s ring finger well, at the end of the day when fingers are largest. Each ring page has a size guide that converts US, UK and European sizes; you can also tell us an Indian ring size.',
+            'Measure a ring that fits the wearer’s ring finger well, at the end of the day when fingers are largest. Our [ring size guide](/learn/ring-size-guide/) shows how to measure at home and converts US, UK, European and Indian sizes, with a sizer you can print.',
           ],
         },
         {
@@ -1074,6 +1075,91 @@ export function getGuides(): Guide[] {
         ['Treated stones', '/laboratory-grown-diamonds/?treat=post-growth', 'Treated after growth, disclosed in IGI’s words.'],
       ],
       related: ['cvd-vs-hpht', 'how-to-read-an-igi-report', 'the-4cs'],
+    },
+    // 13 --------------------------------------------------------------------------------------
+    {
+      slug: 'ring-size-guide',
+      title: 'Ring size guide: US, UK, European and Indian sizes',
+      description: 'Find your ring size at home: measure a ring or your finger, convert US, UK, European and Indian sizes, and print our ring sizer. We confirm it before making.',
+      short: 'Ring sizes',
+      eyebrow: 'Ring sizes',
+      intro: 'A ring that fits is comfortable all day and safe on the finger. Here is how to find your size at home in a few minutes, a chart that converts every common size, and a sizer you can print.',
+      updated: '2026-12-04',
+      sections: [
+        {
+          id: 'existing-ring',
+          heading: 'The easiest way: measure a ring that fits',
+          blocks: [
+            'If you already own a ring that fits the right finger well, measure it. This is more accurate than measuring the finger itself.',
+            { steps: [
+              'Lay the ring flat on a ruler with millimeters.',
+              'Measure straight across the inside, from inner edge to inner edge. This is the inside diameter.',
+              'Find the nearest diameter in the chart below. If you fall between two sizes, choose the larger one.',
+            ] },
+            `Or print our [ring sizer](${RING_SIZER_PATH}) and lay the ring on its circles: the circle that sits just inside the ring is your size.`,
+          ],
+        },
+        {
+          id: 'finger',
+          heading: 'Measure your finger',
+          blocks: [
+            { steps: [
+              'Cut a thin strip of paper, about 10 cm long and 5 mm wide (a strip from our printable sizer works too).',
+              'Wrap it around the base of the finger, snug but not tight. It must slide over the knuckle.',
+              'Mark where the end overlaps, then lay the strip flat and measure from the end to the mark in millimeters. This is the circumference.',
+              'Find the nearest circumference in the chart. Between two sizes, choose the larger one.',
+            ] },
+            { note: 'Measure at the end of the day, when fingers are at their largest, and not when your hands are cold. Measure two or three times: the same number each time means you have it.' },
+          ],
+        },
+        {
+          id: 'chart',
+          heading: 'Ring size chart',
+          blocks: [
+            { table: {
+              caption: 'Ring size conversions (approximate)',
+              head: ['US / Canada', 'UK / Australia', 'Europe', 'India', 'Inside diameter', 'Inside circumference'],
+              rows: RING_SIZES.map((r) => [r.us, r.uk, r.eu, r.india, `${r.diameterMm.toFixed(1)} mm`, `${r.circumferenceMm.toFixed(1)} mm`]),
+            } },
+            'Sizes vary slightly from maker to maker, so treat the chart as a guide. Tell us the size in whichever system you know, and the measurement if you have one: we confirm the size with you before your ring is made.',
+          ],
+        },
+        {
+          id: 'tips',
+          heading: 'Getting it right',
+          blocks: [
+            { list: [
+              '**Wide bands fit tighter.** For a band 6 mm or wider, choose half a size up.',
+              '**Knuckles matter.** If your knuckle is much wider than the base of your finger, size for the knuckle so the ring goes on, and ask us about sizing beads inside the band.',
+              '**Buying as a surprise?** Borrow a ring the wearer uses on the same finger, or ask a friend or family member. The right and left hands often differ by half a size.',
+              '**Pavé and eternity bands** with stones all the way around are hard to resize afterwards, so it is worth measuring carefully.',
+            ] },
+          ],
+        },
+        {
+          id: 'order',
+          heading: 'How sizing works when you order',
+          blocks: [
+            { steps: [
+              'Choose your ring size on the design page, or choose “Not sure yet”.',
+              'In your message, add your size in any system, or the diameter or circumference you measured.',
+              `We confirm the size with you in writing before the ring is made. Made-to-order rings take ${site.makingTime}.`,
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['What is the most common ring size?', 'There is no single answer, but many women choose between US 5 and 7 (Indian 9 to 14), and many men between US 8 and 11 (Indian 17 to 25).'],
+        ['Can a ring be resized later?', 'Plain gold and silver bands usually can, by a size or so. Rings with stones set all the way around usually cannot, so please measure carefully. Ask us before you order.'],
+        ['I only know my Indian ring size. Is that enough?', 'Yes. Tell us your Indian size in your message, and we confirm the matching size with you before making the ring.'],
+        ['Does the printable sizer work on any printer?', 'Yes, if you print at 100% scale (“Actual size”), not “Fit to page”. Check the 5 cm line on the sheet with a ruler before you use it.'],
+      ],
+      shop: [
+        ['Engagement rings', '/jewelry/category/engagement-rings/', 'Choose your size on each ring page.'],
+        ['Wedding bands', '/jewelry/category/wedding-bands/', 'Plain and stone-set bands in gold and silver.'],
+        ['Printable ring sizer', RING_SIZER_PATH, 'A strip and circles to print at home.'],
+      ],
+      related: ['engagement-ring-guide', 'gold-karats-hallmark-huid', 'silver-jewelry-with-laboratory-grown-diamonds'],
     },
   ];
 }

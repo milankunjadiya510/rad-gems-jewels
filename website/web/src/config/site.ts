@@ -41,6 +41,11 @@ export const site = {
   grievanceOfficer: '[Grievance officer name]',
   // Pages carry "noindex" until launch, because the stock is sample data (no visible banner).
   preview: import.meta.env.PUBLIC_PREVIEW !== 'false',
+  /**
+   * Cloudflare Web Analytics site token (the build variable PUBLIC_CF_ANALYTICS_TOKEN). Empty means no
+   * analytics: no beacon is loaded and the privacy policy says so. It counts visits without cookies.
+   */
+  analyticsToken: (import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN ?? '') as string,
 } as const;
 
 export type CurrencyCode = 'USD' | 'INR' | 'GBP' | 'EUR' | 'AUD' | 'JPY' | 'AED' | 'HKD';
