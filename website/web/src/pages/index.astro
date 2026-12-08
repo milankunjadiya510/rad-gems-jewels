@@ -11,6 +11,7 @@ import { money } from '../lib/format';
 import { CATEGORIES, getJewelry, type Category } from '../lib/jewelry';
 import { jewelryArt } from '../lib/jewelry-art';
 import { categoryPagePath, SHAPE_COPY, shapePagePath } from '../lib/landing';
+import { organizationId, returnPolicyJsonLd } from '../lib/listing';
 import { HERO_SIZES, PHOTOS, type Photo } from '../lib/photos';
 import { cardHtml } from '../lib/render';
 import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
@@ -34,8 +35,9 @@ const shapeStats = SHAPE_IDS.map((shape) => {
 
 const organization = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': `${home}#organization`,
+  // OnlineStore is a kind of Organization; it carries the return policy for every product.
+  '@type': 'OnlineStore',
+  '@id': organizationId(origin),
   name: site.brand,
   description: `${site.descriptor} (CVD), cut and polished in Surat, India, and gold and silver jewelry set with them.`,
   slogan: site.tagline,
@@ -54,6 +56,7 @@ const organization = {
     areaServed: 'Worldwide',
     availableLanguage: ['English'],
   },
+  hasMerchantReturnPolicy: returnPolicyJsonLd(origin),
 };
 const website = {
   '@context': 'https://schema.org',

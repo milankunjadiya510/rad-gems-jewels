@@ -1,0 +1,95 @@
+---
+// Jewelry landing pages (/jewelry/gold/, /jewelry/silver/, /jewelry/ready-to-ship/), defined in
+// src/lib/collections.ts and built only when at least MIN_ITEMS designs match. They sit beside the
+// design pages ([slug].astro); design addresses always end with their design code, so the two
+// never meet.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import JewelryCard from '../../components/JewelryCard.astro';
+import PartnerCraft from '../../components/PartnerCraft.astro';
+import { money } from '../../lib/format';
+import { collectionJewelry, jewelryCollectionPath, liveJewelryCollections, SHOWN, type JewelryCollection } from '../../lib/collections';
+import { CATEGORIES, inCategory, jewelryPath, jewelryTitle, type Category } from '../../lib/jewelry';
+import { categoryPagePath } from '../../lib/landing';
+import { breadcrumbJsonLd } from '../../lib/listing';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths = (() =>
+  liveJewelryCollections().map((collection) => ({ params: { collection: collection.slug }, props: { collection } }))) satisfies GetStaticPaths;
+
+const { collection } = Astro.props as { collection: JewelryCollection };
+const origin = (Astro.site ?? Astro.url).origin;
+const items = collectionJewelry(collection).sort((a, b) => a.order - b.order);
+const shown = items.slice(0, SHOWN);
+const from = Math.min(...items.map((i) => i.priceUsd.total));
+const categories = (Object.keys(CATEGORIES) as Category[]).filter((c) => items.some((i) => inCategory(i, c)));
+const path = jewelryCollectionPath(collection);
+const description = `${items.length} ${collection.phrase}, from US$${from.toLocaleString('en-US')}. Free insured shipping worldwide.`;
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: collection.title,
+  numberOfItems: shown.length,
+  itemListElement: shown.map((item, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(jewelryPath(item), origin).href, name: jewelryTitle(item) })),
+};
+---
+
+<Base
+  title={collection.title}
+  description={description.length <= 160 ? description : `${collection.title} (CVD). Free insured shipping worldwide.`}
+  jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Jewelry', '/jewelry/'], [collection.label, path]], origin), itemList]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="hero-in max-w-3xl">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/jewelry/')}>Jewelry</a><span aria-hidden="true">/</span><span aria-current="page">{collection.label}</span>
+        </nav>
+        <p class="eyebrow mt-8">{collection.eyebrow}</p>
+        <h1 class="title-xl mt-4">{collection.title}</h1>
+        <p class="lede mt-5">{collection.intro}</p>
+        <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          <div><dt class="filter-label">Designs</dt><dd class="text-2xl font-light text-ink">{items.length}</dd></div>
+          <div><dt class="filter-label">Categories</dt><dd class="text-2xl font-light text-ink">{categories.length}</dd></div>
+          <div><dt class="filter-label">From</dt><dd class="text-2xl font-light text-ink"><span data-usd={from}>{money(from, 'USD')}</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap mt-12">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h2 class="text-2xl">{items.length > shown.length ? `${shown.length} of ${items.length} designs` : `${items.length} designs`}</h2>
+      <a class="needs-js btn btn-sm" href={withBase(collection.searchPath)}>
+        {items.length > shown.length ? `See all ${items.length} and filter` : 'Filter and sort'} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="stone-grid mt-6">
+      {shown.map((item) => <JewelryCard item={item} />)}
+    </div>
+  </section>
+
+  <section class="wrap section grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <div data-reveal>
+      <p class="eyebrow">Good to know</p>
+      <h2 class="title-lg mt-4">Before you choose</h2>
+      <a class="link-line mt-6" href={withBase(collection.guide[0])}>{collection.guide[1]} <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <ol class="grid gap-4">
+      {collection.tips.map((tip, i) => (
+        <li class="tile flex gap-5 p-6" data-reveal style={`--d:${i}`}>
+          <span class="tile-num">{String(i + 1).padStart(2, '0')}</span>
+          <p>{tip}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <PartnerCraft variant="compact" />
+    <h2 class="eyebrow no-rule mt-10">By category</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {categories.map((c) => <li><a class="filter-btn inline-block no-underline" href={categoryPagePath(c)}>{CATEGORIES[c]}</a></li>)}
+    </ul>
+  </section>
+</Base>

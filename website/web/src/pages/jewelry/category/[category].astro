@@ -9,7 +9,7 @@ import PartnerCraft from '../../../components/PartnerCraft.astro';
 import { site } from '../../../config/site';
 import { generalMessage, whatsappLink } from '../../../lib/enquiry';
 import { paymentText } from '../../../lib/format';
-import { CATEGORIES, getJewelry, jewelryPath, type Category } from '../../../lib/jewelry';
+import { CATEGORIES, getJewelry, inCategory, jewelryPath, type Category } from '../../../lib/jewelry';
 import { CATEGORY_COPY, categoryPagePath } from '../../../lib/landing';
 import { breadcrumbJsonLd } from '../../../lib/listing';
 import { jewelryImagePath } from '../../../lib/product-image';
@@ -34,7 +34,7 @@ const guide: [string, string] =
       : ['/learn/gold-karats-hallmark-huid/', 'Gold karats, the BIS hallmark and HUID, explained'];
 const origin = (Astro.site ?? Astro.url).origin;
 const all = getJewelry();
-const items = all.filter((i) => i.category === category).sort((a, b) => a.order - b.order);
+const items = all.filter((i) => inCategory(i, category)).sort((a, b) => a.order - b.order);
 const others = (Object.keys(CATEGORIES) as Category[]).filter((c) => c !== category && all.some((i) => i.category === c));
 const from = Math.min(...items.map((i) => i.priceUsd.total));
 const baseDescription = `${copy.intro} ${items.length} ${items.length === 1 ? 'design' : 'designs'}, from US$${from.toLocaleString('en-US')}.`;

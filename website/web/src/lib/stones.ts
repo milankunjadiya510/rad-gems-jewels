@@ -120,11 +120,13 @@ export const shapeLabel = (shape: Shape): string => SHAPE_LABELS[shape];
 
 export const caratText = (carat: number): string => carat.toFixed(2);
 
-/** Page address of a stone, for example "d-10234-oval-1-02-ct-e-vs1". */
+/**
+ * Page address of a stone, for example "d-10234-oval": the stock number and shape only, which never
+ * change. Grades and weight stay out of it (decided 8 December 2026): a stone graded in our workshop
+ * can be regraded by IGI, and its address, saved and shared in inquiries, must not change with it.
+ */
 export function stoneSlug(stone: Stone): string {
-  return [stone.id, stone.shape, caratText(stone.carat).replace('.', '-'), 'ct', stone.colour, stone.clarity]
-    .join('-')
-    .toLowerCase();
+  return `${stone.id}-${stone.shape}`.toLowerCase();
 }
 
 export const stonePath = (stone: Stone): string => withBase(`/laboratory-grown-diamonds/${stoneSlug(stone)}/`);

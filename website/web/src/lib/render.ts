@@ -64,7 +64,8 @@ export function cardHtml(s: Stone, origin: string): string {
     : `<div><dt>Polish</dt><dd>${esc(finishShort(s.polish))}</dd></div>`;
   const badges = [
     sold ? '<span class="badge badge-sold">Sold</span>' : '',
-    s.hasVideo && !sold ? '<span class="badge">360° video</span>' : '',
+    // The videos aren't on the site yet: never suggest a video the page doesn't show.
+    s.hasVideo && !sold ? '<span class="badge">360° video on request</span>' : '',
     s.status === 'on-hold' ? '<span class="badge badge-hold">On hold</span>' : '',
   ].join('');
   const price = sold

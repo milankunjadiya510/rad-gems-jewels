@@ -6,6 +6,7 @@ import { whatsappLink } from '../lib/enquiry';
 import { paymentText } from '../lib/format';
 import { breadcrumbJsonLd, listingPage } from '../lib/listing';
 import { shapePagePath } from '../lib/landing';
+import { liveStoneCollections, stoneCollectionPath } from '../lib/collections';
 import { SHAPE_IDS, SHAPE_LABELS } from '../lib/shapes';
 import { CLARITIES, COLOURS, forSale, getStones } from '../lib/stones';
 
@@ -123,6 +124,13 @@ const faqJsonLd = {
       </div>
     </div>
   </section>
+  {/* Landing pages for sizes, reports and treatment (src/lib/collections.ts), for buyers who
+      know what they want and for search engines, which don't use the filters. */}
+  <nav class="wrap mb-6" aria-label="Collections">
+    <ul class="flex flex-wrap gap-2">
+      {liveStoneCollections().map((c) => <li><a class="filter-btn inline-block no-underline" href={stoneCollectionPath(c)}>{c.label}</a></li>)}
+    </ul>
+  </nav>
   <section class="wrap">
     <DiamondSearch {...listing} />
   </section>

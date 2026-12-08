@@ -4,7 +4,7 @@
 // Protection (E-Commerce) Rules 2020, the DPDP Act 2023, and the rules of the main export markets).
 // Wording rule: every "diamond" needs "laboratory-grown" directly before it.
 import { site } from '../config/site';
-import { orList } from './format';
+import { gstSentence, orList } from './format';
 import { withBase } from './url';
 
 /** A paragraph, or a bulleted list. */
@@ -72,7 +72,7 @@ export const POLICIES: Policy[] = [
         heading: 'Import duties and taxes',
         body: [
           'The buyer pays import duties, taxes and customs fees in the destination country. We include an estimate in your quote, but the final amount is set by your country’s customs.',
-          'Buyers in India pay GST on top of the price, at [GST rate].',
+          gstSentence(),
           'Customs checks can delay a delivery. We are not responsible for delays caused by customs.',
         ],
       },
@@ -155,7 +155,11 @@ export const POLICIES: Policy[] = [
     slug: 'exchange-and-buyback',
     title: 'Exchange and buyback',
     summary: 'Exchange or sell back a laboratory-grown diamond bought from us, and the conditions that apply.',
-    keyPoints: [`Exchange within ${site.returnWindow} of delivery, for a valid reason`, 'Buyback at [x]% of the stone value on your invoice', 'Bring the original invoice and IGI report'],
+    keyPoints: [
+      `Exchange within ${site.returnWindow} of delivery, for a valid reason`,
+      ...(site.buybackPercent === null ? [] : [`Buyback at ${site.buybackPercent}% of the stone value on your invoice`]),
+      'Bring the original invoice and IGI report',
+    ],
     sections: [
       {
         id: 'exchange',

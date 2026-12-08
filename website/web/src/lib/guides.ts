@@ -1,4 +1,4 @@
-// Learn guides (/learn/<slug>/): the twelve buying guides planned in competitor-research.md 6.3,
+// Learn guides (/learn/<slug>/): the buying guides planned in competitor-research.md 6.3,
 // with "exchange and buyback" replaced by "post-growth treatment" until the buyback terms are
 // confirmed, and a ring size guide (4 December 2026). Text rules: the full term "laboratory-grown diamond" wherever "diamond" appears,
 // no other lab named, no "real", "pure", "precious" or eco claims, American English.
@@ -9,6 +9,7 @@ import { RING_SIZER_PATH, RING_SIZES } from './ring-sizes';
 import { CATEGORIES } from './jewelry';
 import { SHAPE_IDS, SHAPE_LABELS, type Shape } from './shapes';
 import { forSale, getStones, IGI_AS_GROWN, type Stone } from './stones';
+import { stockPath } from './collections';
 
 export type Block =
   | string
@@ -277,7 +278,7 @@ export function getGuides(): Guide[] {
         ['Does the growth method change the price?', 'Not by itself. Price follows the 4Cs and treatment. See our [1-carat price guide](/learn/one-carat-laboratory-grown-diamond-price/) for how our stock is priced.'],
       ],
       shop: [
-        ['As-grown stones', '/laboratory-grown-diamonds/?treat=as-grown', 'Stones whose IGI report states no post-growth treatment.'],
+        ['As-grown stones', stockPath('as-grown'), 'Stones with no post-growth treatment, as their IGI report or we state it.'],
         ['All stones', '/laboratory-grown-diamonds/', 'Filter by treatment, grades and price.'],
       ],
       related: ['post-growth-treatment-explained', 'what-is-a-cvd-laboratory-grown-diamond', 'how-to-read-an-igi-report'],
@@ -412,14 +413,100 @@ export function getGuides(): Guide[] {
         },
       ],
       faqs: [
-        ['Does every stone come with an IGI report?', 'Not every one. Each stone page says whether the stone has an IGI report and links to IGI’s own record when it does. A stone without one is graded in our workshop, and we get an IGI report for you on request, included in the price. Small sizes sold to jewelers by sieve come without individual certificates.'],
+        ['Does every stone come with an IGI report?', 'Not every one. Each stone page says whether the stone has an IGI report and links to IGI’s own record when it does. A stone without one is [graded in our workshop](/learn/how-we-grade/), and we get an IGI report for you on request, included in the price. Small sizes sold to jewelers by sieve come without individual certificates.'],
         ['What if the inscription is hard to see?', 'It is very small. Use a 10× loupe, or ask any jeweler to read it under magnification.'],
       ],
       shop: [
         ['Stones with reports', '/laboratory-grown-diamonds/', 'Every stone page links to its IGI record.'],
         ['The full buying guide', '/learn/#reports', 'More on reports and verification.'],
       ],
-      related: ['the-4cs', 'post-growth-treatment-explained', 'what-is-a-cvd-laboratory-grown-diamond'],
+      related: ['how-we-grade', 'the-4cs', 'post-growth-treatment-explained'],
+    },
+
+    // 4b --------------------------------------------------------------------------------------
+    // How we grade stones without an IGI report, and the promise if IGI grades lower (decided
+    // 8 December 2026: more than one grade lower in color or clarity, the buyer may cancel for a
+    // full refund or keep the stone at a lower price). Our grading tools are not confirmed yet.
+    {
+      slug: 'how-we-grade',
+      title: 'How we grade laboratory-grown diamonds',
+      description: 'How our Surat workshop grades stones that have no IGI report yet, how to get an IGI report included in the price, and what we do if IGI grades lower.',
+      short: 'How we grade',
+      eyebrow: 'Grading reports',
+      intro: 'Some stones in our stock have their own IGI report. The others are graded in our Surat workshop, on the same scales IGI uses, until you ask for an IGI report, which is included in the price. Here is how we grade, where our grades can differ from IGI’s, and what we do if they do.',
+      updated: '2026-12-08',
+      sections: [
+        {
+          id: 'two-kinds',
+          heading: 'Two kinds of stone in our stock',
+          blocks: [
+            { list: [
+              '**With an IGI report.** The grades on the stone page are IGI’s, and the report number links to IGI’s own record. The number is also laser-inscribed on the girdle.',
+              '**Without an IGI report yet.** The grades are ours, and the page says “our grading” next to them. The treatment is our own disclosure, never written in IGI’s words.',
+            ] },
+            `Every stone page says which kind it is. You can also see [only stones with an IGI report](${stockPath('igi-certified')}) or [only stones graded by us](/laboratory-grown-diamonds/?cert=none).`,
+          ],
+        },
+        {
+          id: 'method',
+          heading: 'How we grade',
+          blocks: [
+            'We cut and polish every stone in our own Surat workshop, from CVD rough we buy ourselves, so we grade each one where it was cut. We use the same scales as IGI, so you can compare our grades with an IGI report line by line.',
+            { table: {
+              caption: 'What we grade, on IGI’s scales',
+              head: ['Grade', 'Scale'],
+              rows: [
+                ['Carat weight', 'To two decimal places. One carat is 0.2 grams.'],
+                ['Color', 'From D (no color) down the alphabet.'],
+                ['Clarity', 'From FL (flawless) to I (included), seen under 10× magnification.'],
+                ['Cut', 'For round brilliants: Ideal, Excellent, Very good or Good.'],
+                ['Polish and symmetry', 'Ideal, Excellent, Very good or Good, for every shape.'],
+                ['Measurements', 'Length × width × depth in millimeters.'],
+                ['Growth method and treatment', 'CVD, and whether the stone was treated after growth, as we disclose it.'],
+              ],
+            } },
+            { note: '[Our grading tools, lighting and reference stones: to confirm]' },
+          ],
+        },
+        {
+          id: 'differences',
+          heading: 'Where our grades can differ from IGI’s',
+          blocks: [
+            'Color and clarity are judged by eye, clarity under magnification. Two skilled graders can place the same stone one grade apart: G or H for color, VS1 or VS2 for clarity. Carat weight and measurements rarely differ.',
+            'That is why a stone we graded says “our grading” on its page, and never “IGI”.',
+          ],
+        },
+        {
+          id: 'if-igi-grades-lower',
+          heading: 'If IGI grades lower than we did',
+          blocks: [
+            'You can ask for an IGI report on any stone that has none yet. It is included in the price, trade prices too. It only adds time before dispatch, and your quote confirms how much.',
+            { note: 'If IGI grades the color or clarity of your stone more than one grade lower than we did, you choose: cancel the order for a full refund, or keep the stone at a lower price that matches IGI’s grades.' },
+            'A difference of one grade is a normal difference between graders, and the order stays as quoted.',
+          ],
+        },
+        {
+          id: 'check-yourself',
+          heading: 'Checking a stone yourself',
+          blocks: [
+            { steps: [
+              'Ask for an IGI report before dispatch. Then check it on [IGI’s website](https://www.igi.org/Verify-Your-Report/), as explained in [how to read an IGI report](/learn/how-to-read-an-igi-report/).',
+              'When the stone arrives, compare its weight and measurements with the stone page, or ask a jeweler you trust to check them.',
+              `If something is not as described, contact us within ${site.returnWindow} of delivery. See our [returns policy](/policies/returns/).`,
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['Is your grading the same as IGI’s?', 'We use the same scales, so the grades can be compared directly. But our grades are our own, and the stone page says so. Only an IGI report gives IGI’s grades.'],
+        ['Does an IGI report cost extra?', 'No. It is included in the price, trade prices too. It adds time before dispatch, and your quote confirms how long.'],
+        ['What happens if IGI grades my stone lower?', 'If the color or clarity is more than one grade lower than ours, you choose: cancel for a full refund, or keep the stone at a lower price that matches IGI’s grades. A difference of one grade does not change the order.'],
+      ],
+      shop: [
+        ['Stones with an IGI report', stockPath('igi-certified'), 'IGI’s grades, with a link to IGI’s own record.'],
+        ['Stones graded by us', '/laboratory-grown-diamonds/?cert=none', 'IGI report on request, included in the price.'],
+      ],
+      related: ['how-to-read-an-igi-report', 'the-4cs', 'post-growth-treatment-explained'],
     },
 
     // 5 ---------------------------------------------------------------------------------------
@@ -680,7 +767,7 @@ export function getGuides(): Guide[] {
         ['Do jewelers get different prices?', 'Yes. Our trade price list, in US$ per carat by size, is on the For jewelers page, for orders of US$5,000 or more.'],
       ],
       shop: [
-        ['All 0.90 to 1.19 ct stones', '/laboratory-grown-diamonds/?carat=0.9-1.19', 'Every stone in this size, with its price.'],
+        ['All 0.90 to 1.19 ct stones', stockPath('1-carat'), 'Every stone in this size, with its price.'],
         ['Under 1 carat', '/laboratory-grown-diamonds/?carat=0.9-0.99', 'Nearly the same size, often for less.'],
       ],
       related: ['the-4cs', 'choosing-a-shape', 'engagement-ring-guide'],
@@ -814,7 +901,7 @@ export function getGuides(): Guide[] {
         ['Will white gold turn yellow?', 'Over years the rhodium plating can wear and show a faint warm tone. Replating restores the bright white.'],
       ],
       shop: [
-        ['Gold jewelry', '/jewelry/?metal=gold', 'Every design in 18K and 14K gold.'],
+        ['Gold jewelry', stockPath('gold'), 'Every design in 18K and 14K gold.'],
         ['Custom design', '/custom-design/', 'Choose the karat and gold color for your piece.'],
       ],
       related: ['silver-jewelry-with-laboratory-grown-diamonds', 'engagement-ring-guide', 'mangalsutra-guide'],
@@ -869,7 +956,7 @@ export function getGuides(): Guide[] {
         ['Can plating be renewed?', 'Yes. A jeweler can replate rhodium when it wears.'],
       ],
       shop: [
-        ['Silver jewelry', '/jewelry/?metal=silver', 'Every design in 925 sterling silver.'],
+        ['Silver jewelry', stockPath('silver'), 'Every design in 925 sterling silver.'],
         ['All jewelry', '/jewelry/', 'Gold and silver, set with laboratory-grown diamonds.'],
       ],
       related: ['gold-karats-hallmark-huid', 'the-4cs', 'mangalsutra-guide'],
@@ -1071,7 +1158,7 @@ export function getGuides(): Guide[] {
         ['How do I find as-grown stones?', 'Use the Treatment filter under “All filters” on our search, or open the as-grown link on this page.'],
       ],
       shop: [
-        ['As-grown stones', '/laboratory-grown-diamonds/?treat=as-grown', 'IGI states no post-growth treatment.'],
+        ['As-grown stones', stockPath('as-grown'), 'No post-growth treatment, as their IGI report or we state it.'],
         ['Treated stones', '/laboratory-grown-diamonds/?treat=post-growth', 'Treated after growth, disclosed in IGI’s words.'],
       ],
       related: ['cvd-vs-hpht', 'how-to-read-an-igi-report', 'the-4cs'],

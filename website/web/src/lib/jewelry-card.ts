@@ -15,6 +15,8 @@ export interface JewelryCardData {
   /** Page address, with the base folder. */
   path: string;
   category: Category;
+  /** The main category and any it is also listed in, for the jewelry list's category filter. */
+  categories: Category[];
   categoryLabel: string;
   /** For example "18K gold with laboratory-grown diamonds (CVD)". */
   kind: string;
@@ -32,7 +34,7 @@ export interface JewelryCardData {
 
 export function jewelryCardHtml(d: JewelryCardData, headingLevel: 'h2' | 'h3' = 'h3'): string {
   const h = headingLevel;
-  return `<article class="stone-card" data-item data-category="${d.category}" data-metal="${d.metal}" data-price="${d.price}" data-order="${d.order}" data-new="${d.isNew}" data-ready="${d.ready}" data-carat="${d.carat}" data-shape="${esc(d.shape)}">
+  return `<article class="stone-card" data-item data-category="${d.categories.join(' ')}" data-metal="${d.metal}" data-price="${d.price}" data-order="${d.order}" data-new="${d.isNew}" data-ready="${d.ready}" data-carat="${d.carat}" data-shape="${esc(d.shape)}">
   <a class="stone-media" href="${d.path}" tabindex="-1" aria-hidden="true">${jewelryArt(d.category, 'stone-art')}<span class="badge">${d.ready ? 'Ready to ship' : 'Made to order'}</span>${d.isNew ? '<span class="badge badge-new">New</span>' : ''}</a>
   <div class="stone-body">
     <div class="stone-head">

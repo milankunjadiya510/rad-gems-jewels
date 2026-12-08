@@ -9,6 +9,7 @@ import { generalMessage, whatsappLink } from '../../lib/enquiry';
 import { CATEGORIES, getJewelry, type Category } from '../../lib/jewelry';
 import { breadcrumbJsonLd } from '../../lib/listing';
 import { categoryPagePath } from '../../lib/landing';
+import { jewelryCollectionPath, liveJewelryCollections } from '../../lib/collections';
 import { SHAPE_IDS, SHAPE_LABELS } from '../../lib/shapes';
 
 const items = [...getJewelry()].sort((a, b) => a.order - b.order);
@@ -55,6 +56,9 @@ const shapes = SHAPE_IDS.filter((s) => items.some((i) => i.center?.shape === s))
         </p>
         <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
           {categories.map((c) => <li><a class="link-line" href={categoryPagePath(c)}>{CATEGORIES[c]}</a></li>)}
+        </ul>
+        <ul class="mt-4 flex flex-wrap gap-2" aria-label="Collections">
+          {liveJewelryCollections().map((c) => <li><a class="filter-btn inline-block no-underline" href={jewelryCollectionPath(c)}>{c.label}</a></li>)}
         </ul>
       </div>
       {/* The stones the jewelry is set with. Never a jewelry picture that could pass for a product
@@ -142,6 +146,7 @@ const shapes = SHAPE_IDS.filter((s) => items.some((i) => i.center?.shape === s))
       {items.map((item) => <JewelryCard item={item} headingLevel="h2" />)}
     </div>
     <p id="jewelry-empty" class="empty" hidden>No designs match. Change a filter, or reset them all.</p>
+    <p class="needs-js mt-8 text-center"><button type="button" id="jewelry-more" class="btn" hidden>Show more designs</button></p>
   </section>
 
   <PartnerCraft />

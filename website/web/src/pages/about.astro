@@ -6,6 +6,7 @@ import PartnerCraft from '../components/PartnerCraft.astro';
 import { site } from '../config/site';
 import { emailLink, generalMessage, whatsappLink } from '../lib/enquiry';
 import { breadcrumbJsonLd } from '../lib/listing';
+import { confirmedValue, paymentText } from '../lib/format';
 import { HERO_SIZES, PHOTOS } from '../lib/photos';
 
 // The 40 years are the families' cutting and polishing in Surat: never suggest 40 years of
@@ -14,6 +15,23 @@ import { HERO_SIZES, PHOTOS } from '../lib/photos';
 const origin = (Astro.site ?? Astro.url).origin;
 // The site's home address, including the base folder on GitHub Pages.
 const home = new URL(withBase('/'), origin).href;
+// "Who you are dealing with": facts a buyer paying in advance can rely on, and check. Details
+// still in [brackets] in site.ts (legal name, address, GSTIN, IEC) are left out until confirmed,
+// then appear here and in the structured data by themselves.
+const legalName = confirmedValue(site.legalName);
+const address = confirmedValue(site.address);
+const gstin = confirmedValue(site.gstin);
+const iec = confirmedValue(site.iec);
+const identity: Array<[string, string, string?]> = [
+  ['Business', legalName ? `${legalName}, trading as ${site.brand}` : site.brand],
+  ['Where', `${address ?? 'Surat, Gujarat, India'}. There is no showroom; office visits are by appointment.`],
+  ['Background', 'Our families have cut and polished in Surat for 40 years. We cut and polish our laboratory-grown diamonds in our own workshop; our jewelry is crafted by trusted manufacturing partners.'],
+  ...(gstin ? [['GSTIN', gstin, 'https://services.gst.gov.in/services/searchtp'] as [string, string, string]] : []),
+  ...(iec ? [['Import Export Code', iec] as [string, string]] : []),
+  ['Paying', `Only after we confirm every detail with you in writing, by ${paymentText()}.`],
+  ['Before you pay', `${site.liveVideoCall ? 'See the stone or piece on a live video call. ' : ''}We can hold an available stone for ${site.holdTime}.`],
+  ['Hours', `${site.hours}. We reply ${site.replyTime}.`],
+];
 const values = [
   ['Craft', 'Every stone is planned, cut and polished in our own Surat workshop, not bought in polished from a trader.'],
   ['Transparency', 'Each stone comes with its IGI report, or with an IGI report on request, included in the price. Growth method and any post-growth treatment are always stated.'],
@@ -31,6 +49,9 @@ const aboutJsonLd = {
     description: `${site.descriptor} (CVD), cut and polished in Surat, India.`,
     url: home,
     address: { '@type': 'PostalAddress', addressLocality: 'Surat', addressRegion: 'Gujarat', addressCountry: 'IN' },
+    // Added by themselves once confirmed in site.ts.
+    ...(legalName ? { legalName } : {}),
+    ...(gstin ? { taxID: gstin } : {}),
   },
 };
 ---
@@ -115,6 +136,22 @@ const aboutJsonLd = {
         </li>
       ))}
     </ul>
+  </section>
+
+  <section class="wrap section !pt-0" aria-labelledby="identity-heading">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">Buying from us</p>
+      <h2 id="identity-heading" class="title-xl mt-4">Who you are dealing with</h2>
+      <p class="mt-4">You pay in advance, so you should know exactly who we are. Here is what you can rely on, and check.</p>
+    </div>
+    <dl class="spec-table mt-8 max-w-3xl">
+      {identity.map(([label, value, check]) => (
+        <div class="grid gap-1 border-b border-line py-3 sm:grid-cols-[12rem_1fr]">
+          <dt class="font-semibold text-ink">{label}</dt>
+          <dd>{value}{check && <> · <a href={check} target="_blank" rel="noopener">Check it on the GST portal</a></>}</dd>
+        </div>
+      ))}
+    </dl>
   </section>
 
   <section class="wrap" aria-labelledby="talk-heading">

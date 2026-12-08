@@ -30,6 +30,13 @@ export const isApprox = (code: string): boolean => code !== 'USD';
 export const orList = (items: readonly string[]): string =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} or ${items[items.length - 1]}`;
 
+/** A business detail from site.ts, or null while it is still a [placeholder]. */
+export const confirmedValue = (value: string): string | null => (value.includes('[') ? null : value);
+
+/** "Buyers in India pay GST on top of the price, at 3%." The rate is left out until it is confirmed. */
+export const gstSentence = (on = 'on top of the price'): string =>
+  `Buyers in India pay GST ${on}${site.gstRate ? `, at ${site.gstRate}` : ''}.`;
+
 /** "PayPal or Payoneer (Razorpay or bank transfer for buyers in India)". */
 export const paymentText = (): string =>
   `${orList(site.paymentMethods.international)} (${orList(site.paymentMethods.india)} for buyers in India)`;

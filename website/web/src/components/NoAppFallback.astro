@@ -1,0 +1,19 @@
+---
+// Under the inquiry buttons: a way in for buyers whose computer has no WhatsApp and no mail app
+// set up, where both buttons do nothing. Shows the email address as text (works without
+// JavaScript) and, with JavaScript, buttons to copy the address and the ready-made message.
+// messageFrom names the element holding the message, when the page rewrites it (jewelry options).
+import { site } from '../config/site';
+
+interface Props {
+  message: string;
+  messageFrom?: string;
+}
+const { message, messageFrom } = Astro.props;
+---
+
+<p class="mt-2 text-xs text-muted">
+  No WhatsApp or mail app? Write to <a href={`mailto:${site.email}`}>{site.email}</a><span class="needs-js">
+    · <button type="button" class="link-btn js-copy" data-copy={site.email} data-copied="Address copied">Copy address</button>
+    · <button type="button" class="link-btn js-copy" data-copy={message} data-copy-from={messageFrom} data-copied="Message copied">Copy the message</button></span>
+</p>

@@ -28,6 +28,20 @@ export const site = {
   dispatchTime: '2 to 3 business days',
   /** Refund or exchange of diamonds and jewelry, for a valid and acceptable reason (confirmed 3 December 2026). */
   returnWindow: '10 business days',
+  /** How long we hold a stone for a buyer who asks (confirmed 8 December 2026). */
+  holdTime: '48 hours',
+  /** We show a stone or piece on a live WhatsApp video call, on request (confirmed 8 December 2026). */
+  liveVideoCall: true,
+  /**
+   * Buyback, as a percentage of the laboratory-grown diamond value on the invoice, for example 70.
+   * Not confirmed yet: while it is null the site hides the buyback figure (decided 8 December 2026).
+   */
+  buybackPercent: null as number | null,
+  /**
+   * GST that buyers in India pay on top of the price, as written, for example "3%". Not confirmed
+   * yet: while it is null the site says only that GST is added (decided 8 December 2026).
+   */
+  gstRate: null as string | null,
   /**
    * Accepted after the order details are confirmed with the customer on WhatsApp and email.
    * International buyers: PayPal or Payoneer (confirmed 1 December 2026). Buyers in India:

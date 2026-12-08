@@ -1,0 +1,115 @@
+---
+// Stone landing pages (/laboratory-grown-diamonds/1-carat/, /igi-certified/ and so on), defined in
+// src/lib/collections.ts. Built only when at least MIN_ITEMS stones match. They sit beside the
+// stone pages ([slug].astro); stone addresses always start with their stock number, so the two
+// never meet.
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { emptyState, sortStones } from '../../lib/filters';
+import { money } from '../../lib/format';
+import { collectionStones, liveStoneCollections, SHOWN, stoneCollectionPath, type StoneCollection } from '../../lib/collections';
+import { shapePagePath } from '../../lib/landing';
+import { breadcrumbJsonLd } from '../../lib/listing';
+import { cardHtml } from '../../lib/render';
+import { SHAPE_IDS, SHAPE_LABELS } from '../../lib/shapes';
+import { isCertified, stoneName, stonePath } from '../../lib/stones';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths = (() =>
+  liveStoneCollections().map((collection) => ({ params: { collection: collection.slug }, props: { collection } }))) satisfies GetStaticPaths;
+
+const { collection } = Astro.props as { collection: StoneCollection };
+const origin = (Astro.site ?? Astro.url).origin;
+const stones = sortStones(collectionStones(collection), emptyState().sort);
+const shown = stones.slice(0, SHOWN);
+const prices = stones.map((s) => s.priceUsd).filter((p): p is number => p !== null);
+const from = prices.length ? Math.min(...prices) : null;
+const carats = stones.map((s) => s.carat);
+const caratRange = `${Math.min(...carats).toFixed(2)} to ${Math.max(...carats).toFixed(2)} ct`;
+// Facts about this page's own stock, so the page says what no other page says.
+const shapes = SHAPE_IDS.filter((shape) => stones.some((s) => s.shape === shape));
+const withReport = stones.filter((s) => isCertified(s)).length;
+const rounds = stones.filter((s) => s.shape === 'round');
+const roundSize =
+  rounds.length >= 2
+    ? `Round stones here measure ${Math.min(...rounds.map((s) => s.widthMm)).toFixed(1)} to ${Math.max(...rounds.map((s) => s.lengthMm)).toFixed(1)} mm across.`
+    : null;
+const stockFacts = [
+  `${stones.length} stones in ${shapes.length} ${shapes.length === 1 ? 'shape' : 'shapes'}.`,
+  collection.slug === 'igi-certified' ? null : `${withReport} of them with an IGI report; for the rest, an IGI report is on request, included in the price.`,
+  roundSize,
+].filter((f): f is string => f !== null);
+
+const path = stoneCollectionPath(collection);
+const description = `${stones.length} ${collection.phrase}, cut in Surat${
+  from !== null ? `, from US$${from.toLocaleString('en-US')}` : ''
+}. Free insured shipping worldwide.`;
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: collection.title,
+  numberOfItems: shown.length,
+  itemListElement: shown.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(stonePath(s), origin).href, name: stoneName(s) })),
+};
+---
+
+<Base
+  title={collection.title}
+  description={description.length <= 160 ? description : `${collection.title}, cut in Surat. Free insured shipping worldwide.`}
+  jsonLd={[
+    breadcrumbJsonLd([['Home', '/'], ['Laboratory-grown diamonds', '/laboratory-grown-diamonds/'], [collection.label, path]], origin),
+    itemList,
+  ]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="hero-in max-w-3xl">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/laboratory-grown-diamonds/')}>Laboratory-grown diamonds</a><span aria-hidden="true">/</span><span aria-current="page">{collection.label}</span>
+        </nav>
+        <p class="eyebrow mt-8">{collection.eyebrow}</p>
+        <h1 class="title-xl mt-4">{collection.title}</h1>
+        <p class="lede mt-5">{collection.intro}</p>
+        <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4">
+          <div><dt class="filter-label">In stock</dt><dd class="text-2xl font-light text-ink">{stones.length}</dd></div>
+          <div><dt class="filter-label">Carat range</dt><dd class="text-2xl font-light text-ink">{caratRange}</dd></div>
+          {from !== null && <div><dt class="filter-label">From</dt><dd class="text-2xl font-light text-ink"><span data-usd={from}>{money(from, 'USD')}</span></dd></div>}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap mt-12">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <h2 class="text-2xl">{stones.length > shown.length ? `The newest ${shown.length} of ${stones.length} stones` : `${stones.length} stones available`}</h2>
+      <a class="needs-js btn btn-sm" href={withBase(collection.searchPath)}>
+        {stones.length > shown.length ? `See all ${stones.length} and filter` : 'Filter by grade and price'} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <p class="mt-2 text-sm text-muted">{stockFacts.join(' ')}</p>
+    <div class="stone-grid mt-6" set:html={shown.map((s) => cardHtml(s, origin)).join('')} />
+  </section>
+
+  <section class="wrap section grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+    <div data-reveal>
+      <p class="eyebrow">Buying advice</p>
+      <h2 class="title-lg mt-4">Before you choose</h2>
+      <a class="link-line mt-6" href={withBase(collection.guide[0])}>{collection.guide[1]} <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <ol class="grid gap-4">
+      {collection.tips.map((tip, i) => (
+        <li class="tile flex gap-5 p-6" data-reveal style={`--d:${i}`}>
+          <span class="tile-num">{String(i + 1).padStart(2, '0')}</span>
+          <p>{tip}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="wrap">
+    <h2 class="eyebrow no-rule">By shape</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      {shapes.map((shape) => <li><a class="filter-btn inline-block no-underline" href={shapePagePath(shape)}>{SHAPE_LABELS[shape]}</a></li>)}
+    </ul>
+  </section>
+</Base>

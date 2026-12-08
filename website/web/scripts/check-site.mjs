@@ -55,7 +55,9 @@ for (const file of pages) {
   if (!title) fail(page, 'no title');
   else {
     titles.set(title, [...(titles.get(title) ?? []), page]);
-    if (title.length > LONG_TITLE) warnings.push(`• ${page}: title is ${title.length} characters; search results cut it off`);
+    // Count the characters a reader sees: "&#39;" is one apostrophe.
+    const shown = title.replace(/&(#\d+|#x[0-9a-f]+|[a-z]+);/gi, '_').length;
+    if (shown > LONG_TITLE) warnings.push(`• ${page}: title is ${shown} characters; search results cut it off`);
   }
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1]?.trim();
   if (!description) fail(page, 'no description');

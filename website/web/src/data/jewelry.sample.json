@@ -28,7 +28,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "ring": [
@@ -85,7 +85,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -144,7 +144,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -202,8 +202,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -253,8 +253,8 @@
    "clarity": "VS–SI"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "ring": [
@@ -307,7 +307,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "ring": [
@@ -361,8 +361,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "ring": [
@@ -417,7 +417,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -469,8 +469,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -525,7 +525,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "ring": [
@@ -575,8 +575,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "ring": [
@@ -631,7 +631,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -671,8 +671,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -712,8 +712,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -756,7 +756,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -792,8 +792,8 @@
    "clarity": "VS–SI"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -834,7 +834,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -874,8 +874,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -915,8 +915,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "letter": true
@@ -954,8 +954,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -993,8 +993,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "length": [
@@ -1035,8 +1035,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "length": [
@@ -1079,8 +1079,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "length": [
@@ -1124,7 +1124,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "bangle": [
@@ -1166,8 +1166,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "length": [
@@ -1211,7 +1211,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "length": [
@@ -1252,8 +1252,8 @@
    "clarity": "VS–SI"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "length": [
@@ -1298,7 +1298,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -1334,8 +1334,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -1352,6 +1352,9 @@
   "name": "Atlas men's band",
   "slug": "atlas-mens-band-r-0131",
   "category": "mens",
+  "alsoIn": [
+   "wedding-bands"
+  ],
   "metal": "gold",
   "karat": 18,
   "colors": [
@@ -1375,7 +1378,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -1428,7 +1431,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -1484,8 +1487,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -1544,7 +1547,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "ring": [
@@ -1599,7 +1602,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "ring": [
@@ -1654,7 +1657,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -1708,8 +1711,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "ring": [
@@ -1764,7 +1767,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -1800,8 +1803,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -1843,8 +1846,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -1885,7 +1888,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -1925,8 +1928,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -1965,8 +1968,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "length": [
@@ -2012,7 +2015,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "length": [
@@ -2057,8 +2060,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "length": [
@@ -2099,8 +2102,8 @@
    "clarity": "VS–SI"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "length": [
@@ -2144,7 +2147,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": {
    "length": [
@@ -2189,7 +2192,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -2206,6 +2209,9 @@
   "name": "Orion men's signet ring",
   "slug": "orion-mens-signet-ring-r-0132",
   "category": "mens",
+  "alsoIn": [
+   "rings"
+  ],
   "metal": "gold",
   "karat": 18,
   "colors": [
@@ -2229,7 +2235,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "ring": [
@@ -2258,6 +2264,9 @@
   "name": "Men's square stud earrings",
   "slug": "mens-square-stud-earrings-e-0209",
   "category": "mens",
+  "alsoIn": [
+   "earrings"
+  ],
   "metal": "gold",
   "karat": 14,
   "colors": [
@@ -2280,8 +2289,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -2298,6 +2307,9 @@
   "name": "Men's curb link bracelet",
   "slug": "mens-curb-link-bracelet-b-0506",
   "category": "mens",
+  "alsoIn": [
+   "bracelets"
+  ],
   "metal": "silver",
   "karat": null,
   "colors": [],
@@ -2317,8 +2329,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": {
    "length": [
@@ -2364,7 +2376,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -2419,8 +2431,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -2478,8 +2490,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -2537,7 +2549,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -2589,8 +2601,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -2642,8 +2654,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -2697,8 +2709,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -2752,8 +2764,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -2809,7 +2821,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -2863,8 +2875,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -2919,8 +2931,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -2976,7 +2988,7 @@
   },
   "treatment": "as-grown",
   "treatmentDetail": null,
-  "certificate": "IGI",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -3028,8 +3040,8 @@
    "clarity": "VS–SI"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {
@@ -3081,8 +3093,8 @@
    "clarity": "VS–SI"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "made-to-order",
   "sizes": null,
   "priceUsd": {
@@ -3137,8 +3149,8 @@
    "clarity": "VS"
   },
   "treatment": "post-growth",
-  "treatmentDetail": "Indications of post-growth treatment",
-  "certificate": "IGI",
+  "treatmentDetail": "Post-growth treated",
+  "reportNo": null,
   "availability": "ready",
   "sizes": null,
   "priceUsd": {

@@ -152,6 +152,24 @@ document.querySelectorAll<HTMLButtonElement>('.js-copy-link').forEach((btn) => {
   });
 });
 
+// Copy buttons for buyers without WhatsApp or a mail app: data-copy holds the text, or
+// data-copy-from names an element whose current text is copied (a message the page rewrites).
+document.querySelectorAll<HTMLButtonElement>('.js-copy').forEach((btn) => {
+  const label = btn.textContent;
+  btn.addEventListener('click', async () => {
+    const from = btn.dataset.copyFrom ? document.querySelector(btn.dataset.copyFrom) : null;
+    const text = from?.textContent ?? btn.dataset.copy ?? '';
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(btn.dataset.copied ?? 'Copied');
+      btn.textContent = btn.dataset.copied ?? 'Copied';
+      setTimeout(() => (btn.textContent = label), 2500);
+    } catch {
+      btn.textContent = 'Copy failed';
+    }
+  });
+});
+
 // ----- Scroll: header state, progress bar, back-to-top ------------------------------------
 const progress = document.querySelector<HTMLElement>('.scroll-progress');
 const tocBar = document.querySelector<HTMLElement>('.toc-bar');
@@ -291,6 +309,8 @@ const mainCta = document.querySelector('[data-main-cta]');
 if (mainCta && 'IntersectionObserver' in window) {
   new IntersectionObserver(([entry]) => {
     document.body.classList.toggle('cta-out', !entry.isIntersecting && entry.boundingClientRect.top < 0);
+    // Phones show the bar all the time, except while these buttons are on screen.
+    document.body.classList.toggle('cta-in', entry.isIntersecting);
   }).observe(mainCta);
 }
 

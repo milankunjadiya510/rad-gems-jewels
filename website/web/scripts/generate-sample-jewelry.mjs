@@ -121,6 +121,15 @@ const WATCHES = [
     watch('cushion', 36, 9.5, 'automatic', 'Midnight blue dial with dot markers', 'sapphire', 'strap', 'Brown leather strap, 18 mm wide, with a pin buckle', [15, 20], 'Bezel')],
 ];
 
+// Other categories a design is also listed in, besides its main one (which sets the breadcrumb):
+// a men's band is also a wedding band, men's studs are also earrings, and so on.
+const ALSO_IN = {
+  'R-0131': ['wedding-bands'],
+  'R-0132': ['rings'],
+  'E-0209': ['earrings'],
+  'B-0506': ['bracelets'],
+};
+
 const round2 = (n) => Math.round(n * 100) / 100;
 const slugify = (text) => text.toLowerCase().replace(/[éè]/g, 'e').replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -151,6 +160,7 @@ const items = designs.map(({ code, name, category, metal, colorsOrPlating, net, 
     name,
     slug: `${slugify(name)}-${code.toLowerCase()}`,
     category,
+    ...(ALSO_IN[code] ? { alsoIn: ALSO_IN[code] } : {}),
     metal: silver ? 'silver' : 'gold',
     karat: silver ? null : metal,
     colors: silver ? [] : colorsOrPlating,
@@ -165,9 +175,10 @@ const items = designs.map(({ code, name, category, metal, colorsOrPlating, net, 
     stoneCount,
     quality: { color: quality[0], clarity: quality[1] },
     treatment,
-    // IGI's wording for treated stones; real records copy the report's statement exactly.
-    treatmentDetail: treatment === 'post-growth' ? 'Indications of post-growth treatment' : null,
-    certificate: 'IGI',
+    // Sample pieces have no IGI jewelry report yet (one is on request), so a treated piece uses our
+    // own disclosure. A real piece with a report copies the report's statement exactly instead.
+    treatmentDetail: treatment === 'post-growth' ? 'Post-growth treated' : null,
+    reportNo: null,
     availability,
     sizes,
     priceUsd: details

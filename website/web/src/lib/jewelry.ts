@@ -1,7 +1,9 @@
 // Jewelry data and text. Used by the pages (server) and by the product page script (browser).
 import sample from '../data/jewelry.sample.json';
 import { SHAPE_LABELS, type Shape } from './shapes';
-import { assertTreatmentInfo, caratText, type TreatmentInfo } from './stones';
+import { assertTreatmentInfo, caratText, OUR_TREATED, type TreatmentInfo } from './stones';
+import { COUNTRY_LINE, listedPrice } from './enquiry';
+import { orList } from './format';
 import { withBase } from './url';
 import type { JewelryCardData } from './jewelry-card';
 
@@ -45,7 +47,12 @@ interface JewelryBase {
   code: string;
   name: string;
   slug: string;
+  /** Main category: the breadcrumb and the card label. */
   category: Category;
+  /** Other categories the design is also listed in, for example a men's band in Wedding bands. */
+  alsoIn?: Category[];
+  /** The business's own description of the design (how it is made, how it wears), when written. */
+  description?: string;
   metal: 'gold' | 'silver';
   karat: 14 | 18 | null;
   /** Gold colors the design is made in. Empty for silver. */
@@ -59,7 +66,12 @@ interface JewelryBase {
   totalCarat: number;
   stoneCount: number;
   quality: { color: string; clarity: string };
-  certificate: 'IGI';
+  /**
+   * The piece's own IGI jewelry report number, or null when it has none yet. Without one, an IGI
+   * report is on request, included in the price (decided 8 December 2026), and the treatment is
+   * our own disclosure: never quote IGI's words for a report that doesn't exist.
+   */
+  reportNo: string | null;
   availability: 'ready' | 'made-to-order';
   sizes: { ring?: string[]; length?: string[]; bangle?: string[]; letter?: boolean } | null;
   /** Price in US$, before GST, split into its parts. Watches also list the movement. */
@@ -77,15 +89,29 @@ export type Jewelry = JewelryBase & TreatmentInfo;
 export const getJewelry = (): Jewelry[] => {
   const items = sample as unknown[];
   items.forEach((item, index) => {
-    const record = item as { code?: string; category?: string; watch?: unknown };
+    const record = item as { code?: string; category?: string; watch?: unknown; reportNo?: unknown; treatment?: unknown; treatmentDetail?: unknown };
     const reference = `Jewelry ${record?.code ?? index}`;
     assertTreatmentInfo(item, reference);
+    if (record.reportNo !== null && (typeof record.reportNo !== 'string' || !record.reportNo)) {
+      throw new TypeError(`${reference}: reportNo must be the IGI jewelry report number, or null`);
+    }
+    if (record.reportNo === null && record.treatment === 'post-growth' && record.treatmentDetail !== OUR_TREATED) {
+      throw new TypeError(`${reference}: a piece without a report states treatment as "${OUR_TREATED}"`);
+    }
+    const also = (item as { alsoIn?: unknown }).alsoIn;
+    if (also !== undefined && (!Array.isArray(also) || also.some((c) => !(c in CATEGORIES) || c === record.category))) {
+      throw new TypeError(`${reference}: alsoIn must list other categories, not the main one`);
+    }
     if ((record.category === 'watches') !== (record.watch !== undefined)) {
       throw new TypeError(`${reference}: watches need watch details, and only watches can have them`);
     }
   });
   return items as Jewelry[];
 };
+
+/** True when the design is listed in the category, as its main one or as one of alsoIn. */
+export const inCategory = (item: Pick<Jewelry, 'category' | 'alsoIn'>, category: Category): boolean =>
+  item.category === category || (item.alsoIn?.includes(category) ?? false);
 
 export const jewelryPath = (item: Jewelry): string => withBase(`/jewelry/${item.slug}/`);
 
@@ -111,6 +137,20 @@ export const kindText = (item: Jewelry): string =>
 export const jewelryTitle = (item: Jewelry): string =>
   `${item.name}, ${metalShort(item)}, ${caratText(item.totalCarat)} ct ${stoneWord(item.stoneCount)} (CVD)`;
 
+/**
+ * Search title, 65 characters or fewer, always with the full term: "Aria solitaire ring, 18K gold,
+ * 0.50 ct laboratory-grown diamond". Shorter forms are used when the design's name is long.
+ */
+export function jewelrySeoTitle(item: Jewelry): string {
+  const term = stoneWord(item.stoneCount);
+  const options = [
+    `${item.name}, ${metalShort(item)}, ${caratText(item.totalCarat)} ct ${term}`,
+    `${item.name}, ${metalShort(item)}, ${term}`,
+    `${item.name}, ${term}`,
+  ];
+  return options.find((t) => t.length <= 65) ?? options[options.length - 1];
+}
+
 export const shapeName = (shape: Shape): string => SHAPE_LABELS[shape].toLowerCase();
 
 export function centerText(item: Jewelry): string | null {
@@ -125,6 +165,40 @@ export function sideText(item: Jewelry): string | null {
   const s = item.side;
   if (!s) return null;
   return `${s.count} ${shapeName(s.shape)} ${stoneWord(s.count)}, ${caratText(s.caratTotal)} ct total`;
+}
+
+/**
+ * "About this design": a short summary written from the design's own data (metal, stones, sizes,
+ * how it is made). When the business writes a description for a design (`description`), the page
+ * shows that first. Facts only: nothing about how it looks or wears that the data doesn't say.
+ */
+export function designSummary(item: Jewelry): string[] {
+  const metal =
+    item.metal === 'silver'
+      ? `925 sterling silver${item.plating ? `, ${item.plating} plated` : ''}`
+      : item.colors.length > 1
+        ? `${item.karat}K gold, in ${orList(item.colors.map((c) => COLOR_LABELS[c]))} gold`
+        : `${item.karat}K ${COLOR_LABELS[item.colors[0]]} gold`;
+  const center = centerText(item);
+  const side = sideText(item);
+  // One center stone reads "a 0.50 ct round laboratory-grown diamond at its center".
+  const centerPart = center && item.center?.count === 1 ? `a ${center} at its center` : center;
+  const stones =
+    centerPart && side ? `${centerPart}, with ${side} around it, ${caratText(item.totalCarat)} ct in all` : centerPart ?? side ?? '';
+  const ranges: string[] = [];
+  const span = (list: string[], unit: (v: string) => string) => (list.length > 1 ? `${unit(list[0])} to ${unit(list[list.length - 1])}` : unit(list[0]));
+  if (item.sizes?.ring?.length) ranges.push(`ring sizes ${span(item.sizes.ring, (v) => `US ${v}`)}`);
+  if (item.sizes?.length?.length) ranges.push(`lengths ${span(item.sizes.length, (v) => `${v} in`)}`);
+  if (item.sizes?.bangle?.length) ranges.push(`bangle sizes ${span(item.sizes.bangle, (v) => v)}`);
+  // Pairs are plural: "The Classic stud earrings are made in…; they hold…".
+  const plural = /s$/i.test(item.name);
+  return [
+    `The ${item.name} ${plural ? 'are' : 'is'} made in ${metal}, with ${item.netWeightG.toFixed(2)} g of metal. ${plural ? 'They hold' : 'It holds'} ${stones}, grown by CVD and graded ${item.quality.color.length === 2 ? `${item.quality.color[0]} to ${item.quality.color[1]}` : item.quality.color} color and ${item.quality.clarity} clarity.`,
+    ...(ranges.length ? [`We make ${plural ? 'them' : 'it'} in ${orList(ranges)}.`] : []),
+    item.availability === 'ready'
+      ? `${plural ? 'These are' : 'This piece is'} ready to ship.`
+      : 'Each piece is made for you by our jewelry manufacturing partners, after you confirm the order.',
+  ];
 }
 
 const CASE_SHAPES: Record<WatchSpec['caseShape'], string> = {
@@ -253,9 +327,10 @@ export function choicesText(item: Jewelry, choices: Choices): string {
 
 export function jewelryMessage(item: Jewelry, choices: Choices, pageUrl: string, trade = false): string {
   const piece = `${item.code} ${item.name} (${choicesText(item, choices)}), with ${stoneWord(item.stoneCount)}`;
+  // The same shape as stone inquiries: what, the price the buyer saw, their country, what to confirm.
   return trade
-    ? `Hello, I'm a jeweler. Please send your trade price for ${piece}.\n${pageUrl}`
-    : `Hello, I'd like to know more about ${piece}.\n${pageUrl}`;
+    ? `Hello, I'm a jeweler. Please send your trade price for ${piece}.\n${COUNTRY_LINE}\n${pageUrl}`
+    : `Hello, I'm interested in ${piece}, listed at ${listedPrice(item.priceUsd.total)}.\n${COUNTRY_LINE}\nPlease confirm the price and the delivery date.\n${pageUrl}`;
 }
 
 export const jewelrySubject = (item: Jewelry): string => `Inquiry: ${item.code} ${item.name}`;
@@ -266,6 +341,7 @@ export const jewelryCardData = (item: Jewelry): JewelryCardData => ({
   name: item.name,
   path: jewelryPath(item),
   category: item.category,
+  categories: [item.category, ...(item.alsoIn ?? [])],
   categoryLabel: CATEGORIES[item.category],
   kind: kindText(item),
   metal: item.metal,

@@ -75,8 +75,14 @@ if (root) {
 
   const inRange = (v: number, r: Bounds) => (r.min === undefined || v >= r.min) && (r.max === undefined || v <= r.max);
 
-  const render = () => {
-    const num = (el: HTMLElement, key: 'price' | 'order' | 'carat') => Number(el.dataset[key]);
+  // Designs shown at a time; "Show more" adds the next batch. Without JavaScript, all show.
+  const PAGE = 24;
+  let limit = PAGE;
+  const more = root.querySelector<HTMLButtonElement>('#jewelry-more');
+
+  const render = (keepLimit = false) => {
+    if (!keepLimit) limit = PAGE;
+    const num =(el: HTMLElement, key: 'price' | 'order' | 'carat') => Number(el.dataset[key]);
     const isNew = (el: HTMLElement) => (el.dataset.new === 'true' ? 0 : 1);
     const ordered = [...cards].sort((a, b) =>
       state.sort === 'newest'
@@ -90,15 +96,22 @@ if (root) {
     let shown = 0;
     for (const card of ordered) {
       const match =
-        (state.category === 'all' || card.dataset.category === state.category) &&
+        (state.category === 'all' || (card.dataset.category ?? '').split(' ').includes(state.category)) &&
         (state.metal === 'all' || card.dataset.metal === state.metal) &&
         (state.show === 'all' || (state.show === 'new' ? card.dataset.new === 'true' : card.dataset.ready === 'true')) &&
         inRange(num(card, 'price'), state.price) &&
         inRange(num(card, 'carat'), state.carat) &&
         (state.shape === 'all' || card.dataset.shape === state.shape);
-      card.hidden = !match;
       if (match) shown++;
-      grid.append(card);
+      card.hidden = !match || shown > limit;
+    }
+    // Move cards only when the order changed: re-adding all of them makes every card fade in
+    // again and costs seconds of layout work on phones.
+    const current = [...grid.children];
+    if (ordered.some((card, i) => current[i] !== card)) grid.append(...ordered);
+    if (more) {
+      more.hidden = shown <= limit;
+      more.textContent = `Show more designs (${shown - limit} more)`;
     }
     count.textContent = `${shown} ${shown === 1 ? 'design' : 'designs'}`;
     empty.hidden = shown > 0;
@@ -165,6 +178,15 @@ if (root) {
       timer = window.setTimeout(render, 120);
     });
   }
+
+  more?.addEventListener('click', () => {
+    const firstNew = limit;
+    limit += PAGE;
+    render(true);
+    // Keyboard and screen reader users land on the first design just added.
+    const visible = [...grid.children].filter((c) => !(c as HTMLElement).hidden);
+    visible[firstNew]?.querySelector<HTMLElement>('.stone-title a')?.focus();
+  });
 
   root.querySelector('#jewelry-reset')?.addEventListener('click', () => {
     Object.assign(state, { category: 'all', metal: 'all', show: 'all', price: {}, carat: {}, shape: 'all' });

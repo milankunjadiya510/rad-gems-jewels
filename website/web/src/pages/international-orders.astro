@@ -5,7 +5,7 @@ import Illustration from '../components/Illustration.astro';
 import { HERO_SIZES, PHOTOS } from '../lib/photos';
 import { currencies, site } from '../config/site';
 import { emailLink, whatsappLink } from '../lib/enquiry';
-import { orList, paymentText } from '../lib/format';
+import { gstSentence, orList, paymentText } from '../lib/format';
 import { breadcrumbJsonLd } from '../lib/listing';
 
 // How international orders work. Only confirmed facts are stated: inquiry, written confirmation,
@@ -187,7 +187,7 @@ const faqJsonLd = {
         can plan for them. The final amount is set by your country’s customs.
       </p>
       <p class="mt-4 text-sm">
-        Buyers in India pay GST on top of the price, at [GST rate]. Buyers abroad pay their own import duties and taxes.
+        {gstSentence()} Buyers abroad pay their own import duties and taxes.
       </p>
     </div>
   </section>
