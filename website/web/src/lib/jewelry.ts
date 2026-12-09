@@ -335,6 +335,27 @@ export function jewelryMessage(item: Jewelry, choices: Choices, pageUrl: string,
 
 export const jewelrySubject = (item: Jewelry): string => `Inquiry: ${item.code} ${item.name}`;
 
+/** "In yellow, white or rose gold" for a gold design made in several colors; '' otherwise. */
+export const colorChoiceText = (item: Jewelry): string =>
+  item.metal === 'gold' && item.colors.length > 1 ? `In ${orList(item.colors.map((c) => COLOR_LABELS[c]))} gold` : '';
+
+/** Words the jewelry list's search box looks in, lower case and without accents ("pavé" is "pave"). */
+const searchText = (item: Jewelry): string =>
+  [
+    item.name,
+    item.code,
+    ...[item.category, ...(item.alsoIn ?? [])].map((c) => CATEGORIES[c]),
+    metalText(item),
+    ...item.colors.map((c) => `${COLOR_LABELS[c]} gold`),
+    item.center ? SHAPE_LABELS[item.center.shape] : '',
+  ]
+    .join(' ')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 /** The facts a jewelry card and a shortlist message need (src/lib/jewelry-card.ts). */
 export const jewelryCardData = (item: Jewelry): JewelryCardData => ({
   code: item.code,
@@ -351,4 +372,6 @@ export const jewelryCardData = (item: Jewelry): JewelryCardData => ({
   ready: item.availability === 'ready',
   carat: item.totalCarat,
   shape: item.center?.shape ?? '',
+  colors: colorChoiceText(item),
+  search: searchText(item),
 });

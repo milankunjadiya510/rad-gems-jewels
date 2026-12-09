@@ -126,6 +126,10 @@ Update, 1 December 2026: every page in this list is now built directly in the we
 
 Later on 1 December 2026: stone and jewelry pages gained a trust row under the inquiry buttons and, on desktop, an inquiry bar that slides up as you scroll; the empty media tiles were removed until real photos arrive; the Custom design brief became five short steps (piece, metal, budget, idea and stone, contact) with the piece, email and phone required; and every layout was checked on phones from 320 px wide. See `site-audit.md`.
 
+8 December 2026: on phones, stone and jewelry pages show a shorter picture (4:3) so the price is on the first screen, and the sticky inquiry bar shows the price and hides while the main buttons are in view. Product pages gained "About this stone" or "About this design", a "Before you pay" line (live video, 48-hour hold) and, under the buttons, the email address with copy buttons; the long "How ordering works" list became one link. New landing pages (by carat, IGI report, as-grown, gold, silver, ready to ship) use the listing layout with their own intro and tips, and Our story has a "Who you are dealing with" section. The jewelry listing shows 24 designs at a time with "Show more designs".
+
+9 December 2026: the jewelry listing's filter panel starts with a search box, and its category buttons show counts. Cards of gold designs made in several colors have a line such as "In yellow, white or rose gold". The Contact tiles each say what the channel is best for.
+
 ## What we take from a reference site's diamond listing
 
 You pointed me to a reference diamond listing. Screenshots are in the `screenshots/reference/` folder. What the build will use:

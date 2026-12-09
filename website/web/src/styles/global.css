@@ -1436,6 +1436,11 @@
     color: var(--color-slate);
     margin-top: -0.2rem;
   }
+  .stone-colors {
+    font-size: 0.75rem;
+    color: var(--color-slate);
+    margin-top: -0.35rem;
+  }
   .stone-price {
     color: var(--color-ink);
     font-size: 1.05rem;
@@ -2170,6 +2175,179 @@
   }
   .filter-btn:hover {
     border-color: var(--color-ink);
+  }
+  /* Jewelry listing panel (uses .filter-panel, .fp-top and .fp-row from the stone search). */
+  .jl-sort {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-left: auto;
+  }
+  .jl-sort select {
+    height: 2.5rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding-inline: 0.7rem;
+    font-size: 0.875rem;
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: border-color 0.25s;
+  }
+  .jl-sort select:hover,
+  .jl-sort select:focus {
+    border-color: var(--color-ink);
+    outline: none;
+  }
+  .jl-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .jl-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-ink);
+    padding: 0.4rem 0.45rem 0.4rem 0.95rem;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, opacity 0.25s;
+  }
+  .jl-cat:hover {
+    border-color: var(--color-ink);
+  }
+  .jl-cat[aria-pressed="true"] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  /* No design in this category with the other filters: still clickable, but quiet. */
+  .jl-cat.is-empty:not([aria-pressed="true"]) {
+    opacity: 0.5;
+  }
+  .jl-count {
+    min-width: 1.6rem;
+    border-radius: 999px;
+    background: var(--color-stone);
+    padding: 0.1rem 0.45rem;
+    font-size: 0.6875rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-slate);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .jl-cat[aria-pressed="true"] .jl-count {
+    background: rgb(255 255 255 / 0.16);
+    color: var(--color-ivory);
+  }
+  .jl-grid {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+    align-items: start;
+  }
+  @media (min-width: 768px) {
+    .jl-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  /* Segmented switch: one choice of a few, like Availability or Metal. */
+  .seg {
+    display: inline-flex;
+    gap: 2px;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: #fff;
+    padding: 3px;
+  }
+  .seg button {
+    border-radius: 999px;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    color: var(--color-slate);
+    cursor: pointer;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .seg button:hover {
+    color: var(--color-ink);
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .jl-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 999px;
+    background: var(--color-light-gold);
+    padding-inline: 0.3rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+  .jl-badge[hidden] {
+    display: none;
+  }
+  .jl-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 1.25rem;
+  }
+  .jl-active {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .jl-active:empty {
+    display: none;
+  }
+  .jl-active .filter-chip {
+    margin: 0;
+    border-radius: 999px;
+  }
+  @media (max-width: 767px) {
+    /* Phones: categories scroll sideways in one line instead of filling the screen. */
+    .jl-cats {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: -1.25rem;
+      padding: 0 1.25rem 0.25rem;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .jl-cats::-webkit-scrollbar {
+      display: none;
+    }
+    .jl-cat {
+      scroll-snap-align: start;
+    }
+    /* Filters and Sort share one line under the search box; the select names itself. */
+    .jl-sort .filter-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .jl-sort select {
+      max-width: 11rem;
+    }
+    .seg {
+      display: flex;
+    }
+    .seg button {
+      flex: 1;
+      padding-inline: 0.5rem;
+    }
   }
   .filter-btn[aria-pressed="true"] {
     background: var(--color-ink);

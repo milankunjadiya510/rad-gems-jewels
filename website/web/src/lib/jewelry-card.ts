@@ -30,11 +30,15 @@ export interface JewelryCardData {
   carat: number;
   /** Center stone shape, or '' when the design has none. */
   shape: string;
+  /** "In yellow, white or rose gold" when a gold design comes in more than one color, else ''. */
+  colors?: string;
+  /** Lower-case words the jewelry list's search box matches: name, code, category, metal, shape. */
+  search?: string;
 }
 
 export function jewelryCardHtml(d: JewelryCardData, headingLevel: 'h2' | 'h3' = 'h3'): string {
   const h = headingLevel;
-  return `<article class="stone-card" data-item data-category="${d.categories.join(' ')}" data-metal="${d.metal}" data-price="${d.price}" data-order="${d.order}" data-new="${d.isNew}" data-ready="${d.ready}" data-carat="${d.carat}" data-shape="${esc(d.shape)}">
+  return `<article class="stone-card" data-item data-category="${d.categories.join(' ')}" data-metal="${d.metal}" data-price="${d.price}" data-order="${d.order}" data-new="${d.isNew}" data-ready="${d.ready}" data-carat="${d.carat}" data-shape="${esc(d.shape)}" data-search="${esc(d.search ?? '')}">
   <a class="stone-media" href="${d.path}" tabindex="-1" aria-hidden="true">${jewelryArt(d.category, 'stone-art')}<span class="badge">${d.ready ? 'Ready to ship' : 'Made to order'}</span>${d.isNew ? '<span class="badge badge-new">New</span>' : ''}</a>
   <div class="stone-body">
     <div class="stone-head">
@@ -42,6 +46,7 @@ export function jewelryCardHtml(d: JewelryCardData, headingLevel: 'h2' | 'h3' = 
       ${heartButton(JEWELRY_PREFIX + d.code, `${d.code} ${d.name}`)}
     </div>
     <p class="stone-kind">${esc(d.kind)}</p>
+    ${d.colors ? `<p class="stone-colors">${esc(d.colors)}</p>` : ''}
     <p class="stone-price">${priceHtml(d.price)}</p>
     <p class="stone-meta">${esc(d.categoryLabel)} · ${d.carat.toFixed(2)} ct total · ${esc(d.code)}</p>
     <span class="card-cta" aria-hidden="true">View design <span class="arrow">→</span></span>

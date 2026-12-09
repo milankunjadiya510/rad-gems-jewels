@@ -508,3 +508,55 @@ The owner shared screenshots of two sites as references: Reference site A (home 
 - The contact email contains a personal name; a company address (for example info@ the real domain) is recommended before launch.
 - From the December 2 review, still to build or decide: ~~the 12 guides~~ (built December 2, see "Learn guides" above; next, lengthen the most-searched ones, such as the 1-carat price guide); a rule for sold stones in Milestone 2 (they stay in the sitemap and indexable for good; the plan is to drop them after a while, for example 60 days); and the Japan mail-order legal notice and EU responsible person for the policy pages (brief, section 8).
 
+
+## Five-expert audit and fixes (December 8, 2026)
+
+A review of all 243 pages from five sides: technical SEO, eCommerce architecture, UX and conversion, content and trust (E-E-A-T), and performance. It used the built site, the source code, phone and desktop screenshots, an axe accessibility scan of 10 pages and Lighthouse on 9 pages. Grades: technical SEO A−, eCommerce architecture B−, UX B, content and trust C+, performance A−. The weak points were trust (promises the pages didn't keep, no published grading method), thin template text on product pages, addresses that would break at full stock, and phone product screens with no price on the first screen.
+
+### P0, fixed (trust and correctness)
+
+- **Jewelry IGI reports:** 50 jewelry pages quoted an IGI jewelry report and IGI's treatment wording that don't exist yet. A piece now has a report only when its `reportNo` is set; otherwise it says "IGI report on request, included in the price" and the treatment is our own disclosure. Watches keep "[IGI report for watches: to confirm]".
+- **"360° video" badge without a video:** now "360° video on request", and the stone page links to a pre-filled WhatsApp request (`videoMessage()`).
+- **How we grade:** a new guide, `/learn/how-we-grade/`, linked from "our grading" on stone pages. The grading promise (decided by the business): if IGI grades the color or clarity more than one grade lower than we did, the buyer can cancel for a full refund or keep the stone at a lower price. Our grading tools stay "[to confirm]". Learn now has 14 guides, and its count comes from the guide list.
+- **Stone addresses:** now the stock number and shape only (`/laboratory-grown-diamonds/d-10243-round/`), so an IGI regrade never changes an address. The old review-site addresses return 404, which is fine before launch.
+- **Placeholders shown to visitors:** the "[x]%" buyback line (121 pages) and "[GST rate]" (67 pages) are hidden until `site.buybackPercent` and `site.gstRate` are set. The exchange and buyback policy page itself keeps "[x]%" as a legal draft.
+
+### P1, fixed (high impact)
+
+- **Structured data:** the home page's Organization is now an `OnlineStore` with the return policy (10 business days, free return shipping) and free insured shipping to the main markets; every offer links to it as its seller.
+- **Titles:** jewelry titles name "laboratory-grown diamond" within 65 characters (`jewelrySeoTitle()`); stone titles add ", IGI" when the stone has a report.
+- **Inquiries:** pre-filled messages name the item, the listed US$ price, a "My country:" line and what to confirm. Under the buttons, the email address and copy buttons serve computers without WhatsApp or a mail app (`NoAppFallback.astro`). Confirmed by the business: live video calls on request and holding a stone for 48 hours, offered on stone pages ("Before you pay").
+- **Phone product pages:** the picture is shorter (4:3) so the price shows on the first screen, the sticky bar shows the price, and it hides while the main buttons are on screen.
+- **Jewelry listing speed:** it shows 24 designs at a time with "Show more designs", and cards are moved only when the order changes. Mobile Lighthouse went from 73 to 100.
+- **Designs in several categories:** for example the men's band also under wedding bands (`alsoIn`).
+- **Text of each page's own:** "About this stone" on stone pages (size, proportions against ideal ranges, yield from the rough, price per carat against similar stones) and "About this design" on jewelry pages (from the data, or the business's own description when written). The long "How ordering works" lists became one line linking to International orders. Unique text on stone pages rose only from about 12.8% to 14.0%; real photos, video and written design descriptions are what will change this.
+- **Landing pages:** stone pages for half a carat, 1 carat, 1.5 carats, 2 carats, 3 carats, IGI-certified and as-grown stones, and jewelry pages for gold, silver and ready to ship. Each has its own intro and tips and is built only with at least 6 items. Guides link to them.
+- **Company proof:** Our story has "Who you are dealing with", listing facts a buyer paying in advance can check. Legal name, address, GSTIN and IEC appear only once confirmed; no trade memberships are listed (none confirmed).
+- Checks: `npm run check` and the build pass; the site check now decodes HTML entities before measuring titles.
+
+### Still open from the audit (P2 and P3, not started)
+
+- **P2:** a plan for sold stones (date, then noindex, then redirect); splitting shape pages into pages of 24; a `public/_headers` file (caching, security headers, noindex on the JSON and CSV files); about 136 MB of unused PNG fallback images (`fallbackFormat="jpg"`); phone search (sort next to Filters, a "Show N stones" button, jewelry filters closed on phones); a next step when a search finds nothing; returns and dispatch time in the trust row; guide bylines (a company role, not a person) and sources; the 1-carat guide's date from the newest stone, not the build day; guide links from product pages; navigation showing every category; the trade price link lower on product pages; `"workers_dev": false` at launch.
+- **P3:** "a oval / a emerald" on shape pages, the 404 page's sold-stone wording, the policies' "Last updated" date, shape labels breaking mid-word on phones, `fetchpriority` and lazy loading for pictures, guides' own share images, `mpn` holding the report number, on-hold stones as out of stock, the Custom design form requiring a phone for email senders, and repeated H1s on stone pages.
+- **For the business to decide:** one domain or two, the "lab grown" search term with a legal adviser, Google Merchant Center (needs a way to buy on the product page), whether PayPal purchase protection applies, and a privacy-safe counter for inquiry clicks.
+
+## Ideas from Reference site B (December 9, 2026)
+
+Reference site B (a Surat cutter and exporter) was read in Chrome for the first time; the plain web fetch still fails on its certificate. Its home, diamond, jewelry, about and contact pages were reviewed for layout and features only. Seedlight already had most of them: stock and report number search, grid and table views, carat and price sliders, price per carat, a currency picker, shortlist and comparison, copy link, a "can't find it?" prompt, a trade price list, custom design, hours and an FAQ.
+
+### Built
+
+- **Jewelry search:** a search box on the jewelry listing (`?q=`). It looks in each design's name, code, categories, metal, gold colors and center shape, ignores accents ("pave" finds "pavé") and a plural "s", and matches only the start of a word, so "ring" doesn't find earrings but "stone" finds "three-stone".
+- **Counts on the category buttons:** "All (65)", "Rings (6)" and so on, counting the designs that pass every other filter, updated as filters change.
+- **Gold colors on cards:** the 31 gold designs made in more than one color show "In yellow, white or rose gold" (also on Shortlist and recently viewed cards).
+- **What each contact channel is for:** WhatsApp for quick questions, photos, IGI report copies (for stones that have one), live video calls and 48-hour holds; phone for talking through a choice or an order; email for written quotes, long lists and attachments.
+- **Filter panel redesign (same day, the owner's request):** the jewelry filters now match the stone search panel: search and Sort in one top bar; categories in one row with count badges (one sideways-scrolling line on phones, empty ones dimmed); Availability and Metal as segmented switches beside Center stone; price and carat below. On phones the finer filters open with a Filters button showing how many are in use. Under the panel: the design count, a removable chip for each filter in use and "Clear all"; when nothing matches, "Clear all filters" and "Ask us to make it".
+- Checks: `npm run check` and the build pass (254 pages); in Chrome the search, counts, address and reset work, nothing scrolls sideways at 390 px, and there are no browser errors.
+
+### Waiting for the business
+
+Matched pairs (a "Matching pair or exact size?" request on the search; the For jewelers page promises no pairs yet), a proforma invoice on request, melee or calibrated parcels for jewelers, fancy-color laboratory-grown diamonds as a category, and an Instagram strip (only with a real account, products only).
+
+### Not taken, on purpose
+
+"100% GIA & IGI certified" (our stock is mixed), "lifetime setting warranty", "armored escrow", "4K 360° video for all stones", "24×7" and "reply within 2 hours" (nothing confirms them), founders' names and photos (no people on the site), Kimberley Process wording (natural diamonds only), sign-in, cart and "Add to bag" (no checkout by design), "Lab Grown" in product names (BIS wording), and a contact form that shows a fixed "Message sent" reference. Their pages load Tailwind and animation libraries from CDNs in the browser; ours stay static and fast.

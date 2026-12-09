@@ -89,17 +89,19 @@ const contactPageJsonLd = {
       <article class="tile p-6" data-reveal>
         <p class="eyebrow">WhatsApp</p>
         <h2 class="mt-3 text-xl"><a href={whatsappLink(generalMessage)} target="_blank" rel="noopener">{site.phone}</a></h2>
-        <p class="mt-2 text-sm">For stock, jewelry, custom and trade inquiries.</p>
+        <p class="mt-2 text-sm">
+          Best for quick questions, extra photos, IGI report copies (for stones that have one){site.liveVideoCall ? ', live video calls' : ''} and holding a stone for {site.holdTime}.
+        </p>
       </article>
       <article class="tile p-6" data-reveal>
         <p class="eyebrow">Call</p>
         <h2 class="mt-3 text-xl"><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></h2>
-        <p class="mt-2 text-sm">Call during business hours, India time (IST).</p>
+        <p class="mt-2 text-sm">Best for talking through a choice or an order. Call during business hours, India time (IST).</p>
       </article>
       <article class="tile p-6" data-reveal>
         <p class="eyebrow">Email</p>
         <h2 class="mt-3 text-base [overflow-wrap:anywhere] xl:text-lg"><a href={`mailto:${site.email}`}>{site.email}</a></h2>
-        <p class="mt-2 text-sm">Useful for longer requirements and attached documents.</p>
+        <p class="mt-2 text-sm">Best for a written quote, a long list of stones or designs, and attached documents.</p>
       </article>
       <article class="tile p-6" data-reveal>
         <p class="eyebrow">Surat office</p>

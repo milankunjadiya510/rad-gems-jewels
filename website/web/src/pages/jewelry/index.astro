@@ -6,7 +6,7 @@ import PartnerCraft from '../../components/PartnerCraft.astro';
 import Illustration from '../../components/Illustration.astro';
 import { HERO_SIZES, PHOTOS } from '../../lib/photos';
 import { generalMessage, whatsappLink } from '../../lib/enquiry';
-import { CATEGORIES, getJewelry, type Category } from '../../lib/jewelry';
+import { CATEGORIES, getJewelry, inCategory, type Category } from '../../lib/jewelry';
 import { breadcrumbJsonLd } from '../../lib/listing';
 import { categoryPagePath } from '../../lib/landing';
 import { jewelryCollectionPath, liveJewelryCollections } from '../../lib/collections';
@@ -15,6 +15,8 @@ import { SHAPE_IDS, SHAPE_LABELS } from '../../lib/shapes';
 const items = [...getJewelry()].sort((a, b) => a.order - b.order);
 const origin = (Astro.site ?? Astro.url).origin;
 const categories = (Object.keys(CATEGORIES) as Category[]).filter((c) => items.some((i) => i.category === c));
+// Designs in each category, main or "also in". The list script updates these as other filters change.
+const counts = Object.fromEntries(categories.map((c) => [c, items.filter((i) => inCategory(i, c)).length]));
 const shows = [
   ['all', 'Everything'],
   ['new', 'New arrivals'],
@@ -68,39 +70,22 @@ const shapes = SHAPE_IDS.filter((s) => items.some((i) => i.center?.shape === s))
   </section>
 
   <section class="wrap mt-10" data-jewelry-list>
-    <div class="border border-line bg-white px-5 py-5">
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Category">
-        <button type="button" class="filter-btn" data-filter="category" data-value="all" aria-pressed="true">All</button>
-        {
-          categories.map((c) => (
-            <button type="button" class="filter-btn" data-filter="category" data-value={c} aria-pressed="false">
-              {CATEGORIES[c]}
-            </button>
-          ))
-        }
-      </div>
-      <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Show">
-          {
-            shows.map(([value, label]) => (
-              <button type="button" class="filter-btn" data-filter="show" data-value={value} aria-pressed={value === 'all' ? 'true' : 'false'}>
-                {label}
-              </button>
-            ))
-          }
-        </div>
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Metal">
-          {
-            metals.map(([value, label]) => (
-              <button type="button" class="filter-btn" data-filter="metal" data-value={value} aria-pressed={value === 'all' ? 'true' : 'false'}>
-                {label}
-              </button>
-            ))
-          }
-        </div>
-        <label class="flex items-center gap-2 text-sm">
-          Sort by
-          <select id="jewelry-sort" class="field">
+    {/* Jewelry filters, laid out like the stone search panel: search and sort on top, categories in
+        one row, then the finer choices. On phones the finer choices open with the Filters button. */}
+    <div class="filter-panel" data-filter-panel>
+      <div class="fp-top">
+        <label class="fp-search needs-js">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <span class="sr-only">Search designs</span>
+          <input id="jewelry-search" type="search" autocomplete="off" spellcheck="false" maxlength="80" placeholder="Search: oval, tennis, rose gold, R-0101" />
+        </label>
+        <button type="button" class="fp-toggle needs-js" aria-expanded="false" aria-controls="jl-more">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+          Filters <span class="jl-badge" data-active-count hidden></span>
+        </button>
+        <label class="jl-sort">
+          <span class="filter-label !mb-0">Sort by</span>
+          <select id="jewelry-sort">
             <option value="featured">Featured</option>
             <option value="newest">Newest</option>
             <option value="price-asc">Price, low to high</option>
@@ -108,44 +93,99 @@ const shapes = SHAPE_IDS.filter((s) => items.some((i) => i.center?.shape === s))
           </select>
         </label>
       </div>
-      <div class="needs-js mt-4 grid gap-6 border-t border-line pt-4 md:grid-cols-[1fr_1fr_auto] md:items-start">
-        {
-          ranges.map((r) => (
-            <fieldset>
-              <legend class="filter-label">{r.label}</legend>
-              <div class="flex items-center gap-2">
-                <label class="sr-only" for={`j-${r.name}-min`}>Minimum {r.unit}</label>
-                <input id={`j-${r.name}-min`} class="num-input" type="number" data-range={r.name} data-end="min" min="0" step={r.step} placeholder={String(r.min)} inputmode={r.mode} />
-                <span aria-hidden="true">–</span>
-                <label class="sr-only" for={`j-${r.name}-max`}>Maximum {r.unit}</label>
-                <input id={`j-${r.name}-max`} class="num-input" type="number" data-range={r.name} data-end="max" min="0" step={r.step} placeholder={String(r.max)} inputmode={r.mode} />
-              </div>
-              <div class="dual-range" data-dual={r.name}>
-                <span class="dr-track" aria-hidden="true"><span class="dr-fill"></span></span>
-                <input type="range" min={r.min} max={r.max} step={r.step} value={r.min} data-end="min" aria-label={`Minimum ${r.unit}, slider`} />
-                <input type="range" min={r.min} max={r.max} step={r.step} value={r.max} data-end="max" aria-label={`Maximum ${r.unit}, slider`} />
-              </div>
-            </fieldset>
-          ))
-        }
-        <div class="flex flex-wrap items-end gap-4">
-          <label class="block text-sm">
+
+      <div class="fp-row">
+        <span id="jl-cat-label" class="filter-label">Category</span>
+        <div class="jl-cats" role="group" aria-labelledby="jl-cat-label">
+          <button type="button" class="jl-cat" data-filter="category" data-value="all" data-label="All" aria-pressed="true">
+            All <span class="jl-count" data-count="all">{items.length}</span>
+          </button>
+          {
+            categories.map((c) => (
+              <button type="button" class="jl-cat" data-filter="category" data-value={c} data-label={CATEGORIES[c]} aria-pressed="false">
+                {CATEGORIES[c]} <span class="jl-count" data-count={c}>{counts[c]}</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div id="jl-more" class="fp-collapsible">
+        <div class="fp-row jl-grid">
+          <div>
+            <span id="jl-show-label" class="filter-label">Availability</span>
+            <div class="seg" role="group" aria-labelledby="jl-show-label">
+              {
+                shows.map(([value, label]) => (
+                  <button type="button" data-filter="show" data-value={value} data-label={label} aria-pressed={value === 'all' ? 'true' : 'false'}>
+                    {label}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+          <div>
+            <span id="jl-metal-label" class="filter-label">Metal</span>
+            <div class="seg" role="group" aria-labelledby="jl-metal-label">
+              {
+                metals.map(([value, label]) => (
+                  <button type="button" data-filter="metal" data-value={value} data-label={label} aria-pressed={value === 'all' ? 'true' : 'false'}>
+                    {label}
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+          <label class="block needs-js">
             <span class="filter-label">Center stone</span>
-            <select id="jewelry-shape" class="field">
+            <select id="jewelry-shape" class="field w-full">
               <option value="all">Any shape</option>
               {shapes.map((s) => <option value={s}>{SHAPE_LABELS[s]}</option>)}
             </select>
           </label>
-          <button type="button" id="jewelry-reset" class="link-btn mb-2 text-sm">Reset filters</button>
+        </div>
+        <div class="fp-row jl-grid needs-js">
+          {
+            ranges.map((r) => (
+              <fieldset>
+                <legend class="filter-label">{r.label}</legend>
+                <div class="flex items-center gap-2">
+                  <label class="sr-only" for={`j-${r.name}-min`}>Minimum {r.unit}</label>
+                  <input id={`j-${r.name}-min`} class="num-input" type="number" data-range={r.name} data-end="min" min="0" step={r.step} placeholder={String(r.min)} inputmode={r.mode} />
+                  <span aria-hidden="true">–</span>
+                  <label class="sr-only" for={`j-${r.name}-max`}>Maximum {r.unit}</label>
+                  <input id={`j-${r.name}-max`} class="num-input" type="number" data-range={r.name} data-end="max" min="0" step={r.step} placeholder={String(r.max)} inputmode={r.mode} />
+                </div>
+                <div class="dual-range" data-dual={r.name}>
+                  <span class="dr-track" aria-hidden="true"><span class="dr-fill"></span></span>
+                  <input type="range" min={r.min} max={r.max} step={r.step} value={r.min} data-end="min" aria-label={`Minimum ${r.unit}, slider`} />
+                  <input type="range" min={r.min} max={r.max} step={r.step} value={r.max} data-end="max" aria-label={`Maximum ${r.unit}, slider`} />
+                </div>
+              </fieldset>
+            ))
+          }
+          <p class="fp-hint self-end pb-1">
+            Want another metal, size or stone? <a class="link-line text-ink" href={withBase('/custom-design/')}>Ask for a custom design</a>
+          </p>
         </div>
       </div>
     </div>
 
-    <p id="jewelry-count" class="mt-4 text-sm text-ink" aria-live="polite">{items.length} designs</p>
+    <div class="jl-status">
+      <p id="jewelry-count" class="text-sm text-ink" aria-live="polite">{items.length} designs</p>
+      <div id="jewelry-active" class="jl-active needs-js" role="group" aria-label="Filters in use"></div>
+      <button type="button" id="jewelry-reset" class="link-btn needs-js" hidden>Clear all</button>
+    </div>
     <div id="jewelry-grid" class="stone-grid mt-4">
       {items.map((item) => <JewelryCard item={item} headingLevel="h2" />)}
     </div>
-    <p id="jewelry-empty" class="empty" hidden>No designs match. Change a filter, or reset them all.</p>
+    <div id="jewelry-empty" class="empty" hidden>
+      <p>No designs match these filters.</p>
+      <p class="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
+        <button type="button" class="link-btn text-ink" data-clear-all>Clear all filters</button>
+        <a class="link-line" href={withBase('/custom-design/')}>Ask us to make it</a>
+      </p>
+    </div>
     <p class="needs-js mt-8 text-center"><button type="button" id="jewelry-more" class="btn" hidden>Show more designs</button></p>
   </section>
 

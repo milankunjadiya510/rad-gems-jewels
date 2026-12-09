@@ -143,7 +143,7 @@ The site has 15 sample watches in 18K and 14K gold and 925 sterling silver, set 
 | Custom design | Built 1 December 2026: process, what we make, metals, FAQ, and a five-step design brief (the piece as picture tiles, the metal as color swatches, an optional budget range, the idea and stone, then name, email and phone) that opens WhatsApp or email; customers send reference photos in the chat. The piece, email and phone are required, so the team can always reach the buyer. Country, size and date are optional. A stone chosen with "Set in jewelry" is pre-filled |
 | Learn | What a CVD laboratory-grown diamond is, how to choose one (the 4Cs), certificates explained, ring size guide, jewellery care |
 | About us | Your story, and how you cut and polish CVD rough in Surat, with photos and video of the workshop. No individual people are named or shown |
-| Contact | WhatsApp, phone, email, Surat office address, business hours in Indian time (IST), and an inquiry form with name, email and phone that opens WhatsApp or email |
+| Contact | WhatsApp, phone, email, Surat office address, business hours in Indian time (IST), what each channel is best for, and an inquiry form with name, email and phone that opens WhatsApp or email |
 | International orders | How an order works (details confirmed on WhatsApp and email, then full payment by PayPal or Payoneer, or Razorpay or bank transfer in India), countries you ship to, couriers (the customer's choice), insured delivery times, who pays import duties and taxes, currencies |
 | FAQ | Common questions about quality, certificates, shipping, and returns |
 | Policies | Shipping, returns and refunds, exchange and buyback, warranty, privacy, terms of use, grievance officer, the legal notice Japanese law requires (see section 8), and your EU product safety contact |
@@ -164,7 +164,7 @@ Full details and the reasons behind each feature are in `competitor-research.md`
 - Prices in US$, with a currency selector for approximate prices in ₹, £, A$, €, ¥, AED, and HK$, updated daily
 - Business hours shown in Indian time (IST) next to the WhatsApp button, since buyers in the USA, UK, and Japan write at different hours
 - "For jewellers" section and an "International orders" page (shipping, duties, currencies)
-- Jewellery listings with filters for category, metal, price, total carat weight, shape, and ready-to-ship (all built by 3 December 2026)
+- Jewellery listings with filters for category, metal, price, total carat weight, shape, and ready-to-ship (all built by 3 December 2026), a search box by name, code, metal, color or shape, and a count on each category button (built 9 December 2026)
 - Product pages with photos and video (video loads only when tapped), certificate number and verify link, hallmark details, and price breakdown
 - A visible "laboratory-grown diamond" label on every product
 - Enquiry on every product page:
@@ -172,6 +172,8 @@ Full details and the reasons behind each feature are in `competitor-research.md`
   - a short trust row under the buttons: the IGI report (or the making or dispatch time for jewelry), free insured shipping, the reply time, and written confirmation before payment
   - the message is pre-filled with the product name, stock number, chosen options, and page link
   - one WhatsApp and phone number across the whole site, with business hours and a stated reply time
+  - the pre-filled message also carries the listed price and a line for the buyer's country; copy buttons for the message and email address help on computers without WhatsApp or a mail app (built 8 December 2026)
+  - a live WhatsApp video call on request, and an available stone held for 48 hours (confirmed and built 8 December 2026)
 - Shortlist: visitors save stones and pieces without an account and send the whole list in one message (jewelry added 3 December 2026)
 - "Price on request" option for high-value stones
 - Admin panel:
@@ -330,7 +332,7 @@ Most important first:
 | D7 | Which certificate labs do you use? Is every stone certified? |
 | D8 | Ready stock, made to order, or both? Do you take custom design orders? |
 | D9 | Which gold karats and colours do you use? Is silver 925 only? |
-| D10 | Do you offer returns, lifetime exchange, or buyback? On what terms? |
+| D10 | Partly answered: refund or exchange within 10 business days for a valid reason (3 December 2026); if IGI grades a stone more than one grade lower in color or clarity than we did, the buyer can cancel for a full refund or keep it at a lower price (8 December 2026). Still open: the exchange and buyback percentages |
 | D11 | Should plain gold or silver jewellery (without diamonds) stay off the site? |
 | D12 | Approved: custom build with Astro and Payload CMS |
 | D13 | Answered: no showroom; everything runs from the Surat office |
@@ -347,7 +349,7 @@ Most important first:
 
 1. **Milestone 1 (done, with sample data):** the diamond search and stone pages, so you can review a working version. Screenshots are in `screenshots/build/`.
 2. **Milestone 2:** the Payload admin, with Excel upload for your stock list.
-3. **Milestone 3:** jewelry pages, home page, "For jewelers", guides, and policy pages. Done so far: the jewelry listing and 65 sample product pages (50 pieces of jewelry and 15 watches), the complete Learn page, the complete Contact page, the Custom design page, the full redesign and home page polish (1 December 2026), SEO landing pages for shapes and categories, original educational illustrations, and the real-photography brief. The For jewelers page (trade prices on request), the International orders page and 15 sample watches are also done. Policy pages are built with bracketed terms for legal review. Also done on 1 December 2026: a whole-site review and its fixes, the redesigned Custom design brief, motion and buying cues across the site, and phone layouts checked from 320 px wide (see `site-audit.md`). Also done on 3 December 2026: stone comparison, jewelry in the shortlist and its filters, the stock import, mixed IGI stock, the 10-day refund or exchange, recently viewed items, stone and setting picks, and pictures on every main, shape, category and guide page. Still needed: confirmed policy terms, and real products and media.
+3. **Milestone 3:** jewelry pages, home page, "For jewelers", guides, and policy pages. Done so far: the jewelry listing and 65 sample product pages (50 pieces of jewelry and 15 watches), the complete Learn page, the complete Contact page, the Custom design page, the full redesign and home page polish (1 December 2026), SEO landing pages for shapes and categories, original educational illustrations, and the real-photography brief. The For jewelers page (trade prices on request), the International orders page and 15 sample watches are also done. Policy pages are built with bracketed terms for legal review. Also done on 1 December 2026: a whole-site review and its fixes, the redesigned Custom design brief, motion and buying cues across the site, and phone layouts checked from 320 px wide (see `site-audit.md`). Also done on 3 December 2026: stone comparison, jewelry in the shortlist and its filters, the stock import, mixed IGI stock, the 10-day refund or exchange, recently viewed items, stone and setting picks, and pictures on every main, shape, category and guide page. Also done on 8 December 2026: a five-expert audit and its P0 and P1 fixes (honest IGI wording on jewelry, "360° video on request", the "How we grade" guide and grading promise, stable stone addresses, hidden unconfirmed figures, shipping and return terms in the product data, clearer inquiries with live video and 48-hour holds, phone product pages, a faster jewelry listing, landing pages by carat, report and metal, page-specific text and "Who you are dealing with"). Also done on 9 December 2026: a jewelry search box, live counts on its category buttons, gold color choices on cards and a "Best for…" line on each contact channel (ideas from Reference site B). Still needed: confirmed policy terms, real products and media, and the audit's P2 and P3 items (see `site-audit.md`).
 4. **Milestone 4:** domain, hosting, Google Search Console and Analytics, then launch.
 
 To keep going, I need:
