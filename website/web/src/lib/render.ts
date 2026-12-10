@@ -61,7 +61,7 @@ export function cardHtml(s: Stone, origin: string): string {
   const perCt = pricePerCarat(s);
   const third = s.cut
     ? `<div><dt>Cut</dt><dd>${esc(s.cut)}</dd></div>`
-    : `<div><dt>Polish</dt><dd>${esc(finishShort(s.polish))}</dd></div>`;
+    : `<div><dt>Polish</dt><dd>${esc(s.polish)}</dd></div>`;
   const badges = [
     sold ? '<span class="badge badge-sold">Sold</span>' : '',
     // The videos aren't on the site yet: never suggest a video the page doesn't show.
@@ -75,8 +75,10 @@ export function cardHtml(s: Stone, origin: string): string {
     ? `<a class="btn btn-sm" href="${path}">See similar stones</a>`
     : `<a class="btn btn-sm btn-wa" href="${esc(whatsappLink(stoneMessage(s, origin + path)))}" target="_blank" rel="noopener">Inquire</a>
       <a class="btn btn-sm" href="${withBase(`/custom-design/?stone=${encodeURIComponent(s.id)}`)}">Set in jewelry</a>`;
-  return `<article class="stone-card${sold ? ' is-sold' : ''}">
-  <a class="stone-media" href="${path}" tabindex="-1" aria-hidden="true">${shapeSvg(s.shape, 'stone-art')}${badges}</a>
+  // The picture link is hidden from screen readers, so the certificate tag on it is repeated,
+  // visually hidden, in the line under the grades.
+  return `<article class="stone-card is-stone${sold ? ' is-sold' : ''}">
+  <a class="stone-media" href="${path}" tabindex="-1" aria-hidden="true">${shapeSvg(s.shape, 'stone-art')}${badges ? `<span class="stone-tags">${badges}</span>` : ''}<span class="cert-tag${isCertified(s) ? ' is-igi' : ''}">${esc(certificateShort(s))}</span></a>
   <div class="stone-body">
     <div class="stone-head">
       <h3 class="stone-title"><a href="${path}"><span class="sr-only">${esc(stoneName(s))}, </span><span aria-hidden="true">${esc(stoneShortName(s))}</span></a></h3>
@@ -86,7 +88,7 @@ export function cardHtml(s: Stone, origin: string): string {
     <p class="stone-price">${price}</p>
     <dl class="stone-grades"><div><dt>Color</dt><dd>${esc(s.colour)}</dd></div><div><dt>Clarity</dt><dd>${esc(s.clarity)}</dd></div>${third}</dl>
     <p class="stone-spec">${esc(measurementsText(s))} · Depth ${s.depthPct}% · Table ${s.tablePct}%</p>
-    <p class="stone-meta">${esc(certificateShort(s))} · ${esc(treatmentShort(s.treatment, s.treatmentDetail))} · ${esc(s.id)}</p>
+    <p class="stone-meta"><span class="sr-only">${esc(certificateShort(s))} · </span>${esc(treatmentShort(s.treatment, s.treatmentDetail))} · ${esc(s.id)}</p>
     <div class="stone-actions">
       ${actions}
     </div>

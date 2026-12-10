@@ -34,6 +34,9 @@ function init(root: HTMLElement): void {
   const chips = root.querySelector<HTMLElement>('#active-chips')!;
   const pager = root.querySelector<HTMLElement>('#pager')!;
   const bulk = root.querySelector<HTMLElement>('#bulk')!;
+  const empty = root.querySelector<HTMLElement>('#results-empty')!;
+  const clearAll = root.querySelector<HTMLElement>('#clear-all')!;
+  const search = form.querySelector<HTMLInputElement>('input[name="q"]')!;
   const basePath = root.dataset.base ?? withBase('/laboratory-grown-diamonds/');
   const origin = location.origin;
 
@@ -87,7 +90,7 @@ function init(root: HTMLElement): void {
     s.ratio = range('ratio');
     s.table = range('table');
     s.depth = range('depth');
-    s.q = (form.querySelector<HTMLInputElement>('input[name="q"]')?.value ?? '').trim().slice(0, 40);
+    s.q = search.value.trim().slice(0, 40);
     s.sort = ((form.querySelector<HTMLSelectElement>('select[name="sort"]')?.value ?? 'newest') as SortKey);
     s.view = checked('view')[0] === 'table' ? 'table' : 'grid';
     return s;
@@ -109,8 +112,7 @@ function init(root: HTMLElement): void {
     }
     const sort = form.querySelector<HTMLSelectElement>('select[name="sort"]');
     if (sort) sort.value = s.sort;
-    const q = form.querySelector<HTMLInputElement>('input[name="q"]');
-    if (q && q.value.trim() !== s.q) q.value = s.q;
+    if (search.value.trim() !== s.q) search.value = s.q;
     syncSliders();
   }
 
@@ -174,17 +176,13 @@ function init(root: HTMLElement): void {
     const slice = pageSlice(matches, state.page);
 
     root.dataset.view = state.view;
-    if (state.view === 'grid') {
-      grid.innerHTML = slice.length
-        ? slice.map((s) => cardHtml(s, origin)).join('')
-        : '<p class="empty">No laboratory-grown diamonds match these filters. Remove a filter, or ask us to cut one for you.</p>';
-    } else {
-      rows.innerHTML = slice.length
-        ? slice.map((s) => rowHtml(s, selected.has(s.id))).join('')
-        : '<tr><td colspan="17" class="empty">No laboratory-grown diamonds match these filters.</td></tr>';
-    }
-    grid.hidden = state.view !== 'grid';
-    tableWrap.hidden = state.view !== 'table';
+    if (state.view === 'grid') grid.innerHTML = slice.map((s) => cardHtml(s, origin)).join('');
+    else rows.innerHTML = slice.map((s) => rowHtml(s, selected.has(s.id))).join('');
+    const none = matches.length === 0;
+    empty.hidden = !none;
+    grid.hidden = none || state.view !== 'grid';
+    tableWrap.hidden = none || state.view !== 'table';
+    renderShapeCounts();
 
     count.textContent = `${matches.length} laboratory-grown ${matches.length === 1 ? 'diamond' : 'diamonds'}`;
     renderChips();
@@ -202,6 +200,17 @@ function init(root: HTMLElement): void {
       const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       root.querySelector('#results-top')?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
     }
+  }
+
+  /** Each shape button shows how many stones it would add, given every other filter. */
+  function renderShapeCounts(): void {
+    const tally = new Map<string, number>();
+    for (const s of applyFilters(stones, { ...state, shapes: [] })) tally.set(s.shape, (tally.get(s.shape) ?? 0) + 1);
+    root.querySelectorAll<HTMLElement>('[data-shape-count]').forEach((el) => {
+      const n = tally.get(el.dataset.shapeCount ?? '') ?? 0;
+      el.textContent = String(n);
+      el.closest('.shape-btn')?.classList.toggle('is-empty', n === 0);
+    });
   }
 
   function renderPager(pages: number): void {
@@ -230,7 +239,7 @@ function init(root: HTMLElement): void {
   function renderChips(): void {
     const items: Array<[string, string]> = [];
     // Typed by the visitor (or in a shared link), so escape it before it goes into the page.
-    if (state.q) items.push(['q', `Stock or report no.: ${esc(state.q)}`]);
+    if (state.q) items.push(['q', `“${esc(state.q)}”`]);
     state.shapes.forEach((v) => items.push([`shape:${v}`, SHAPE_LABELS[v]]));
     const listLabel = (key: string, label: string, values: string[]) => {
       if (values.length) items.push([key, `${label}: ${values.join(', ')}`]);
@@ -254,11 +263,10 @@ function init(root: HTMLElement): void {
       const text = rangeText(r, f);
       if (text) items.push([key, `${label} ${text}`]);
     });
-    chips.innerHTML = items.length
-      ? items
-          .map(([key, label]) => `<button type="button" class="filter-chip" data-remove="${key}">${label} <span aria-hidden="true">×</span><span class="sr-only">Remove filter</span></button>`)
-          .join('') + '<button type="button" class="link-btn" data-clear>Clear all</button>'
-      : '';
+    chips.innerHTML = items
+      .map(([key, label]) => `<button type="button" class="filter-chip" data-remove="${key}">${label} <span aria-hidden="true">×</span><span class="sr-only">Remove filter</span></button>`)
+      .join('');
+    clearAll.hidden = !items.length;
   }
 
   function updateSummaries(s: FilterState): void {
@@ -277,7 +285,10 @@ function init(root: HTMLElement): void {
     // The phones' Filters button counts everything set behind it (shapes and the search box are in view).
     const behind = activeCount({ ...s, shapes: [], q: '' });
     const allEl = root.querySelector<HTMLElement>('[data-summary="all"]');
-    if (allEl) allEl.textContent = behind ? `(${behind})` : '';
+    if (allEl) {
+      allEl.textContent = String(behind);
+      allEl.hidden = !behind;
+    }
   }
 
   // ----- Bulk selection (table view) ----------------------------------------------------
@@ -387,7 +398,10 @@ function init(root: HTMLElement): void {
     }
     writeForm(state);
     render();
-    if (hadFocus) {
+    if (clear) {
+      // Clear all hides itself (and so does the empty-state button), so focus moves to the search box.
+      search.focus();
+    } else if (hadFocus) {
       const buttons = chips.querySelectorAll<HTMLButtonElement>('button');
       const next = chipIndex >= 0 ? buttons[Math.min(chipIndex, buttons.length - 1)] : undefined;
       if (next) next.focus();

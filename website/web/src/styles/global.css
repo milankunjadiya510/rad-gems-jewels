@@ -848,6 +848,102 @@
   .shape-tab[aria-selected="true"] svg {
     transform: scale(1.12) rotate(-6deg);
   }
+  /* Home: shapes as white tiles with the stock count, numbers in one panel, facts under the hero buttons. */
+  [data-shape-explorer] .shape-tab {
+    gap: 0.45rem;
+    border-color: var(--color-line);
+    border-radius: 0.75rem;
+    background: rgb(255 255 255 / 0.55);
+    transition:
+      color 0.3s,
+      border-color 0.3s,
+      background-color 0.3s,
+      transform 0.4s var(--ease-lux),
+      box-shadow 0.4s var(--ease-lux);
+  }
+  [data-shape-explorer] .shape-tab:hover,
+  [data-shape-explorer] .shape-tab[aria-selected="true"] {
+    background: #fff;
+    border-color: color-mix(in srgb, var(--color-seed-gold) 50%, var(--color-line));
+    transform: translateY(-2px);
+    box-shadow: 0 16px 30px -24px rgb(14 17 22 / 0.5);
+  }
+  .shape-tab-count {
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--color-slate);
+  }
+  /* Phones: five narrow tiles a row, so names drop the capitals and spacing to stay whole. */
+  @media (max-width: 639px) {
+    [data-shape-explorer] .shape-tab {
+      padding: 0.7rem 0.15rem;
+      font-size: 0.6875rem;
+      letter-spacing: 0.01em;
+      text-transform: none;
+      overflow-wrap: normal;
+    }
+    [data-shape-explorer] .shape-tab svg {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+  .stat-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border: 1px solid var(--color-line);
+    background: #fff;
+    text-align: center;
+  }
+  .stat-panel > div {
+    padding: 2rem 1rem;
+    border-right: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .stat-panel > div:nth-child(2n) {
+    border-right: 0;
+  }
+  .stat-panel > div:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  @media (min-width: 1024px) {
+    .stat-panel {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .stat-panel > div {
+      border-bottom: 0;
+      border-right: 1px solid var(--color-line);
+    }
+    .stat-panel > div:nth-child(2n) {
+      border-right: 1px solid var(--color-line);
+    }
+    .stat-panel > div:last-child {
+      border-right: 0;
+    }
+  }
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .hero-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgb(246 243 236 / 0.18);
+    border-radius: 999px;
+    background: rgb(246 243 236 / 0.05);
+    padding: 0.35rem 0.85rem;
+    font-size: 0.75rem;
+    color: color-mix(in srgb, var(--color-ivory) 85%, var(--color-ink));
+  }
+  .hero-facts li::before {
+    content: "";
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: var(--color-light-gold);
+  }
   .shape-stage svg {
     width: 100%;
     height: 100%;
@@ -946,10 +1042,6 @@
     color: var(--color-ink);
     background: transparent;
     outline: none;
-  }
-  .fp-reset {
-    margin-left: auto;
-    font-size: 0.8125rem;
   }
   .fp-toggle {
     display: none;
@@ -1150,6 +1242,58 @@
     outline: 2px solid var(--color-seed-gold);
     outline-offset: 2px;
   }
+  .shape-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .shape-row .shape-btn {
+    flex: none;
+    width: 4.75rem;
+    padding: 0.6rem 0.2rem 0.5rem;
+    border-color: var(--color-line);
+    border-radius: 0.75rem;
+    background: #fff;
+  }
+  .shape-row .shape-btn:hover {
+    border-color: var(--color-ink);
+  }
+  .shape-row .shape-btn:has(input:checked) {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-ivory);
+  }
+  .shape-row .shape-btn:has(input:checked) svg {
+    color: var(--color-ivory);
+  }
+  /* No stone in this shape with the other filters: still clickable, but quiet. */
+  .shape-btn.is-empty:not(:has(input:checked)) {
+    opacity: 0.5;
+  }
+  .sb-count {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+    min-width: 1.35rem;
+    border-radius: 999px;
+    background: var(--color-stone);
+    padding: 0.05rem 0.35rem;
+    font-size: 0.625rem;
+    letter-spacing: 0;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-slate);
+  }
+  .shape-btn:has(input:checked) .sb-count {
+    background: rgb(255 255 255 / 0.16);
+    color: var(--color-ivory);
+  }
+  /* Grade chips inside the search panel are pills, like the jewelry categories. */
+  .filter-panel .chip span {
+    display: inline-block;
+    border-radius: 999px;
+    padding-inline: 0.85rem;
+  }
   .dd {
     position: relative;
   }
@@ -1282,20 +1426,19 @@
     border-color: var(--color-ink);
     color: var(--color-ivory);
   }
-  .seg {
-    display: inline-flex;
-    border: 1px solid var(--color-line);
-    background: #fff;
-    color: var(--color-ink);
-  }
+  /* .seg itself (the pill frame) is set with the jewelry panel below; this is its radio version. */
   .seg label {
     position: relative;
-    padding: 0.5rem 0.9rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    border-radius: 999px;
+    padding: 0.4rem 0.95rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    color: var(--color-slate);
     cursor: pointer;
     transition: background-color 0.25s, color 0.25s;
+  }
+  .seg label:hover {
+    color: var(--color-ink);
   }
   .seg input {
     position: absolute;
@@ -1309,6 +1452,7 @@
   }
   .seg label:has(input:focus-visible) {
     outline: 2px solid var(--color-seed-gold);
+    outline-offset: 2px;
   }
 
   /* ----- Product cards (stones and jewelry) ----------------------------- */
@@ -1569,6 +1713,173 @@
     border-color: var(--color-ink);
     background: var(--color-ink);
   }
+  /* Stone and jewelry cards: a shorter, warmer picture, tags, fact tiles and a firm price. */
+  :is(.is-stone, .is-jewel) .stone-media {
+    aspect-ratio: 5 / 4;
+    background:
+      radial-gradient(circle at 50% 40%, #fff 0, rgb(255 255 255 / 0) 55%),
+      linear-gradient(160deg, var(--color-ivory), var(--color-stone));
+  }
+  /* A soft shadow under the stone, so it sits on the surface. */
+  :is(.is-stone, .is-jewel) .stone-media::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 13%;
+    width: 42%;
+    height: 7%;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(14 17 22 / 0.16), transparent);
+    transform: translateX(-50%);
+    transition: transform 0.9s var(--ease-lux), opacity 0.9s;
+  }
+  :is(.is-stone, .is-jewel):hover .stone-media::before {
+    transform: translateX(-50%) scale(0.85);
+    opacity: 0.7;
+  }
+  :is(.is-stone, .is-jewel) .stone-art {
+    width: 48%;
+    height: 48%;
+    margin-bottom: 4%;
+    color: color-mix(in srgb, var(--color-slate) 70%, var(--color-ivory));
+  }
+  :is(.is-stone, .is-jewel):hover .stone-art {
+    transform: translateY(-4px) scale(1.06) rotate(-4deg);
+  }
+  .stone-tags {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+  .is-stone .stone-tags .badge {
+    position: static;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+  }
+  .cert-tag {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 2;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.92);
+    border: 1px solid var(--color-line);
+    padding: 0.25rem 0.6rem;
+    font-size: 0.6875rem;
+    color: var(--color-slate);
+  }
+  .cert-tag.is-igi {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 55%, var(--color-line));
+    color: var(--color-ink);
+  }
+  :is(.is-stone, .is-jewel) .stone-body {
+    gap: 0.5rem;
+    padding: 1rem 1.1rem 1.1rem;
+  }
+  :is(.is-stone, .is-jewel) .stone-price {
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
+  :is(.is-stone, .is-jewel) .stone-grades {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+    border-top: 0;
+    padding-top: 0.1rem;
+  }
+  :is(.is-stone, .is-jewel) .stone-grades div {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.05rem;
+    border-radius: 0.5rem;
+    background: var(--color-ivory);
+    padding: 0.45rem 0.25rem;
+  }
+  :is(.is-stone, .is-jewel) .stone-grades dt {
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  :is(.is-stone, .is-jewel) .stone-grades dd {
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+  }
+  .is-stone .stone-actions {
+    border-top: 1px solid var(--color-line);
+    margin-top: auto;
+    padding-top: 0.85rem;
+  }
+  /* Jewelry cards: rounded tags, gold color dots, and the code beside "View design". */
+  .is-jewel .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    padding: 0.25rem 0.6rem;
+  }
+  .is-jewel .badge.is-ready::before {
+    content: "";
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-seed-gold);
+  }
+  .is-jewel .stone-colors {
+    display: flex;
+    align-items: center;
+    margin-top: -0.2rem;
+  }
+  .gold-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    border: 1px solid rgb(14 17 22 / 0.12);
+    box-shadow: inset 0 1px 1px rgb(255 255 255 / 0.6);
+  }
+  .gold-dot + .gold-dot {
+    margin-left: -0.2rem;
+  }
+  .gold-dot:last-of-type {
+    margin-right: 0.5rem;
+  }
+  .gold-dot-yellow {
+    background: linear-gradient(135deg, #f1d68c, #c9a14a);
+  }
+  .gold-dot-white {
+    background: linear-gradient(135deg, #f7f7f5, #cfcfcc);
+  }
+  .gold-dot-rose {
+    background: linear-gradient(135deg, #f2c4ad, #c98a6f);
+  }
+  /* Two or three tiles (no Center tile when a design has no center stone). */
+  .is-jewel .stone-grades {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .is-jewel .stone-grades dd {
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .jw-foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: auto;
+    border-top: 1px solid var(--color-line);
+    padding-top: 0.75rem;
+  }
+  .jw-foot .card-cta {
+    margin-top: 0;
+    padding-top: 0;
+  }
   .empty {
     padding: 3rem 1rem;
     color: var(--color-slate);
@@ -1808,27 +2119,47 @@
   .spec-table td {
     color: var(--color-ink);
   }
+  /* Grade scale: a pill track, with this stone's grade raised in ink. */
   .scale {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 1fr;
+    gap: 3px;
     border: 1px solid var(--color-line);
+    border-radius: 999px;
     background: #fff;
+    padding: 3px;
   }
   .scale span {
-    padding: 0.6rem 0;
+    border-radius: 999px;
+    padding: 0.55rem 0;
     text-align: center;
     font-size: 0.8125rem;
     color: var(--color-slate);
-    border-right: 1px solid var(--color-line);
-  }
-  .scale span:last-child {
-    border-right: 0;
   }
   .scale span.is-this {
     background: var(--color-ink);
     color: var(--color-ivory);
     font-weight: 400;
+    box-shadow: 0 8px 18px -10px rgb(14 17 22 / 0.6);
+  }
+  /* Group names under a scale (Colorless, Near colorless …), lined up with its grades. */
+  .scale-groups {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 3px;
+    margin-top: 0.5rem;
+    padding-inline: 3px;
+  }
+  .scale-groups span {
+    border-top: 1px solid color-mix(in srgb, var(--color-seed-gold) 55%, var(--color-line));
+    padding-top: 0.35rem;
+    margin-inline: 0.5rem;
+    text-align: center;
+    font-size: 0.6875rem;
+    letter-spacing: 0.04em;
+    color: var(--color-slate);
   }
   .message-preview {
     background: #fff;
@@ -1855,16 +2186,14 @@
   .keyfacts {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border: 1px solid var(--color-line);
-    background: #fff;
+    gap: 0.5rem;
     text-align: center;
   }
   .keyfacts > div {
-    padding: 0.9rem 0.5rem;
-    border-right: 1px solid var(--color-line);
-  }
-  .keyfacts > div:last-child {
-    border-right: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: #fff;
+    padding: 0.85rem 0.4rem;
   }
   .keyfacts dt {
     font-size: 0.625rem;
@@ -1877,6 +2206,126 @@
     color: var(--color-ink);
     font-size: 1.125rem;
     font-weight: 300;
+  }
+  /* Stone page: the picture stays in view on wide screens, with the stone's size under it. */
+  @media (min-width: 1024px) {
+    .pdp-media {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+  .pdp-size {
+    margin-top: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.9rem 1rem 1rem;
+  }
+  .pdp-size dl {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.6rem;
+  }
+  .pdp-size dl > div {
+    border-radius: 0.5rem;
+    background: var(--color-ivory);
+    padding: 0.5rem 0.4rem;
+    text-align: center;
+  }
+  .pdp-size dt {
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-slate);
+  }
+  .pdp-size dd {
+    margin-top: 0.1rem;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 479px) {
+    .pdp-size dl {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  /* Shortlist, compare, video, copy link and setting: one row of pills. */
+  .pdp-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+  .tool-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: #fff;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8125rem;
+    color: var(--color-ink);
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color 0.25s;
+  }
+  .tool-pill:has(.save-btn) {
+    padding-left: 0.5rem;
+  }
+  .tool-pill:hover {
+    border-color: var(--color-ink);
+  }
+  /* The heart and compare buttons cover their whole pill, so the label can be clicked too. */
+  .tool-pill .save-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+  }
+  .cert-panel {
+    border: 1px solid var(--color-line);
+    border-top: 2px solid var(--color-seed-gold);
+    background: #fff;
+    padding: 1.25rem;
+  }
+  .spec-panel {
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 0.25rem 1.25rem;
+  }
+  .spec-panel .spec-table tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  .promise-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .promise-list li {
+    display: flex;
+    gap: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 1rem 1.1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-slate);
+  }
+  .promise-list svg {
+    flex: none;
+    color: var(--color-seed-gold);
+  }
+  .promise-list strong {
+    display: block;
+    font-weight: 400;
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+  }
+  .promise-list a {
+    color: var(--color-ink);
+    text-decoration: underline;
   }
   .tabs-nav {
     display: flex;
@@ -2341,12 +2790,27 @@
     .jl-sort select {
       max-width: 11rem;
     }
-    .seg {
+    .filter-panel .seg {
       display: flex;
     }
-    .seg button {
+    .filter-panel .seg button {
       flex: 1;
       padding-inline: 0.5rem;
+    }
+    /* Shapes scroll sideways in one line, like the jewelry categories. */
+    .shape-row {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: -1.25rem;
+      padding: 0 1.25rem 0.25rem;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+    }
+    .shape-row::-webkit-scrollbar {
+      display: none;
+    }
+    .shape-row .shape-btn {
+      scroll-snap-align: start;
     }
   }
   .filter-btn[aria-pressed="true"] {

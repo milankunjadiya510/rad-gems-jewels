@@ -109,6 +109,10 @@ const stepImageSizes =
           <a class="btn btn-gold" href={withBase('/laboratory-grown-diamonds/')}>Explore {stones.length} stones <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn btn-light" href={withBase('/jewelry/')}>Shop jewelry</a>
         </div>
+        {/* Confirmed promises only (the same as the trust row on product pages). */}
+        <ul class="hero-facts mt-8">
+          {['IGI report on request, included', 'Free insured shipping worldwide', `Reply ${site.replyTime}`].map((t) => <li>{t}</li>)}
+        </ul>
       </div>
       <div class="relative mx-auto w-full max-w-[34rem]">
         <div class="gem-halo" aria-hidden="true"></div>
@@ -125,8 +129,8 @@ const stepImageSizes =
   </div>
 
   <!-- Numbers -->
-  <section class="wrap section !pb-0">
-    <div class="grid gap-10 text-center sm:grid-cols-2 lg:grid-cols-4">
+  <section class="wrap pt-14 sm:pt-20">
+    <div class="stat-panel">
       {[
         [stones.length, '', 'Laboratory-grown diamonds in stock'],
         [SHAPE_IDS.length, '', 'Shapes cut in our workshop'],
@@ -135,15 +139,15 @@ const stepImageSizes =
       ].map(([n, suffix, label], i) => (
         <div data-reveal style={`--d:${i}`}>
           <span class="stat-num" data-count={n} data-suffix={suffix}>{n}{suffix}</span>
-          <span class="gold-rule mx-auto mt-5"></span>
-          <p class="mt-4 text-sm">{label}</p>
+          <span class="gold-rule mx-auto mt-4"></span>
+          <p class="mt-3 text-sm">{label}</p>
         </div>
       ))}
     </div>
   </section>
 
   <!-- Shape explorer -->
-  <section class="section" data-shape-explorer>
+  <section class="section !pt-16 sm:!pt-20" data-shape-explorer>
     <div class="wrap">
       <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
         <div>
@@ -154,7 +158,7 @@ const stepImageSizes =
       </div>
       <div class="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
         <div class="grid grid-cols-5 content-start gap-2" role="tablist" aria-label="Shapes" data-reveal>
-          {shapeStats.map(({ shape }, i) => (
+          {shapeStats.map(({ shape, count }, i) => (
             <a
               class="shape-tab"
               href={shapePagePath(shape)}
@@ -166,6 +170,7 @@ const stepImageSizes =
             >
               <Fragment set:html={shapeSvg(shape, '', 1.1)} />
               {SHAPE_LABELS[shape]}
+              <span class="shape-tab-count">{count} in stock</span>
             </a>
           ))}
         </div>
@@ -299,7 +304,7 @@ const stepImageSizes =
   </section>
 
   <!-- Heritage -->
-  <section class="wrap section text-center">
+  <section class="wrap section !py-20 text-center">
     <div class="mx-auto max-w-4xl" data-reveal>
       <span class="gold-rule mx-auto"></span>
       <p class="title-xl mt-8">“{site.heritage}”</p>

@@ -31,6 +31,7 @@ import {
   stoneSlug,
   treatmentShort,
   verifyUrl,
+  certificateShort,
   certificateText,
   gradedBy,
   isCertified,
@@ -90,6 +91,10 @@ const specs: Array<[string, string]> = [
   ['Growth method', 'CVD (chemical vapor deposition)'],
   ['Treatment', stoneTreatmentText(stone)],
 ];
+
+// Clarity groups under the clarity scale, and color groups under the color scale.
+const clarityGroups: Array<[string, number]> = [['Flawless and internally flawless', 2], ['Very, very slightly included', 2], ['Very slightly included', 2], ['Slightly included', 2]];
+const colorGroups: Array<[string, number]> = [['Colorless', 3], ['Near colorless', COLOURS.length - 3]];
 
 const seoTitle = `${caratText(stone.carat)} ct ${shapeLabel(stone.shape).toLowerCase()} laboratory-grown diamond, ${stone.colour} ${stone.clarity}${certified ? ', IGI' : ''} — ${stone.id}`;
 const priceDescription = sold
@@ -157,11 +162,21 @@ const productJsonLd: Record<string, unknown> | null =
       <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/laboratory-grown-diamonds/')}>Laboratory-grown diamonds</a><span aria-hidden="true">/</span><a href={shapePagePath(stone.shape)}>{shapeLabel(stone.shape)}</a><span aria-hidden="true">/</span><span aria-current="page">{stone.id}</span>
     </nav>
 
-    <div class="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
-      <div>
+    <div class="pdp-stone mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+      {/* On wide screens the picture and its size stay in view while the details scroll past. */}
+      <div class="pdp-media is-stone">
         <div class="stone-media gallery-main">
           <Fragment set:html={shapeSvg(stone.shape, 'stone-art', 1.1)} />
-          {stone.hasVideo && !sold && <span class="badge">360° video on request</span>}
+          {stone.hasVideo && !sold && <span class="stone-tags"><span class="badge">360° video on request</span></span>}
+          <span class:list={['cert-tag', { 'is-igi': certified }]} aria-hidden="true">{certificateShort(stone)}</span>
+        </div>
+        <div class="pdp-size">
+          <p class="filter-label !mb-0">Size</p>
+          <dl>
+            {[['Length', `${stone.lengthMm.toFixed(2)} mm`], ['Width', `${stone.widthMm.toFixed(2)} mm`], ['Depth', `${stone.depthMm.toFixed(2)} mm`], ['Length to width', stone.ratio.toFixed(2)]].map(([label, value]) => (
+              <div><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
         </div>
       </div>
 
@@ -215,20 +230,20 @@ const productJsonLd: Record<string, unknown> | null =
                 )}
               </p>
               <p class="mt-3 text-xs text-muted">One of a kind: we have only this one stone with these exact measurements and grades.</p>
-              <div class="mt-3 flex flex-wrap items-center gap-3 text-sm">
-                <span class="inline-flex items-center gap-1">
+              <div class="pdp-tools">
+                <span class="tool-pill">
                   <Fragment set:html={saveButton(stone)} />
                   <span class="js-save-label">Add to shortlist</span>
                 </span>
-                <span class="needs-js inline-flex items-center gap-1">
+                <span class="needs-js tool-pill">
                   <Fragment set:html={compareButton(stone)} />
                   <span class="js-compare-label">Add to compare</span>
                 </span>
                 {stone.hasVideo && (
-                  <a class="link-btn" href={whatsappLink(videoMessage(stone, url))} target="_blank" rel="noopener">Ask for the 360° video</a>
+                  <a class="tool-pill" href={whatsappLink(videoMessage(stone, url))} target="_blank" rel="noopener">Ask for the 360° video</a>
                 )}
-                <button type="button" class="needs-js link-btn js-copy-link" data-url={url}>Copy link</button>
-                <a class="link-btn" href={withBase(`/custom-design/?stone=${encodeURIComponent(stone.id)}`)}>Set this laboratory-grown diamond in jewelry</a>
+                <button type="button" class="needs-js tool-pill js-copy-link" data-url={url}>Copy link</button>
+                <a class="tool-pill" href={withBase(`/custom-design/?stone=${encodeURIComponent(stone.id)}`)}>Set this laboratory-grown diamond in jewelry</a>
               </div>
               <TrustRow first={['report', certified ? `IGI report ${stone.reportNo}, laser-inscribed` : IGI_ON_REQUEST]} />
               <details class="mt-4">
@@ -239,7 +254,7 @@ const productJsonLd: Record<string, unknown> | null =
           )
         }
 
-        <section class="mt-6 border border-ink bg-white p-5" aria-labelledby="cert-heading">
+        <section class="cert-panel mt-6" aria-labelledby="cert-heading">
           {
             certified ? (
               <Fragment>
@@ -275,7 +290,7 @@ const productJsonLd: Record<string, unknown> | null =
         </section>
 
         <p class="mt-4 text-sm text-muted">
-          We confirm everything with you in writing, then you pay in full by {paymentText()}. Import duties are paid by the buyer.
+          We confirm everything with you in writing, then you pay in full by {paymentText()}. Import duties are paid by the buyer.{' '}
           <a href={withBase('/international-orders/#process')}>How ordering works</a>
         </p>
       </div>
@@ -293,10 +308,16 @@ const productJsonLd: Record<string, unknown> | null =
       <div class="scale mt-2" style={`grid-template-columns: repeat(${COLOURS.length}, 1fr)`}>
         {COLOURS.map((c) => <span class={c === stone.colour ? 'is-this' : ''}>{c}</span>)}
       </div>
+      <div class="scale-groups" aria-hidden="true">
+        {colorGroups.map(([label, span]) => <span style={`grid-column: span ${span}`}>{label}</span>)}
+      </div>
       <p class="mt-2 text-sm text-muted">D is colorless. Each letter after it has slightly more color.</p>
       <h3 class="mt-6 font-sans text-sm font-semibold">Clarity: {stone.clarity}</h3>
       <div class="scale mt-2">
         {CLARITIES.map((c) => <span class={c === stone.clarity ? 'is-this' : ''}>{c}</span>)}
+      </div>
+      <div class="scale-groups" aria-hidden="true">
+        {clarityGroups.map(([label, span]) => <span style={`grid-column: span ${span}`}>{label}</span>)}
       </div>
       <p class="mt-2 text-sm text-muted">FL means flawless under 10× magnification. VS1 and above look clean to the eye.</p>
     </section>
@@ -315,18 +336,33 @@ const productJsonLd: Record<string, unknown> | null =
     <section id="details" class="mt-12 grid scroll-mt-24 gap-10 md:grid-cols-2">
       <div>
         <h2 class="title-lg">Full details</h2>
-        <table class="spec-table mt-4">
-          {specs.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
-        </table>
+        <div class="spec-panel mt-4">
+          <table class="spec-table">
+            {specs.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+          </table>
+        </div>
       </div>
       <div>
         <h2 class="title-lg">Our promises</h2>
-        <ul class="mt-4 space-y-2 text-sm">
-          <li><strong>Refund or exchange:</strong> within {site.returnWindow} of delivery, for a valid reason we confirm first. <a href={withBase('/policies/returns/')}>Returns policy</a></li>
+        <ul class="promise-list mt-4">
+          <li>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>
+            <div><strong>Refund or exchange</strong> within {site.returnWindow} of delivery, for a valid reason we confirm first. <a href={withBase('/policies/returns/')}>Returns policy</a></div>
+          </li>
           {site.buybackPercent !== null && (
-            <li><strong>Buyback:</strong> {site.buybackPercent}% of the laboratory-grown diamond value. <a href={withBase('/policies/exchange-and-buyback/')}>Exchange and buyback</a></li>
+            <li>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18"/></svg>
+              <div><strong>Buyback</strong> at {site.buybackPercent}% of the laboratory-grown diamond value. <a href={withBase('/policies/exchange-and-buyback/')}>Exchange and buyback</a></div>
+            </li>
           )}
-          <li><strong>Insured shipping:</strong> worldwide, with the courier you prefer. <a href={withBase('/policies/shipping/')}>Shipping policy</a></li>
+          <li>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
+            <div><strong>Insured shipping</strong> worldwide, with the courier you prefer. <a href={withBase('/policies/shipping/')}>Shipping policy</a></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>
+            <div><strong>Every detail confirmed in writing</strong> before you pay, and paid in full only then. <a href={withBase('/international-orders/#process')}>How ordering works</a></div>
+          </li>
         </ul>
       </div>
     </section>
@@ -347,7 +383,7 @@ const productJsonLd: Record<string, unknown> | null =
             <div class="max-w-2xl">
               <h2 id="settings-heading" class="title-lg">Set this stone in jewelry</h2>
               <p class="mt-2 text-sm text-muted">
-                These designs are made around one {shapeLabel(stone.shape).toLowerCase()} center stone. Ask us to set {stone.id} in any of them, or in
+                These designs are made around one {shapeLabel(stone.shape).toLowerCase()} center stone. Ask us to set {stone.id} in any of them, or in{' '}
                 <a href={withBase(`/custom-design/?stone=${encodeURIComponent(stone.id)}`)}>a design of your own</a>; we confirm the price with you before
                 you pay.
               </p>

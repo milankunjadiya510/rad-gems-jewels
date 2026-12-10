@@ -373,5 +373,7 @@ export const jewelryCardData = (item: Jewelry): JewelryCardData => ({
   carat: item.totalCarat,
   shape: item.center?.shape ?? '',
   colors: colorChoiceText(item),
+  swatches: item.metal === 'gold' && item.colors.length > 1 ? [...item.colors] : [],
+  metalShort: metalShort(item),
   search: searchText(item),
 });

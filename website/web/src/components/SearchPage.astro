@@ -126,7 +126,7 @@ const faqJsonLd = {
   </section>
   {/* Landing pages for sizes, reports and treatment (src/lib/collections.ts), for buyers who
       know what they want and for search engines, which don't use the filters. */}
-  <nav class="wrap mb-6" aria-label="Collections">
+  <nav class="wrap mt-8 mb-6" aria-label="Collections">
     <ul class="flex flex-wrap gap-2">
       {liveStoneCollections().map((c) => <li><a class="filter-btn inline-block no-underline" href={stoneCollectionPath(c)}>{c.label}</a></li>)}
     </ul>
