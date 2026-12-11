@@ -3,6 +3,7 @@
 // Only a type is imported from jewelry.ts, so the browser never loads the catalog itself.
 import type { Category } from './jewelry';
 import { jewelryArt } from './jewelry-art';
+import { productPhoto, productPhotoHtml, SAMPLE_TAG } from './product-photo';
 import { esc, heartButton, priceHtml } from './render';
 import { SHAPE_LABELS } from './shapes';
 
@@ -44,7 +45,7 @@ export interface JewelryCardData {
 export function jewelryCardHtml(d: JewelryCardData, headingLevel: 'h2' | 'h3' = 'h3'): string {
   const h = headingLevel;
   return `<article class="stone-card is-jewel" data-item data-category="${d.categories.join(' ')}" data-metal="${d.metal}" data-price="${d.price}" data-order="${d.order}" data-new="${d.isNew}" data-ready="${d.ready}" data-carat="${d.carat}" data-shape="${esc(d.shape)}" data-search="${esc(d.search ?? '')}">
-  <a class="stone-media" href="${d.path}" tabindex="-1" aria-hidden="true">${jewelryArt(d.category, 'stone-art')}<span class="badge${d.ready ? ' is-ready' : ''}">${d.ready ? 'Ready to ship' : 'Made to order'}</span>${d.isNew ? '<span class="badge badge-new">New</span>' : ''}</a>
+  <a class="stone-media" href="${d.path}" tabindex="-1" aria-hidden="true">${productPhotoHtml('jewelry', d.code, 'card') || jewelryArt(d.category, 'stone-art')}${productPhoto('jewelry', d.code) === 'sample' ? SAMPLE_TAG : ''}<span class="badge${d.ready ? ' is-ready' : ''}">${d.ready ? 'Ready to ship' : 'Made to order'}</span>${d.isNew ? '<span class="badge badge-new">New</span>' : ''}</a>
   <div class="stone-body">
     <div class="stone-head">
       <${h} class="stone-title"><a href="${d.path}">${esc(d.name)}</a></${h}>

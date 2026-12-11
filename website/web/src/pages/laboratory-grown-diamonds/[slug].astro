@@ -6,8 +6,10 @@ import TrustRow from '../../components/TrustRow.astro';
 import { site } from '../../config/site';
 import JewelryCard from '../../components/JewelryCard.astro';
 import RecentlyViewed from '../../components/RecentlyViewed.astro';
-import { emailLink, holdMessage, igiRequestMessage, liveVideoMessage, settingMessage, stoneMessage, videoMessage, whatsappLink } from '../../lib/enquiry';
+import { emailLink, holdMessage, igiRequestMessage, liveVideoMessage, photoMessage, settingMessage, stoneLine, stoneMessage, videoMessage, whatsappLink } from '../../lib/enquiry';
+import { productPhoto, productPhotoHtml, SAMPLE_TAG } from '../../lib/product-photo';
 import NoAppFallback from '../../components/NoAppFallback.astro';
+import PromiseList from '../../components/PromiseList.astro';
 import { stoneNotes } from '../../lib/stone-notes';
 import { getJewelry } from '../../lib/jewelry';
 import { paymentText } from '../../lib/format';
@@ -52,6 +54,7 @@ const sold = stone.status === 'sold';
 // Mixed stock: a stone may have an IGI report, or be graded in our workshop with IGI on request.
 const certified = isCertified(stone);
 const reportUrl = verifyUrl(stone);
+const photo = productPhoto('stones', stone.id);
 const message = stoneMessage(stone, url);
 const tradeMessage = stoneMessage(stone, url, true);
 const subject = `Inquiry: ${stone.id}, ${caratText(stone.carat)} ct ${shapeLabel(stone.shape).toLowerCase()}`;
@@ -166,10 +169,17 @@ const productJsonLd: Record<string, unknown> | null =
       {/* On wide screens the picture and its size stay in view while the details scroll past. */}
       <div class="pdp-media is-stone">
         <div class="stone-media gallery-main">
-          <Fragment set:html={shapeSvg(stone.shape, 'stone-art', 1.1)} />
+          <Fragment set:html={productPhotoHtml('stones', stone.id, 'page') || shapeSvg(stone.shape, 'stone-art', 1.1)} />
+          {photo === 'sample' && <Fragment set:html={SAMPLE_TAG} />}
           {stone.hasVideo && !sold && <span class="stone-tags"><span class="badge">360° video on request</span></span>}
           <span class:list={['cert-tag', { 'is-igi': certified }]} aria-hidden="true">{certificateShort(stone)}</span>
         </div>
+        {photo === 'sample' && (
+          <p class="sample-note">
+            Sample picture made from this stone's shape and grades, not a photo of {stone.id} itself.{' '}
+            {!sold && <a href={whatsappLink(photoMessage(stoneLine(stone), url))} target="_blank" rel="noopener">Ask for photos or a video of this stone</a>}
+          </p>
+        )}
         <div class="pdp-size">
           <p class="filter-label !mb-0">Size</p>
           <dl>
@@ -344,26 +354,7 @@ const productJsonLd: Record<string, unknown> | null =
       </div>
       <div>
         <h2 class="title-lg">Our promises</h2>
-        <ul class="promise-list mt-4">
-          <li>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>
-            <div><strong>Refund or exchange</strong> within {site.returnWindow} of delivery, for a valid reason we confirm first. <a href={withBase('/policies/returns/')}>Returns policy</a></div>
-          </li>
-          {site.buybackPercent !== null && (
-            <li>
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18"/></svg>
-              <div><strong>Buyback</strong> at {site.buybackPercent}% of the laboratory-grown diamond value. <a href={withBase('/policies/exchange-and-buyback/')}>Exchange and buyback</a></div>
-            </li>
-          )}
-          <li>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>
-            <div><strong>Insured shipping</strong> worldwide, with the courier you prefer. <a href={withBase('/policies/shipping/')}>Shipping policy</a></div>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>
-            <div><strong>Every detail confirmed in writing</strong> before you pay, and paid in full only then. <a href={withBase('/international-orders/#process')}>How ordering works</a></div>
-          </li>
-        </ul>
+        <PromiseList class="mt-4" />
       </div>
     </section>
 

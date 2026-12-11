@@ -20,11 +20,17 @@ The site uses original diagrams for education and contact pages. Do not use an i
 
 ## Product photography
 
+The shot-by-shot guide, with example pictures for every angle and the tabletop setup, is in `photo-guide/README.md` (11 December 2026). Its pictures were made with AI as references only: never publish them as our products.
+
 - **Use:** loose laboratory-grown diamond and jewelry pages.
 - **Files:** 1,600 × 1,600 px WebP (front), plus side/detail/worn views where relevant.
 - **Background:** consistent off-white (#F6F3EC) with a soft natural shadow.
 - **Accuracy:** photograph the exact stock item. The page's stock number or design code must match the file name and certificate.
 - **Jewelry:** show the actual metal color; no color replacement in editing.
+
+## Sample product pictures (11 December 2026)
+
+Until real photos exist, every stone and jewelry design on the site shows a picture made with AI from its own details, labeled "Sample picture" on the card and the page, with a note that it is not a photo of that stone or piece. They were made for the sample stock, so they stop matching when the stock Excel brings new stock numbers. To add real photos, name each file with the stock number or design code and run `node scripts/product-photos.mjs <folder>` in `website/web`: a real photo replaces the sample and the label goes away.
 
 ## If a stand-in picture is used
 
@@ -33,6 +39,8 @@ A made picture may explain an abstract process, as the site's CVD chamber diagra
 ## Illustrations in use until real photos arrive (1 December 2026)
 
 These stand-in pictures are on the site (listed in `website/web/src/lib/photos.ts`). Unlike the rule above, they show no visible label (decided 1 December 2026), so replace each with a real photo of the same subject as soon as one exists.
+
+On 11 December 2026 six of them were made again to match the others (off-white background, soft daylight): the polishing room, the hand on a polishing arm, the stone on the wheel, the round stone face up and from the side, and the round, oval and emerald-cut stones. The last two moved from JPEG to WebP.
 
 | Where | Illustration now | Real photo to take |
 |---|---|---|

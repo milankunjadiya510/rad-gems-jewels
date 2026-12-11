@@ -2,6 +2,7 @@
 // in-browser search, so both always show the same markup.
 import { stoneMessage, whatsappLink } from './enquiry';
 import { money } from './format';
+import { productPhoto, productPhotoHtml, SAMPLE_TAG } from './product-photo';
 import { shapeSvg } from './shapes';
 import { withBase } from './url';
 import {
@@ -78,7 +79,7 @@ export function cardHtml(s: Stone, origin: string): string {
   // The picture link is hidden from screen readers, so the certificate tag on it is repeated,
   // visually hidden, in the line under the grades.
   return `<article class="stone-card is-stone${sold ? ' is-sold' : ''}">
-  <a class="stone-media" href="${path}" tabindex="-1" aria-hidden="true">${shapeSvg(s.shape, 'stone-art')}${badges ? `<span class="stone-tags">${badges}</span>` : ''}<span class="cert-tag${isCertified(s) ? ' is-igi' : ''}">${esc(certificateShort(s))}</span></a>
+  <a class="stone-media" href="${path}" tabindex="-1" aria-hidden="true">${productPhotoHtml('stones', s.id, 'card') || shapeSvg(s.shape, 'stone-art')}${productPhoto('stones', s.id) === 'sample' ? SAMPLE_TAG : ''}${badges ? `<span class="stone-tags">${badges}</span>` : ''}<span class="cert-tag${isCertified(s) ? ' is-igi' : ''}">${esc(certificateShort(s))}</span></a>
   <div class="stone-body">
     <div class="stone-head">
       <h3 class="stone-title"><a href="${path}"><span class="sr-only">${esc(stoneName(s))}, </span><span aria-hidden="true">${esc(stoneShortName(s))}</span></a></h3>

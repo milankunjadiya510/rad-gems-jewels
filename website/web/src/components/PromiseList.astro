@@ -1,0 +1,32 @@
+---
+// "Our promises" cards, shared by the stone page and the jewelry page.
+import { withBase } from '../lib/url';
+import { site } from '../config/site';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const icon = 'viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+---
+
+<ul class:list={['promise-list', className]}>
+  <li>
+    <Fragment set:html={`<svg ${icon}><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg>`} />
+    <div><strong>Refund or exchange</strong> within {site.returnWindow} of delivery, for a valid reason we confirm first. <a href={withBase('/policies/returns/')}>Returns policy</a></div>
+  </li>
+  {site.buybackPercent !== null && (
+    <li>
+      <Fragment set:html={`<svg ${icon}><path d="M6 4h12l3 5-9 11L3 9z"/><path d="M3 9h18"/></svg>`} />
+      <div><strong>Buyback</strong> at {site.buybackPercent}% of the laboratory-grown diamond value. <a href={withBase('/policies/exchange-and-buyback/')}>Exchange and buyback</a></div>
+    </li>
+  )}
+  <li>
+    <Fragment set:html={`<svg ${icon}><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>`} />
+    <div><strong>Insured shipping</strong> worldwide, with the courier you prefer. <a href={withBase('/policies/shipping/')}>Shipping policy</a></div>
+  </li>
+  <li>
+    <Fragment set:html={`<svg ${icon}><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>`} />
+    <div><strong>Every detail confirmed in writing</strong> before you pay, and paid in full only then. <a href={withBase('/international-orders/#process')}>How ordering works</a></div>
+  </li>
+</ul>

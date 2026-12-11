@@ -27,6 +27,11 @@ export const igiRequestMessage = (s: Stone, pageUrl: string): string =>
 export const videoMessage = (s: Stone, pageUrl: string): string =>
   `Hello, please send me the 360° video of ${stoneLine(s)}.\n${pageUrl}`;
 
+/** Message asking for photos of the item itself, for pages that show a sample picture. */
+export const photoMessage = (what: string, pageUrl: string): string =>
+  `Hello, please send me photos or a video of ${what}.
+${pageUrl}`;
+
 /** Message asking to set a stock stone in jewelry; the design is left for the buyer to name. */
 export const settingMessage = (s: Stone, pageUrl: string): string =>
   `Hello, I'd like ${stoneLine(s)} set in jewelry. Please suggest designs and prices.\n${pageUrl}`;
