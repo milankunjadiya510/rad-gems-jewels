@@ -27,7 +27,7 @@ export const igiRequestMessage = (s: Stone, pageUrl: string): string =>
 export const videoMessage = (s: Stone, pageUrl: string): string =>
   `Hello, please send me the 360° video of ${stoneLine(s)}.\n${pageUrl}`;
 
-/** Message asking for photos of the item itself, for pages that show a sample picture. */
+/** Message asking for photos of the item itself, for pages that show a representative image. */
 export const photoMessage = (what: string, pageUrl: string): string =>
   `Hello, please send me photos or a video of ${what}.
 ${pageUrl}`;

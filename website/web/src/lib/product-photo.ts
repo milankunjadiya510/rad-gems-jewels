@@ -28,5 +28,5 @@ export function productPhotoHtml(kind: PhotoKind, id: string, use: 'card' | 'pag
   return `<img class="product-photo" src="${use === 'card' ? small : large}" srcset="${small} 480w, ${large} 1024w" sizes="${sizes}" width="1024" height="1024" alt="" ${load} decoding="async">`;
 }
 
-/** The small label on a sample picture. */
-export const SAMPLE_TAG = '<span class="sample-tag">Sample picture</span>';
+/** The small label on a representative image. */
+export const SAMPLE_TAG = '<span class="sample-tag">Representative image</span>';

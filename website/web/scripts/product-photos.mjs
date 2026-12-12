@@ -1,13 +1,13 @@
 // Adds product pictures to the site and rebuilds the list the pages read (src/data/product-photos.json).
 //
 //   node scripts/product-photos.mjs <folder>            real photos: D-10240.jpg, R-0101.webp, …
-//   node scripts/product-photos.mjs <folder> --sample   sample pictures (shown with a "Sample picture" label)
+//   node scripts/product-photos.mjs <folder> --sample   representative images (shown with a "Representative image" label)
 //   node scripts/product-photos.mjs                     only rebuild the list from public/images/products
 //
 // A file is matched to a product by its name: a stock number (D-10240) or a design code (R-0101),
 // optionally with a "stone-" or "jewelry-" prefix. Each becomes two WebP files in
 // public/images/products/{stones|jewelry}/: <id>.webp (1024 px, for the product page) and
-// <id>-480.webp (for cards). A real photo replaces a sample picture of the same product, and the
+// <id>-480.webp (for cards). A real photo replaces a representative image of the same product, and the
 // label disappears. Unknown names are reported and skipped.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, parse } from 'node:path';
@@ -37,7 +37,7 @@ if (folder) {
       console.warn(`Skipped ${file}: no stone or design with the code ${id}`);
       continue;
     }
-    // Never let a sample picture replace a real photo.
+    // Never let a representative image replace a real photo.
     if (sample && list[`${kind}/${id}`] === 'photo') {
       console.warn(`Skipped ${file}: ${id} already has a real photo`);
       continue;
@@ -49,7 +49,7 @@ if (folder) {
     list[`${kind}/${id}`] = sample ? 'sample' : 'photo';
     added++;
   }
-  console.log(`Added ${added} ${sample ? 'sample pictures' : 'photos'}.`);
+  console.log(`Added ${added} ${sample ? 'representative images' : 'photos'}.`);
 }
 
 // Keep only entries whose files exist, sorted, so the list never points at a missing picture.

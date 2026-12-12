@@ -1761,7 +1761,7 @@
     border-radius: 999px;
     padding: 0.25rem 0.6rem;
   }
-  /* Product pictures (scripts/product-photos.mjs). A sample picture is always labeled. */
+  /* Product pictures (scripts/product-photos.mjs). A representative image is always labeled. */
   .stone-media .product-photo {
     position: absolute;
     inset: 0;

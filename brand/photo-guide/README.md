@@ -2,7 +2,7 @@
 
 Use this guide when you photograph our stones and jewelry for the website. Each picture below shows the angle, framing and light to copy.
 
-**These example pictures were made with AI (11 December 2026) and are for reference only.** They show no real stone or piece of ours. Never upload them to the website, marketplaces or social media as our products. Every photo on a product page must show that exact stone or piece (see `../photo-brief.md`).
+**These example pictures (11 December 2026) are for reference only.** They show no real stone or piece of ours. Never upload them to the website, marketplaces or social media as our products. Every photo on a product page must show that exact stone or piece (see `../photo-brief.md`).
 
 ## The setup
 
