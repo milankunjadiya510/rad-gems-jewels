@@ -438,15 +438,39 @@
     position: sticky;
     top: 0;
     z-index: 40;
-    /* Solid, so page text never shows through behind the menu. */
-    background: #fff;
-    border-bottom: 1px solid var(--color-line);
-    transition:
-      box-shadow 0.4s var(--ease-lux),
-      background-color 0.4s var(--ease-lux);
+    transition: box-shadow 0.4s var(--ease-lux);
+  }
+  /* The frosted background sits on its own layer: a blur on the header itself would trap the
+     full-screen phone menu (position: fixed) inside the header. Nearly solid, so text never reads through. */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(255 255 255 / 0.94);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    transition: background-color 0.4s var(--ease-lux);
+  }
+  /* A fine gold hairline under the bar, fading out at both ends (the footer's gold, on white) */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--color-line), color-mix(in srgb, var(--color-seed-gold) 55%, transparent) 50%, var(--color-line));
+    pointer-events: none;
   }
   .site-header.is-scrolled {
-    box-shadow: 0 10px 30px -18px rgb(14 17 22 / 0.35);
+    box-shadow: 0 18px 40px -28px rgb(14 17 22 / 0.45);
+  }
+  .site-header.is-scrolled::before {
+    background: rgb(255 255 255 / 0.88);
+  }
+  .site-header:has(.mobile-menu[open])::before {
+    background: #fff;
   }
   .site-header .header-row {
     transition: height 0.4s var(--ease-lux);
@@ -456,34 +480,41 @@
   }
   .announce {
     overflow: hidden;
-    background: var(--color-ink);
-    color: var(--color-ivory);
-    font-size: 0.6875rem;
-    letter-spacing: 0.2em;
+    background:
+      radial-gradient(40rem 6rem at 50% -2rem, rgb(217 184 119 / 0.16), transparent 70%),
+      var(--color-ink);
+    color: color-mix(in srgb, var(--color-ivory) 88%, var(--color-ink));
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
   }
   .announce-track {
     display: flex;
     width: max-content;
     gap: 3rem;
-    padding-block: 0.5rem;
+    padding-block: 0.55rem;
     animation: var(--animate-marquee);
   }
   .announce:hover .announce-track {
     animation-play-state: paused;
   }
+  /* A small gold diamond between messages, like the footer's fact list */
   .announce-track span::before {
-    content: "◆";
+    content: "";
+    display: inline-block;
+    width: 0.32rem;
+    height: 0.32rem;
     margin-right: 3rem;
-    color: var(--color-light-gold);
-    font-size: 0.5rem;
-    vertical-align: 0.15em;
+    background: var(--color-light-gold);
+    transform: rotate(45deg);
+    vertical-align: 0.18em;
   }
   .nav-link {
     position: relative;
-    color: var(--color-ink);
-    font-size: 0.72rem;
-    letter-spacing: 0.12em;
+    color: color-mix(in srgb, var(--color-ink) 78%, var(--color-ivory));
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    transition: color 0.3s;
     white-space: nowrap;
     text-transform: uppercase;
     text-decoration: none;
@@ -506,6 +537,10 @@
     transform: scaleX(1);
     transform-origin: left;
   }
+  .nav-link:hover,
+  .nav-link[aria-current="page"] {
+    color: var(--color-ink);
+  }
   .icon-btn {
     display: inline-flex;
     align-items: center;
@@ -515,15 +550,17 @@
     min-width: 2.5rem;
     padding-inline: 0.7rem;
     border: 1px solid var(--color-line);
-    background: transparent;
+    border-radius: 999px;
+    background: #fff;
     color: var(--color-ink);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-decoration: none;
-    transition: border-color 0.3s;
+    transition: border-color 0.3s, color 0.3s, background-color 0.3s;
   }
   .icon-btn:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-seed-gold);
+    background: var(--color-ivory);
   }
   .wa-btn {
     display: inline-flex;
@@ -532,18 +569,28 @@
     gap: 0.5rem;
     height: 2.5rem;
     min-width: 2.5rem;
-    padding-inline: 0.85rem;
-    background: var(--color-ink);
-    color: var(--color-ivory);
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
+    padding-inline: 1.1rem;
+    border: 1px solid var(--color-light-gold);
+    border-radius: 999px;
+    background: var(--color-light-gold);
+    color: var(--color-ink);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     text-decoration: none;
-    transition: background-color 0.3s;
+    box-shadow: 0 8px 20px -12px rgb(165 122 47 / 0.6);
+    transition: background-color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease-lux);
   }
   .wa-btn:hover {
-    background: color-mix(in srgb, var(--color-ink) 80%, var(--color-slate));
-    color: var(--color-ivory);
+    background: color-mix(in srgb, var(--color-light-gold) 85%, #fff);
+    color: var(--color-ink);
+    box-shadow: 0 12px 26px -12px rgb(165 122 47 / 0.7);
+    transform: translateY(-1px);
+  }
+  .wa-btn:focus-visible,
+  .icon-btn:focus-visible {
+    outline: 2px solid var(--color-seed-gold);
+    outline-offset: 2px;
   }
   .count-badge {
     min-width: 1.15rem;
@@ -569,10 +616,19 @@
   .currency-select {
     height: 2.5rem;
     border: 1px solid var(--color-line);
-    background: transparent;
+    border-radius: 999px;
+    background: #fff;
     color: var(--color-ink);
-    padding-inline: 0.6rem 0.4rem;
+    padding-inline: 0.9rem 0.5rem;
     font-size: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.3s;
+  }
+  .currency-select:hover {
+    border-color: var(--color-seed-gold);
+  }
+  .menu-panel .currency-select {
+    height: 2.75rem;
   }
 
   /* Mobile menu: a full-height panel that slides in. Works without JavaScript. */
@@ -611,8 +667,49 @@
     z-index: 39;
     overflow-y: auto;
     padding: 2rem 1.5rem 3rem;
-    background: var(--color-ivory);
+    background:
+      radial-gradient(36rem 18rem at 100% 0%, rgb(217 184 119 / 0.18), transparent 70%),
+      var(--color-ivory);
     animation: rise 0.45s var(--ease-lux);
+  }
+  .menu-actions {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  /* The footer's action rows, on the light menu */
+  :is(.menu-panel, .on-light) .foot-action:not(.is-primary) {
+    border-color: var(--color-line);
+    background: #fff;
+    color: var(--color-ink);
+  }
+  :is(.menu-panel, .on-light) .foot-action:not(.is-primary) .foot-action-icon {
+    border-color: var(--color-line);
+    color: var(--color-seed-gold);
+  }
+  :is(.menu-panel, .on-light) .foot-action:not(.is-primary):hover {
+    border-color: var(--color-seed-gold);
+  }
+  .menu-contact {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    font-size: 0.875rem;
+  }
+  .menu-contact dt {
+    color: var(--color-slate);
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .menu-contact dd {
+    margin-top: 0.25rem;
+    color: var(--color-ink);
+  }
+  .menu-contact a {
+    color: var(--color-ink);
   }
   .menu-panel .menu-link {
     display: flex;
@@ -625,6 +722,7 @@
     font-weight: 300;
     letter-spacing: 0.02em;
     text-decoration: none;
+    transition: color 0.3s, padding-left 0.4s var(--ease-lux);
     opacity: 0;
     animation: rise 0.5s var(--ease-lux) forwards;
   }
@@ -643,21 +741,478 @@
   }
 
   /* ----- Footer --------------------------------------------------------- */
+  /* ----- Footer: call to action panel, brand and contact, link columns, payments, legal ----- */
   .site-footer {
-    background: var(--color-ink);
-    color: color-mix(in srgb, var(--color-ivory) 72%, var(--color-ink));
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(60rem 28rem at 85% -10%, rgb(217 184 119 / 0.10), transparent 70%),
+      var(--color-ink);
+    color: color-mix(in srgb, var(--color-ivory) 70%, var(--color-ink));
   }
   .site-footer h2 {
     color: var(--color-light-gold);
   }
-  /* Plain footer links only: buttons keep their own colors, so their text stays readable on hover. */
-  .site-footer a:not(.btn) {
-    color: color-mix(in srgb, var(--color-ivory) 82%, var(--color-ink));
+  /* Plain footer links: a thin gold line grows under them on hover. Buttons and action rows keep their own look. */
+  .site-footer a:not(.btn, .foot-action) {
+    color: color-mix(in srgb, var(--color-ivory) 84%, var(--color-ink));
     text-decoration: none;
+    background: linear-gradient(var(--color-light-gold), var(--color-light-gold)) no-repeat 0 100% / 0 1px;
+    transition: color 0.3s, background-size 0.4s var(--ease-lux);
   }
-  .site-footer a:not(.btn):hover {
+  .site-footer a:not(.btn, .foot-action):hover,
+  .site-footer a:not(.btn, .foot-action):focus-visible {
     color: var(--color-ivory);
-    text-decoration: underline;
+    background-size: 100% 1px;
+  }
+
+  /* Call to action panel */
+  .foot-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    gap: 2.5rem;
+    padding: 2rem 1.5rem;
+    border: 1px solid rgb(217 184 119 / 0.28);
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(36rem 20rem at 0% 0%, rgb(217 184 119 / 0.14), transparent 65%),
+      linear-gradient(160deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.01));
+    box-shadow: 0 40px 80px -48px rgb(0 0 0 / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+  @media (min-width: 640px) {
+    .foot-cta {
+      padding: 3rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .foot-cta {
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 3.75rem 4rem;
+    }
+  }
+  /* A faint drawn diamond behind the panel, never over the text */
+  .foot-cta-art {
+    position: absolute;
+    z-index: -1;
+    right: -4.5rem;
+    bottom: -8.5rem;
+    width: 20rem;
+    height: 20rem;
+    fill: none;
+    stroke: var(--color-light-gold);
+    stroke-width: 0.6;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+  .foot-cta-title {
+    margin-top: 1rem;
+    max-width: 18ch;
+    color: var(--color-ivory) !important;
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-weight: 300;
+    line-height: 1.08;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  .foot-cta-lede {
+    margin-top: 1.25rem;
+    max-width: 34rem;
+    color: color-mix(in srgb, var(--color-ivory) 78%, var(--color-ink));
+    font-size: 1rem;
+    font-weight: 300;
+  }
+  .foot-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    margin-top: 1.75rem;
+    color: var(--color-ivory);
+    font-size: 0.8125rem;
+    letter-spacing: 0.02em;
+  }
+  .foot-facts li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .foot-facts li::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--color-light-gold);
+    transform: rotate(45deg);
+  }
+  .foot-actions {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .foot-action {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid rgb(246 243 236 / 0.16);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.03);
+    color: var(--color-ivory);
+    text-decoration: none;
+    transition: border-color 0.35s, background-color 0.35s, transform 0.35s var(--ease-lux);
+  }
+  .foot-action:hover {
+    border-color: var(--color-light-gold);
+    background: rgb(255 255 255 / 0.06);
+    transform: translateY(-2px);
+  }
+  .foot-action:focus-visible {
+    outline: 2px solid var(--color-light-gold);
+    outline-offset: 3px;
+  }
+  .foot-action.is-primary {
+    border-color: var(--color-light-gold);
+    background: var(--color-light-gold);
+    color: var(--color-ink);
+  }
+  .foot-action.is-primary:hover {
+    background: color-mix(in srgb, var(--color-light-gold) 88%, #fff);
+  }
+  .foot-action-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(246 243 236 / 0.2);
+    border-radius: 999px;
+    color: var(--color-light-gold);
+  }
+  .foot-action.is-primary .foot-action-icon {
+    border-color: rgb(14 17 22 / 0.2);
+    background: rgb(14 17 22 / 0.06);
+    color: var(--color-ink);
+  }
+  .foot-action-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .foot-action-title {
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .foot-action-sub {
+    font-size: 0.8125rem;
+    opacity: 0.75;
+  }
+  .foot-action-arrow {
+    margin-left: auto;
+    font-size: 1.125rem;
+    transition: transform 0.35s var(--ease-lux);
+  }
+  .foot-action:hover .foot-action-arrow {
+    transform: translateX(4px);
+  }
+  /* Phones: tighter panel and rows, so each action reads on one or two short lines */
+  @media (max-width: 639px) {
+    .foot-cta {
+      padding: 1.75rem 1.25rem;
+      border-radius: 1.25rem;
+    }
+    .foot-action {
+      gap: 0.85rem;
+      padding: 0.95rem 1rem;
+    }
+    .foot-action-icon {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+    .foot-action-title {
+      letter-spacing: 0.12em;
+    }
+  }
+
+  /* Brand, contact and link columns */
+  .foot-main {
+    display: grid;
+    gap: 3.5rem;
+    padding-block: 4.5rem 3.5rem;
+  }
+  @media (min-width: 1024px) {
+    .foot-main {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+      gap: 5rem;
+    }
+  }
+  .foot-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .foot-heritage {
+    max-width: 18rem;
+    color: var(--color-ivory);
+    font-size: 1.25rem;
+    font-weight: 300;
+    line-height: 1.35;
+  }
+  .foot-contact {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(246 243 236 / 0.1);
+  }
+  .foot-contact dt {
+    color: var(--color-light-gold);
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .foot-contact dd {
+    margin-top: 0.25rem;
+    color: var(--color-ivory);
+  }
+  .foot-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+  }
+  @media (min-width: 768px) {
+    .foot-cols {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    /* Two lines each, so the long "Laboratory-grown diamonds" doesn't push its column out of line */
+    .foot-cols .foot-col-title {
+      min-height: 3em;
+    }
+  }
+  .foot-col-title {
+    margin-bottom: 1.25rem;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .foot-links {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .foot-links a {
+    padding-bottom: 1px;
+  }
+
+  /* Payments strip and legal bar */
+  .foot-pay {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-block: 1px solid rgb(246 243 236 / 0.1);
+    font-size: 0.8125rem;
+  }
+  @media (min-width: 900px) {
+    .foot-pay {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .foot-pay-link {
+      margin-left: auto;
+    }
+  }
+  .foot-legal {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1.75rem 2.25rem;
+    color: color-mix(in srgb, var(--color-ivory) 60%, var(--color-ink));
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+  .foot-version {
+    color: color-mix(in srgb, var(--color-ivory) 50%, var(--color-ink));
+  }
+
+  /* ----- Page design layer (Home, Our story, Contact): the header and footer's language -----
+     Rounded pills and cards, fine gold hairlines, soft gold glows and gold diamond bullets.
+     Pages opt in with a wrapper <div class="lux">. */
+  .lux .btn {
+    border-radius: 999px;
+  }
+  .lux .btn-gold {
+    box-shadow: 0 10px 24px -14px rgb(217 184 119 / 0.7);
+  }
+  .lux .btn-gold:hover {
+    box-shadow: 0 14px 30px -14px rgb(217 184 119 / 0.85);
+  }
+  .lux .tile,
+  .lux .cat-tile {
+    overflow: hidden;
+    border-radius: 1.25rem;
+  }
+  .lux picture img {
+    border-radius: 1rem;
+  }
+  /* Pictures that fill a card edge to edge take the card's corners instead of their own */
+  .lux .tile picture img,
+  .lux .cat-tile picture img {
+    border-radius: 0;
+  }
+  .lux .tile-icon {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 40%, var(--color-line));
+    border-radius: 999px;
+    background: #fff;
+  }
+  .lux .field {
+    border-radius: 0.5rem;
+  }
+  .lux .message-preview {
+    border-radius: 0.9rem;
+  }
+  .lux .shape-tab {
+    border-radius: 0.875rem;
+  }
+  .lux .stat-panel {
+    overflow: hidden;
+    border-color: color-mix(in srgb, var(--color-seed-gold) 30%, var(--color-line));
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(40rem 14rem at 50% 0%, rgb(217 184 119 / 0.12), transparent 70%),
+      #fff;
+    box-shadow: 0 30px 60px -48px rgb(14 17 22 / 0.4);
+  }
+  /* Facts on dark heroes: small gold diamonds, as in the footer */
+  .lux .hero-facts li::before {
+    border-radius: 0;
+    transform: rotate(45deg);
+  }
+  /* A light card with a gold hairline and a faint glow */
+  .lux-card {
+    border: 1px solid color-mix(in srgb, var(--color-seed-gold) 22%, var(--color-line));
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(30rem 12rem at 100% 0%, rgb(217 184 119 / 0.1), transparent 70%),
+      #fff;
+    box-shadow: 0 24px 50px -40px rgb(14 17 22 / 0.35);
+  }
+  /* Steps on dark sections: framed cards like the footer's call to action panel */
+  .lux-step {
+    border: 1px solid rgb(217 184 119 / 0.22);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.01));
+    transition: border-color 0.4s, transform 0.5s var(--ease-lux);
+  }
+  .lux-step:hover {
+    border-color: rgb(217 184 119 / 0.5);
+    transform: translateY(-3px);
+  }
+  .lux-promise {
+    padding: 1.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: var(--color-ivory);
+    transition: border-color 0.4s, background-color 0.4s;
+  }
+  .lux-promise:hover {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 45%, var(--color-line));
+    background: #fff;
+  }
+  /* The heritage quote: a framed panel with a soft glow */
+  .lux-quote {
+    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem);
+    border: 1px solid color-mix(in srgb, var(--color-seed-gold) 25%, var(--color-line));
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(36rem 16rem at 50% 0%, rgb(217 184 119 / 0.16), transparent 70%),
+      #fff;
+  }
+  /* A light call to action panel with the footer's action rows */
+  .lux-panel {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding: clamp(1.75rem, 5vw, 3.5rem);
+    border: 1px solid color-mix(in srgb, var(--color-seed-gold) 28%, var(--color-line));
+    border-radius: 1.5rem;
+    background:
+      radial-gradient(36rem 18rem at 0% 0%, rgb(217 184 119 / 0.18), transparent 65%),
+      #fff;
+  }
+  @media (min-width: 1024px) {
+    .lux-panel {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+    }
+  }
+  /* A small dark panel, the footer's look, for direct contact */
+  .lux-dark {
+    padding: 1.75rem;
+    border: 1px solid rgb(217 184 119 / 0.28);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(28rem 14rem at 0% 0%, rgb(217 184 119 / 0.16), transparent 65%),
+      var(--color-ink);
+    color: color-mix(in srgb, var(--color-ivory) 75%, var(--color-ink));
+  }
+  @media (max-width: 639px) {
+    .lux-dark {
+      padding: 1.25rem;
+    }
+  }
+  /* Narrow phones: the arrow gives way, so the contact details keep their width */
+  @media (max-width: 419px) {
+    :is(.lux-dark, .lux-panel) .foot-action-arrow {
+      display: none;
+    }
+  }
+  .lux-figure {
+    overflow: hidden;
+    border-radius: 1.25rem;
+  }
+  /* Labeled facts in a card, with gold labels and hairlines between rows */
+  .lux-dl {
+    padding: 0.5rem 1.75rem;
+  }
+  .lux-dl > div {
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .lux-dl > div:last-child {
+    border-bottom: 0;
+  }
+  .lux-dl dt {
+    color: var(--color-slate);
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    line-height: 1.9;
+    text-transform: uppercase;
+  }
+  .lux-dl dd {
+    color: var(--color-ink);
+  }
+  /* A list with gold diamond bullets */
+  .lux-list {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .lux-list li {
+    position: relative;
+    padding-left: 1.4rem;
+  }
+  .lux-list li::before {
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    top: 0.55em;
+    width: 0.4rem;
+    height: 0.4rem;
+    background: var(--color-seed-gold);
+    transform: rotate(45deg);
   }
 
   /* ----- Sections ------------------------------------------------------- */
@@ -1004,6 +1559,32 @@
       padding: 1rem;
     }
   }
+  /* Home: the category's picture on top, in the normal flow, with the text below it (never over it). */
+  .cat-tile.has-photo {
+    aspect-ratio: auto;
+    justify-content: flex-start;
+    padding: 0;
+  }
+  .cat-tile.has-photo::before {
+    display: none;
+  }
+  .cat-tile .cat-photo {
+    overflow: hidden;
+  }
+  .cat-tile .cat-photo img {
+    transition: transform 1.2s var(--ease-lux);
+  }
+  .cat-tile .cat-body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  @media (max-width: 480px) {
+    .cat-tile .cat-body {
+      padding: 0.75rem 0.875rem 1rem;
+    }
+  }
 
   /* ----- Filter bar ----------------------------------------------------- */
   /* Search page: every filter in view at once (shapes, grades, sliders), not in drop-downs. */
@@ -1187,9 +1768,13 @@
   }
   /* Footer: payment methods as words. */
   .pay-chip {
-    border: 1px solid rgb(246 243 236 / 0.25);
-    padding: 0.25rem 0.6rem;
+    border: 1px solid rgb(246 243 236 / 0.18);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.04);
+    padding: 0.3rem 0.85rem;
     color: var(--color-ivory);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
   }
   .filter-label {
     display: block;
@@ -1250,10 +1835,32 @@
   .shape-row .shape-btn {
     flex: none;
     width: 4.75rem;
-    padding: 0.6rem 0.2rem 0.5rem;
+    padding: 1.55rem 0.2rem 0.5rem;
     border-color: var(--color-line);
     border-radius: 0.75rem;
     background: #fff;
+  }
+  /* Tablets and up: the ten shapes share the panel's full width in one even row
+     (two rows of five on narrower screens), with room for the count above the icon. */
+  @media (min-width: 768px) {
+    .shape-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .shape-row .shape-btn {
+      width: auto;
+      padding: 1.6rem 0.25rem 0.6rem;
+    }
+    .shape-row .sb-count {
+      top: 0.35rem;
+      right: 0.35rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .shape-row {
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
   }
   .shape-row .shape-btn:hover {
     border-color: var(--color-ink);
@@ -1777,7 +2384,7 @@
   .stone-media:has(.product-photo)::before {
     display: none;
   }
-  .sample-tag {
+  .photo-tag {
     position: absolute;
     left: 0.75rem;
     bottom: 0.75rem;
@@ -1789,13 +2396,13 @@
     letter-spacing: 0.04em;
     color: #fff;
   }
-  .sample-note {
+  .photo-note {
     margin-top: 0.6rem;
     font-size: 0.75rem;
     line-height: 1.5;
     color: var(--color-slate);
   }
-  .sample-note a {
+  .photo-note a {
     color: var(--color-ink);
     text-decoration: underline;
   }
@@ -2995,6 +3602,7 @@
   .brief-card {
     background: #fff;
     border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
     padding: 0.5rem 1.25rem 1.5rem;
     box-shadow: 0 24px 60px -40px rgb(14 17 22 / 0.35);
   }
@@ -3025,6 +3633,8 @@
     transition: background-color 0.3s, color 0.3s, border-color 0.3s;
   }
   .brief-step:has(input:checked) .step-num,
+  .brief-step:has(option:checked:not([value=''])) .step-num,
+  .brief-step:has(input.field:not(:placeholder-shown)) .step-num,
   .brief-step:has(textarea:not(:placeholder-shown)) .step-num {
     background: var(--color-ink);
     border-color: var(--color-ink);
@@ -3037,81 +3647,100 @@
     letter-spacing: 0.01em;
   }
 
-  /* Piece: picture tiles */
-  .piece-grid {
+  /* Choices: option cards in even rows, each with a radio dot, like a form you can scan */
+  .opt-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
     margin-top: 1rem;
   }
-  .piece-opt,
-  .pill-opt {
+  @media (min-width: 640px) {
+    .opt-grid-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 900px) {
+    .opt-grid-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .opt {
     position: relative;
   }
-  .piece-opt input,
-  .pill-opt input {
+  .opt input {
     position: absolute;
     inset: 0;
     opacity: 0;
     cursor: pointer;
   }
-  .piece-card {
+  .opt-card {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.625rem;
     height: 100%;
-    padding: 0.85rem 0.25rem 0.7rem;
+    min-height: 3.5rem;
+    padding: 0.625rem 0.75rem;
     border: 1px solid var(--color-line);
-    background: var(--color-ivory);
+    border-radius: 0.75rem;
+    background: #fff;
     color: var(--color-ink);
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     line-height: 1.25;
-    text-align: center;
-    transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-lux);
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
   }
-  .piece-art {
-    width: 2.5rem;
-    height: 2.5rem;
-    color: var(--color-slate);
-    transition: color 0.25s, transform 0.35s var(--ease-lux);
+  /* The radio dot */
+  .opt-card::before {
+    content: '';
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 1.5px solid color-mix(in srgb, var(--color-slate) 60%, #fff);
+    border-radius: 999px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
   }
-  .piece-more {
+  .opt-icon {
     display: grid;
+    flex: none;
     place-items: center;
-    font-size: 1.75rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: var(--color-ivory);
+    color: var(--color-slate);
+    font-size: 1.125rem;
     font-weight: 300;
     line-height: 1;
   }
-  .piece-opt:hover .piece-card {
+  .opt-art {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+  /* Narrow phones: drop the small drawings so long names ("Engagement ring") fit */
+  @media (max-width: 419px) {
+    .opt-icon {
+      display: none;
+    }
+    .opt-card {
+      padding-inline: 0.625rem;
+    }
+  }
+  .opt:hover .opt-card {
     border-color: var(--color-ink);
   }
-  .piece-opt:hover .piece-art {
-    transform: translateY(-2px);
-  }
-  .piece-opt input:checked + .piece-card {
-    background: var(--color-ink);
+  .opt input:checked + .opt-card {
     border-color: var(--color-ink);
-    color: var(--color-ivory);
+    box-shadow: inset 0 0 0 1px var(--color-ink);
+    background: var(--color-ivory);
   }
-  .piece-opt input:checked + .piece-card .piece-art {
-    color: var(--color-light-gold);
+  .opt input:checked + .opt-card::before {
+    border-color: var(--color-ink);
+    background: var(--color-seed-gold);
+    box-shadow: inset 0 0 0 3px #fff;
   }
-
-  /* Metal and budget: pills in even rows */
-  .pill-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin-top: 1rem;
-  }
-  @media (min-width: 640px) {
-    .pill-grid-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .pill-grid-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+  .opt input:checked + .opt-card .opt-icon {
+    background: #fff;
+    color: var(--color-ink);
   }
   .step-hint {
     margin-left: auto;
@@ -3119,34 +3748,6 @@
     font-size: 0.75rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-  }
-  .pill-opt span {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100%;
-    white-space: nowrap;
-    gap: 0.5rem;
-    min-height: 2.5rem;
-    padding: 0.4rem 1rem;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: var(--color-ivory);
-    color: var(--color-ink);
-    font-size: 0.8125rem;
-    transition: background-color 0.25s, color 0.25s, border-color 0.25s;
-  }
-  .pill-opt:has(.swatch) span {
-    justify-content: flex-start;
-    padding-left: 0.45rem;
-  }
-  .pill-opt:hover span {
-    border-color: var(--color-ink);
-  }
-  .pill-opt input:checked + span {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: var(--color-ivory);
   }
   .swatch {
     width: 1.5rem;
@@ -3156,8 +3757,7 @@
     background: var(--sw);
     box-shadow: inset 0 0 0 1px rgb(14 17 22 / 0.15);
   }
-  .piece-opt input:focus-visible + .piece-card,
-  .pill-opt input:focus-visible + span {
+  .opt input:focus-visible + .opt-card {
     outline: 2px solid var(--color-seed-gold);
     outline-offset: 2px;
   }
@@ -3193,6 +3793,27 @@
   .brief-send {
     padding-top: 1.5rem;
   }
+  .brief-submit {
+    width: 100%;
+    min-height: 3.5rem;
+    border-radius: 0.75rem;
+  }
+  .chosen-stone {
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-seed-gold);
+    border-radius: 0.75rem;
+    background: var(--color-ivory);
+  }
+  .brief-card select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%230e1116' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 0.85rem center;
+    cursor: pointer;
+  }
+  .brief-card .field {
+    border-radius: 0.5rem;
+  }
   /* Required marks in Ink (Seed Gold is too light for small text). Errors use a dark red that
      reads at 7:1 on white, always with words, never color alone. */
   .req {
@@ -3215,7 +3836,7 @@
   .field[aria-invalid='true'] {
     border-color: #9b1c1c;
   }
-  .brief-step:has(.field-error:not([hidden])) .piece-card {
+  .brief-step:has(.field-error:not([hidden])) .opt-card {
     border-color: color-mix(in srgb, #9b1c1c 45%, var(--color-line));
   }
   .chat-bubble {
@@ -3229,8 +3850,11 @@
     color: var(--color-ink);
     font-size: 0.9375rem;
   }
-  .brief-perks li + li {
-    margin-top: 0.5rem;
+  .brief-perks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
   }
   .brief-perks li::before {
     content: '';
@@ -3320,6 +3944,11 @@ html.js .no-js-only {
   /* Cards lean gently toward the pointer (--rx and --ry are set in global.ts). */
   .stone-card:hover {
     transform: perspective(1100px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+
+  /* Jewelry category pictures on Home move in a little on hover. */
+  .cat-tile:hover .cat-photo img {
+    transform: scale(1.04);
   }
 
   /* Dark sections: a soft gold light follows the pointer. */

@@ -47,6 +47,8 @@ jobs:
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io
           BASE_PATH: /${{ github.event.repository.name }}/
+          # The commit, shown as the version in the footer of the review copy.
+          PUBLIC_SITE_VERSION: ${{ github.sha }}
 
       - uses: actions/upload-pages-artifact@v3
         with:

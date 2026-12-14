@@ -56,6 +56,11 @@ export const site = {
   // Pages carry "noindex" until launch, because the stock is sample data (no visible banner).
   preview: import.meta.env.PUBLIC_PREVIEW !== 'false',
   /**
+   * Which build this is: the commit it was built from (PUBLIC_SITE_VERSION, set by the deploy
+   * workflow) and the build date, so a reviewer can tell at a glance whether a page is current.
+   */
+  version: `${(import.meta.env.PUBLIC_SITE_VERSION || 'local').slice(0, 7)} · built ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC`,
+  /**
    * Cloudflare Web Analytics site token (the build variable PUBLIC_CF_ANALYTICS_TOKEN). Empty means no
    * analytics: no beacon is loaded and the privacy policy says so. It counts visits without cookies.
    */

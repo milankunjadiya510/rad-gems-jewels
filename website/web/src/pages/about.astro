@@ -61,6 +61,7 @@ const aboutJsonLd = {
   description="Our families have cut and polished in Surat for 40 years. Seedlight now supplies laboratory-grown diamonds (CVD) and fine jewelry worldwide."
   jsonLd={[aboutJsonLd, breadcrumbJsonLd([['Home', '/'], ['Our story', '/about/']], origin)]}
 >
+  <div class="lux">
   <section class="section-dark grain on-dark overflow-hidden">
     <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.3fr_1fr] lg:py-24">
       <div class="hero-in">
@@ -144,10 +145,10 @@ const aboutJsonLd = {
       <h2 id="identity-heading" class="title-xl mt-4">Who you are dealing with</h2>
       <p class="mt-4">You pay in advance, so you should know exactly who we are. Here is what you can rely on, and check.</p>
     </div>
-    <dl class="spec-table mt-8 max-w-3xl">
+    <dl class="lux-card lux-dl mt-8 max-w-4xl">
       {identity.map(([label, value, check]) => (
-        <div class="grid gap-1 border-b border-line py-3 sm:grid-cols-[12rem_1fr]">
-          <dt class="font-semibold text-ink">{label}</dt>
+        <div class="grid gap-1 sm:grid-cols-[12rem_1fr] sm:gap-6">
+          <dt>{label}</dt>
           <dd>{value}{check && <> · <a href={check} target="_blank" rel="noopener">Check it on the GST portal</a></>}</dd>
         </div>
       ))}
@@ -155,16 +156,31 @@ const aboutJsonLd = {
   </section>
 
   <section class="wrap" aria-labelledby="talk-heading">
-    <div class="section-dark grain on-dark flex flex-wrap items-center justify-between gap-8 p-10 lg:p-14" data-reveal>
+    <div class="lux-panel on-light" data-reveal>
       <div>
         <p class="eyebrow">Talk to us</p>
         <h2 id="talk-heading" class="title-lg mt-4">Questions about a stone or a design?</h2>
         <p class="mt-3">Call or WhatsApp {site.phone}, or email us. {site.hours}.</p>
       </div>
-      <div class="flex flex-wrap gap-3">
-        <a class="btn btn-gold" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp us</a>
-        <a class="btn btn-light" href={emailLink(`Question for ${site.brand}`, generalMessage)}>Email us</a>
+      <div class="foot-actions">
+          <a class="foot-action is-primary" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">WhatsApp us</span>
+              <span class="foot-action-sub">Replies {site.replyTime}</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="foot-action" href={emailLink(`Question for ${site.brand}`, generalMessage)}>
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m3.5 6 8.5 7 8.5-7" /></svg></span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">Email us</span>
+              <span class="foot-action-sub">Written quotes and long lists</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
       </div>
     </div>
   </section>
+  </div>
 </Base>

@@ -74,7 +74,8 @@ for (const file of pages) {
     ids.add(id);
   }
   for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
-    if (!/\salt="/.test(tag)) fail(page, `picture without alt text: ${tag.slice(0, 80)}`);
+    // A bare alt is Astro's way of writing alt="": a decorative picture, which is allowed.
+    if (!/\salt(="|[\s>/])/.test(tag)) fail(page, `picture without alt text: ${tag.slice(0, 80)}`);
   }
   for (const [tag] of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
     if (!/\srel="[^"]*noopener/.test(tag)) fail(page, `new-tab link without rel="noopener": ${tag.slice(0, 80)}`);

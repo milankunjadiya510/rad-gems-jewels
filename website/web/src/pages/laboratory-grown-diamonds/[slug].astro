@@ -7,7 +7,7 @@ import { site } from '../../config/site';
 import JewelryCard from '../../components/JewelryCard.astro';
 import RecentlyViewed from '../../components/RecentlyViewed.astro';
 import { emailLink, holdMessage, igiRequestMessage, liveVideoMessage, photoMessage, settingMessage, stoneLine, stoneMessage, videoMessage, whatsappLink } from '../../lib/enquiry';
-import { productPhoto, productPhotoHtml, SAMPLE_TAG } from '../../lib/product-photo';
+import { productPhoto, productPhotoHtml, PHOTO_TAG } from '../../lib/product-photo';
 import NoAppFallback from '../../components/NoAppFallback.astro';
 import PromiseList from '../../components/PromiseList.astro';
 import { stoneNotes } from '../../lib/stone-notes';
@@ -170,12 +170,12 @@ const productJsonLd: Record<string, unknown> | null =
       <div class="pdp-media is-stone">
         <div class="stone-media gallery-main">
           <Fragment set:html={productPhotoHtml('stones', stone.id, 'page') || shapeSvg(stone.shape, 'stone-art', 1.1)} />
-          {photo === 'sample' && <Fragment set:html={SAMPLE_TAG} />}
+          {photo === 'catalog' && <Fragment set:html={PHOTO_TAG} />}
           {stone.hasVideo && !sold && <span class="stone-tags"><span class="badge">360° video on request</span></span>}
           <span class:list={['cert-tag', { 'is-igi': certified }]} aria-hidden="true">{certificateShort(stone)}</span>
         </div>
-        {photo === 'sample' && (
-          <p class="sample-note">
+        {photo === 'catalog' && (
+          <p class="photo-note">
             Representative image based on this stone's shape and grades, not a photo of {stone.id} itself.{' '}
             {!sold && <a href={whatsappLink(photoMessage(stoneLine(stone), url))} target="_blank" rel="noopener">Ask for photos or a video of this stone</a>}
           </p>

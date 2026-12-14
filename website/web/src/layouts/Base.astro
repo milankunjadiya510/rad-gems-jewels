@@ -61,6 +61,7 @@ const shareAlt = imageAlt ?? (image ? title : `${site.brand}, ${site.descriptor.
     <meta name="description" content={description} />
     {!noCanonical && <link rel="canonical" href={canonical} />}
     <meta name="robots" content={robots} />
+    <meta name="site-version" content={site.version} />
     <!-- Scroll animations only run when JavaScript does; without it every section simply shows. -->
     <script is:inline>
       document.documentElement.classList.add('js');

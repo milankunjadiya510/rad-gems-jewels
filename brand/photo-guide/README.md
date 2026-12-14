@@ -2,7 +2,7 @@
 
 Use this guide when you photograph our stones and jewelry for the website. Each picture below shows the angle, framing and light to copy.
 
-**These example pictures (11 December 2026) are for reference only.** They show no real stone or piece of ours. Never upload them to the website, marketplaces or social media as our products. Every photo on a product page must show that exact stone or piece (see `../photo-brief.md`).
+**These example pictures are for reference only.** They show no real stone or piece of ours. Never upload them to the website, marketplaces or social media as our products. Every photo on a product page must show that exact stone or piece (see `../photo-brief.md`).
 
 ## The setup
 
@@ -47,5 +47,5 @@ Photo 1 of each piece is the main picture on its page. Shoot one gold color at a
 
 - **Accuracy:** don't change colors, add sparkle, remove inclusions or retouch the metal. Crop, straighten, and adjust exposure and white balance only, so the photo matches the stone or piece in daylight.
 - **Size:** export square photos at 1,600 × 1,600 px as WebP (or high-quality JPEG). Keep the original files.
-- **File names:** start with the stock number or design code, then the shot number, for example `D-10240-1.webp`, `D-10240-2.webp`, `R-0101-1-yellow.webp`. The code must match the page and the certificate exactly.
+- **File names:** start with the stock number or design code, then the shot number, for example `D-10240-1.webp`, `D-10240-2.webp`, `R-0101-1-yellow.webp`. The code must match the page and the certificate exactly. For the website, save a copy of the main photo (shot 1) under the code alone, for example `D-10240.webp`: the site shows one photo per product for now, and it replaces the "Representative image" picture (see `../photo-brief.md`).
 - **Check:** at 100% zoom, check that the stone is in sharp focus, there is no dust, fingerprints or reflections of you or the phone, the background is even, and the color looks like the real piece.

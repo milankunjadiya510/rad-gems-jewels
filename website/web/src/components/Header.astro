@@ -1,7 +1,7 @@
 ---
 import { withBase, withoutBase } from '../lib/url';
 import Logo from './Logo.astro';
-import { currencies, nav } from '../config/site';
+import { currencies, nav, site } from '../config/site';
 import { generalMessage, whatsappLink } from '../lib/enquiry';
 
 const path = Astro.url.pathname;
@@ -53,15 +53,44 @@ const announcements = [
             {currencies.map((c) => <option value={c.code}>{c.label}</option>)}
           </select>
         </div>
-        <a class="btn btn-wa mt-6 w-full" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Message us on WhatsApp</a>
-        <a class="btn mt-3 w-full" href={withBase('/contact/')}>Contact</a>
+        <!-- The same action rows as the footer's call to action -->
+        <div class="menu-actions">
+          <a class="foot-action is-primary" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">Message us on WhatsApp</span>
+              <span class="foot-action-sub">Replies {site.replyTime}</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="foot-action" href={withBase('/contact/')}>
+            <span class="foot-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+            </span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">Contact</span>
+              <span class="foot-action-sub">Phone, email and hours</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <dl class="menu-contact">
+          <div>
+            <dt>Call or WhatsApp</dt>
+            <dd><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></dd>
+          </div>
+          <div>
+            <dt>Hours</dt>
+            <dd>{site.hours}</dd>
+          </div>
+        </dl>
       </nav>
     </details>
     <a href={withBase('/')} class="flex flex-1 justify-center xl:flex-none xl:justify-start" aria-label="Seedlight home">
       <Logo height={32} class="h-8 w-auto lg:h-9" />
     </a>
     <nav class="hidden flex-1 justify-center xl:flex" aria-label="Main">
-      <ul class="flex gap-6">
+      <ul class="flex gap-7">
         {nav.map((item) => (
           <li>
             <a class="nav-link" href={withBase(item.href)} aria-current={isCurrent(item.href) || plainPath.startsWith(item.href) ? 'page' : undefined}>

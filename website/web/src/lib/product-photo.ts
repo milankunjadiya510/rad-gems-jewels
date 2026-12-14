@@ -1,15 +1,21 @@
 // Product pictures (stones and jewelry designs). Safe in the browser: the list is a small JSON file
-// written by scripts/product-photos.mjs. "sample" pictures are made stand-ins that show the
-// product's details but not the item itself, so the pages always label them; "photo" is a real
-// photograph of the exact stone or piece.
+// written by scripts/product-photos.mjs. "catalog" pictures show the product's details but not the
+// item itself, so the pages always label them "Representative image"; "photo" is a real photograph
+// of the exact stone or piece.
 import photos from '../data/product-photos.json';
 import { withBase } from './url';
 
 export type PhotoKind = 'stones' | 'jewelry';
-const list = photos as Record<string, 'sample' | 'photo'>;
+const list = photos as Record<string, string>;
 
-/** 'sample', 'photo', or null when the product has no picture yet (the line drawing is shown). */
-export const productPhoto = (kind: PhotoKind, id: string): 'sample' | 'photo' | null => list[`${kind}/${id}`] ?? null;
+/**
+ * 'catalog', 'photo', or null when the product has no picture yet (the line drawing is shown).
+ * Any value other than "photo" counts as a catalog picture, so a picture never loses its label by mistake.
+ */
+export const productPhoto = (kind: PhotoKind, id: string): 'catalog' | 'photo' | null => {
+  const value = list[`${kind}/${id}`];
+  return value ? (value === 'photo' ? 'photo' : 'catalog') : null;
+};
 
 const src = (kind: PhotoKind, id: string, small: boolean): string =>
   withBase(`/images/products/${kind}/${encodeURIComponent(id)}${small ? '-480' : ''}.webp`);
@@ -28,5 +34,5 @@ export function productPhotoHtml(kind: PhotoKind, id: string, use: 'card' | 'pag
   return `<img class="product-photo" src="${use === 'card' ? small : large}" srcset="${small} 480w, ${large} 1024w" sizes="${sizes}" width="1024" height="1024" alt="" ${load} decoding="async">`;
 }
 
-/** The small label on a representative image. */
-export const SAMPLE_TAG = '<span class="sample-tag">Representative image</span>';
+/** The small label on a catalog picture. */
+export const PHOTO_TAG = '<span class="photo-tag">Representative image</span>';

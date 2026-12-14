@@ -54,31 +54,75 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer mt-24 text-sm">
-  <section class="border-b border-ivory/10">
-    <div class="wrap grid items-center gap-8 py-14 md:grid-cols-[1.4fr_1fr] lg:py-20">
-      <div data-reveal>
+  <!-- Call to action: one framed panel, the two ways to reach us as clear action rows -->
+  <section class="wrap pt-16 lg:pt-24" aria-labelledby="footer-cta-heading">
+    <div class="foot-cta" data-reveal>
+      <svg class="foot-cta-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <path d="M100 18 172 74 100 182 28 74Z" />
+        <path d="M28 74h144M64 46l-16 28 52 108 52-108-16-28M100 18 76 74l24 108 24-108Z" />
+      </svg>
+      <div class="foot-cta-copy">
         <p class="eyebrow text-light-gold before:bg-light-gold">Private buyers and jewelers</p>
-        <h2 class="title-xl mt-4 !text-ivory">Find the laboratory-grown diamond that feels like yours.</h2>
+        <h2 id="footer-cta-heading" class="foot-cta-title">Find the laboratory-grown diamond that feels like yours.</h2>
+        <p class="foot-cta-lede">Send a stock number, a shape or a sketch. Our team replies {site.replyTime}.</p>
+        <ul class="foot-facts">
+          <li>IGI report on request</li>
+          <li>Insured shipping worldwide</li>
+          <li>Cut in our Surat workshop</li>
+        </ul>
       </div>
-      <div class="flex flex-wrap gap-3 md:justify-end" data-reveal style="--d:1">
-        <a class="btn btn-gold" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Message us on WhatsApp</a>
-        <a class="btn btn-light" href={`mailto:${site.email}`}>Email us</a>
+      <div class="foot-actions">
+        <a class="foot-action is-primary" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+          <span class="foot-action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+          </span>
+          <span class="foot-action-text">
+            <span class="foot-action-title">Message us on WhatsApp</span>
+            <span class="foot-action-sub">Photos, videos and quotes, {site.replyTime}</span>
+          </span>
+          <span class="foot-action-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="foot-action" href={`mailto:${site.email}`}>
+          <span class="foot-action-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+          </span>
+          <span class="foot-action-text">
+            <span class="foot-action-title">Email us</span>
+            <span class="foot-action-sub">Written quotes and long lists</span>
+          </span>
+          <span class="foot-action-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
-  <!-- gap-5 keeps the logo's clear space (the seed's height, 44% of its 40 px height) -->
-  <div class="wrap grid gap-12 py-14 lg:grid-cols-[1.1fr_2fr]">
-    <div class="flex flex-col gap-5">
+
+  <!-- Brand and contact, then the link columns. gap-6 keeps the logo's clear space (44% of its 40 px height). -->
+  <div class="wrap foot-main">
+    <div class="foot-brand">
       <Logo tone="reversed" height={40} />
-      <p class="max-w-xs text-base font-light tracking-[0.02em] text-ivory">{site.heritage}</p>
+      <p class="foot-heritage">{site.heritage}</p>
       <p class="max-w-xs">{site.tagline} Laboratory-grown diamonds (CVD), cut and polished in our own Surat workshop.</p>
+      <dl class="foot-contact">
+        <div>
+          <dt>Call or WhatsApp</dt>
+          <dd><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd class="[overflow-wrap:anywhere]"><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>{site.hours}</dd>
+        </div>
+      </dl>
     </div>
-    <div class="grid grid-cols-2 gap-10 sm:grid-cols-4">
+    <nav class="foot-cols" aria-label="Footer">
       {
         columns.map((col) => (
           <div>
-            <h2 class="mb-4 text-[0.6875rem] font-normal uppercase tracking-[0.2em]">{col.title}</h2>
-            <ul class="space-y-2.5">
+            <h2 class="foot-col-title">{col.title}</h2>
+            <ul class="foot-links">
               {col.links.map(([label, href]) => (
                 <li>
                   <a href={withBase(href)}>{label}</a>
@@ -88,25 +132,24 @@ const year = new Date().getFullYear();
           </div>
         ))
       }
-    </div>
+    </nav>
   </div>
+
   <!-- Payment methods come from site.paymentMethods, written as words (no card or wallet logos). -->
-  <div class="wrap flex flex-col gap-3 border-t border-ivory/10 py-6 text-xs sm:flex-row sm:items-center sm:gap-5">
-    <h2 class="text-[0.6875rem] font-normal uppercase tracking-[0.2em]">Ways to pay</h2>
-    <ul class="flex flex-wrap gap-2" aria-label="Payment methods, accepted after we confirm your order">
-      {site.paymentMethods.international.map((m) => <li class="pay-chip">{m}</li>)}
-      {site.paymentMethods.india.map((m) => <li class="pay-chip">{m[0].toUpperCase() + m.slice(1)}</li>)}
-    </ul>
-    <a class="sm:ml-auto" href={withBase('/international-orders/')}>Full payment in advance, after we confirm your order <span aria-hidden="true">→</span></a>
-  </div>
-  <div class="wrap flex flex-col gap-3 border-t border-ivory/10 py-7 text-xs leading-relaxed lg:flex-row lg:justify-between">
-    <div>
-      <p>© {year} {site.legalName} · {site.address} · GSTIN {site.gstin} · IEC {site.iec}</p>
-      <p>Every stone we sell is a laboratory-grown diamond (CVD), cut and polished in our Surat workshop.</p>
+  <div class="wrap">
+    <div class="foot-pay">
+      <h2 class="foot-col-title !mb-0">Ways to pay</h2>
+      <ul class="flex flex-wrap gap-2" aria-label="Payment methods, accepted after we confirm your order">
+        {site.paymentMethods.international.map((m) => <li class="pay-chip">{m}</li>)}
+        {site.paymentMethods.india.map((m) => <li class="pay-chip">{m[0].toUpperCase() + m.slice(1)}</li>)}
+      </ul>
+      <a class="foot-pay-link" href={withBase('/international-orders/')}>Full payment in advance, after we confirm your order <span aria-hidden="true">→</span></a>
     </div>
-    <p class="lg:text-right">
-      Call or WhatsApp <a class="underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory" href={`tel:+${site.whatsapp}`}>{site.phone}</a><br />
-      Email <a class="underline decoration-ivory/40 underline-offset-4 hover:decoration-ivory" href={`mailto:${site.email}`}>{site.email}</a> · {site.hours}
-    </p>
+  </div>
+
+  <div class="wrap foot-legal">
+    <p>© {year} {site.legalName} · {site.address} · GSTIN {site.gstin} · IEC {site.iec}</p>
+    <p>Every stone we sell is a laboratory-grown diamond (CVD), cut and polished in our Surat workshop.</p>
+    {site.preview && <p class="foot-version">Review copy, version {site.version}</p>}
   </div>
 </footer>

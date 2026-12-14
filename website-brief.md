@@ -1,8 +1,7 @@
 # Website brief: laboratory-grown (CVD) diamonds and jewellery
 
 - Status: Draft 7 (platform approved; brand decided; site built with sample data, see `site-audit.md`)
-- Date: 30 November 2026 (last updated 2 December 2026)
-- Brand: Seedlight (decided 30 November 2026 as "Seedlight Atelier"; "Atelier" dropped on 2 December 2026; see "Brand" below). Legal company name: to be confirmed (the owner is considering "Seedlight Exports" for the company and trade side)
+- Brand: Seedlight (first chosen as "Seedlight Atelier"; "Atelier" dropped; see "Brand" below). Legal company name: to be confirmed (the owner is considering "Seedlight Exports" for the company and trade side)
 
 ## 1. What we are building
 
@@ -14,7 +13,7 @@ A website that presents and sells, by enquiry, only:
 
 Not on the site: natural diamonds, other gemstones, and plain gold or silver jewellery without diamonds (please confirm, see D11).
 
-### Confirmed by you (30 November 2026)
+### Confirmed by you
 
 - You sell worldwide, including India.
 - You sell both retail and wholesale (to jewellers): loose diamonds and custom jewellery orders.
@@ -24,24 +23,24 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 - No online payment at launch. Customers enquire by WhatsApp or email, and your team completes the sale offline.
 - Prices are set in US$ on the website.
 - Main markets after India: USA, UK, Australia, Italy, Japan, UAE (Dubai), and Hong Kong.
-- The jewelry is crafted by trusted jewelry manufacturing partners (confirmed 1 December 2026). The laboratory-grown diamonds are cut and polished in your own Surat workshop.
-- Every diamond in stock is sold on its own. Stock is mixed (decided 3 December 2026): a stone comes with its own IGI Laboratory-Grown Diamond Report, or has none yet; then it shows our own grading and treatment disclosure, and an IGI report is available on request, included in the price. (Until 3 December 2026, every stone was IGI certified.) For jewelers, small sizes are also sold by sieve (0.002 to 0.17 ct) without individual certificates (confirmed 2 December 2026).
-- Before any payment, your team confirms the order details with the customer on WhatsApp and email. Once the customer confirms, they pay in full, in advance: international buyers by PayPal or Payoneer (confirmed 1 December 2026), buyers in India by Razorpay or direct bank transfer.
+- The jewelry is crafted by trusted jewelry manufacturing partners. The laboratory-grown diamonds are cut and polished in your own Surat workshop.
+- Every diamond in stock is sold on its own. Stock is mixed: a stone comes with its own IGI Laboratory-Grown Diamond Report, or has none yet; then it shows our own grading and treatment disclosure, and an IGI report is available on request, included in the price. (Earlier, every stone was IGI certified.) For jewelers, small sizes are also sold by sieve (0.002 to 0.17 ct) without individual certificates.
+- Before any payment, your team confirms the order details with the customer on WhatsApp and email. Once the customer confirms, they pay in full, in advance: international buyers by PayPal or Payoneer, buyers in India by Razorpay or direct bank transfer.
 - You ship worldwide by courier, using the service the customer prefers.
 - The site will be built custom: Astro for the website and Payload CMS for the admin.
 - Your families have run a diamond cutting and polishing business in Surat for 40 years, with your own polishing unit. Until now you sold only in the local Surat market. The new generation is taking the business worldwide. (The 40 years are cutting and polishing. The site never suggests 40 years of laboratory-grown diamonds.)
-- The website names no people (decided 1 December 2026): no partner or founder names, bios, photos or LinkedIn links. The About page tells the company's story only. Over the 40 years your families have cut natural diamonds, and more recently laboratory-grown diamonds (CVD) (received 1 December 2026). Still to confirm: the year the business was founded, and photos of the workshop.
+- The website names no people: no partner or founder names, bios, photos or LinkedIn links. The About page tells the company's story only. Over the 40 years your families have cut natural diamonds, and more recently laboratory-grown diamonds (CVD). Still to confirm: the year the business was founded, and photos of the workshop.
 - Contact for enquiries: WhatsApp and phone +91 87581 50553, email milankunjadiya4301@gmail.com.
 - The website uses American English throughout ("jewelry", "color", "inquiry").
 
-### Brand (decided 30 November 2026)
+### Brand
 
 | Part | Decision |
 |---|---|
-| Name | Seedlight ("Atelier" dropped 2 December 2026: overused, implies the jewelry is made in-house, and made the lockup long) |
+| Name | Seedlight ("Atelier" dropped: overused, implies the jewelry is made in-house, and made the lockup long) |
 | Descriptor | "Laboratory-grown diamonds". It appears wherever the name appears, and is part of the logo |
 | Tagline | "From seed to light." |
-| Logo | Redrawn 2 December 2026: a diamond whose base is a small Seed Gold diamond, the seed. The stone rises from it in two Ink facets, parted by one vertical cut from the seed to the top point, which reads as a facet line, a sprout and a beam of light: "From seed to light." Then "SEEDLIGHT", a short gold line and the descriptor. Horizontal on light backgrounds, reversed on dark ones. Files in `brand/logo/` |
+| Logo | Redrawn: a diamond whose base is a small Seed Gold diamond, the seed. The stone rises from it in two Ink facets, parted by one vertical cut from the seed to the top point, which reads as a facet line, a sprout and a beam of light: "From seed to light." Then "SEEDLIGHT", a short gold line and the descriptor. Horizontal on light backgrounds, reversed on dark ones. Files in `brand/logo/` |
 | Colours | Ink #0E1116, Ivory #F6F3EC, Seed Gold #A57A2F, Light Gold #D9B877, Slate #5B616B |
 | Typeface | Jost: Light (300) for the name and headings, Regular (400) for body text. Self-hosted, no other fonts |
 
@@ -90,7 +89,7 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 | Rough weight (optional) | 3.10 ct CVD rough. A buyer can see the crystal this stone was cut from in your workshop |
 | Status | Available, on hold, or sold |
 
-Certificates: a stone has an IGI report, or none yet with an IGI report on request, included in the price (decided 3 December 2026). The site names no lab other than IGI. IGI reports give full colour and clarity grades, state the growth method (CVD) in the comments, and word the treatment as "As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment". The report number is laser-inscribed on the girdle. The site shows the treatment exactly as the report words it.
+Certificates: a stone has an IGI report, or none yet with an IGI report on request, included in the price. The site names no lab other than IGI. IGI reports give full colour and clarity grades, state the growth method (CVD) in the comments, and word the treatment as "As Grown – No indication of post-growth treatment" or "Indications of post-growth treatment". The report number is laser-inscribed on the girdle. The site shows the treatment exactly as the report words it.
 
 ### 4.2 Gold and silver jewellery
 
@@ -110,7 +109,7 @@ Categories (edit this list to match what you sell): engagement rings, rings, wed
 | Availability | Ready to ship, or made to order in a set number of days |
 | Media | Photos, video, and photos of the piece being worn |
 
-#### Watches (sample designs, added 1 December 2026)
+#### Watches (sample designs)
 
 The site has 15 sample watches in 18K and 14K gold and 925 sterling silver, set with laboratory-grown diamonds. Most watch sites studied for reference sell moissanite watches; this site's watches use laboratory-grown diamonds only, and no design imitates another brand's watch. Each watch page shows the details below, plus the jewelry details above (metal, stones, treatment, certificate, price breakdown with the movement as its own line).
 
@@ -140,7 +139,7 @@ The site has 15 sample watches in 18K and 14K gold and 925 sterling silver, set 
 | Diamond page | Photos and 360° video, full details, certificate with verify link, growth method and treatment, price or "price on request", WhatsApp and email enquiry buttons |
 | Jewellery | Listings with filters: category, metal, new arrivals, ready to ship (later: karat, metal colour, price, diamond weight). Plus one landing page per category |
 | Jewellery product page | Photos and video, options (metal colour, size), price breakdown, hallmark and certificate details, delivery time |
-| Custom design | Built 1 December 2026: process, what we make, metals, FAQ, and a five-step design brief (the piece as picture tiles, the metal as color swatches, an optional budget range, the idea and stone, then name, email and phone) that opens WhatsApp or email; customers send reference photos in the chat. The piece, email and phone are required, so the team can always reach the buyer. Country, size and date are optional. A stone chosen with "Set in jewelry" is pre-filled |
+| Custom design | Built: process, what we make, metals, FAQ, and a five-step design brief (the piece as picture tiles, the metal as color swatches, an optional budget range, the idea and stone, then name, email and phone) that opens WhatsApp or email; customers send reference photos in the chat. The piece, email and phone are required, so the team can always reach the buyer. Country, size and date are optional. A stone chosen with "Set in jewelry" is pre-filled |
 | Learn | What a CVD laboratory-grown diamond is, how to choose one (the 4Cs), certificates explained, ring size guide, jewellery care |
 | About us | Your story, and how you cut and polish CVD rough in Surat, with photos and video of the workshop. No individual people are named or shown |
 | Contact | WhatsApp, phone, email, Surat office address, business hours in Indian time (IST), what each channel is best for, and an inquiry form with name, email and phone that opens WhatsApp or email |
@@ -154,33 +153,33 @@ Menus and page titles will use the full term, for example "Laboratory-grown diam
 
 ## 6. Features
 
-Full details and the reasons behind each feature are in `competitor-research.md`, section 6.
+Full details and the reasons behind each feature are in `market-research.md`, section 4.
 
 ### Phase 1: launch
 
 - Mobile-first design, since most jewellery shoppers browse on their phones
-- Loose-diamond search with filters for shape, carat, price, colour, clarity, cut, polish, symmetry, fluorescence, certificate lab, and "as grown" or "treated"; side-by-side comparison of up to four stones (built 3 December 2026, at /compare/)
+- Loose-diamond search with filters for shape, carat, price, colour, clarity, cut, polish, symmetry, fluorescence, certificate lab, and "as grown" or "treated"; side-by-side comparison of up to four stones (at /compare/)
 - A table view of the search results for jewellers: tick several stones and enquire about all of them in one message, or download the list as Excel
 - Prices in US$, with a currency selector for approximate prices in ₹, £, A$, €, ¥, AED, and HK$, updated daily
 - Business hours shown in Indian time (IST) next to the WhatsApp button, since buyers in the USA, UK, and Japan write at different hours
 - "For jewellers" section and an "International orders" page (shipping, duties, currencies)
-- Jewellery listings with filters for category, metal, price, total carat weight, shape, and ready-to-ship (all built by 3 December 2026), a search box by name, code, metal, color or shape, and a count on each category button (built 9 December 2026)
+- Jewellery listings with filters for category, metal, price, total carat weight, shape, and ready-to-ship, a search box by name, code, metal, color or shape, and a count on each category button
 - Product pages with photos and video (video loads only when tapped), certificate number and verify link, hallmark details, and price breakdown
 - A visible "laboratory-grown diamond" label on every product
 - Enquiry on every product page:
-  - "WhatsApp" and "Email" buttons, kept at the bottom of the screen on mobile; on desktop a slim bar with the name, price and both buttons slides up once the main buttons scroll away (built 1 December 2026)
+  - "WhatsApp" and "Email" buttons, kept at the bottom of the screen on mobile; on desktop a slim bar with the name, price and both buttons slides up once the main buttons scroll away
   - a short trust row under the buttons: the IGI report (or the making or dispatch time for jewelry), free insured shipping, the reply time, and written confirmation before payment
   - the message is pre-filled with the product name, stock number, chosen options, and page link
   - one WhatsApp and phone number across the whole site, with business hours and a stated reply time
-  - the pre-filled message also carries the listed price and a line for the buyer's country; copy buttons for the message and email address help on computers without WhatsApp or a mail app (built 8 December 2026)
-  - a live WhatsApp video call on request, and an available stone held for 48 hours (confirmed and built 8 December 2026)
-- Shortlist: visitors save stones and pieces without an account and send the whole list in one message (jewelry added 3 December 2026)
+  - the pre-filled message also carries the listed price and a line for the buyer's country; copy buttons for the message and email address help on computers without WhatsApp or a mail app
+  - a live WhatsApp video call on request, and an available stone held for 48 hours
+- Shortlist: visitors save stones and pieces without an account and send the whole list in one message
 - "Price on request" option for high-value stones
 - Admin panel:
   - add and edit products, including bulk upload from Excel or CSV
   - mark stock as available, on hold, or sold, so a stone sold in your shop is shown as sold online
   - update prices
-- Search engine basics: page titles and descriptions, product data for Google, sitemap, Google Search Console, and analytics. Built 4 December 2026: Cloudflare Web Analytics (no cookies), switched on by its token at launch. It counts visits, not WhatsApp and email clicks; counting clicks needs a tool with events (Plausible, or Google Analytics with consent)
+- Search engine basics: page titles and descriptions, product data for Google, sitemap, Google Search Console, and analytics. Built: Cloudflare Web Analytics (no cookies), switched on by its token at launch. It counts visits, not WhatsApp and email clicks; counting clicks needs a tool with events (Plausible, or Google Analytics with consent)
 - Policy pages and seller details (see section 8)
 
 ### Phase 2: after launch
@@ -201,7 +200,7 @@ Full details and the reasons behind each feature are in `competitor-research.md`
 
 ## 7. Speed and security
 
-- Pass Google's Core Web Vitals on mobile: the main image or text appears within 2.5 seconds, taps respond within 200 milliseconds, and the layout doesn't jump. Competitors scored 6 to 51 out of 100 in mobile speed tests; we aim for 90 or more.
+- Pass Google's Core Web Vitals on mobile: the main image or text appears within 2.5 seconds, taps respond within 200 milliseconds, and the layout doesn't jump. The five brands reviewed scored 6 to 51 out of 100 in mobile speed tests; we aim for 90 or more.
 - HTTPS on every page. The public site exposes no login page or database; only staff use the admin.
 - Two-step login for staff accounts, with separate roles for owner and staff.
 - Daily backups of products and content.
@@ -256,7 +255,7 @@ Each country has its own rules, so confirm these with your export agent, CA, or 
 - **Import duties.** The site will state that the buyer pays import duties and taxes, and your quote will include an estimate.
 - **US duties.** These change often, so check the current rate before each quote:
   - Since 24 July 2026, the USA has charged an extra 10% tariff on Indian gems and jewellery, including laboratory-grown diamonds.
-  - In late November 2026, the USA proposed raising this to as much as 25%, and talks were ongoing.
+  - The USA has proposed raising this to as much as 25%, and talks were ongoing.
   - The USA no longer lets shipments under US$800 in duty-free, so every order pays duty.
 - **GST on exports.** Exports are generally zero-rated for GST, for example under a Letter of Undertaking (LUT). Your CA should confirm how this applies to you.
 - **Privacy for visitors from the EU and UK.** Their data protection law (GDPR) requires consent before analytics cookies are set, plus a privacy notice.
@@ -283,29 +282,29 @@ Each country has its own rules, so confirm these with your export agent, CA, or 
 
 ## 9. What we need from you
 
-- [x] Business name and logo: Seedlight (brand guide, 30 November 2026; "Atelier" dropped and the logo redrawn on 2 December 2026)
+- [x] Business name and logo: Seedlight (brand guide; "Atelier" dropped and the logo redrawn)
 - [ ] Domain name. Since you sell worldwide, a .com address is better than .in, which tells search engines the site is mainly for India. seedlight.com is taken; seedlightexport.com is planned for company email, invoices and the trade side, and a customer address such as seedlightjewelry.com is still to choose (avoid "lab", "lgd" and "diamonds" on its own, per BIS).
 - [ ] Business details: legal name, GST number, address, grievance officer name and contact (phone, email and WhatsApp number received)
 - [ ] Product list in Excel: diamonds with certificate numbers, and jewellery with metal, weights, diamond details, and price. To start, 10 rows of your current stock list are enough (you can remove the prices).
 - [ ] Your export setup: the courier you use for international parcels, the countries you already ship to, and how you handle import duties
-- [ ] Photos and videos: white-background product photos, 360° stone videos, and real workshop photos (no portraits of individuals). Follow `brand/photo-brief.md`. Stand-in pictures may explain a process, but they must not be used as evidence of the real workshop, people, products, certificates or hallmarks. Until real photos arrive, the site uses stand-in pictures for page tops and sections (never for a stone or design for sale) and one public-domain photo of a scaife on Our story (3 December 2026); a photo of your own polishing unit should replace it first.
+- [ ] Photos and videos: white-background product photos, 360° stone videos, and real workshop photos (no portraits of individuals). Follow `brand/photo-brief.md`. Stand-in pictures may explain a process, but they must not be used as evidence of the real workshop, people, products, certificates or hallmarks. Until real photos arrive, the site uses stand-in pictures for page tops and sections (never for a stone or design for sale). The top of Our story is already your own photo of the polishing unit. 163 of the 185 products show a catalog picture made from their own details, always labeled "Representative image". Send photos named by stock number or design code (see `brand/photo-guide/README.md`), and each one replaces that product's catalog picture.
 - [ ] Certificate PDFs or report numbers
-- [ ] Your policies: the pages are built (1 December 2026). Received: free worldwide shipping, free return shipping, ready-to-ship dispatch in 2 to 3 business days, and damaged parcels reported within 48 hours with photos. Decided 3 December 2026: refund or exchange of laboratory-grown diamonds and jewelry within 10 business days of delivery, for a valid and acceptable reason. Still needed: refund timing and fees, the exchange and buyback percentages, whether custom and engraved pieces are excluded, warranty months, record retention, the courts for disputes, and the grievance officer’s name; then a legal review
+- [ ] Your policies: the pages are built. Received: free worldwide shipping, free return shipping, ready-to-ship dispatch in 2 to 3 business days, and damaged parcels reported within 48 hours with photos. Decided: refund or exchange of laboratory-grown diamonds and jewelry within 10 business days of delivery, for a valid and acceptable reason. Still needed: refund timing and fees, the exchange and buyback percentages, whether custom and engraved pieces are excluded, warranty months, record retention, the courts for disputes, and the grievance officer’s name; then a legal review
 - [ ] Your story for the About page: received, including the stones your families have cut. Still needed: the founding year, and photos of the workshop
-- [x] Business hours (Monday to Saturday, 9 a.m. to 7 p.m. IST) and reply time (within 4 business hours), received 1 December 2026
+- [x] Business hours (Monday to Saturday, 9 a.m. to 7 p.m. IST) and reply time (within 4 business hours), received
 - [ ] Not needed at launch: a payment gateway account (for example Razorpay, PayU, or Cashfree), which we'll need when online payment is added
 - [ ] A shipping partner for valuables (for example Sequel or BVC). I can help you compare.
-- [x] Reference websites: reference site C reviewed on 1 December 2026 (reference site B and Brand B could not be read). See `site-audit.md`
+- [x] Reference websites: reviewed. See `site-audit.md`
 
-## 10. Technology (approved 30 November 2026)
+## 10. Technology
 
-A custom-built site rather than WordPress. The full comparison is in `competitor-research.md`, section 8.
+A custom-built site rather than WordPress. The full comparison is in `market-research.md`, section 6.
 
 | Part | Choice |
 |---|---|
 | Website | Astro 7, which builds fast HTML pages with very little JavaScript |
 | Admin for products, stock, and content | Payload CMS (open source) with a PostgreSQL database and Excel/CSV import |
-| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups. A review copy runs on GitHub Pages at https://milankunjadiya510.github.io/seedlight/ (live since 1 December 2026; at this address since 2 December 2026) |
+| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups. A review copy runs on GitHub Pages at https://milankunjadiya510.github.io/seedlight/ |
 | Enquiries | WhatsApp (`wa.me`) and email links with pre-filled product details |
 
 Main reasons:
@@ -332,24 +331,24 @@ Most important first:
 | D7 | Which certificate labs do you use? Is every stone certified? |
 | D8 | Ready stock, made to order, or both? Do you take custom design orders? |
 | D9 | Which gold karats and colours do you use? Is silver 925 only? |
-| D10 | Partly answered: refund or exchange within 10 business days for a valid reason (3 December 2026); if IGI grades a stone more than one grade lower in color or clarity than we did, the buyer can cancel for a full refund or keep it at a lower price (8 December 2026). Still open: the exchange and buyback percentages |
+| D10 | Partly answered: refund or exchange within 10 business days for a valid reason; if IGI grades a stone more than one grade lower in color or clarity than we did, the buyer can cancel for a full refund or keep it at a lower price. Still open: the exchange and buyback percentages |
 | D11 | Should plain gold or silver jewellery (without diamonds) stay off the site? |
 | D12 | Approved: custom build with Astro and Payload CMS |
 | D13 | Answered: no showroom; everything runs from the Surat office |
 | D14 | Answered: you buy CVD rough and cut and polish it yourselves |
-| D15 | How large is your silver range with laboratory-grown diamonds? None of the top five competitors sells this, so it could be a lead category. |
+| D15 | How large is your silver range with laboratory-grown diamonds? None of the five brands reviewed sells this, so it could be a lead category. |
 | D16 | Answered: prices set in US$; main markets after India are the USA, UK, Australia, Italy, Japan, UAE (Dubai), and Hong Kong |
 | D17 | Answered: every diamond is sold on its own, with its own certificate |
-| D18 | Partly answered 2 December 2026: the trade price list (US$ per carat by size, D to F color, orders of US$5,000 or more) is published on the For jewelers page, with an Excel download. Answered the same day: small sizes by sieve come without certificates, and the weight ranges are 0.74–0.79 and 1.11–1.21 ct. Still open: a jeweler login later, and the post-growth treatment of small sizes |
-| D19 | Like a reference site's "Cut for You", do you want to offer cutting a stone to the buyer's shape and size from your CVD rough? |
-| D20 | Answered: international buyers pay by PayPal or Payoneer (updated 1 December 2026); buyers in India by Razorpay or direct bank transfer. Always after the order details are confirmed on WhatsApp and email |
-| D21 | Watches (15 sample designs added 1 December 2026): do you sell them? Please send the real designs, the movements and who makes them, water resistance ratings, warranty terms, any hallmark, and whether IGI jewelry reports cover them. Do you also take custom watch orders? |
+| D18 | Partly answered: the trade price list (US$ per carat by size, D to F color, orders of US$5,000 or more) is published on the For jewelers page, with an Excel download. Answered the same day: small sizes by sieve come without certificates, and the weight ranges are 0.74–0.79 and 1.11–1.21 ct. Still open: a jeweler login later, and the post-growth treatment of small sizes |
+| D19 | Do you want to offer cutting a stone to the buyer's shape and size from your CVD rough? |
+| D20 | Answered: international buyers pay by PayPal or Payoneer; buyers in India by Razorpay or direct bank transfer. Always after the order details are confirmed on WhatsApp and email |
+| D21 | Watches (15 sample designs): do you sell them? Please send the real designs, the movements and who makes them, water resistance ratings, warranty terms, any hallmark, and whether IGI jewelry reports cover them. Do you also take custom watch orders? |
 
 ## 12. Build plan
 
 1. **Milestone 1 (done, with sample data):** the diamond search and stone pages, so you can review a working version. Screenshots are in `screenshots/build/`.
 2. **Milestone 2:** the Payload admin, with Excel upload for your stock list.
-3. **Milestone 3:** jewelry pages, home page, "For jewelers", guides, and policy pages. Done so far: the jewelry listing and 65 sample product pages (50 pieces of jewelry and 15 watches), the complete Learn page, the complete Contact page, the Custom design page, the full redesign and home page polish (1 December 2026), SEO landing pages for shapes and categories, original educational illustrations, and the real-photography brief. The For jewelers page (trade prices on request), the International orders page and 15 sample watches are also done. Policy pages are built with bracketed terms for legal review. Also done on 1 December 2026: a whole-site review and its fixes, the redesigned Custom design brief, motion and buying cues across the site, and phone layouts checked from 320 px wide (see `site-audit.md`). Also done on 3 December 2026: stone comparison, jewelry in the shortlist and its filters, the stock import, mixed IGI stock, the 10-day refund or exchange, recently viewed items, stone and setting picks, and pictures on every main, shape, category and guide page. Also done on 8 December 2026: a five-expert audit and its P0 and P1 fixes (honest IGI wording on jewelry, "360° video on request", the "How we grade" guide and grading promise, stable stone addresses, hidden unconfirmed figures, shipping and return terms in the product data, clearer inquiries with live video and 48-hour holds, phone product pages, a faster jewelry listing, landing pages by carat, report and metal, page-specific text and "Who you are dealing with"). Also done on 9 December 2026: a jewelry search box, live counts on its category buttons, gold color choices on cards and a "Best for…" line on each contact channel (ideas from Reference site B). Still needed: confirmed policy terms, real products and media, and the audit's P2 and P3 items (see `site-audit.md`).
+3. **Milestone 3:** jewelry pages, home page, "For jewelers", guides, and policy pages. Done so far: the jewelry listing and 65 sample product pages (50 pieces of jewelry and 15 watches), the complete Learn page, the complete Contact page, the Custom design page, the full redesign and home page polish, SEO landing pages for shapes and categories, original educational illustrations, and the real-photography brief. The For jewelers page (trade prices on request), the International orders page and 15 sample watches are also done. Policy pages are built with bracketed terms for legal review. Also done: a whole-site review and its fixes, the redesigned Custom design brief, motion and buying cues across the site, and phone layouts checked from 320 px wide (see `site-audit.md`). Also done: stone comparison, jewelry in the shortlist and its filters, the stock import, mixed IGI stock, the 10-day refund or exchange, recently viewed items, stone and setting picks, and pictures on every main, shape, category and guide page. Also done: a five-expert audit and its P0 and P1 fixes (honest IGI wording on jewelry, "360° video on request", the "How we grade" guide and grading promise, stable stone addresses, hidden unconfirmed figures, shipping and return terms in the product data, clearer inquiries with live video and 48-hour holds, phone product pages, a faster jewelry listing, landing pages by carat, report and metal, page-specific text and "Who you are dealing with"). Also done: a jewelry search box, live counts on its category buttons, gold color choices on cards and a "Best for…" line on each contact channel (ideas from a reference site). Also done: the stone search panel matched to the jewelry one, new stone and jewelry cards, polished stone, home and jewelry pages, the product photo guide, and catalog pictures for 163 of the 185 products (all 65 designs and 98 of the 120 stones), labeled "Representative image" (the page code no longer uses the word "sample" for them). Also done: pictures in the home page's jewelry category tiles. Still needed: confirmed policy terms, real products and media, and the audit's P2 and P3 items (see `site-audit.md`).
 4. **Milestone 4:** domain, hosting, Google Search Console and Analytics, then launch.
 
 To keep going, I need:
@@ -359,7 +358,7 @@ To keep going, I need:
 
 ## Sources
 
-Competitor and platform sources are listed in `competitor-research.md`, section 9.
+Platform and standards sources are listed in `market-research.md`, section 7.
 
 - [GJEPC: USA keeps a 10% tariff on Indian gems and jewellery under the new Section 301 regime (July 2026)](https://gjepc.org/solitaire/us-retains-10-tariff-on-indian-exports-under-new-section-301-regime/)
 - [Economic Times: US proposal of up to 25% tariffs on Indian goods and resumed trade talks (November 2026)](https://economictimes.indiatimes.com/topic/gem-jewellery/news)

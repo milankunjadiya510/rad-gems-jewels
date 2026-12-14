@@ -51,6 +51,7 @@ const contactPageJsonLd = {
     breadcrumbJsonLd([['Home', '/'], ['Contact', '/contact/']], origin),
   ]}
 >
+  <div class="lux">
   <section class="page-hero">
    <div class="wrap">
     <nav aria-label="Breadcrumb" class="crumbs">
@@ -71,12 +72,12 @@ const contactPageJsonLd = {
         </div>
       </div>
       <ContactConversation
-        class="hidden min-w-0 max-w-full rounded-sm border border-line bg-white sm:block"
+        class="lux-figure hidden min-w-0 max-w-full border border-line bg-white sm:block"
         role="img"
         aria-label="Diagram of worldwide inquiries reaching the Seedlight laboratory-grown diamonds team in Surat by phone, WhatsApp and email"
       />
       <ContactConversationMobile
-        class="min-w-0 max-w-full rounded-sm border border-line bg-white sm:hidden"
+        class="lux-figure min-w-0 max-w-full border border-line bg-white sm:hidden"
         role="img"
         aria-label="Diagram of worldwide inquiries reaching the Seedlight laboratory-grown diamonds team in Surat by phone"
       />
@@ -117,27 +118,39 @@ const contactPageJsonLd = {
         <p class="mt-4">
           Fill in the form and we’ll prepare your message. Send it on WhatsApp or by email, whichever you prefer.
         </p>
-        <ul class="mt-6 divide-y divide-line border-y border-line text-sm">
-          <li class="py-3"><strong>Loose stone:</strong> the stock number, preferred grades and destination country.</li>
-          <li class="py-3"><strong>Jewelry:</strong> the design code, metal, size and date needed.</li>
-          <li class="py-3"><strong>Custom order:</strong> the piece and budget. Send reference images in WhatsApp or email.</li>
-          <li class="py-3"><strong>Existing order:</strong> your order reference and the email address used to order.</li>
+        <ul class="lux-list mt-6 text-sm">
+          <li><strong>Loose stone:</strong> the stock number, preferred grades and destination country.</li>
+          <li><strong>Jewelry:</strong> the design code, metal, size and date needed.</li>
+          <li><strong>Custom order:</strong> the piece and budget. Send reference images in WhatsApp or email.</li>
+          <li><strong>Existing order:</strong> your order reference and the email address used to order.</li>
         </ul>
-        <div class="section-dark grain on-dark mt-8 p-7">
-          <p class="eyebrow">Prefer to reach us directly?</p>
-          <dl class="mt-5 space-y-4">
-            <div>
-              <dt class="text-[0.6875rem] uppercase tracking-[0.16em] text-light-gold">WhatsApp and phone</dt>
-              <dd class="mt-1 text-lg font-light"><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></dd>
-            </div>
-            <div>
-              <dt class="text-[0.6875rem] uppercase tracking-[0.16em] text-light-gold">Email</dt>
-              <dd class="mt-1 break-all text-lg font-light"><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-            </div>
-          </dl>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a class="btn btn-gold btn-sm" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp</a>
-            <a class="btn btn-light btn-sm" href={`tel:+${site.whatsapp}`}>Call</a>
+        <div class="lux-dark mt-8">
+          <p class="eyebrow text-light-gold before:bg-light-gold">Prefer to reach us directly?</p>
+          <div class="foot-actions mt-5">
+          <a class="foot-action is-primary" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">WhatsApp us</span>
+              <span class="foot-action-sub">{site.phone}, replies {site.replyTime}</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="foot-action" href={`tel:+${site.whatsapp}`}>
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /></svg></span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">Call us</span>
+              <span class="foot-action-sub">{site.hours}</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="foot-action" href={`mailto:${site.email}`}>
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m3.5 6 8.5 7 8.5-7" /></svg></span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">Email us</span>
+              <span class="foot-action-sub"><span class="[overflow-wrap:anywhere]">{site.email}</span></span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
           </div>
         </div>
       </div>
@@ -147,7 +160,7 @@ const contactPageJsonLd = {
         subject="Website inquiry"
         include="your name, your country, the stock number or design code if you have one, and your question"
       />
-      <form id="contact-inquiry" class="needs-js tile tile-static p-6 sm:p-10" aria-describedby="contact-privacy">
+      <form id="contact-inquiry" class="needs-js lux-card p-6 sm:p-10" aria-describedby="contact-privacy">
         <fieldset>
           <legend class="text-xl font-light text-ink">Your details</legend>
           <div class="mt-5 grid gap-5 sm:grid-cols-2">
@@ -217,15 +230,15 @@ const contactPageJsonLd = {
       </form>
     </section>
 
-    <section class="mt-16 grid gap-8 border-y border-line py-10 md:grid-cols-2" aria-labelledby="hours-heading">
-      <div>
+    <section class="mt-16 grid gap-4 md:grid-cols-2" aria-labelledby="hours-heading">
+      <div class="lux-card p-8">
         <p class="eyebrow">Availability</p>
         <h2 id="hours-heading" class="title-lg mt-4">Business hours and replies</h2>
         <p class="mt-4"><strong>Hours:</strong> {site.hours}</p>
         <p class="mt-2"><strong>Expected reply:</strong> {site.replyTime}</p>
         <p class="mt-3 text-sm">Times are in India Standard Time (UTC+5:30).</p>
       </div>
-      <div>
+      <div class="lux-card p-8">
         <p class="eyebrow">Office</p>
         <h2 class="title-lg mt-4">Surat, Gujarat</h2>
         <p class="mt-4">{site.address}</p>
@@ -252,7 +265,7 @@ const contactPageJsonLd = {
       </div>
     </section>
 
-    <section class="tile mt-16 p-7 tile-static" aria-labelledby="company-heading">
+    <section class="lux-card mt-16 p-7" aria-labelledby="company-heading">
       <h2 id="company-heading" class="text-2xl">Company details</h2>
       <dl class="mt-5 grid gap-4 sm:grid-cols-3">
         <div><dt class="filter-label">Legal name</dt><dd class="mt-1 text-ink">{site.legalName}</dd></div>
@@ -260,6 +273,7 @@ const contactPageJsonLd = {
         <div><dt class="filter-label">IEC</dt><dd class="mt-1 text-ink">{site.iec}</dd></div>
       </dl>
     </section>
+  </div>
   </div>
   <script>
     import '../scripts/contact';

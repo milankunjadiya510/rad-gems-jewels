@@ -73,7 +73,7 @@ export const emptyState = (): FilterState => ({
   page: 1,
 });
 
-/** Quick choices for private buyers, modelled on a reference site's "What's most important to you?". */
+/** Quick choices for private buyers: each sets several filters at once. */
 export const PRESETS: Record<string, { label: string; apply: Partial<FilterState> }> = {
   brilliant: {
     label: 'Most brilliant',

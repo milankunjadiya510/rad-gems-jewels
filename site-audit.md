@@ -1,14 +1,13 @@
 # Seedlight website audit
 
 - Scope: content, compliance, SEO, accessibility, UI/UX, responsive design, performance and development quality
-- Audit date: November 30, 2026
 - Build reviewed: Astro static site with sample loose-stone and jewelry data
 
 ## Executive result
 
 The site has a fast and technically sound foundation. Static rendering, small scripts, one self-hosted font, preview-mode indexing protection, product pages, report links and prefilled inquiries all work well. The audit produced no broken internal links, missing titles or descriptions, duplicate titles, duplicate descriptions, H1 errors or malformed JSON-LD.
 
-The site is **not ready for launch** because business identity, policies, terms, real stock, exact reports, and real media are still missing. (Hours and reply time were confirmed on December 1, 2026.) Preview mode correctly prevents the sample catalog from being indexed.
+The site is **not ready for launch** because business identity, policies, terms, real stock, exact reports, and real media are still missing. (Hours and reply time were confirmed.) Preview mode correctly prevents the sample catalog from being indexed.
 
 ## Validation results
 
@@ -43,7 +42,7 @@ Representative Lighthouse routes: home, Our story, loose-stone search, a loose-s
 - the no-checkout order process
 - jewelry-care guidance
 - visible FAQs plus FAQ structured data
-- sources for IGI verification, the IGI Laboratory-Grown Diamond Report and the BIS terminology summary (GIA references removed on December 1, 2026, because every stone is IGI certified)
+- sources for IGI verification, the IGI Laboratory-Grown Diamond Report and the BIS terminology summary (because every stone is IGI certified)
 
 The page uses original desktop and mobile SVG illustrations for the CVD process and report verification.
 
@@ -55,13 +54,13 @@ The page uses original desktop and mobile SVG illustrations for the CVD process 
 - a clear no-showroom statement
 - an inquiry builder for private buyers and jewelers
 - topics for loose laboratory-grown diamonds, jewelry, custom work and existing orders
-- country, stock/design/order reference and question fields, plus name, email and phone or WhatsApp number (added December 1, 2026)
+- country, stock/design/order reference and question fields, plus name, email and phone or WhatsApp number
 - WhatsApp and email messages generated from the buyer’s choices
 - an accurate privacy explanation: the website does not store the draft; opening WhatsApp sends the draft to WhatsApp as part of the link, and Seedlight receives it only after the buyer presses Send
 - business-hours, reply-time, office and company placeholders shown transparently
 - ContactPage and Organization/contactPoint structured data
 
-Contact remains `noindex` and outside the sitemap until the legal name, full address, GSTIN and IEC are confirmed. (Hours and reply time were confirmed on December 1, 2026.)
+Contact remains `noindex` and outside the sitemap until the legal name, full address, GSTIN and IEC are confirmed. (Hours and reply time were confirmed.)
 
 ### Shared fixes
 
@@ -71,7 +70,7 @@ Contact remains `noindex` and outside the sitemap until the legal name, full add
 - Made paginated titles, descriptions and breadcrumbs unique.
 - Reduced overlong product metadata from almost every product page to one non-product placeholder page.
 - Extended the wording check to reject an unqualified use of “diamond.”
-- Added exact `treatmentDetail` data to the sample loose stones and jewelry. Since December 1, 2026, sample post-growth records use IGI’s own wording, “Indications of post-growth treatment”.
+- Added exact `treatmentDetail` data to the sample loose stones and jewelry. Sample post-growth records use IGI’s own wording, “Indications of post-growth treatment”.
 - Prevented browsers from synthesizing unapproved Jost weights.
 - Added Contact message regression checks to `npm run check`.
 - Added `brand/photo-brief.md` for real workshop and product photography.
@@ -88,12 +87,12 @@ Confirm and enter:
 - full Surat office address
 - GSTIN and IEC
 - grievance officer details
-- ~~confirmed business hours and reply time~~ Done December 1, 2026: Monday to Saturday, 9 a.m. to 7 p.m. IST; within 4 business hours
-- ~~whether office visits are available by appointment~~ Done December 1, 2026: by appointment only
+- ~~confirmed business hours and reply time~~ Done: Monday to Saturday, 9 a.m. to 7 p.m. IST; within 4 business hours
+- ~~whether office visits are available by appointment~~ Done: by appointment only
 
 ### Policies and international selling
 
-The policy pages and International orders were built on December 1, 2026 (see the update log), with every unconfirmed term in [brackets]. Still to confirm and approve with a legal adviser:
+The policy pages and International orders were built (see the update log), with every unconfirmed term in [brackets]. Still to confirm and approve with a legal adviser:
 
 - shipping and delivery terms
 - returns, refunds and cancellation terms
@@ -105,7 +104,7 @@ The policy pages and International orders were built on December 1, 2026 (see th
 - EU responsible-person details, if required
 - Japan’s mail-order legal notice
 
-International orders is built (December 1, 2026). Delivery times are confirmed per quote until the business publishes them.
+International orders is built. Delivery times are confirmed per quote until the business publishes them.
 
 ### Real inventory evidence
 
@@ -113,7 +112,7 @@ Before preview mode is disabled, replace:
 
 - sample loose stones and report numbers
 - sample jewelry designs, weights, prices and treatment details
-- illustration placeholders on product pages
+- catalog pictures and line drawings on product pages (real photos of each stone and piece replace them)
 - report placeholders and generic jewelry report references
 - sample exchange rates
 
@@ -133,26 +132,26 @@ Follow `brand/photo-brief.md`. The site shows no photos of individual people. Do
 
 ## High-priority product and UX work
 
-- ~~Build the real International orders page.~~ Done December 1, 2026.
-- ~~Build Custom design and preserve the selected stone in the generated inquiry.~~ Done December 1, 2026.
-- ~~Build the For jewelers page.~~ Done December 1, 2026, with trade prices on request. Settle D18 (keep on request, or add a login).
-- ~~Add jewelry to the shortlist; the current shortlist stores loose stones only.~~ Done December 3, 2026.
-- ~~Add side-by-side comparison for up to four loose stones.~~ Done December 3, 2026 (see the update log).
+- ~~Build the real International orders page.~~ Done.
+- ~~Build Custom design and preserve the selected stone in the generated inquiry.~~ Done.
+- ~~Build the For jewelers page.~~ Done, with trade prices on request. Settle D18 (keep on request, or add a login).
+- ~~Add jewelry to the shortlist; the current shortlist stores loose stones only.~~ Done.
+- ~~Add side-by-side comparison for up to four loose stones.~~ Done (see the update log).
 - Decide D19: whether the business offers cutting to order from CVD rough.
 - Add daily exchange rates with a visible rate date.
-- ~~Add price, carat and shape filters to jewelry when real stock arrives.~~ Done December 3, 2026, on the sample designs. (New arrivals and Ready to ship filters were added December 1, 2026.)
+- ~~Add price, carat and shape filters to jewelry when real stock arrives.~~ Done, on the sample designs. (New arrivals and Ready to ship filters were added.)
 - Track WhatsApp and email clicks only after consent requirements and Analytics are configured.
 
 ## Data-model risks
 
-- Update, December 1, 2026: every stone is IGI certified, so the model now allows IGI only and the GIA references are removed. IGI reports use letter color and clarity grades, which the model already requires.
+- Update: every stone is IGI certified, so the model now allows IGI only and the GIA references are removed. IGI reports use letter color and clarity grades, which the model already requires.
 - The exact-treatment field added during this audit must be required for every post-growth record in Payload import validation.
-- Resolved December 1, 2026: Product structured data now carries a build-time drawing per shape or jewelry category. Swap in real product photos when they arrive (`src/lib/product-image.ts`).
-- Resolved December 1, 2026: price-on-request stones no longer output Product markup, because Google needs a priced Offer.
+- Resolved: Product structured data now carries a build-time drawing per shape or jewelry category. Swap in real product photos when they arrive (`src/lib/product-image.ts`).
+- Resolved: price-on-request stones no longer output Product markup, because Google needs a priced Offer.
 
 ## Performance and maintainability
 
-Current strengths (measured November 30, 2026, before the redesign; re-measure after it, since the shared CSS and global script grew with the new design and motion):
+Current strengths (before the redesign; re-measure after it, since the shared CSS and global script grew with the new design and motion):
 
 - Astro produces static HTML.
 - Representative mobile pages score 100 for performance.
@@ -177,7 +176,7 @@ Maintain these limits when real images and video arrive. Resize product images, 
 9. Add Analytics with consent handling for applicable visitors.
 10. Re-run Lighthouse and the link/metadata audit against the deployed domain.
 
-## Update log: December 1, 2026
+## Update log
 
 All changes below are committed to `main` and pushed. `npm run check` and `npm run build` pass (205 pages, wording check clean), and a link and metadata audit of every built page found no broken links, no duplicate titles or descriptions, no description over 170 characters, valid JSON-LD and exactly one H1 per page.
 
@@ -220,8 +219,8 @@ All changes below are committed to `main` and pushed. `npm run check` and `npm r
 
 ### Reference sites reviewed
 
-- reference site C was readable. It shows no certificates, grades, gold weights, filters or size guide, and uses wording the BIS rules ban, so nothing on this site needed correcting. Its New arrivals idea was adopted.
-- reference site B and Brand B could not be read (certificate errors on the connection).
+- One reference site was readable. It shows no certificates, grades, gold weights, filters or size guide, and uses wording the BIS rules ban, so nothing on this site needed correcting. Its New arrivals idea was adopted.
+- Two others could not be read (certificate errors on the connection).
 - No products, names, photos or prices were copied from any reference site.
 
 ### Watches
@@ -265,11 +264,11 @@ All changes below are committed to `main` and pushed. `npm run check` and `npm r
 
 ### Repository housekeeping
 
-- The day's 19 commits were combined into one commit, "Redesign the site and build the full page set (1 December 2026)", with identical files.
+- The day's 19 commits were combined into one commit, "Redesign the site and build the full page set", with identical files.
 - Kiro's `cloudflare-hosting` branch was rebuilt on that commit, checked, merged into `main` as a fast-forward and deleted. The backup tags made for the change were deleted afterwards.
-- The repository was renamed from `cvd-diamond-website` to `seedlight-atelier` (renamed again to `seedlight` on 2 December 2026), and GitHub Pages was switched to the GitHub Actions source. The local folder was renamed to match.
-- Later the same day, the whole history was combined into one commit per day, 30 November and 1 December 2026, with identical files. Later work on 1 December, such as the process pictures, was added to the 1 December commit.
-- On 2 December 2026 the owner made it a rule: one commit per day. The six 1 December commits and the twelve 2 December commits were each combined into one, with identical files, the original dates and short messages.
+- The repository was renamed from `cvd-diamond-website` to `seedlight-atelier` (renamed again to `seedlight`), and GitHub Pages was switched to the GitHub Actions source. The local folder was renamed to match.
+- Later the same day, the whole history was combined into one commit per day, with identical files. Later work, such as the process pictures, was added to that day's commit.
+- The owner made it a rule: one commit per day. Each day's commits were combined into one, with identical files, the original dates and short messages.
 
 ### Whole-site review fixes
 
@@ -311,7 +310,7 @@ All changes below are committed to `main` and pushed. `npm run check` and `npm r
 ### Illustrations
 
 - Pictures that explain a process are on the site (`Illustration.astro`, listed in `src/lib/photos.ts`): Home steps 01 to 04, the top of Our story and "40 years in Surat", the top of Custom design and For jewelers, and the four 4Cs tiles on Learn. On Our story, Custom design and For jewelers they replace the gem drawing. They first carried a visible "Illustration" label; the business removed it the same day.
-- They are stand-ins, so their descriptions claim nothing about our own workshop or stock, and they never stand in for products, certificates or hallmarks. The unused pictures (four of jewelry and two of workshop machines) were deleted on 2 December 2026, so every file in `src/assets/photos/` is listed in `photos.ts`. Home step 04 "The proof" shows loose stones, not a report; its crop leaves out a card with an invented logo and the name without its descriptor.
+- They are stand-ins, so their descriptions claim nothing about our own workshop or stock, and they never stand in for products, certificates or hallmarks. The unused pictures (four of jewelry and two of workshop machines) were deleted, so every file in `src/assets/photos/` is listed in `photos.ts`. Home step 04 "The proof" shows loose stones, not a report; its crop leaves out a card with an invented logo and the name without its descriptor.
 - Phones download 4 to 44 KB per picture (AVIF, with WebP and JPEG fallbacks), and pictures below the first screen load as they come near. Checked at 320, 375, 414, 768, 1024 and 1440 px, with and without motion: no sideways scrolling, no text over a picture, and every picture shows. `npm run check`, the build and a folder build pass.
 - To do: replace them with real photos (the list is in `brand/photo-brief.md`).
 
@@ -320,7 +319,7 @@ All changes below are committed to `main` and pushed. `npm run check` and `npm r
 - A check of the first screen of every page type found three empty areas. Jewelry got the loose stones picture; Policies and each policy page got a box beside the title ("Key facts" on the hub, "In brief" on each policy, from `KEY_FACTS` and each policy's `keyPoints` in `src/lib/policies.ts`, with unconfirmed terms still in [brackets]); the Shortlist got a "How it works" box and, while it is empty, a search button, links to every shape and four new stones to save from.
 - International orders shows the owner's packaging picture on the review site (owner's decision). It contains an imitation IGI report and a DHL logo, so it is marked `data-launch-blocker` and a launch build (`PUBLIC_PREVIEW=false`) fails until it is replaced.
 
-### Whole-site check: December 2, 2026
+### Whole-site check
 
 - Build: `npm run check` reports 0 errors, 0 warnings and 0 hints; the build and wording check pass for 228 pages. "natural" appears on 3 pages, each time comparing with natural diamonds.
 - Links and search settings, on a GitHub Pages folder build: no broken links, pictures or files; one main heading per page; every page has its own title and a description of 160 characters or less, a canonical link and "noindex".
@@ -329,7 +328,7 @@ All changes below are committed to `main` and pushed. `npm run check` and `npm r
 - Features tested: search filters, sorting and the address that keeps them; the shortlist heart, header counter and Shortlist page; currency switching, which stays after a reload; the Custom design required-field errors and the stone carried over from the site; the Contact message; ring and watch options in the WhatsApp message; the mobile menu and Escape. Without JavaScript the pages keep their content and fallback notes.
 - Tidy-up: comments in `src/lib` that only repeated the code were removed, an out-of-date payment example and two British spellings were corrected, and two unused imports were removed from `SearchPage.astro`. Rule and reason comments were kept. Nothing on the site changed.
 
-### Brand name shortened to "Seedlight": December 2, 2026
+### Brand name shortened to "Seedlight"
 
 - The owner dropped "Atelier". The brand is now "Seedlight", always with the descriptor "Laboratory-grown diamonds". Reasons: "atelier" is used by many luxury brands, suggests the jewelry is made in-house (it is made by partners), and made the name and descriptor long for handles, packaging and speech.
 - `site.brand` in `src/config/site.ts` is "Seedlight", so page titles, structured data, the footer and share text follow. Hard-coded mentions (home eyebrow, About, Contact, Learn, Policies, header link name, web app manifest) were changed too.
@@ -337,7 +336,7 @@ All changes below are committed to `main` and pushed. `npm run check` and `npm r
 - The GitHub repository, the local folder, the review site address and the Cloudflare project name were renamed from "seedlight-atelier" to "seedlight" the same day. The review site moved to https://milankunjadiya510.github.io/seedlight/; GitHub Pages does not redirect the old address.
 - Still to decide: the domain (seedlight.com is taken; seedlightexport.com is planned for the company and trade side) and the legal company name.
 
-### Review fixes: December 2, 2026
+### Review fixes
 
 A fresh code review found no serious bugs, only the inconsistencies below. All are fixed.
 
@@ -351,31 +350,31 @@ A fresh code review found no serious bugs, only the inconsistencies below. All a
 - **robots.txt in preview mode:** now `Allow: /` with no sitemap, instead of `Disallow: /`. With crawling blocked, search engines never read the `noindex` on each page, and a page linked from elsewhere could still be listed by its address. On GitHub Pages robots.txt sits in the `/seedlight/` folder, where crawlers don't look, so only the Cloudflare preview changes.
 - Checks: `npm run check`, the build and a folder build pass (228 pages, wording and site checks clean). In Chrome: the sold card, the shortlist cleanup, the Custom design sold stone and budget, the bulk links, the CSV download and the reduced-motion pager all work, with no script errors.
 
-### Search page and footer from two reference sites: December 2, 2026
+### Search page and footer from two reference sites
 
-The owner shared screenshots of two sites as references: Reference site A (home and diamond listing) and Reference site B (home and diamond listing; this site could not be opened on December 1). Only their layout and features were studied. Both use wording the BIS rules ban (for example "Lab Grown" and "lab-grown"), so none of their text, names, photos or prices was used.
+The owner shared screenshots of two sites as references (home and diamond listing of each; one could not be opened). Only their layout and features were studied. Both use wording the BIS rules ban (for example "Lab Grown" and "lab-grown"), so none of their text, names, photos or prices was used.
 
 - **Filter panel:** the search filters are now all in view, as on both references, instead of in drop-downs. From the top: a search box for a stock number or IGI report number (spaces, dashes and case don't matter, so "d10234" finds D-10234) with Reset filters; the shapes; color, clarity and cut grade as chips; carat and price as number boxes with a two-handle slider (the slider ends come from the stock); then All filters, Sort and two links (the 4Cs on Learn, and a WhatsApp message asking us to check our stock and rough). The search is part of the address (`?q=`), so a shared link keeps it.
 - **Phones:** the search box, a Filters button and the shapes stay in view; the grades, sliders and the rest open with the button, which shows how many filters are set behind it. Checked at 320 and 375 px: no sideways scrolling.
-- **Stone cards:** a line with the measurements, depth and table, as Reference site B shows.
+- **Stone cards:** a line with the measurements, depth and table, as one reference shows.
 - **The 4Cs in brief:** four cards under the results on the first search page, in our own words, linking to the full guide on Learn. The "In our stock now" grade ranges are worked out from the stock, so they stay true when the real stock list arrives.
 - **Footer:** a "Ways to pay" row (PayPal, Payoneer, Razorpay and bank transfer for India), written from `site.paymentMethods` as words, not card or wallet logos.
-- Not taken: a "Singles / Pairs" toggle and "Request matched pair" (matched pairs are not confirmed, D18), "Add to cart" (no checkout), a cookie banner (the site sets no cookies), card network logos and trade body badges (memberships not confirmed), and Reference site A's "Non-Certified" category (every stone is IGI certified).
+- Not taken: a "Singles / Pairs" toggle and "Request matched pair" (matched pairs are not confirmed, D18), "Add to cart" (no checkout), a cookie banner (the site sets no cookies), card network logos and trade body badges (memberships not confirmed), and a "Non-Certified" category (every stone is IGI certified).
 - Checks: `npm run check`, the build and a folder build pass (228 pages, wording and site checks clean). In Chrome, 20 checks pass: search by stock and report number, the search chip and its removal, sliders by keyboard and by typing, handles that can't cross, Reset filters, a shared link, HTML in the search text shown as text, and the phone Filters button at 320 and 375 px, with no script errors.
 
-### New logo mark and favicon: December 2, 2026
+### New logo mark and favicon
 
 - **Concept:** "From seed to light." The mark is a diamond whose base is the seed: a small Seed Gold diamond (44% of the mark's height) sharing the bottom point. The stone rises up and out from it in two Ink facets, parted by one vertical cut from the seed's tip to the top point. The cut reads three ways: a facet line, a sprout rising from the seed, and a beam of light running through the stone. It also tells the true CVD story: the stones grow up from a seed plate.
-- **How it was chosen:** about a dozen geometric concepts were drawn and judged at full size and at real 16 and 32 px tab sizes, on light and dark. Rejected: a drop or pear shape (read as a sailboat), the classic gem outline with a crown and pavilion (generic), a kite over a seed (read as an exclamation mark), layered stripes (read as an insect), a marquise split in two (read as a coffee bean), a line rising from a seed (read as a thermometer), and stacked chevrons (read as a signal icon). Four-pointed stars were avoided because Reference site A uses one.
+- **How it was chosen:** about a dozen geometric concepts were drawn and judged at full size and at real 16 and 32 px tab sizes, on light and dark. Rejected: a drop or pear shape (read as a sailboat), the classic gem outline with a crown and pavilion (generic), a kite over a seed (read as an exclamation mark), layered stripes (read as an insect), a marquise split in two (read as a coffee bean), a line rising from a seed (read as a thermometer), and stacked chevrons (read as a signal icon). Four-pointed stars were avoided because they are common among jewelers.
 - **Kept:** the wordmark (SEEDLIGHT in Jost Light), the short gold line, the descriptor in Jost Regular, the palette (Ink, Ivory, Seed Gold, Light Gold), the light and reversed versions, the minimum sizes, and the family resemblance to the first mark (a diamond, cuts between facets and one gold element).
 - **Favicon:** the same mark on a 16 px grid, centered on x = 7.5 so its 1 px cut fills one pixel column, sharp at 16 and 32 px, with a slightly larger seed so it still reads as a gold diamond at 16 px. In a dark browser theme it switches to Ivory and Light Gold.
 - **Files:** `npm run brand-assets` redrew every logo file from `markPaths()` in `scripts/brand-assets.mjs`: the SVG masters in `brand/logo/` (mark, horizontal, stacked, each light and reversed), the header and footer lockups, `favicon.svg`, the app icon, `logo-512.png` for structured data, the share image and the 1,080 px profile picture. The header, footer and favicon change without any page edits.
 - **Clear space:** now the seed's height (44% of the logo height), down from one facet (48%), so the existing header and footer spacing still provides it.
 - Checks: `npm run check` and the build pass (228 pages, wording and site checks clean). Checked in Chrome: the desktop and phone headers, the footer, and the favicon in a light and a dark browser tab.
 
-### Trade price list for jewelers: December 2, 2026
+### Trade price list for jewelers
 
-- The business sent its trade selling prices for jewelers (a sheet headed "PURCHASE 5000$ / DEF Colour / All Prices"). They are on the For jewelers page as "Our prices for jewelers", right after "Why jewelers buy from us": small sizes by sieve (0.002 to 0.17 ct, VVS–VS and SI), size groups (1/5 to 3/8 ct), by diameter (5.00 to 7.10 mm) and by weight (0.50 to 3.10 ct), in US$ per carat for D to F color, for orders of US$5,000 or more, dated December 2, 2026.
+- The business sent its trade selling prices for jewelers (a sheet headed "PURCHASE 5000$ / DEF Colour / All Prices"). They are on the For jewelers page as "Our prices for jewelers", right after "Why jewelers buy from us": small sizes by sieve (0.002 to 0.17 ct, VVS–VS and SI), size groups (1/5 to 3/8 ct), by diameter (5.00 to 7.10 mm) and by weight (0.50 to 3.10 ct), in US$ per carat for D to F color, for orders of US$5,000 or more, with the sheet's date.
 - The data is copied exactly from the sheet into `src/lib/trade-prices.ts`, including its merged cells (one weight across several sieve sizes) and its blank weights (shown as "–"). It was checked row by row against the sheet. A spreadsheet download (`/for-jewelers/trade-price-list.csv`) comes from the same data; sieve sizes are written so Excel doesn't turn "0-1" into a date.
 - Two weight ranges in the sheet overlap (0.70–0.73 and 0.73–0.79 ct; 1.11–1.45 ct covers 1.22–1.28 and touches 1.45–1.49). They are published as given and marked [to confirm].
 - The site says every stone has its own IGI report. That is confirmed for stones in the stock table, not for small sizes bought by sieve, so the list says "[Certificates for small sizes bought by sieve: to confirm.]"
@@ -384,16 +383,16 @@ The owner shared screenshots of two sites as references: Reference site A (home 
 - Answered later the same day: the weight ranges are 0.74–0.79 and 1.11–1.21 ct (the [to confirm] marks were removed), and small sizes by sieve come without individual certificates. Every claim that said every stone has an IGI report now says "in our stock" (the announcement bar, the home page, Our story, Contact, the products section of the terms) or names the small sizes (For jewelers hero, reasons, FAQ and Service data, with a new FAQ "Do small sizes come with certificates?"). The price list states the small sizes' growth method (CVD) and their post-growth treatment, which is still [to confirm] (`SMALL_SIZE_TREATMENT` in `src/lib/trade-prices.ts`), because BIS IS 19469 requires it to be disclosed.
 - Checks: `npm run check`, the build and a folder build pass (228 pages, wording and site checks clean).
 
-### Learn guides: December 2, 2026
+### Learn guides
 
-- Twelve guides at `/learn/<guide>/`, from the plan in `competitor-research.md` (section 6.3): what a CVD laboratory-grown diamond is, CVD vs HPHT, laboratory-grown vs natural, how to read an IGI report, the 4Cs, 1-carat prices, choosing a shape, gold karats with the BIS hallmark and HUID, silver jewelry, engagement rings, mangalsutras, and post-growth treatment. The planned "exchange and buyback" guide waits for the confirmed terms; post-growth treatment took its place, because disclosure rules make it essential.
+- Twelve guides at `/learn/<guide>/`, from the plan in `market-research.md` (section 4.3): what a CVD laboratory-grown diamond is, CVD vs HPHT, laboratory-grown vs natural, how to read an IGI report, the 4Cs, 1-carat prices, choosing a shape, gold karats with the BIS hallmark and HUID, silver jewelry, engagement rings, mangalsutras, and post-growth treatment. The planned "exchange and buyback" guide waits for the confirmed terms; post-growth treatment took its place, because disclosure rules make it essential.
 - All text is in `src/lib/guides.ts`, rendered by one template, `src/pages/learn/[guide].astro`: breadcrumbs, read time and date, the contents bar, a sidebar linking to the matching stock, visible questions, and related guides. Search data: Article (author and publisher: the company, as the site names no people), FAQPage and BreadcrumbList.
 - The 1-carat price guide is worked out from the stock at build time (0.90 to 1.19 ct, by color, clarity, shape and treatment), leaves out any group of fewer than three stones, and updates when the stock list changes.
 - Every guide links to the stock it describes (shape pages, filtered searches, jewelry categories), and the stock links back: stone pages (report and treatment guides), shape pages (shape guide), jewelry categories (engagement ring, mangalsutra or gold guide) and the search page's 4Cs links. The Learn page opens with a grid of all twelve.
 - Wording: every "diamond" carries the full term, no other lab is named, no "real", "pure" or eco claims. IGI's own phrase is not quoted where it lacks the hyphen. Titles keep the brand suffix only when they stay within 65 characters.
 - Checks: `npm run check` and the build pass (240 pages, wording and site checks clean). In Chrome, the Learn page and all twelve guides at 320 and 1440 px: no sideways scrolling, one H1, every contents link has its section, no script errors.
 
-## Update log: December 3, 2026
+## Update log
 
 ### SEO fixes
 
@@ -438,7 +437,7 @@ The owner shared screenshots of two sites as references: Reference site A (home 
 
 ### Stones with or without an IGI certificate
 
-- **The business decided** (3 December 2026) to sell stones with or without an IGI certificate, as the customer needs. Its answers: the stock is mixed (some stones have an IGI report, others don't); a stone without a report shows the business's own grading; an IGI report for such a stone is available on request, included in the price (trade prices too, confirmed the same day), and only adds time before dispatch; and the business knows each stone's treatment, so the site states it as their own disclosure.
+- **The business decided** to sell stones with or without an IGI certificate, as the customer needs. Its answers: the stock is mixed (some stones have an IGI report, others don't); a stone without a report shows the business's own grading; an IGI report for such a stone is available on request, included in the price (trade prices too, confirmed the same day), and only adds time before dispatch; and the business knows each stone's treatment, so the site states it as their own disclosure.
 - **Data:** `lab` and `reportNo` are null for a stone without a report, and a treated one carries "Post-growth treated" (never IGI's words). `getStones()` refuses half a report or IGI wording on a stone without one. Helpers in `src/lib/stones.ts` write every label: `isCertified()`, `certificateText()`, `certificateShort()`, `gradedBy()`, `stoneTreatmentText()`; `verifyUrl()` returns null without a report.
 - **Stone pages without a report:** the box reads "Graded in our Surat workshop", explains that the grades are ours and that an IGI report can be added before dispatch, included in the price, with the dispatch date confirmed in the quote, and has an "Ask for an IGI report" WhatsApp button. Treatment reads "Post-growth treated, as we disclose it" or "As grown, as we disclose it"; the trust row says "IGI report on request, included in the price"; there is no verify link; the Product data has no report number.
 - **Elsewhere:** cards say "IGI certified" or "Our grading · IGI on request"; the jewelers' table shows "IGI" and the report link, or "–" and "On request"; the spreadsheet download has "Graded by" and "IGI report no." columns; the comparison adds a "Graded by" row; inquiry messages say "our grading, no IGI report yet"; search has a Certificate filter (IGI certified, No IGI report yet; `?cert=`); Custom design shows "our grading, IGI report on request".
@@ -451,8 +450,8 @@ The owner shared screenshots of two sites as references: Reference site A (home 
 
 - **No preselected jewelry options:** the gold color, chain length, bangle size and letter now start on "Choose…" or "Not sure yet", and the inquiry message says "not chosen yet" for each, as it already did for ring size.
 - **Exchange:** the policy heading is "Exchange", not "Lifetime exchange".
-- **Refund and exchange period (decided 3 December 2026):** loose laboratory-grown diamonds and jewelry can be returned for a refund, or exchanged, within 10 business days of delivery, for a valid and acceptable reason. It is `site.returnWindow` in `src/config/site.ts`, used by the Returns and Exchange policies and the International orders FAQ. The returns policy says we confirm in writing whether a reason is accepted before the item is sent, asks for the IGI report only if the item came with one, and no longer excludes made-to-order, custom, resized and engraved pieces. The exchange credit ([x]% of the invoice value) is still to confirm.
-- **One setting for times:** `site.dispatchTime` (2 to 3 business days, confirmed December 1) joins `site.makingTime`; the policies, International orders and jewelry pages read both from `src/config/site.ts`.
+- **Refund and exchange period:** loose laboratory-grown diamonds and jewelry can be returned for a refund, or exchanged, within 10 business days of delivery, for a valid and acceptable reason. It is `site.returnWindow` in `src/config/site.ts`, used by the Returns and Exchange policies and the International orders FAQ. The returns policy says we confirm in writing whether a reason is accepted before the item is sent, asks for the IGI report only if the item came with one, and no longer excludes made-to-order, custom, resized and engraved pieces. The exchange credit ([x]% of the invoice value) is still to confirm.
+- **One setting for times:** `site.dispatchTime` (2 to 3 business days) joins `site.makingTime`; the policies, International orders and jewelry pages read both from `src/config/site.ts`.
 - **Pause button:** added, then removed the same day at the business's request (it looked out of place). The announcement bar still pauses on hover, and the strips stand still when the device asks for reduced motion.
 - **Spreadsheet download:** in the table view, when stones are checked, the button reads "Download N selected (Excel)" and exports only those; otherwise every matching stone.
 - **Load errors:** the Shortlist shows "Your saved items could not load…" instead of "Nothing saved yet" when its data fails; the search page's count says the stock list could not load; the comparison page now also treats an error response as a failed load.
@@ -468,7 +467,7 @@ The owner shared screenshots of two sites as references: Reference site A (home 
 
 ### Browsing and buying experience
 
-- Reviewed from a buyer's side. Already in place: similar stones and designs, the sticky inquiry bar, shortlist and comparison, the trust row, "How ordering works" and the motion from December 1. Not added on purpose: customer reviews and ratings (there are none yet, and invented ones are not allowed), countdowns or "only N left" counters, a cart and checkout (sales close on WhatsApp or email), and image zoom or galleries (until the real photos arrive).
+- Reviewed from a buyer's side. Already in place: similar stones and designs, the sticky inquiry bar, shortlist and comparison, the trust row, "How ordering works" and the motion. Not added on purpose: customer reviews and ratings (there are none yet, and invented ones are not allowed), countdowns or "only N left" counters, a cart and checkout (sales close on WhatsApp or email), and image zoom or galleries (until the real photos arrive).
 - **Stone pages promised the old terms:** "Our promises" still said "Exchange … for life" and "Returns within [x] days … with the IGI report". It now reads "Refund or exchange: within 10 business days of delivery, for a valid reason we confirm first" (`site.returnWindow`), and buyback keeps its [x]%.
 - **Recently viewed:** stone and design pages remember the last 12 items seen on this device (`recent` in localStorage, `src/scripts/recent.ts`, `RecentlyViewed.astro`). The four newest, other than the current page, show at the bottom of stone and design pages and under "New in stock" on the home page. The block stays hidden until there is something to show, so crawlers and first visits never see it; sold stones and removed designs drop out. The privacy policy now lists it with the shortlist, comparison and currency.
 - **Set this stone in jewelry:** stone pages show up to four designs made around one center stone of the same shape (engagement rings first, then pendants, rings and earrings), with an "Ask about a setting" WhatsApp message and a link to Custom design with the stone filled in. On the sample stock, 84 of 120 stone pages have one.
@@ -483,12 +482,12 @@ The owner shared screenshots of two sites as references: Reference site A (home 
 - **Home, the two audience cards:** a gold solitaire ring on ivory linen (`solitaireOnLinen`) and stones on an open parcel paper with a loupe and tweezers (`parcelPaper`).
 - **Jewelry listing, top:** a gold pendant, a silver band and gold studs on ivory linen (`jewelryOnLinen`), in place of the repeat of home step 04.
 - **International orders, top:** a gift box, a ring box, a shipping carton and a globe (`internationalOrders`). It replaces the temporary picture with the imitation IGI report, the DHL logo and the invented box name, so that launch blocker is gone.
-- Product pages and cards still show drawings: stand-in pictures are never used for a stone or design for sale (the owner's choice, 3 December 2026).
+- Product pages and cards still show drawings: stand-in pictures are never used for a stone or design for sale (the owner's choice).
 - **The rest, same day (approved by the owner):** 32 more in one series on ivory. Each of the 10 shape pages shows a loose stone of its shape, each of the 11 jewelry category pages shows typical pieces of the category (men's jewelry on dark linen), and 11 of the 12 guides show a picture of their subject beside the title (the mangalsutra guide reuses the category picture). They come from `shapePhoto()`, `categoryPhoto()` and `guidePhoto()` in `src/lib/photos.ts`, which replace the shape outline and jewelry drawing that sat there. Nothing shows a report, hallmark, stamp, engraving or brand name, and the watch dial is blank. The pictures sit in the right column from 768 px and are hidden on phones, as the drawings were.
 - **File names (same day):** all 49 pictures in `src/assets/photos/` were renamed to plain descriptions of what they show (for example `oval-cut-laboratory-grown-diamond.webp`, `gold-mangalsutra-with-laboratory-grown-diamond-pendant.webp`), with `git mv`, so every file is byte-for-byte the same. The files carry no EXIF, XMP or other embedded data, and neither do the published copies Astro makes. Alt text is unchanged. After the build, all 1,374 picture links on the 241 pages point to files that exist.
 - **Our story (same day):** the top first showed a made picture of a polishing bench; the owner found it did not look real, so it was replaced by a real photograph, `scaifePolishing`: "Diamond Polisher" by Andere Andre on Wikimedia Commons, released into the public domain (https://commons.wikimedia.org/wiki/File:Diamond_Polisher.jpg), cropped to the hand, polishing arm and spinning scaife so no face shows. It is someone else's workshop, so its description claims nothing about ours; replace it with a photo of our own polishing unit. Also, "Selling worldwide" shows a gold solitaire in an ivory box and two loose stones before a globe (`ringWithGlobe`), in place of the line drawing. The earlier polishing-room picture (`PHOTOS.workshop`) stays in `photos.ts`, unused, until a real workshop photo replaces it. Figma's image tool makes at most 1280 px on the long side, not 4K; that is more than the page shows (the pictures display at up to about 600 px wide, 1200 px on high-density screens).
 
-## Speed, analytics and ring sizes (December 4, 2026)
+## Speed, analytics and ring sizes
 
 - **Speed check (Lighthouse, phone settings, built site):** speed 85 to 100 on the home page, Our story, jewelry listing, a shape page, a category page, a guide, the search, a stone page, a design page and International orders. The main content shows in about 0.9 to 1.4 seconds and nothing shifts while loading (CLS 0). Best practices 100. The search score (66 to 69) only reflects preview mode's noindex; it goes away at launch. The new pictures did not slow anything: pages weigh 64 to 145 KB on first load.
 - **Accessibility, fixed:** the footer phone number and email were links told apart only by color; they are now underlined. The small gold numbers in a guide's contents (3.9:1 on white) are now a darker gold (6.4:1). Accessibility is 100 on the pages rechecked.
@@ -498,7 +497,7 @@ The owner shared screenshots of two sites as references: Reference site A (home 
 
 ### Still open
 
-- Low-priority review items: the announcement strip under reduced motion, long bulk-email links in Windows mail apps, a missing `SITE_URL` building example.com links, and the 404 page's canonical link. (Fixed December 3: the CSV selection, Shortlist load errors, the letter pendant default, the making time on International orders and "Lifetime exchange".)
+- Low-priority review items: the announcement strip under reduced motion, long bulk-email links in Windows mail apps, a missing `SITE_URL` building example.com links, and the 404 page's canonical link. (Fixed: the CSV selection, Shortlist load errors, the letter pendant default, the making time on International orders and "Lifetime exchange".)
 - The exchange credit percentage, and whether made-to-order, custom and engraved pieces are excluded from returns.
 - Cloudflare account and project for the live site (steps in `README.md`), then the real domain: seedlightexport.com for the company and trade side, and a customer domain still to choose (seedlight.com is taken). Then set `SITE_URL` and a company email on the domain.
 - The remaining policy terms and company details, then a legal review.
@@ -506,10 +505,10 @@ The owner shared screenshots of two sites as references: Reference site A (home 
 - Real stock, real jewelry designs and prices, real photos and videos, and the company details in [brackets].
 - D21: confirm that watches are sold, and send the real designs, movements, water resistance, warranty and hallmark details.
 - The contact email contains a personal name; a company address (for example info@ the real domain) is recommended before launch.
-- From the December 2 review, still to build or decide: ~~the 12 guides~~ (built December 2, see "Learn guides" above; next, lengthen the most-searched ones, such as the 1-carat price guide); a rule for sold stones in Milestone 2 (they stay in the sitemap and indexable for good; the plan is to drop them after a while, for example 60 days); and the Japan mail-order legal notice and EU responsible person for the policy pages (brief, section 8).
+- From the earlier review, still to build or decide: ~~the 12 guides~~ (see "Learn guides" above; next, lengthen the most-searched ones, such as the 1-carat price guide); a rule for sold stones in Milestone 2 (they stay in the sitemap and indexable for good; the plan is to drop them after a while, for example 60 days); and the Japan mail-order legal notice and EU responsible person for the policy pages (brief, section 8).
 
 
-## Five-expert audit and fixes (December 8, 2026)
+## Five-expert audit and fixes
 
 A review of all 243 pages from five sides: technical SEO, eCommerce architecture, UX and conversion, content and trust (E-E-A-T), and performance. It used the built site, the source code, phone and desktop screenshots, an axe accessibility scan of 10 pages and Lighthouse on 9 pages. Grades: technical SEO A−, eCommerce architecture B−, UX B, content and trust C+, performance A−. The weak points were trust (promises the pages didn't keep, no published grading method), thin template text on product pages, addresses that would break at full stock, and phone product screens with no price on the first screen.
 
@@ -540,9 +539,9 @@ A review of all 243 pages from five sides: technical SEO, eCommerce architecture
 - **P3:** "a oval / a emerald" on shape pages, the 404 page's sold-stone wording, the policies' "Last updated" date, shape labels breaking mid-word on phones, `fetchpriority` and lazy loading for pictures, guides' own share images, `mpn` holding the report number, on-hold stones as out of stock, the Custom design form requiring a phone for email senders, and repeated H1s on stone pages.
 - **For the business to decide:** one domain or two, the "lab grown" search term with a legal adviser, Google Merchant Center (needs a way to buy on the product page), whether PayPal purchase protection applies, and a privacy-safe counter for inquiry clicks.
 
-## Ideas from Reference site B (December 9, 2026)
+## Ideas from a reference site
 
-Reference site B (a Surat cutter and exporter) was read in Chrome for the first time; the plain web fetch still fails on its certificate. Its home, diamond, jewelry, about and contact pages were reviewed for layout and features only. Seedlight already had most of them: stock and report number search, grid and table views, carat and price sliders, price per carat, a currency picker, shortlist and comparison, copy link, a "can't find it?" prompt, a trade price list, custom design, hours and an FAQ.
+A reference site (a cutter and exporter) was read in Chrome for the first time; the plain web fetch still fails on its certificate. Its home, diamond, jewelry, about and contact pages were reviewed for layout and features only. Seedlight already had most of them: stock and report number search, grid and table views, carat and price sliders, price per carat, a currency picker, shortlist and comparison, copy link, a "can't find it?" prompt, a trade price list, custom design, hours and an FAQ.
 
 ### Built
 
@@ -551,10 +550,10 @@ Reference site B (a Surat cutter and exporter) was read in Chrome for the first 
 - **Gold colors on cards:** the 31 gold designs made in more than one color show "In yellow, white or rose gold" (also on Shortlist and recently viewed cards).
 - **What each contact channel is for:** WhatsApp for quick questions, photos, IGI report copies (for stones that have one), live video calls and 48-hour holds; phone for talking through a choice or an order; email for written quotes, long lists and attachments.
 - **Filter panel redesign (same day, the owner's request):** the jewelry filters now match the stone search panel: search and Sort in one top bar; categories in one row with count badges (one sideways-scrolling line on phones, empty ones dimmed); Availability and Metal as segmented switches beside Center stone; price and carat below. On phones the finer filters open with a Filters button showing how many are in use. Under the panel: the design count, a removable chip for each filter in use and "Clear all"; when nothing matches, "Clear all filters" and "Ask us to make it".
-- **Stone search panel matched (December 10, 2026, the owner's request):** the same layout on the stone search. Sort is in the top bar, and Reset filters is replaced by "Clear all" under the panel. Each shape shows a live count, dimmed when zero. Grade chips are pills. On phones the shapes scroll sideways, and the Filters button shows a gold badge. Under the panel come the count, removable chips and "Clear all". When nothing matches, the page offers "Clear all filters" and "Ask us to check our stock and rough".
-- **Stone cards (December 10, 2026, the owner's request):** a warmer, shorter picture with a shadow under the stone. A certificate tag sits on the picture ("IGI certified" or "Our grading · IGI on request"). The price is larger, color, clarity and cut or polish appear as tiles, and a divider sits above the buttons. Jewelry cards are unchanged. The collection links above the search panel got the space they were missing.
-- **Jewelry cards (December 10, 2026, the owner's request):** the same style as the stone cards. A warm picture with a shadow, and rounded availability tags. Gold color dots sit beside "In yellow, white or rose gold". The price is larger, with Metal, Center and Stones tiles. A footer holds the category, the code and "View design".
-- **Stone page and home page (December 10, 2026, the owner's request):** stone page: the picture stays in view with a Size panel under it, fact tiles, a row of action pills, an IGI box with a gold edge, grade scales with group names, details in a panel and promise cards. Home: fact pills under the hero buttons, the numbers in one panel, shape tiles with stock counts, and less empty space. Also fixed two missing spaces on the stone page ("in a design", "buyer. How ordering works").
+- **Stone search panel matched (the owner's request):** the same layout on the stone search. Sort is in the top bar, and Reset filters is replaced by "Clear all" under the panel. Each shape shows a live count, dimmed when zero. Grade chips are pills. On phones the shapes scroll sideways, and the Filters button shows a gold badge. Under the panel come the count, removable chips and "Clear all". When nothing matches, the page offers "Clear all filters" and "Ask us to check our stock and rough".
+- **Stone cards (the owner's request):** a warmer, shorter picture with a shadow under the stone. A certificate tag sits on the picture ("IGI certified" or "Our grading · IGI on request"). The price is larger, color, clarity and cut or polish appear as tiles, and a divider sits above the buttons. Jewelry cards are unchanged. The collection links above the search panel got the space they were missing.
+- **Jewelry cards (the owner's request):** the same style as the stone cards. A warm picture with a shadow, and rounded availability tags. Gold color dots sit beside "In yellow, white or rose gold". The price is larger, with Metal, Center and Stones tiles. A footer holds the category, the code and "View design".
+- **Stone page and home page (the owner's request):** stone page: the picture stays in view with a Size panel under it, fact tiles, a row of action pills, an IGI box with a gold edge, grade scales with group names, details in a panel and promise cards. Home: fact pills under the hero buttons, the numbers in one panel, shape tiles with stock counts, and less empty space. Also fixed two missing spaces on the stone page ("in a design", "buyer. How ordering works").
 - Checks: `npm run check` and the build pass (254 pages); in Chrome the search, counts, address and reset work, nothing scrolls sideways at 390 px, and there are no browser errors.
 
 ### Waiting for the business
@@ -564,3 +563,30 @@ Matched pairs (a "Matching pair or exact size?" request on the search; the For j
 ### Not taken, on purpose
 
 "100% GIA & IGI certified" (our stock is mixed), "lifetime setting warranty", "armored escrow", "4K 360° video for all stones", "24×7" and "reply within 2 hours" (nothing confirms them), founders' names and photos (no people on the site), Kimberley Process wording (natural diamonds only), sign-in, cart and "Add to bag" (no checkout by design), "Lab Grown" in product names (BIS wording), and a contact form that shows a fixed "Message sent" reference. Their pages load Tailwind and animation libraries from CDNs in the browser; ours stay static and fast.
+
+## Update log
+
+- **Jewelry page:** the same look as the stone page. On wide screens the picture stays in view with a Metal and stones panel under it; four fact tiles sit under the title, the price and its breakdown are in one panel, and the actions are one row of pills. Our promises became one shared component, `src/components/PromiseList.astro`, used by stone and jewelry pages.
+- **Section pictures:** six were made again to match the others (off-white background, soft daylight): the polishing room, the hand on a polishing arm, the stone on the wheel, the round stone face up and from the side, and the round, oval and emerald-cut stones. The last two moved from JPEG to WebP.
+- **Product photo guide:** `brand/photo-guide/README.md` shows the tabletop setup and every shot for stones and jewelry, each with an example picture. The examples are references only, never photos of our products.
+- **Catalog pictures:** 120 of the 185 products (61 of the 120 stones and 59 of the 65 designs) show a picture made from their own details in place of the line drawing, on their cards and their page, with the pendants laid flat. Each is labeled "Representative image", and the product page adds a note that it is not a photo of that stone or piece, with a WhatsApp link asking for photos. Until then, product pages and cards showed only line drawings. `scripts/product-photos.mjs` adds pictures and keeps the list in `src/data/product-photos.json`; a real photo replaces a catalog picture and removes the label. The prompt list used to make the pictures is `brand/product-photo-prompts.json`. Structured data and share images still use the line drawings.
+- **Speed and SEO check (Lighthouse, mobile and desktop):** home, stone search, a stone page, a shape page, the jewelry listing, a jewelry page and a guide. Desktop: performance 100 on every page, LCP 0.3 to 0.4 s. Mobile: performance 85 to 100 (home about 92 over three runs), LCP 0.9 to 1.7 s, no layout shift (CLS 0), and accessibility and best practices 100 everywhere. SEO scores 66 to 69 only because every page carries "noindex" until launch; a test launch build (`PUBLIC_PREVIEW=false` with a domain) scores SEO 100 on every page tested.
+- **Launch guard:** `astro.config.mjs` now stops the build when `PUBLIC_PREVIEW=false` is set without `SITE_URL`, because canonical links, the sitemap and the structured data would otherwise point at www.example.com.
+
+- **Catalog pictures, third batch:** 43 more (the six remaining designs, with the four men's pieces now shown as one piece each, and 37 stones), so 163 of the 185 products have one: all 65 designs and 98 of the 120 stones. The other 22 stones keep the line drawing until Figma's AI credits reset; their prompts are in `brand/product-photo-prompts.json` with `"done": false`.
+- **Page code without "sample" (the owner's request):** the label on product pictures and the note under them use the classes `photo-tag` and `photo-note`, and `src/data/product-photos.json` marks the 120 representative images as `"catalog"`. The HTML, CSS and scripts the browser loads no longer contain the word "sample". Visitors see no change: the "Representative image" label and the note with its photo request link stay. `scripts/product-photos.mjs` takes `--catalog` and stops on any other option, and any list value other than `"photo"` still shows the label.
+- Checks: `npm run check` and the build pass (254 pages). None of the 288 text files in the built site contains "sample"; the label is on the same 222 pages and the note on the same 120.
+- **Docs (same day):** both README files, `website-brief.md`, `page-layouts.md`, the photo brief, the photo guide, the project rules and this log now call these pictures catalog pictures and give the current count (120 of 185 products). The photo brief and guide now say the import takes one photo per product, named by its code alone (`D-10240.webp`); names with a shot number, such as `D-10240-1.webp`, are skipped.
+- **Home jewelry tiles (same day, the owner's request):** the four category tiles under "Fine jewelry" show each category's page-top picture (`categoryPhoto()`) above the number, name and "Discover" link, in place of the line drawing. The picture is in the normal flow, never behind text, with an empty alt because the tile's text names the category. It moves in slightly on hover, only when the visitor allows motion. The Custom design page's tiles keep their drawings. The site check now accepts a bare `alt`, which is how Astro writes an empty alt; an `img` with no alt at all still fails.
+- Checks: `npm run check` and the build pass (254 pages). In Chrome at 320, 375, 414, 768, 1024, 1280 and 1440 px, the four pictures load, nothing scrolls sideways, no text overlaps a picture or other text, and the tiles in each row have the same height.
+- **Other businesses' names removed (same day, the owner's request):** no doc, code comment, wireframe, screenshot or file name names another business or its website. `competitor-research.md` became `market-research.md`: the same findings, build plan, SEO plan and platform decision, with no brand names, domains or brand news sources. The other docs, two code comments and the wireframes use neutral words ("a reference site", "the five brands reviewed"). The competitor and reference screenshots were deleted, and the wireframe screenshots were captured again because the old ones showed names in their notes. The project rules now say never to name another business in the repository.
+- **Git history rewritten (same day, the owner's request):** the same files and old screenshots were removed from every earlier commit, names in older versions of the docs were replaced with neutral labels, and `main` was force-pushed. The latest files did not change. Any other copy of the repository must be downloaded again.
+- Checks: `npm run check` and the build pass (254 pages); a search of every commit and the built site finds none of the names.
+- **Custom design brief (the owner's request, layout ideas from a reference page, no wording copied):** the brief now sits right after "How it works", as one centered card under a centered heading. Every choice is an option card with a radio dot: the piece (eight, with small drawings), the metal (six, with swatches) and the budget (four). A new center stone step has a shape drop-down, a carat weight and a stock number, written into the message as "Oval, about 1.50 ct". Name, phone and email sit in one row, and one full-width button sends the brief on WhatsApp, with email as a link under it. Not taken: platinum, high budget tiers, card network logos, membership badges, "founding gemologists" and armored courier claims.
+- Checks: `npm run check` and the build pass (254 pages). In Chrome at 320 to 1440 px no option card overflows and nothing scrolls sideways; a send with empty fields shows the three errors and opens nothing, and they clear once fixed.
+- **Custom design, "What we make" (the owner's request):** the ten category tiles show each category's page-top picture (`categoryPhoto()`, square) above its name, in place of the line drawing, like the home tiles. Checked at 375, 768 and 1440 px: all ten pictures load, the tiles in each row have the same height, and nothing scrolls sideways.
+- **Stone search shapes (the owner's request):** the ten shape buttons now share the panel's full width in one even row from 1024 px (two rows of five from 768 px; phones keep the sideways-scrolling line), and each button has room above its icon, so the count no longer touches it. Checked at 375, 768, 1024, 1280, 1440 and 1920 px: no count overlaps an icon and nothing scrolls sideways.
+- **Version stamp (the owner's request, to rule out caching):** every page has a `site-version` meta tag, and the review copy's footer ends with "Review copy, version" plus the commit and build time. The day's commit is tagged `v2026.12.14`.
+- **Footer and call to action redesign (the owner's request):** the call to action is now a framed panel with a soft gold glow and a faint drawn diamond: the same heading, one line saying what to send and the reply time, three confirmed facts (IGI report on request, insured shipping worldwide, cut in our Surat workshop) and two action rows, WhatsApp in gold and Email, each with an icon, a short purpose line and an arrow. Below it, the brand column carries the logo, the heritage line, the tagline and the contact details (phone, email, hours, moved up from the bottom bar) beside four link columns whose titles line up. Payment methods are rounded chips in their own strip, and the legal bar is quieter. Checked at 320, 375, 768, 1024 and 1440 px: nothing overflows or scrolls sideways; Lighthouse accessibility and best practices 100.
+- **Header redesign to match the footer (the owner's request):** the announcement strip has the footer's soft gold glow and small gold diamonds; the bar is frosted white with a fading gold hairline in place of the grey border; nav links rest in slate and turn ink with a gold line; the currency select and icon buttons are rounded pills; WhatsApp is a gold pill like the footer's main action. The phone menu has a soft gold glow, the footer's two action rows (WhatsApp, Contact) and a phone and hours list. A first version put the blur on the header itself, which trapped the full-screen phone menu inside the bar; the blur now sits on a background layer. Checked at 375, 1280 and 1440 px, scrolled and with the menu open; Lighthouse accessibility and best practices 100 on Home and Custom design.
+- **Home, Our story and Contact matched to the header and footer (the owner's request):** a shared page layer (`.lux`) gives these pages pill buttons, rounded cards and pictures with gold hairlines, glowing gold primary buttons and diamond bullets. Home: the shape panel, the four steps, the promises and the heritage quote are cards. Our story: the company details are a card and "Talk to us" is a light panel with the footer's WhatsApp and Email rows. Contact: the direct contact box is an ink panel with three action rows (WhatsApp, Call, Email), and the form, hours and company details are cards. Content and wording unchanged. Checked at 375 and 1440 px with no sideways scroll; Lighthouse accessibility and best practices 100 on all three pages.

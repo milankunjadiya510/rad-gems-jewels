@@ -64,7 +64,8 @@ export const HERO_SIZES = '(min-width: 1280px) 512px, (min-width: 1024px) calc(4
 
 // Page-top pictures for the shape, jewelry category and guide pages (3 December 2026, stand-ins in one
 // series on ivory). Like the section pictures above, they set the page's mood: never a stone or design
-// for sale. File names describe the picture; the maps below link each page to its file.
+// for sale. The category pictures also fill the jewelry category tiles on Home (14 December 2026).
+// File names describe the picture; the maps below link each page to its file.
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.webp', { eager: true });
 const pick = (name: string, alt: string): Photo => {
   const file = files[`../assets/photos/${name}.webp`];

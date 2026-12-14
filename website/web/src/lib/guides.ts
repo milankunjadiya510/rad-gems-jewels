@@ -1,4 +1,4 @@
-// Learn guides (/learn/<slug>/): the buying guides planned in competitor-research.md 6.3,
+// Learn guides (/learn/<slug>/): the buying guides planned in market-research.md 4.3,
 // with "exchange and buyback" replaced by "post-growth treatment" until the buyback terms are
 // confirmed, and a ring size guide (4 December 2026). Text rules: the full term "laboratory-grown diamond" wherever "diamond" appears,
 // no other lab named, no "real", "pure", "precious" or eco claims, American English.

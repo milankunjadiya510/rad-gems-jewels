@@ -17,6 +17,12 @@ const NOINDEX = [
 // (Cloudflare: Settings > Build > Variables and secrets), for example the workers.dev address
 // until the real domain is connected. A .com address suits a worldwide audience.
 const siteUrl = process.env.SITE_URL?.trim();
+// A launch build (PUBLIC_PREVIEW=false lets Google index the pages) must know the real address:
+// without it every canonical link, the sitemap and the structured data would point at
+// www.example.com, and Google would index that instead of the site.
+if (process.env.PUBLIC_PREVIEW === 'false' && !siteUrl) {
+  throw new Error('PUBLIC_PREVIEW=false needs SITE_URL (the real domain, for example https://www.seedlight.com).');
+}
 
 // The folder the site lives in. Leave BASE_PATH unset for a domain root (local, Cloudflare, the
 // real domain). GitHub Pages serves this project from /<repository name>/ (seedlight), and

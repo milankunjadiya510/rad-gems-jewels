@@ -24,6 +24,10 @@ if (form) {
     // ("1 ct oval, F, VS1") describes the stone the buyer wants.
     const stoneText = read('stone').trim();
     const isStock = STOCK_NUMBER.test(stoneText);
+    // Shape and carat describe the stone the buyer wants: "Oval, about 1.50 ct".
+    const carat = read('carat').trim();
+    const caratText = carat ? `about ${carat}${/ct|carat/i.test(carat) ? '' : ' ct'}` : '';
+    const wanted = [read('shape'), caratText, isStock ? '' : stoneText].filter(Boolean).join(', ');
     const brief: CustomBrief = {
       piece: read('piece') || BRIEF_FALLBACK.piece,
       metal: read('metal') || BRIEF_FALLBACK.metal,
@@ -32,7 +36,7 @@ if (form) {
       phone: read('phone'),
       country: read('country'),
       stone: isStock ? stoneText.toUpperCase() : '',
-      stoneSize: isStock ? '' : stoneText,
+      stoneSize: wanted,
       size: read('size'),
       budget: read('budget'),
       date: read('date'),

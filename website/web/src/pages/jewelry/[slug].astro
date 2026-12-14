@@ -9,7 +9,7 @@ import PartnerCraft from '../../components/PartnerCraft.astro';
 import PromiseList from '../../components/PromiseList.astro';
 import { site } from '../../config/site';
 import { emailLink, liveVideoMessage, photoMessage, whatsappLink } from '../../lib/enquiry';
-import { productPhoto, productPhotoHtml, SAMPLE_TAG } from '../../lib/product-photo';
+import { productPhoto, productPhotoHtml, PHOTO_TAG } from '../../lib/product-photo';
 import NoAppFallback from '../../components/NoAppFallback.astro';
 import { gstSentence, orList, paymentText } from '../../lib/format';
 import {
@@ -190,12 +190,12 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
       <div class="pdp-media is-jewel">
         <div class="stone-media gallery-main">
           <Fragment set:html={productPhotoHtml('jewelry', item.code, 'page') || jewelryArt(item.category, 'stone-art', 1)} />
-          {photo === 'sample' && <Fragment set:html={SAMPLE_TAG} />}
+          {photo === 'catalog' && <Fragment set:html={PHOTO_TAG} />}
           <span class:list={['badge', { 'is-ready': ready }]}>{ready ? 'Ready to ship' : 'Made to order'}</span>
           <span class="cert-tag" aria-hidden="true">{metalShort(item)}</span>
         </div>
-        {photo === 'sample' && (
-          <p class="sample-note">
+        {photo === 'catalog' && (
+          <p class="photo-note">
             Representative image based on this design's details, not a photo of your piece.{' '}
             <a href={whatsappLink(photoMessage(`design ${item.code} ${item.name}`, url))} target="_blank" rel="noopener">Ask us for photos</a>
           </p>
