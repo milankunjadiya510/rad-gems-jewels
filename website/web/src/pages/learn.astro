@@ -1,4 +1,5 @@
 ---
+import Faq from '../components/Faq.astro';
 import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import CvdProcess from '../assets/editorial/learn-cvd-process.svg';
@@ -73,6 +74,7 @@ const pageJsonLd = {
     breadcrumbJsonLd([['Home', '/'], ['Learn', '/learn/']], origin),
   ]}
 >
+<div class="lux">
   <section class="page-hero">
    <div class="wrap">
     <nav aria-label="Breadcrumb" class="crumbs">
@@ -93,12 +95,12 @@ const pageJsonLd = {
         </div>
       </div>
       <CvdProcess
-        class="hidden min-w-0 max-w-full rounded-sm border border-line bg-white sm:block"
+        class="hidden min-w-0 max-w-full lux-figure border border-line bg-white sm:block"
         role="img"
         aria-label="Diagram of carbon-rich gas forming laboratory-grown diamond crystal on a seed inside a CVD chamber"
       />
       <CvdProcessMobile
-        class="min-w-0 max-w-full rounded-sm border border-line bg-white sm:hidden"
+        class="min-w-0 max-w-full lux-figure border border-line bg-white sm:hidden"
         role="img"
         aria-label="Diagram of laboratory-grown diamond crystal forming on a seed inside a CVD chamber"
       />
@@ -191,12 +193,12 @@ const pageJsonLd = {
 
     <section id="reports" class="mt-16 grid grid-cols-[minmax(0,1fr)] scroll-mt-28 items-center gap-10 lg:grid-cols-2" aria-labelledby="reports-heading">
       <ReportCheck
-        class="hidden min-w-0 max-w-full rounded-sm border border-line bg-white sm:block"
+        class="hidden min-w-0 max-w-full lux-figure border border-line bg-white sm:block"
         role="img"
         aria-label="Diagram of a laboratory-grown diamond grading report with the report number, growth method and treatment highlighted"
       />
       <ReportCheckMobile
-        class="min-w-0 max-w-full rounded-sm border border-line bg-white sm:hidden"
+        class="min-w-0 max-w-full lux-figure border border-line bg-white sm:hidden"
         role="img"
         aria-label="Diagram of a laboratory-grown diamond grading report with a verification check"
       />
@@ -226,7 +228,7 @@ const pageJsonLd = {
 
     <section class="mt-14" aria-labelledby="igi-fields-heading">
       <h3 id="igi-fields-heading" class="text-2xl">What an IGI laboratory-grown diamond report shows</h3>
-      <dl class="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      <dl class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {[
           ['Report number', 'A unique number, also laser-inscribed on the stone’s girdle.'],
           ['Description', 'States clearly that the stone is a laboratory-grown diamond.'],
@@ -238,7 +240,7 @@ const pageJsonLd = {
           ['Growth method', 'In the comments: Chemical Vapor Deposition (CVD) or HPHT growth.'],
           ['Treatment', '“As Grown – No indication of post-growth treatment”, or “Indications of post-growth treatment”.'],
         ].map(([term, text], i) => (
-          <div class="bg-white p-6" data-reveal style={`--d:${i % 3}`}>
+          <div class="lux-card p-6" data-reveal style={`--d:${i % 3}`}>
             <dt class="filter-label">{term}</dt>
             <dd class="mt-2 text-sm text-ink">{text}</dd>
           </div>
@@ -381,14 +383,7 @@ const pageJsonLd = {
           <p class="mt-4">Need help with a report or a grade? Send the stock number with your question.</p>
           <a class="btn btn-wa mt-5" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Ask on WhatsApp</a>
         </div>
-        <div class="faq border-t border-line">
-          {faqs.map(([question, answer]) => (
-            <details>
-              <summary>{question}</summary>
-              <p class="text-sm">{answer}</p>
-            </details>
-          ))}
-        </div>
+        <Faq items={faqs} />
       </div>
     </section>
 
@@ -405,4 +400,5 @@ const pageJsonLd = {
       </ul>
     </section>
   </div>
+</div>
 </Base>

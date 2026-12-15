@@ -160,6 +160,7 @@ const productJsonLd: Record<string, unknown> | null =
     ),
   ]}
 >
+<div class="lux">
   <div class="wrap pt-8">
     <nav aria-label="Breadcrumb" class="crumbs">
       <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/laboratory-grown-diamonds/')}>Laboratory-grown diamonds</a><span aria-hidden="true">/</span><a href={shapePagePath(stone.shape)}>{shapeLabel(stone.shape)}</a><span aria-hidden="true">/</span><span aria-current="page">{stone.id}</span>
@@ -404,4 +405,5 @@ const productJsonLd: Record<string, unknown> | null =
       </div>
     )
   }
+</div>
 </Base>

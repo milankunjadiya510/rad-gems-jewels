@@ -15,6 +15,7 @@ const newest = sortStones(forSale(getStones()), emptyState().sort).slice(0, 4);
 ---
 
 <Base title="Your shortlist" description="Stones and jewelry you saved. Send them to us in one WhatsApp message or email." noindex>
+<div class="lux">
   <section class="page-hero">
     <div class="wrap grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
       <div class="hero-in">
@@ -70,6 +71,7 @@ const newest = sortStones(forSale(getStones()), emptyState().sort).slice(0, 4);
     <h2 id="shortlist-jewelry-heading" class="mt-12 text-2xl" hidden>Jewelry</h2>
     <div id="shortlist-jewelry" class="stone-grid mt-6" hidden></div>
   </section>
+</div>
   <script>
     import '../scripts/shortlist-page';
   </script>

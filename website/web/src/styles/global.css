@@ -1038,7 +1038,7 @@
     color: color-mix(in srgb, var(--color-ivory) 50%, var(--color-ink));
   }
 
-  /* ----- Page design layer (Home, Our story, Contact): the header and footer's language -----
+  /* ----- Page design layer (Home, Our story, Contact, jewelry and stones): the header and footer's language -----
      Rounded pills and cards, fine gold hairlines, soft gold glows and gold diamond bullets.
      Pages opt in with a wrapper <div class="lux">. */
   .lux .btn {
@@ -1195,6 +1195,97 @@
   .lux-dl dd {
     color: var(--color-ink);
   }
+  /* Numbered step cards (How it works): lift with a gold edge on hover */
+  .lux-num {
+    transition:
+      border-color 0.4s,
+      transform 0.5s var(--ease-lux);
+  }
+  .lux-num:hover {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 50%, var(--color-line));
+    transform: translateY(-3px);
+  }
+  .lux-dark .foot-action-sub {
+    overflow-wrap: anywhere;
+  }
+  /* Headings on the dark panel stay light */
+  .lux-dark :is(h2, h3) {
+    color: var(--color-ivory);
+  }
+  /* A full-width dark call to action: text beside the footer's action rows */
+  .lux-dark-wide {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding: clamp(1.75rem, 5vw, 3.5rem);
+    border-radius: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .lux-dark-wide {
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem;
+    }
+  }
+  /* Small labels in a grid, as rounded pills */
+  .lux-chip {
+    padding: 0.55rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-seed-gold) 22%, var(--color-line));
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-ink);
+  }
+  /* The "In brief" box on Policies and the shortlist: rounded, gold hairline */
+  .lux .keypoints {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 25%, var(--color-line));
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(26rem 10rem at 100% 0%, rgb(217 184 119 / 0.1), transparent 70%),
+      #fff;
+  }
+  /* Printable ring sizer (on screen): numbered steps with gold badges, and the sheet as a card */
+  .sizer-steps {
+    counter-reset: step;
+  }
+  .sizer-steps li {
+    position: relative;
+    padding: 0.85rem 0 0.85rem 2.9rem;
+    border-top: 1px solid var(--color-line);
+    counter-increment: step;
+  }
+  .sizer-steps li:first-child {
+    border-top: 0;
+    padding-top: 0.25rem;
+  }
+  .sizer-steps li::before {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.7rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid color-mix(in srgb, var(--color-seed-gold) 55%, var(--color-line));
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-ink);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
+  .sizer-steps li:first-child::before {
+    top: 0.1rem;
+  }
+  .sizer-steps strong {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+  .sizer-sheet {
+    padding: clamp(0.75rem, 2.5vw, 1.5rem);
+    border: 1px solid color-mix(in srgb, var(--color-seed-gold) 28%, var(--color-line));
+    border-radius: 1.5rem;
+    background: #fff;
+    box-shadow: 0 30px 60px -44px rgb(14 17 22 / 0.45);
+  }
   /* A list with gold diamond bullets */
   .lux-list {
     display: grid;
@@ -1213,6 +1304,125 @@
     height: 0.4rem;
     background: var(--color-seed-gold);
     transform: rotate(45deg);
+  }
+
+  /* ----- Catalog pages (jewelry and stones) in the same language ----- */
+  /* Panels: gold hairline, rounded corners and a faint glow in place of square grey boxes */
+  .lux :is(.filter-panel, .pdp-size, .cert-panel, .price-panel, .spec-panel, .trust-row, .table-scroll, .craft-note) {
+    border: 1px solid color-mix(in srgb, var(--color-seed-gold) 24%, var(--color-line));
+    border-radius: 1.25rem;
+  }
+  .lux .filter-panel {
+    background:
+      radial-gradient(40rem 10rem at 100% 0%, rgb(217 184 119 / 0.09), transparent 70%),
+      #fff;
+    box-shadow: 0 24px 50px -40px rgb(14 17 22 / 0.4);
+  }
+  .lux .filter-panel > :last-child {
+    border-bottom: 0;
+  }
+  .lux :is(.cert-panel, .price-panel) {
+    background:
+      radial-gradient(28rem 10rem at 100% 0%, rgb(217 184 119 / 0.12), transparent 70%),
+      #fff;
+    box-shadow: 0 24px 50px -40px rgb(14 17 22 / 0.35);
+  }
+  .lux .price-panel {
+    padding: 1.25rem 1.5rem 1.1rem;
+  }
+  .lux .cert-panel {
+    padding: 1.4rem 1.5rem;
+  }
+  .lux .spec-panel {
+    padding: 0.25rem 1.5rem;
+  }
+  .lux .trust-row {
+    padding: 1.1rem 1.25rem;
+  }
+  /* The partner note: a rounded card with a gold edge */
+  .craft-note {
+    padding: 1rem 1.25rem;
+    border-left: 2px solid var(--color-seed-gold);
+    background: #fff;
+    font-size: 0.875rem;
+  }
+  .lux .craft-note {
+    background:
+      radial-gradient(24rem 8rem at 0% 0%, rgb(217 184 119 / 0.12), transparent 70%),
+      #fff;
+    box-shadow: inset 3px 0 0 var(--color-seed-gold);
+  }
+  /* Inputs and controls as pills, like the header's currency select */
+  .lux :is(.fp-search, .fp-toggle, .jl-sort select) {
+    border-radius: 999px;
+  }
+  .lux .fp-search {
+    padding-inline: 1rem;
+  }
+  .lux .jl-sort select {
+    padding-inline: 1rem 2rem;
+  }
+  .lux .num-input {
+    border-radius: 0.6rem;
+  }
+  .lux .dd-panel {
+    border-radius: 1rem;
+  }
+  .lux .fp-search:focus-within,
+  .lux .num-input:focus,
+  .lux .jl-sort select:focus {
+    border-color: var(--color-seed-gold);
+  }
+  /* Product cards: rounded, with the picture taking the card's top corners */
+  .lux .stone-card {
+    overflow: hidden;
+    border-color: color-mix(in srgb, var(--color-seed-gold) 16%, var(--color-line));
+    border-radius: 1.25rem;
+  }
+  .lux .stone-card:hover {
+    box-shadow:
+      0 30px 60px -36px rgb(14 17 22 / 0.4),
+      0 0 0 1px rgb(217 184 119 / 0.18);
+  }
+  .lux :is(.stone-card, .gallery-main) picture img {
+    border-radius: 0;
+  }
+  .lux .gallery-main {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 20%, var(--color-line));
+    border-radius: 1.5rem;
+  }
+  .lux .keyfacts > div {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 22%, var(--color-line));
+    border-radius: 1rem;
+  }
+  .lux .pdp-size dl > div {
+    border-radius: 0.75rem;
+  }
+  .lux .promise-list li {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 18%, var(--color-line));
+    border-radius: 1rem;
+    transition: border-color 0.4s;
+  }
+  .lux .promise-list li:hover {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 45%, var(--color-line));
+  }
+  .lux .bulk-bar {
+    border: 1px solid rgb(217 184 119 / 0.3);
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(28rem 10rem at 0% 0%, rgb(217 184 119 / 0.16), transparent 65%),
+      var(--color-ink);
+  }
+  .lux .empty {
+    border: 1px dashed color-mix(in srgb, var(--color-seed-gold) 35%, var(--color-line));
+    border-radius: 1.25rem;
+    background: #fff;
+  }
+  .lux :is(.pager-btn, .pager a) {
+    border-radius: 999px;
+  }
+  .lux :is(.pager-btn, .pager a):hover {
+    border-color: var(--color-seed-gold);
   }
 
   /* ----- Sections ------------------------------------------------------- */
@@ -3246,39 +3456,134 @@
     }
   }
 
-  /* Accordion (FAQ) */
+  /* Accordion (FAQ, components/Faq.astro): compact rounded rows, one answer open at a time.
+     The open row lifts onto white with a gold hairline; answers slide open where the browser
+     can animate to the content's height, and open at once elsewhere. */
+  .faq {
+    display: grid;
+    gap: 0.5rem;
+    interpolate-size: allow-keywords;
+  }
   .faq details {
-    border-bottom: 1px solid var(--color-line);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.55);
+    transition:
+      border-color 0.35s,
+      background-color 0.35s,
+      box-shadow 0.45s var(--ease-lux);
+  }
+  .faq details:hover {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 40%, var(--color-line));
+  }
+  .faq details[open] {
+    border-color: color-mix(in srgb, var(--color-seed-gold) 45%, var(--color-line));
+    background:
+      radial-gradient(26rem 8rem at 0% 0%, rgb(217 184 119 / 0.1), transparent 70%),
+      #fff;
+    box-shadow: 0 20px 40px -34px rgb(14 17 22 / 0.45);
   }
   .faq summary {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 1.5rem;
-    padding-block: 1.25rem;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1rem 0.95rem 1.25rem;
+    border-radius: 1rem;
     color: var(--color-ink);
-    font-size: 1.0625rem;
+    font-size: 1rem;
+    line-height: 1.45;
     cursor: pointer;
     list-style: none;
   }
   .faq summary::-webkit-details-marker {
     display: none;
   }
-  .faq summary::after {
-    content: "";
+  .faq summary:focus-visible {
+    outline: 2px solid var(--color-seed-gold);
+    outline-offset: 2px;
+  }
+  /* Plus that turns into a minus, in a small round button */
+  .faq-icon {
+    position: relative;
     flex: none;
-    width: 0.9rem;
-    height: 0.9rem;
-    background:
-      linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat,
-      linear-gradient(currentColor, currentColor) center / 1px 100% no-repeat;
-    transition: transform 0.4s var(--ease-lux);
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: #fff;
+    transition:
+      background-color 0.35s,
+      border-color 0.35s,
+      transform 0.45s var(--ease-lux);
   }
-  .faq details[open] summary::after {
-    transform: rotate(135deg);
+  .faq-icon::before,
+  .faq-icon::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0.7rem;
+    height: 1px;
+    margin: -0.5px 0 0 -0.35rem;
+    background: currentColor;
+    transition: transform 0.45s var(--ease-lux);
   }
-  .faq details > :not(summary) {
-    padding-bottom: 1.25rem;
+  .faq-icon::after {
+    transform: rotate(90deg);
+  }
+  .faq summary:hover .faq-icon {
+    border-color: var(--color-seed-gold);
+  }
+  .faq details[open] .faq-icon {
+    border-color: var(--color-seed-gold);
+    background: var(--color-seed-gold);
+    transform: rotate(180deg);
+  }
+  .faq details[open] .faq-icon::after {
+    transform: rotate(0deg);
+  }
+  .faq-a {
+    max-width: 62ch;
+    padding: 0 3.5rem 1.15rem 1.25rem;
+    color: var(--color-slate);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+  .faq-a a {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .faq details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      block-size 0.45s var(--ease-lux),
+      opacity 0.35s,
+      content-visibility 0.45s allow-discrete;
+  }
+  .faq details[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+  @media (max-width: 639px) {
+    .faq summary {
+      padding-left: 1rem;
+      font-size: 0.9375rem;
+    }
+    .faq-a {
+      padding: 0 1rem 1rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq details::details-content,
+    .faq-icon,
+    .faq-icon::before,
+    .faq-icon::after {
+      transition: none;
+    }
   }
 
   /* Jewelry listing filters and product options */
@@ -3546,8 +3851,10 @@
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    border: 1px solid var(--color-line);
+    border: 1px solid color-mix(in srgb, var(--color-seed-gold) 35%, var(--color-line));
+    border-radius: 999px;
     background: #fff;
+    box-shadow: 0 14px 30px -18px rgb(14 17 22 / 0.45);
     color: var(--color-ink);
     cursor: pointer;
     opacity: 0;
@@ -3561,7 +3868,7 @@
     pointer-events: auto;
   }
   .to-top:hover {
-    border-color: var(--color-ink);
+    border-color: var(--color-seed-gold);
   }
   body.has-sticky-cta .to-top {
     bottom: 5.25rem;

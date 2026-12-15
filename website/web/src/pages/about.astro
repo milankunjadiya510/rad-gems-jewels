@@ -63,7 +63,7 @@ const aboutJsonLd = {
 >
   <div class="lux">
   <section class="section-dark grain on-dark overflow-hidden">
-    <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.3fr_1fr] lg:py-24">
+    <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
       <div class="hero-in">
         <nav aria-label="Breadcrumb" class="crumbs [&_a]:!text-ivory/70">
           <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page" class="!text-ivory">Our story</span>
@@ -74,8 +74,19 @@ const aboutJsonLd = {
           Four decades of cutting and polishing in Surat, one of the world’s great cutting centers. Now brought to buyers
           everywhere.
         </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn btn-gold" href={withBase('/laboratory-grown-diamonds/')}>Explore our stones <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-light" href="#talk-heading">Talk to us</a>
+        </div>
+        {/* Confirmed facts only, as in the footer's call to action. */}
+        <ul class="hero-facts mt-8">
+          {['Cut and polished in our Surat workshop', 'IGI report on request, included', 'Free insured shipping worldwide'].map((t) => <li>{t}</li>)}
+        </ul>
       </div>
-      <Illustration photo={PHOTOS.ourBenches} sizes={HERO_SIZES} aspect="aspect-[16/9]" dark eager class="mx-auto w-full max-w-lg" />
+      <div class="relative mx-auto w-full max-w-lg">
+        <div class="gem-halo" aria-hidden="true"></div>
+        <Illustration photo={PHOTOS.storyStone} sizes={HERO_SIZES} dark eager class="relative" />
+      </div>
     </div>
   </section>
 
@@ -89,9 +100,9 @@ const aboutJsonLd = {
     </div>
     <div data-reveal style="--d:1">
       <Illustration
-        photo={PHOTOS.polishingArm}
+        photo={PHOTOS.storyCraft}
         sizes="(min-width: 1344px) 608px, (min-width: 1024px) calc(50vw - 64px), (min-width: 768px) calc(50vw - 44px), calc(100vw - 40px)"
-        aspect="aspect-[4/5]"
+        aspect="aspect-[4/3]"
       />
     </div>
   </section>
@@ -100,9 +111,9 @@ const aboutJsonLd = {
     <div class="wrap grid items-center gap-12 md:grid-cols-2">
       <div class="md:order-first" data-reveal>
         <Illustration
-          photo={PHOTOS.ringWithGlobe}
+          photo={PHOTOS.storyRing}
           sizes="(min-width: 1344px) 608px, (min-width: 1024px) calc(50vw - 64px), (min-width: 768px) calc(50vw - 44px), calc(100vw - 40px)"
-          aspect="aspect-[4/5]"
+          aspect="aspect-[4/3]"
         />
       </div>
       <div class="md:order-last" data-reveal style="--d:1">
@@ -159,7 +170,7 @@ const aboutJsonLd = {
     <div class="lux-panel on-light" data-reveal>
       <div>
         <p class="eyebrow">Talk to us</p>
-        <h2 id="talk-heading" class="title-lg mt-4">Questions about a stone or a design?</h2>
+        <h2 id="talk-heading" class="title-lg mt-4 scroll-mt-40">Questions about a stone or a design?</h2>
         <p class="mt-3">Call or WhatsApp {site.phone}, or email us. {site.hours}.</p>
       </div>
       <div class="foot-actions">

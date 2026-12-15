@@ -1,4 +1,6 @@
 ---
+import ActionRow from '../components/ActionRow.astro';
+import Faq from '../components/Faq.astro';
 import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Illustration from '../components/Illustration.astro';
@@ -100,6 +102,7 @@ const serviceJsonLd = {
   description="Trade prices for laboratory-grown diamonds (CVD), cut in our Surat workshop: US$ per carat by size, D to F color. Plus jewelry made to your design."
   jsonLd={[serviceJsonLd, faqJsonLd, breadcrumbJsonLd([['Home', '/'], ['For jewelers', '/for-jewelers/']], origin)]}
 >
+<div class="lux">
   <!-- Hero -->
   <section class="section-dark grain on-dark overflow-hidden">
     <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
@@ -125,7 +128,7 @@ const serviceJsonLd = {
 
   <!-- Numbers -->
   <section class="wrap section !pb-0">
-    <div class="grid gap-10 text-center sm:grid-cols-3">
+    <div class="lux-quote grid gap-10 text-center sm:grid-cols-3">
       {[
         [stones.length, 'Laboratory-grown diamonds in stock'],
         [SHAPE_IDS.length, 'Shapes cut in our workshop'],
@@ -166,9 +169,9 @@ const serviceJsonLd = {
         <p class="eyebrow">Built for trade buyers</p>
         <h2 class="title-xl mt-4">Tools that save you time</h2>
       </div>
-      <ul class="mt-12 grid gap-px bg-ivory/10 sm:grid-cols-2 lg:grid-cols-4">
+      <ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {tools.map(([title, text, href, cta], i) => (
-          <li class="flex flex-col bg-ink p-8" data-reveal style={`--d:${i}`}>
+          <li class="lux-step flex flex-col p-8" data-reveal style={`--d:${i}`}>
             <h3 class="text-2xl">{title}</h3>
             <p class="mt-3 text-sm">{text}</p>
             <a class="link-line mt-auto self-start pt-8" href={withBase(href)}>{cta} <span class="arrow" aria-hidden="true">→</span></a>
@@ -208,9 +211,9 @@ const serviceJsonLd = {
         <p class="eyebrow">How trade orders work</p>
         <h2 class="title-xl mt-4">From inquiry to delivery</h2>
       </div>
-      <ol class="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+      <ol class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map(([title, text], i) => (
-          <li class="bg-white p-7" data-reveal style={`--d:${i}`}>
+          <li class="lux-card lux-num p-7" data-reveal style={`--d:${i}`}>
             <span class="block text-4xl font-light text-ink">{String(i + 1).padStart(2, '0')}</span>
             <span class="gold-rule mt-5"></span>
             <h3 class="mt-5 text-xl">{title}</h3>
@@ -228,14 +231,16 @@ const serviceJsonLd = {
         <p class="eyebrow">Trade inquiry</p>
         <h2 id="trade-heading" class="title-xl mt-4">Request a quote</h2>
         <p class="mt-4">
-          Tell us about your business and what you buy. We’ll reply with a quote and our current stock list.
+          Tell us about your business and what you buy. We’ll reply with a quote and our current stock list.{' '}
           <a class="underline" href="#trade-prices">See the trade price list</a>.
         </p>
-        <div class="section-dark grain on-dark mt-8 p-7">
-          <p class="eyebrow">Talk to our team</p>
-          <p class="mt-4 text-lg font-light"><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></p>
-          <p class="mt-1 [overflow-wrap:anywhere]"><a href={`mailto:${site.email}`}>{site.email}</a></p>
-          <a class="btn btn-gold btn-sm mt-6" href={whatsappLink('Hello, I am a jeweler. Please send me your trade prices and current stock list.')} target="_blank" rel="noopener">WhatsApp us</a>
+        <div class="lux-dark mt-8">
+          <p class="eyebrow text-light-gold before:bg-light-gold">Talk to our team</p>
+          <div class="foot-actions mt-5">
+            <ActionRow href={whatsappLink('Hello, I am a jeweler. Please send me your trade prices and current stock list.')} external primary icon="whatsapp" title="WhatsApp us" sub={`Replies ${site.replyTime}`} />
+            <ActionRow href={`tel:+${site.whatsapp}`} icon="phone" title="Call us" sub={site.phone} />
+            <ActionRow href={`mailto:${site.email}`} icon="email" title="Email us" sub={site.email} />
+          </div>
         </div>
       </div>
 
@@ -244,7 +249,7 @@ const serviceJsonLd = {
         subject="Trade inquiry"
         include="your business name and country, what you need (loose stones or jewelry), the shapes and sizes, and the volume"
       />
-      <form id="trade-inquiry" class="needs-js tile tile-static p-6 sm:p-10" aria-describedby="trade-privacy">
+      <form id="trade-inquiry" class="needs-js lux-card p-6 sm:p-10" aria-describedby="trade-privacy">
         <fieldset>
           <legend class="text-xl font-light text-ink">Your business</legend>
           <div class="mt-5 grid gap-5 sm:grid-cols-2">
@@ -336,16 +341,12 @@ const serviceJsonLd = {
       <p class="mt-4">Something else? Our team answers on WhatsApp and email.</p>
       <a class="btn btn-wa mt-6" href={whatsappLink('Hello, I am a jeweler and I have a question about trade supply.')} target="_blank" rel="noopener">Ask on WhatsApp</a>
     </div>
-    <div class="faq border-t border-line" data-reveal style="--d:1">
-      {faqs.map(([q, a]) => (
-        <details>
-          <summary>{q}</summary>
-          <p class="text-sm">{a}</p>
-        </details>
-      ))}
+    <div data-reveal style="--d:1">
+      <Faq items={faqs} />
     </div>
   </section>
 
+</div>
   <script>
     import '../scripts/for-jewelers';
   </script>

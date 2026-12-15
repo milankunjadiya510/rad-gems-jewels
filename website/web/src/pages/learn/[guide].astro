@@ -1,6 +1,7 @@
 ---
 // One page per Learn guide, from src/lib/guides.ts. Article, FAQ and breadcrumb data for search
 // engines; the author is the company, because the site names no people.
+import Faq from '../../components/Faq.astro';
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
 import Illustration from '../../components/Illustration.astro';
@@ -82,6 +83,7 @@ const faqJsonLd = {
   ogType="article"
   jsonLd={[articleJsonLd, faqJsonLd, breadcrumbJsonLd([['Home', '/'], ['Learn', '/learn/'], [guide.short, guidePath(guide.slug)]], origin)]}
 >
+<div class="lux">
   <section class="page-hero">
     <div class:list={['wrap grid items-center gap-10', { 'md:grid-cols-[1.4fr_1fr]': photo }]}>
       <div class="hero-in">
@@ -117,14 +119,7 @@ const faqJsonLd = {
 
       <section id="questions" class="scroll-mt-28" aria-labelledby="questions-heading">
         <h2 id="questions-heading" class="title-lg">Questions</h2>
-        <div class="faq mt-6 border-t border-line">
-          {guide.faqs.map(([q, a]) => (
-            <details>
-              <summary>{q}</summary>
-              <p class="text-sm" set:html={inline(a)} />
-            </details>
-          ))}
-        </div>
+        <Faq items={guide.faqs.map(([q, a]) => [q, inline(a)])} html class="mt-6" />
       </section>
     </article>
 
@@ -136,7 +131,7 @@ const faqJsonLd = {
           <span class="mt-1 block text-sm">{text}</span>
         </a>
       ))}
-      <div class="section-dark grain on-dark p-5">
+      <div class="lux-dark !p-5">
         <p class="text-sm">Questions about a stone? Our team in Surat answers on WhatsApp, {site.replyTime}.</p>
         <a class="btn btn-gold btn-sm mt-4" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Ask on WhatsApp</a>
       </div>
@@ -160,4 +155,5 @@ const faqJsonLd = {
       ))}
     </ul>
   </section>
+</div>
 </Base>

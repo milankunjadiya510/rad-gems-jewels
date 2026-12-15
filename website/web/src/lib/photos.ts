@@ -6,7 +6,9 @@ import type { ImageMetadata } from 'astro';
 import type { Category } from './jewelry';
 import type { Shape } from './shapes';
 import workshop from '../assets/photos/polishing-room-with-scaife-wheels.webp';
-import polishingArm from '../assets/photos/polishing-arm-on-scaife-wheel.webp';
+import storyStone from '../assets/photos/polished-round-stone-in-tweezers-dark.webp';
+import storyCraft from '../assets/photos/hand-with-ring-and-tray-of-loose-stones.webp';
+import storyRing from '../assets/photos/solitaire-ring-in-navy-velvet-box.webp';
 import roughInTweezers from '../assets/photos/cvd-rough-crystal-in-tweezers.webp';
 import roughMarking from '../assets/photos/rough-crystal-marked-for-cutting.webp';
 import stoneOnWheel from '../assets/photos/facet-polishing-on-scaife-wheel.webp';
@@ -22,7 +24,6 @@ import heroRound from '../assets/photos/round-brilliant-laboratory-grown-diamond
 import solitaireOnLinen from '../assets/photos/gold-solitaire-engagement-ring.webp';
 import parcelPaper from '../assets/photos/wholesale-laboratory-grown-diamonds-on-parcel-paper.webp';
 import ourBenches from '../assets/photos/laboratory-grown-diamond-polishing-benches-surat.webp';
-import ringWithGlobe from '../assets/photos/gold-solitaire-ring-and-loose-stones-with-globe.webp';
 import jewelryOnLinen from '../assets/photos/gold-and-silver-laboratory-grown-diamond-jewelry.webp';
 
 export interface Photo {
@@ -32,7 +33,6 @@ export interface Photo {
 
 export const PHOTOS = {
   workshop: { src: workshop, alt: 'A row of polishing wheels in a bright polishing room' },
-  polishingArm: { src: polishingArm, alt: 'A hand holding a polishing arm, with its tip on a spinning polishing wheel' },
   roughInTweezers: { src: roughInTweezers, alt: 'A rough crystal held in tweezers' },
   roughMarking: { src: roughMarking, alt: 'A rough crystal marked with ink lines that plan the cut' },
   stoneOnWheel: { src: stoneOnWheel, alt: 'A stone held in a polishing arm, with a facet against the spinning wheel' },
@@ -52,7 +52,10 @@ export const PHOTOS = {
   // Our own polishing unit in Surat (photo from the business, 4 December 2026), cropped to two benches
   // so no face shows. A real photo, so its description may say it is our workshop.
   ourBenches: { src: ourBenches, alt: 'Two scaife polishing benches in our Surat workshop, with polishing arms and tools' },
-  ringWithGlobe: { src: ringWithGlobe, alt: 'A gold solitaire ring in an ivory box and two loose round stones in front of a globe' },
+  // Our story: the owner's chosen pictures (stand-ins, not photos of our workshop, people or stock).
+  storyStone: { src: storyStone, alt: 'A polished round stone held in tweezers, with loose stones on a dark surface' },
+  storyCraft: { src: storyCraft, alt: 'A hand holding a ring with tweezers, above a black tray of loose stones' },
+  storyRing: { src: storyRing, alt: 'A solitaire ring with a stone-set band in a navy velvet box, with small white flowers behind it' },
   heroRound: { src: heroRound, alt: 'A polished round stone catching warm light on a dark surface' },
   solitaireOnLinen: { src: solitaireOnLinen, alt: 'A gold solitaire ring on ivory linen' },
   parcelPaper: { src: parcelPaper, alt: 'Small round stones on an open parcel paper, with larger stones, a loupe and tweezers beside it' },

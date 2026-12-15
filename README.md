@@ -157,6 +157,13 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - Done: a redesigned footer and call to action (a framed panel with WhatsApp and Email action rows, contact details beside the link columns, payment chips and a quieter legal bar), and the diamond search's ten shapes across the full panel width.
   - Done: the header matched to the footer (gold glow on the announcement strip, frosted bar with a gold hairline, rounded controls, a gold WhatsApp pill, and the footer's action rows in the phone menu).
   - Done: Home, Our story and Contact matched to the header and footer (the `.lux` page layer: rounded pills and cards, gold hairlines and glows, and the footer's action rows in the contact panels).
+  - Done: the jewelry and stone pages matched too (rounded filter panel, cards and product panels with gold hairlines, pill buttons and pager, and footer-style action rows in the calls to action).
+  - Done: FAQ accordions on every page (one answer open at a time, the first open on load, rounded rows with a smooth slide).
+  - Done: Custom design and For jewelers matched too (step cards, a framed stats panel, framed tool cards, the ink "Talk to our team" panel with WhatsApp, call and email rows, and the quote form as a card); the back to top button is a round pill.
+  - Done: every remaining page matched too: International orders, Learn and each guide, Policies and each policy, Shortlist, Compare and the 404 page.
+  - Done: the printable ring sizer matched on screen (numbered step card, the sheet as a rounded card); it still prints at true size, now on one page.
+  - Done: Our story pictures replaced with the owner's three chosen pictures (a stone in tweezers on a dark surface, a hand with a ring over a tray of stones cropped so no face shows, and a solitaire in a navy box).
+  - Done: the Our story hero matched to the other dark heroes (gold and light buttons, three confirmed facts, a taller picture over a soft gold glow).
   - Still to do: real product photos and videos, written descriptions for each real design, the audit's P2 and P3 items, and the confirmed policy terms.
 - **Milestone 4:** domain, hosting, Google Search Console and Analytics, launch. seedlight.com is taken; seedlightexport.com is planned for the company and trade side, and the customer domain is still to choose.
 
@@ -179,4 +186,4 @@ The sample stones, jewelry weights, watch details and prices are examples. Place
 
 ## Git
 
-Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `seedlight`). There are no other branches and no tags. The history has **one commit per day of work**, each with a short message that says what the day changed. During the day, each change is committed and pushed separately, with its own short message. Only when the day is complete (or before the first commit of the next day) are that day's commits combined into the day's one commit, pushed with `git push --force-with-lease`.
+Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `seedlight`). There are no other branches. Each day's commit carries a version tag named for that day (`vYYYY.MM.DD`), moved with `git tag -f` and pushed again whenever the day's commit changes. The history has **one commit per day of work**, each with a short message that says what the day changed. During the day, each change is committed and pushed separately, with its own short message. Only when the day is complete (or before the first commit of the next day) are that day's commits combined into the day's one commit, pushed with `git push --force-with-lease`.

@@ -1,4 +1,7 @@
 ---
+import Faq from './Faq.astro';
+import ActionRow from './ActionRow.astro';
+import { site } from '../config/site';
 import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import DiamondSearch from './DiamondSearch.astro';
@@ -26,7 +29,7 @@ const breadcrumbItems: Array<[string, string]> = [
   ['Laboratory-grown diamonds', '/laboratory-grown-diamonds/'],
   ...(page > 1 ? [[`Page ${page}`, `/laboratory-grown-diamonds/page/${page}/`] as [string, string]] : []),
 ];
-const faqs = [
+const faqs: Array<[string, string]> = [
   [
     'What is a CVD laboratory-grown diamond?',
     'A CVD laboratory-grown diamond is grown from carbon in a chamber by chemical vapor deposition (CVD). It has the same crystal structure and hardness as a natural diamond. Every stone here is a laboratory-grown diamond, and its certificate says so.',
@@ -94,6 +97,7 @@ const faqJsonLd = {
   description={description}
   jsonLd={[breadcrumbJsonLd(breadcrumbItems, origin), ...(page === 1 ? [faqJsonLd] : [])]}
 >
+<div class="lux">
   <section class="page-hero !pb-10">
     <div class="wrap hero-in">
       <nav aria-label="Breadcrumb" class="crumbs">
@@ -166,28 +170,22 @@ const faqJsonLd = {
           </ul>
         </section>
         <section class="wrap section grid gap-12 md:grid-cols-[1fr_1.4fr]">
-          <div data-reveal>
+          <div class="lux-card on-light self-start p-7 sm:p-9" data-reveal>
             <p class="eyebrow">Made to your brief</p>
             <h2 class="title-lg mt-4">Can't find the stone you need?</h2>
             <p class="mt-4">Tell us the shape, size and grades. We'll check our stock and our rough.</p>
-            <div class="mt-6 flex flex-wrap gap-3">
-              <a class="btn btn-wa" href={whatsappLink('Hello, I am looking for a laboratory-grown diamond: shape ___, carat ___, color ___, clarity ___.')} target="_blank" rel="noopener">WhatsApp us</a>
-              <a class="btn" href={withBase('/contact/')}>Other ways to reach us</a>
+            <div class="foot-actions mt-7">
+              <ActionRow href={whatsappLink('Hello, I am looking for a laboratory-grown diamond: shape ___, carat ___, color ___, clarity ___.')} external primary icon="whatsapp" title="WhatsApp us" sub={`Replies ${site.replyTime}`} />
+              <ActionRow href={withBase('/contact/')} icon="chat" title="Other ways to reach us" sub="Call, email or the contact form" />
             </div>
           </div>
           <div data-reveal style="--d:1">
             <h2 class="title-lg">Questions</h2>
-            <div class="faq mt-4 border-t border-line">
-              {faqs.map(([q, a]) => (
-                <details>
-                  <summary>{q}</summary>
-                  <p class="text-sm">{a}</p>
-                </details>
-              ))}
-            </div>
+            <Faq items={faqs} class="mt-6" />
           </div>
         </section>
       </Fragment>
     )
   }
+</div>
 </Base>

@@ -43,6 +43,7 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 | Logo | Redrawn: a diamond whose base is a small Seed Gold diamond, the seed. The stone rises from it in two Ink facets, parted by one vertical cut from the seed to the top point, which reads as a facet line, a sprout and a beam of light: "From seed to light." Then "SEEDLIGHT", a short gold line and the descriptor. Horizontal on light backgrounds, reversed on dark ones. Files in `brand/logo/` |
 | Colours | Ink #0E1116, Ivory #F6F3EC, Seed Gold #A57A2F, Light Gold #D9B877, Slate #5B616B |
 | Typeface | Jost: Light (300) for the name and headings, Regular (400) for body text. Self-hosted, no other fonts |
+| Site design | Every page shares the header and footer's look: rounded cards and panels with thin gold hairlines, pill-shaped buttons and inputs, soft gold glows, gold diamond bullets, footer-style action rows for WhatsApp, call and email, and question lists with one answer open at a time |
 
 ### Assumptions (please correct any that are wrong)
 
@@ -139,12 +140,12 @@ The site has 15 sample watches in 18K and 14K gold and 925 sterling silver, set 
 | Diamond page | Photos and 360° video, full details, certificate with verify link, growth method and treatment, price or "price on request", WhatsApp and email enquiry buttons |
 | Jewellery | Listings with filters: category, metal, new arrivals, ready to ship (later: karat, metal colour, price, diamond weight). Plus one landing page per category |
 | Jewellery product page | Photos and video, options (metal colour, size), price breakdown, hallmark and certificate details, delivery time |
-| Custom design | Built: process, what we make, metals, FAQ, and a five-step design brief (the piece as picture tiles, the metal as color swatches, an optional budget range, the idea and stone, then name, email and phone) that opens WhatsApp or email; customers send reference photos in the chat. The piece, email and phone are required, so the team can always reach the buyer. Country, size and date are optional. A stone chosen with "Set in jewelry" is pre-filled |
+| Custom design | Built: process (five step cards), what we make, metals, FAQ, and a six-step design brief in one card (the piece, the metal, an optional center stone by shape, carat or stock number, an optional budget, the idea, then name, email and phone) that opens WhatsApp or email; customers send reference photos in the chat. The piece, email and phone are required, so the team can always reach the buyer. Country, size and date are optional. A stone chosen with "Set in jewelry" is pre-filled |
 | Learn | What a CVD laboratory-grown diamond is, how to choose one (the 4Cs), certificates explained, ring size guide, jewellery care |
-| About us | Your story, and how you cut and polish CVD rough in Surat, with photos and video of the workshop. No individual people are named or shown |
+| About us | Built as "Our story": your story, and how you cut and polish CVD rough in Surat. It shows three pictures you chose (a stone in tweezers, a hand with a ring over a tray of stones, a ring in a box) until real workshop photos and video arrive. No individual people are named or shown |
 | Contact | WhatsApp, phone, email, Surat office address, business hours in Indian time (IST), what each channel is best for, and an inquiry form with name, email and phone that opens WhatsApp or email |
 | International orders | How an order works (details confirmed on WhatsApp and email, then full payment by PayPal or Payoneer, or Razorpay or bank transfer in India), countries you ship to, couriers (the customer's choice), insured delivery times, who pays import duties and taxes, currencies |
-| FAQ | Common questions about quality, certificates, shipping, and returns |
+| FAQ | Built as question lists on the pages they belong to (the stone search, Learn and each guide, Custom design, For jewelers, International orders) rather than one page; one answer opens at a time, the most asked question first |
 | Policies | Shipping, returns and refunds, exchange and buyback, warranty, privacy, terms of use, grievance officer, the legal notice Japanese law requires (see section 8), and your EU product safety contact |
 | Shortlist | Stones and pieces the visitor saved, sent to you in one WhatsApp message or email (no account needed) |
 | For jewellers | What you supply (loose stones, custom manufacturing), how trade orders work, stock list on request, trade enquiry |

@@ -42,13 +42,13 @@ A made picture may explain an abstract process, as the site's CVD chamber diagra
 
 These stand-in pictures are on the site (listed in `website/web/src/lib/photos.ts`). Unlike the rule above, they show no visible label, so replace each with a real photo of the same subject as soon as one exists.
 
-Six of them were made again to match the others (off-white background, soft daylight): the polishing room, the hand on a polishing arm, the stone on the wheel, the round stone face up and from the side, and the round, oval and emerald-cut stones. The last two moved from JPEG to WebP.
+Several of them were made again to match the others (off-white background, soft daylight): the polishing room, the stone on the wheel, the round stone face up and from the side, and the round, oval and emerald-cut stones. The three Our story pictures are the owner's own choice.
 
 | Where | Illustration now | Real photo to take |
 |---|---|---|
-| Our story, top | Our own photo: two scaife benches in our Surat polishing unit, cropped so no face shows. A sharper original camera file would improve it | Done |
-| Our story, "Selling worldwide" | A gold solitaire in an ivory box and two loose stones in front of a globe | Our real packaging with a stone or piece from our range |
-| Our story, "40 years in Surat" | A hand on a polishing arm | Polishing a stone at the real unit, hands only |
+| Our story, top | The owner's chosen picture: a polished round stone in tweezers on a dark surface (our own photo of two scaife benches stays in `photos.ts` as `ourBenches`, unused) | A sharp photo inside our Surat polishing unit (see Workshop hero) |
+| Our story, "Selling worldwide" | The owner's chosen picture: a solitaire ring in a navy velvet box with white flowers | Our real packaging with a stone or piece from our range |
+| Our story, "40 years in Surat" | The owner's chosen picture: a hand holding a ring with tweezers over a tray of loose stones, cropped so no face shows | Polishing a stone at the real unit, hands only |
 | Home, steps 01 to 03 | Rough in tweezers, marking the rough, a stone on the wheel | CVD rough, planning and polishing above |
 | Home, step 04 "The proof" | A round stone in tweezers, with an oval and an emerald cut | A stone from our stock in tweezers, ideally with its girdle inscription under a loupe |
 | Custom design, top | A ring sketch with a loupe and a stone | A real design sketch or CAD drawing |

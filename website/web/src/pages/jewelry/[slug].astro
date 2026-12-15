@@ -179,6 +179,7 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
     breadcrumbJsonLd([['Home', '/'], ['Jewelry', '/jewelry/'], [CATEGORIES[item.category], categoryPagePath(item.category)], [item.name, jewelryPath(item)]], origin),
   ]}
 >
+<div class="lux">
   <div class="wrap pt-8" data-jewelry-product data-url={url}>
     <script type="application/json" id="jewelry-data" set:html={itemJson} />
     <nav aria-label="Breadcrumb" class="crumbs">
@@ -393,4 +394,5 @@ const itemJson = JSON.stringify(item).replace(/</g, '\\u003c');
   <script>
     import '../../scripts/jewelry-product';
   </script>
+</div>
 </Base>

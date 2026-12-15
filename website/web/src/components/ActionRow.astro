@@ -1,0 +1,38 @@
+---
+// One action row in the footer's style (.foot-action): an icon, a title, a short line and an arrow.
+// Used in call to action panels (catalog pages, For jewelers); the footer and Contact keep their own markup.
+interface Props {
+  href: string;
+  title: string;
+  sub: string;
+  icon: 'whatsapp' | 'email' | 'pen' | 'chat' | 'phone';
+  primary?: boolean;
+  external?: boolean;
+}
+const { href, title, sub, icon, primary = false, external = false } = Astro.props;
+---
+
+<a class:list={['foot-action', primary && 'is-primary']} href={href} {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+  <span class="foot-action-icon" aria-hidden="true">
+    {icon === 'whatsapp' && (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z" /></svg>
+    )}
+    {icon === 'email' && (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+    )}
+    {icon === 'pen' && (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16v4Z" /><path d="m13.5 6.5 4 4" /></svg>
+    )}
+    {icon === 'phone' && (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" /></svg>
+    )}
+    {icon === 'chat' && (
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 5h16v11H9l-5 4V5Z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+    )}
+  </span>
+  <span class="foot-action-text">
+    <span class="foot-action-title">{title}</span>
+    <span class="foot-action-sub">{sub}</span>
+  </span>
+  <span class="foot-action-arrow" aria-hidden="true">→</span>
+</a>

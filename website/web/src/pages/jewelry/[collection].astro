@@ -39,6 +39,7 @@ const itemList = {
   description={description.length <= 160 ? description : `${collection.title} (CVD). Free insured shipping worldwide.`}
   jsonLd={[breadcrumbJsonLd([['Home', '/'], ['Jewelry', '/jewelry/'], [collection.label, path]], origin), itemList]}
 >
+<div class="lux">
   <section class="page-hero">
     <div class="wrap">
       <div class="hero-in max-w-3xl">
@@ -92,4 +93,5 @@ const itemList = {
       {categories.map((c) => <li><a class="filter-btn inline-block no-underline" href={categoryPagePath(c)}>{CATEGORIES[c]}</a></li>)}
     </ul>
   </section>
+</div>
 </Base>

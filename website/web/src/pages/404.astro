@@ -5,6 +5,7 @@ import GemArt from '../components/GemArt.astro';
 ---
 
 <Base title="Page not found" description="This page doesn't exist or the stone has been sold." noindex noCanonical>
+<div class="lux">
   <section class="wrap section text-center">
     <div class="mx-auto w-40" aria-hidden="true"><GemArt tone="light" /></div>
     <p class="eyebrow no-rule mt-8">Error 404</p>
@@ -15,4 +16,5 @@ import GemArt from '../components/GemArt.astro';
       <a class="btn" href={withBase('/')}>Home</a>
     </div>
   </section>
+</div>
 </Base>

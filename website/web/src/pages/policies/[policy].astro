@@ -32,6 +32,7 @@ const pageJsonLd = {
   description={policy.summary}
   jsonLd={[pageJsonLd, breadcrumbJsonLd([['Home', '/'], ['Policies', '/policies/'], [policy.title, path]], origin)]}
 >
+<div class="lux">
   <section class="page-hero">
     <div class="wrap grid items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-14">
       <div class="hero-in">
@@ -95,4 +96,5 @@ const pageJsonLd = {
       {others.map((p) => <li><a class="filter-btn inline-block no-underline" href={policyPath(p.slug)}>{p.title}</a></li>)}
     </ul>
   </section>
+</div>
 </Base>

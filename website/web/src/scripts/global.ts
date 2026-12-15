@@ -97,6 +97,19 @@ document.addEventListener(
   },
   true,
 );
+// Accordions (components/Faq.astro): one answer open at a time, for browsers without the
+// exclusive `name` attribute on <details>.
+document.addEventListener(
+  'toggle',
+  (event) => {
+    const opened = event.target as HTMLDetailsElement;
+    if (!opened.open || !opened.parentElement?.matches('[data-accordion]')) return;
+    opened.parentElement.querySelectorAll<HTMLDetailsElement>(':scope > details[open]').forEach((d) => {
+      if (d !== opened) d.open = false;
+    });
+  },
+  true,
+);
 document.addEventListener('click', (event) => {
   const target = event.target as Element | null;
   dropdowns().forEach((d) => {
