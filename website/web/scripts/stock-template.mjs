@@ -1,5 +1,5 @@
 // Writes the Excel template your team fills in with the stock list:
-//   ../../stock/seedlight-stock-template.xlsx
+//   ../../stock/rad-gems-stock-template.xlsx
 // Usage: npm run stock-template
 // The columns come from stock-columns.mjs, the same file the importer reads.
 import { mkdirSync } from 'node:fs';
@@ -9,7 +9,7 @@ import ExcelJS from 'exceljs';
 import { COLUMNS, EXAMPLE_ID } from './stock-columns.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const out = join(here, '..', '..', '..', 'stock', 'seedlight-stock-template.xlsx');
+const out = join(here, '..', '..', '..', 'stock', 'rad-gems-stock-template.xlsx');
 const ROWS = 2000; // rows prepared with drop-downs and checks
 
 const INK = 'FF0E1116';
@@ -20,7 +20,7 @@ const EXAMPLE = 'FFE7E6E3'; // grey: the example row
 const font = (extra = {}) => ({ name: 'Arial', size: 10, ...extra });
 
 const wb = new ExcelJS.Workbook();
-wb.creator = 'Seedlight';
+wb.creator = 'RAD Gems & Jewels';
 wb.created = new Date('2026-12-03T00:00:00Z');
 
 // Sheets in the order people see them: the help first, then the stock list.
@@ -102,7 +102,7 @@ const line = (values, opts = {}) => {
   });
   return row;
 };
-line(['Seedlight stock list: how to fill it in'], { font: { bold: true, size: 14 } });
+line(['RAD Gems & Jewels stock list: how to fill it in'], { font: { bold: true, size: 14 } });
 line([]);
 line(['1. One row per stone, on the "Stones" sheet. Fill the yellow cells, from row 3.']);
 line(['2. Stone with an IGI report: copy every grade and number from the report, and choose IGI\'s treatment statement. The site shows them next to a link to IGI\'s report check, so they must match.']);

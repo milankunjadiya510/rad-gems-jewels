@@ -34,7 +34,7 @@ Setup steps and project status are in the main `README.md`, two folders up.
 | `scripts/check-contact.mjs` | Regression checks for the Contact, Custom design and trade inquiry message builders (including a pre-filled stock stone together with a described stone) |
 | `scripts/brand-assets.mjs` | Draws every logo file from one set of measurements (`npm run brand-assets`). Letters come from `brand-glyphs.json` (Jost outlines) |
 | `scripts/stock-columns.mjs` | The stock list's columns and allowed values, shared by the template and the importer |
-| `scripts/stock-template.mjs` | Writes the Excel template `../../stock/seedlight-stock-template.xlsx` (`npm run stock-template`) |
+| `scripts/stock-template.mjs` | Writes the Excel template `../../stock/rad-gems-stock-template.xlsx` (`npm run stock-template`) |
 | `scripts/import-stock.mjs` | Checks a filled template (or CSV) and writes `src/data/stones.json` (`npm run import-stock -- file.xlsx [--check]`); all or nothing. Uses `exceljs` (dev only; its `uuid` is pinned to a fixed version in `overrides`) and its streaming reader, which copes with cell notes saved by any program |
 | `scripts/product-photos.mjs` | Adds pictures from a folder and rewrites `src/data/product-photos.json`: `node scripts/product-photos.mjs <folder>` for real photos, with `--catalog` for catalog pictures (any other option stops it). Files are matched by the code alone (`D-10240.jpg`, optionally `stone-` or `jewelry-` first). A catalog picture never replaces a real photo, and entries without files are dropped |
 | `src/data/stones.json` | Your real stock list once imported; `getStones()` uses it instead of `stones.sample.json` and checks every stone at build time |

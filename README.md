@@ -11,8 +11,8 @@ Website project for a Surat business that cuts CVD rough into laboratory-grown d
 | `page-layouts.md` | Notes on the page layouts, and the plan for the diamond listing |
 | `site-audit.md` | Site audit and the log of later changes: the redesign, SEO and content changes, review fixes, pictures, audits and the catalog pictures on product pages |
 | `wireframes/` | Grey layout drawings as HTML files. Open any `.html` file in a browser |
-| `brand/` | Seedlight logo files (`logo/`, SVG) and exports such as the 1080 px profile picture (`exports/`); redraw them with `npm run brand-assets`. Also the photography brief (`photo-brief.md`), the product photo guide with an example picture for every shot (`photo-guide/`), and the prompt list used to make the catalog pictures (`product-photo-prompts.json`) |
-| `stock/` | `seedlight-stock-template.xlsx`, the Excel template your team fills in with the real stock list (see "Import your stock list" below) |
+| `brand/` | RAD Gems & Jewels logo files (`logo/`, SVG) and exports such as the 1080 px profile picture (`exports/`); redraw them with `npm run brand-assets`. Also the photography brief (`photo-brief.md`), the product photo guide with an example picture for every shot (`photo-guide/`), and the prompt list used to make the catalog pictures (`product-photo-prompts.json`) |
+| `stock/` | `rad-gems-stock-template.xlsx`, the Excel template your team fills in with the real stock list (see "Import your stock list" below) |
 | `screenshots/` | Wireframe pictures and screenshots of the working build |
 | `website/web/` | The website code (Astro), with sample stock and sample jewelry |
 | `.kiro/steering/` | Project rules that Kiro reads automatically in every session |
@@ -52,7 +52,7 @@ Other commands (run them inside `website\web`):
 
 Until you import a stock list, the site shows 120 sample stones. To put your real stock on the site:
 
-1. Copy `stock\seedlight-stock-template.xlsx` and open the copy in Excel. The "How to fill" sheet explains every column.
+1. Copy `stock\rad-gems-stock-template.xlsx` and open the copy in Excel. The "How to fill" sheet explains every column.
 2. On the "Stones" sheet, fill one row per stone from row 3, copying each grade and number from the stone's own IGI report, or, for a stone with no report yet, leaving the report number empty and entering our own grading. Row 2 is an example; it is never imported. Most columns have drop-down lists. A CSV with the same headings works too.
 3. Check it: `npm run import-stock -- "C:\path\to\your-copy.xlsx" --check` (inside `website\web`). It lists every problem with its row number and what to change. Nothing is imported while any row has a problem.
 4. Import it: run the same command without `--check`. It writes `website\web\src\data\stones.json`; from then on the site shows your stones instead of the samples.
@@ -78,12 +78,12 @@ First-time setup:
 
    | Setting | Value |
    |---|---|
-   | Project name | `seedlight` (it must match `name` in `wrangler.jsonc`) |
+   | Project name | `rad-gems-jewels` (it must match `name` in `wrangler.jsonc`) |
    | Build command | `npm run build` |
    | Deploy command | `npx wrangler deploy` (the default) |
    | Advanced settings > Path | `website/web` |
 
-4. Select **Save and Deploy**. When the build finishes, Cloudflare shows the site's address, for example `https://seedlight.<your-subdomain>.workers.dev`.
+4. Select **Save and Deploy**. When the build finishes, Cloudflare shows the site's address, for example `https://rad-gems-jewels.<your-subdomain>.workers.dev`.
 5. In the project, open **Settings** > **Build** > **Variables and secrets**, add `SITE_URL` with that address, and save. Then start a new build: retry the latest build under **Deployments** > **View build history**, or push any change to `main`. Until `SITE_URL` is set, canonical links, share images and the page links inside WhatsApp and email inquiries point to example.com.
 
 At launch, connect the real domain to the project in Cloudflare, change `SITE_URL` to it, and add `PUBLIC_PREVIEW` with the value `false` so search engines can index the site. The build stops if `PUBLIC_PREVIEW=false` is set without `SITE_URL`, so canonical links and the sitemap can never point at a placeholder address.
@@ -129,7 +129,7 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - Done: phone layouts checked on every page type at 320, 375, 414 and 768 px; the jewelry category tiles and the For jewelers shape grid no longer overlap on phones.
   - Done: pictures that explain the process on Home, Our story, Custom design, For jewelers and Learn, until real photos replace them.
   - Done: a whole-site check (build, links, search settings, layouts from 320 to 1440 px, browser errors, accessibility names and the main features) found no problems. Unused pictures, comments and imports were removed. See `site-audit.md`.
-  - Done: the brand name became "Seedlight" (no "Atelier") across the site, and every logo file was redrawn with a short gold line in place of "ATELIER".
+  - Done (later replaced by RAD Gems & Jewels, see below): the brand name became "Seedlight" (no "Atelier") across the site, and every logo file was redrawn with a short gold line in place of "ATELIER".
   - Done: review fixes, and a site check that runs after every build (broken links, titles, descriptions, headings, alt text, structured data, sitemap).
   - Done: from two reference sites (layout only), a search panel with every filter in view, a stock and IGI report number search, carat and price sliders, measurements on stone cards, "The 4Cs in brief" under the results, and a "Ways to pay" row in the footer. See `site-audit.md`.
   - Done: a new logo mark and favicon, "From seed to light.": a gold seed in the base of a diamond, with one cut rising from it to the top point. The wordmark, colors and typeface are unchanged. Every logo file was redrawn with `npm run brand-assets`. See `site-audit.md`.
@@ -164,8 +164,9 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - Done: the printable ring sizer matched on screen (numbered step card, the sheet as a rounded card); it still prints at true size, now on one page.
   - Done: Our story pictures replaced with the owner's three chosen pictures (a stone in tweezers on a dark surface, a hand with a ring over a tray of stones cropped so no face shows, and a solitaire in a navy box).
   - Done: the Our story hero matched to the other dark heroes (gold and light buttons, three confirmed facts, a taller picture over a soft gold glow).
+  - Done: the brand renamed from Seedlight to RAD Gems & Jewels across the site and docs, with a new logo mark (a brilliant-cut stone with RAD in its crown and a gold girdle), favicon, app icon, share picture and profile picture. The repository and review address keep the name "seedlight".
   - Still to do: real product photos and videos, written descriptions for each real design, the audit's P2 and P3 items, and the confirmed policy terms.
-- **Milestone 4:** domain, hosting, Google Search Console and Analytics, launch. seedlight.com is taken; seedlightexport.com is planned for the company and trade side, and the customer domain is still to choose.
+- **Milestone 4:** domain, hosting, Google Search Console and Analytics, launch. radgemsandjewels.com looks unregistered (confirm with a registrar).
 
 ## Key decisions
 

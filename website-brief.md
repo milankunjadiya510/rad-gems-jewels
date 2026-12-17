@@ -1,7 +1,7 @@
 # Website brief: laboratory-grown (CVD) diamonds and jewellery
 
 - Status: Draft 7 (platform approved; brand decided; site built with sample data, see `site-audit.md`)
-- Brand: Seedlight (first chosen as "Seedlight Atelier"; "Atelier" dropped; see "Brand" below). Legal company name: to be confirmed (the owner is considering "Seedlight Exports" for the company and trade side)
+- Brand: RAD Gems & Jewels (chosen by the owner; it replaces the earlier name Seedlight). The owner's family business, RAD Traders, is GST-registered in Surat; the plan is to add "RAD Gems & Jewels" as its trade name. Legal name, GSTIN and IEC: to be confirmed from the GST certificate
 
 ## 1. What we are building
 
@@ -37,10 +37,10 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 
 | Part | Decision |
 |---|---|
-| Name | Seedlight ("Atelier" dropped: overused, implies the jewelry is made in-house, and made the lockup long) |
+| Name | RAD Gems & Jewels (builds on the family business RAD Traders; says what we sell: stones and jewelry) |
 | Descriptor | "Laboratory-grown diamonds". It appears wherever the name appears, and is part of the logo |
 | Tagline | "From seed to light." |
-| Logo | Redrawn: a diamond whose base is a small Seed Gold diamond, the seed. The stone rises from it in two Ink facets, parted by one vertical cut from the seed to the top point, which reads as a facet line, a sprout and a beam of light: "From seed to light." Then "SEEDLIGHT", a short gold line and the descriptor. Horizontal on light backgrounds, reversed on dark ones. Files in `brand/logo/` |
+| Logo | a brilliant-cut stone: an Ink crown with the initials RAD cut out of it, a Seed Gold band for the girdle, and an Ink pavilion with three facet cuts that meet near the point. Cuts and letters are holes, so the mark works on any background. Then "RAD GEMS & JEWELS" (Jost Light), a short gold line and the descriptor (Jost Regular). Horizontal on light backgrounds, reversed on dark ones. Files in `brand/logo/` |
 | Colours | Ink #0E1116, Ivory #F6F3EC, Seed Gold #A57A2F, Light Gold #D9B877, Slate #5B616B |
 | Typeface | Jost: Light (300) for the name and headings, Regular (400) for body text. Self-hosted, no other fonts |
 | Site design | Every page shares the header and footer's look: rounded cards and panels with thin gold hairlines, pill-shaped buttons and inputs, soft gold glows, gold diamond bullets, footer-style action rows for WhatsApp, call and email, and question lists with one answer open at a time |
@@ -283,8 +283,8 @@ Each country has its own rules, so confirm these with your export agent, CA, or 
 
 ## 9. What we need from you
 
-- [x] Business name and logo: Seedlight (brand guide; "Atelier" dropped and the logo redrawn)
-- [ ] Domain name. Since you sell worldwide, a .com address is better than .in, which tells search engines the site is mainly for India. seedlight.com is taken; seedlightexport.com is planned for company email, invoices and the trade side, and a customer address such as seedlightjewelry.com is still to choose (avoid "lab", "lgd" and "diamonds" on its own, per BIS).
+- [x] Business name and logo: RAD Gems & Jewels, with a new brilliant-cut mark. Still to do: a trademark search (class 14) and adding the trade name to the GST registration
+- [ ] Domain name. Since you sell worldwide, a .com address is better than .in, which tells search engines the site is mainly for India. radgemsandjewels.com (and radgemsjewels.com) had no DNS records in a quick check, so they look unregistered; confirm with a registrar before buying (avoid "lab", "lgd" and "diamonds" on its own, per BIS).
 - [ ] Business details: legal name, GST number, address, grievance officer name and contact (phone, email and WhatsApp number received)
 - [ ] Product list in Excel: diamonds with certificate numbers, and jewellery with metal, weights, diamond details, and price. To start, 10 rows of your current stock list are enough (you can remove the prices).
 - [ ] Your export setup: the courier you use for international parcels, the countries you already ship to, and how you handle import duties

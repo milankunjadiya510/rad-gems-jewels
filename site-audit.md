@@ -1,4 +1,4 @@
-# Seedlight website audit
+# RAD Gems & Jewels website audit
 
 - Scope: content, compliance, SEO, accessibility, UI/UX, responsive design, performance and development quality
 - Build reviewed: Astro static site with sample loose-stone and jewelry data
@@ -56,7 +56,7 @@ The page uses original desktop and mobile SVG illustrations for the CVD process 
 - topics for loose laboratory-grown diamonds, jewelry, custom work and existing orders
 - country, stock/design/order reference and question fields, plus name, email and phone or WhatsApp number
 - WhatsApp and email messages generated from the buyer’s choices
-- an accurate privacy explanation: the website does not store the draft; opening WhatsApp sends the draft to WhatsApp as part of the link, and Seedlight receives it only after the buyer presses Send
+- an accurate privacy explanation: the website does not store the draft; opening WhatsApp sends the draft to WhatsApp as part of the link, and RAD Gems & Jewels receives it only after the buyer presses Send
 - business-hours, reply-time, office and company placeholders shown transparently
 - ContactPage and Organization/contactPoint structured data
 
@@ -328,13 +328,13 @@ All changes below are committed to `main` and pushed. `npm run check` and `npm r
 - Features tested: search filters, sorting and the address that keeps them; the shortlist heart, header counter and Shortlist page; currency switching, which stays after a reload; the Custom design required-field errors and the stone carried over from the site; the Contact message; ring and watch options in the WhatsApp message; the mobile menu and Escape. Without JavaScript the pages keep their content and fallback notes.
 - Tidy-up: comments in `src/lib` that only repeated the code were removed, an out-of-date payment example and two British spellings were corrected, and two unused imports were removed from `SearchPage.astro`. Rule and reason comments were kept. Nothing on the site changed.
 
-### Brand name shortened to "Seedlight"
+### Brand name shortened to "Seedlight" (later replaced by RAD Gems & Jewels)
 
 - The owner dropped "Atelier". The brand is now "Seedlight", always with the descriptor "Laboratory-grown diamonds". Reasons: "atelier" is used by many luxury brands, suggests the jewelry is made in-house (it is made by partners), and made the name and descriptor long for handles, packaging and speech.
 - `site.brand` in `src/config/site.ts` is "Seedlight", so page titles, structured data, the footer and share text follow. Hard-coded mentions (home eyebrow, About, Contact, Learn, Policies, header link name, web app manifest) were changed too.
 - Logo: `npm run brand-assets` redraws every file. The "ATELIER" line is replaced by a short gold line between "SEEDLIGHT" and the descriptor, so the lockup keeps its gold accent. The mark, colors and typeface are unchanged.
 - The GitHub repository, the local folder, the review site address and the Cloudflare project name were renamed from "seedlight-atelier" to "seedlight" the same day. The review site moved to https://milankunjadiya510.github.io/seedlight/; GitHub Pages does not redirect the old address.
-- Still to decide: the domain (seedlight.com is taken; seedlightexport.com is planned for the company and trade side) and the legal company name.
+- Still to decide at the time: the domain and the legal company name (now RAD Gems & Jewels; see the update log).
 
 ### Review fixes
 
@@ -362,7 +362,7 @@ The owner shared screenshots of two sites as references (home and diamond listin
 - Not taken: a "Singles / Pairs" toggle and "Request matched pair" (matched pairs are not confirmed, D18), "Add to cart" (no checkout), a cookie banner (the site sets no cookies), card network logos and trade body badges (memberships not confirmed), and a "Non-Certified" category (every stone is IGI certified).
 - Checks: `npm run check`, the build and a folder build pass (228 pages, wording and site checks clean). In Chrome, 20 checks pass: search by stock and report number, the search chip and its removal, sliders by keyboard and by typing, handles that can't cross, Reset filters, a shared link, HTML in the search text shown as text, and the phone Filters button at 320 and 375 px, with no script errors.
 
-### New logo mark and favicon
+### New logo mark and favicon (later replaced by the RAD Gems & Jewels mark)
 
 - **Concept:** "From seed to light." The mark is a diamond whose base is the seed: a small Seed Gold diamond (44% of the mark's height) sharing the bottom point. The stone rises up and out from it in two Ink facets, parted by one vertical cut from the seed's tip to the top point. The cut reads three ways: a facet line, a sprout rising from the seed, and a beam of light running through the stone. It also tells the true CVD story: the stones grow up from a seed plate.
 - **How it was chosen:** about a dozen geometric concepts were drawn and judged at full size and at real 16 and 32 px tab sizes, on light and dark. Rejected: a drop or pear shape (read as a sailboat), the classic gem outline with a crown and pavilion (generic), a kite over a seed (read as an exclamation mark), layered stripes (read as an insect), a marquise split in two (read as a coffee bean), a line rising from a seed (read as a thermometer), and stacked chevrons (read as a signal icon). Four-pointed stars were avoided because they are common among jewelers.
@@ -429,7 +429,7 @@ The owner shared screenshots of two sites as references (home and diamond listin
 ### Stock template and import
 
 - The business uploads its stock to the site through this template; nothing else goes into the stock list.
-- **Template:** `stock/seedlight-stock-template.xlsx` (made by `npm run stock-template`). A "How to fill" sheet explains every column; the "Stones" sheet has 21 columns, dark headings for required ones and grey for optional, a note on each heading, a grey example row (row 2, never imported), and 2,000 yellow input rows with drop-downs (shape, color, clarity, grades, fluorescence, IGI's two treatment statements, status, video) and number checks.
+- **Template:** `stock/rad-gems-stock-template.xlsx` (made by `npm run stock-template`). A "How to fill" sheet explains every column; the "Stones" sheet has 21 columns, dark headings for required ones and grey for optional, a note on each heading, a grey example row (row 2, never imported), and 2,000 yellow input rows with drop-downs (shape, color, clarity, grades, fluorescence, IGI's two treatment statements, status, video) and number checks.
 - **Import:** `npm run import-stock -- file.xlsx [--check]` reads the template or a CSV with the same headings, accepts common short forms (EX, VG, G; "f" for F), works out the length-to-width ratio, keeps each stone's first "Date added" on later imports, and writes `src/data/stones.json`. It is all or nothing: any problem stops it, listed by row with the fix. It refuses non-IGI treatment wording, duplicate stock or report numbers, badly formed stock or report numbers, missing required cells, values outside the lists, numbers out of range and banned wording, and warns (but imports) on a round without a cut grade, a cut grade on another shape, width larger than length, or no price.
 - **Site:** `getStones()` uses `stones.json` when it exists, otherwise the sample stones, and checks every stone at build time, so a file the site can't show stops the build.
 - `exceljs` 4.4.0 was added as a development tool only (nothing changes for visitors); its `uuid` is pinned to 11.1.1 in `overrides`, so `npm audit` reports no vulnerabilities. The importer uses its streaming reader, because the full reader crashes on cell notes saved by other programs.
@@ -499,7 +499,7 @@ The owner shared screenshots of two sites as references (home and diamond listin
 
 - Low-priority review items: the announcement strip under reduced motion, long bulk-email links in Windows mail apps, a missing `SITE_URL` building example.com links, and the 404 page's canonical link. (Fixed: the CSV selection, Shortlist load errors, the letter pendant default, the making time on International orders and "Lifetime exchange".)
 - The exchange credit percentage, and whether made-to-order, custom and engraved pieces are excluded from returns.
-- Cloudflare account and project for the live site (steps in `README.md`), then the real domain: seedlightexport.com for the company and trade side, and a customer domain still to choose (seedlight.com is taken). Then set `SITE_URL` and a company email on the domain.
+- Cloudflare account and project for the live site (steps in `README.md`), then the real domain (radgemsandjewels.com looks unregistered; confirm with a registrar). Then set `SITE_URL` and a company email on the domain.
 - The remaining policy terms and company details, then a legal review.
 - D18: keep trade prices on request, or add a jeweler login.
 - Real stock, real jewelry designs and prices, real photos and videos, and the company details in [brackets].
@@ -541,7 +541,7 @@ A review of all 243 pages from five sides: technical SEO, eCommerce architecture
 
 ## Ideas from a reference site
 
-A reference site (a cutter and exporter) was read in Chrome for the first time; the plain web fetch still fails on its certificate. Its home, diamond, jewelry, about and contact pages were reviewed for layout and features only. Seedlight already had most of them: stock and report number search, grid and table views, carat and price sliders, price per carat, a currency picker, shortlist and comparison, copy link, a "can't find it?" prompt, a trade price list, custom design, hours and an FAQ.
+A reference site (a cutter and exporter) was read in Chrome for the first time; the plain web fetch still fails on its certificate. Its home, diamond, jewelry, about and contact pages were reviewed for layout and features only. The site already had most of them: stock and report number search, grid and table views, carat and price sliders, price per carat, a currency picker, shortlist and comparison, copy link, a "can't find it?" prompt, a trade price list, custom design, hours and an FAQ.
 
 ### Built
 
@@ -597,3 +597,6 @@ Matched pairs (a "Matching pair or exact size?" request on the search; the For j
 - **Printable ring sizer matched (the owner's request):** on screen, the five steps are a card with gold numbered badges and the sheet preview is a rounded card with a gold hairline; buttons are pills. The printed sheet is unchanged and still measures 180 mm wide (checked in print mode). Printing used to add blank pages after the sheet, because the hidden page still took up space; the print rules now take everything but the sheet out of the layout, so it prints on one A4 page. Every page now shares the design. Checked at 375 and 1440 px with no sideways scroll; Lighthouse accessibility and best practices 100.
 - **Our story pictures replaced (the owner's request):** the owner supplied one picture with three panels and asked to use them. The top is now a polished round stone in tweezers on a dark surface (4:3); "40 years in Surat" is a hand holding a ring with tweezers over a tray of loose stones, cropped so the face in the original does not show, because the site shows no photos of individual people (4:3); "Selling worldwide" is a solitaire ring in a navy velvet box (4:3). Their descriptions claim nothing about our workshop, people or stock. The source is 1,024 px wide, so each panel is about 600 to 820 px wide, enough for the page at normal density but soft on high-density screens; larger originals would help. The two earlier made pictures (hand on a polishing arm, ring before a globe) were removed; our own bench photo stays in `photos.ts`, unused, for a sharper reshoot. No Figma credits were used (they run out until 1 January 2027).
 - **Our story hero matched to the other dark heroes (the owner's request):** the top had no buttons and a short, wide picture, so it looked empty. It now has the same layout as Custom design and International orders: the gold "Explore our stones" and light "Talk to us" buttons (the second jumps to the talk panel lower down), three confirmed facts with gold diamond bullets (cut and polished in our Surat workshop, IGI report on request included, free insured shipping worldwide), and the stone picture recropped to 4:3 over the home page's soft gold glow. Checked at 375, 1440 and 1920 px with no sideways scroll; Lighthouse accessibility and best practices 100.
+- **Brand renamed to RAD Gems & Jewels (the owner's request):** "Seedlight" is replaced everywhere on the site and in the docs: `site.brand`, page titles, structured data, the header link name, Home, Our story, Contact, Learn, Policies, the ring sizer sheet, the trade price list and its file name, the web app manifest (short name "RAD Gems"), the stock template (now `stock/rad-gems-stock-template.xlsx`) and the Cloudflare project name (`rad-gems-jewels`). The repository, local folder and review address stay "seedlight", because renaming them breaks the review link. The tagline "From seed to light." is kept: it describes how CVD stones grow, not the old name.
+- **New logo mark (chosen by the owner from three options):** a brilliant-cut stone: an Ink crown with RAD cut out of it, a gold girdle band and an Ink pavilion with three facet cuts. The wordmark is "RAD GEMS & JEWELS" in Jost Light with a short gold line and the descriptor. The favicon is the stone without the letters. `npm run brand-assets` redrew every file (`brand/logo/rad-gems-*.svg`, the profile picture, favicon, app icon, logo PNG and share image); Jost letters for the new name were added to `scripts/brand-glyphs.json`. The header menu gap narrows below 1536 px so the longer name never touches the menu.
+- Checks: `npm run check` and the build pass (254 pages); no sideways scroll at 375, 1280, 1440 and 1920 px.

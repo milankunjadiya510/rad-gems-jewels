@@ -123,7 +123,7 @@ export function priceListCsv(): string {
   const cell = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
   const line = (...cells: Array<string | number>) => cells.map(cell).join(',');
   const out = [
-    line(`Seedlight trade price list, ${PRICE_LIST_DATE}`),
+    line(`RAD Gems & Jewels trade price list, ${PRICE_LIST_DATE}`),
     line('Laboratory-grown diamonds (CVD), D to F color. Prices in US$ per carat, for orders of US$5,000 or more. Your written quote confirms the final price.'),
     line(`Small sizes bought by sieve come without individual certificates. Post-growth treatment of small sizes: ${SMALL_SIZE_TREATMENT}.`),
     '',

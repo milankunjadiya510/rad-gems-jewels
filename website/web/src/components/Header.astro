@@ -86,11 +86,11 @@ const announcements = [
         </dl>
       </nav>
     </details>
-    <a href={withBase('/')} class="flex flex-1 justify-center xl:flex-none xl:justify-start" aria-label="Seedlight home">
+    <a href={withBase('/')} class="flex flex-1 justify-center xl:flex-none xl:justify-start" aria-label="RAD Gems & Jewels home">
       <Logo height={32} class="h-8 w-auto lg:h-9" />
     </a>
     <nav class="hidden flex-1 justify-center xl:flex" aria-label="Main">
-      <ul class="flex gap-7">
+      <ul class="flex gap-5 2xl:gap-7">
         {nav.map((item) => (
           <li>
             <a class="nav-link" href={withBase(item.href)} aria-current={isCurrent(item.href) || plainPath.startsWith(item.href) ? 'page' : undefined}>

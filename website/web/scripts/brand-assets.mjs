@@ -1,4 +1,4 @@
-// Draws the Seedlight logo from one set of measurements, then writes every logo file:
+// Draws the RAD Gems & Jewels logo from one set of measurements, then writes every logo file:
 //   brand/logo/      SVG masters (text converted to paths), light and reversed
 //   brand/exports/   profile picture for WhatsApp Business, Instagram and LinkedIn
 //   public/          favicon, app icon, logo PNG for structured data, share image
@@ -28,56 +28,56 @@ const TONES = {
   reversed: { facet: IVORY, lit: LIGHT_GOLD, name: IVORY, gold: LIGHT_GOLD, descriptor: IVORY, descriptorOpacity: 0.72 },
 };
 
-// The mark (redrawn 2 December 2026): "From seed to light."
-// A diamond 100 units tall. In its base sits the seed, a small gold diamond that shares the
-// bottom point. The stone rises up and out from it in two facets, parted by one vertical cut
-// from the seed's tip to the top point. That cut reads three ways: the stone's facets, a sprout
-// rising from the seed, and a beam of light running from the seed to the top.
-// CVD laboratory-grown diamonds really do grow up from a seed plate.
+// The mark: a brilliant-cut stone, 100 units square. The crown (top) carries the initials
+// RAD, cut out of it so the background shows through. A gold band is the girdle, the stone's
+// widest edge. The pavilion (bottom) narrows to the point, with three facet cuts that meet
+// near it. Cuts and letters are holes, not painted lines, so the mark works on any background.
 const MARK = 100;
-const GAP = 4; // width of the cuts
-const SEED = 44; // the seed's height (and width), as a share of the mark
-// Clear space around the logo is the seed's height: 44% of the mark.
+const CROWN = { top: 6, girdle: 34, table: [27, 73] }; // the table is the crown's flat top
+const BAND = [34.9, 38.1]; // the gold girdle band
+const PAVILION = { top: 39, point: 98 };
+const CUT = 1.6; // width of the facet cuts
+// Clear space around the logo: a third of the mark's height.
 
-const NAME = 'SEEDLIGHT';
+const NAME = 'RAD GEMS & JEWELS';
+const INITIALS = 'RAD';
 const DESCRIPTOR = 'LABORATORY-GROWN DIAMONDS';
 // Letter spacing, in em.
-const NAME_TRACKING = 0.3;
+const NAME_TRACKING = 0.14;
 const DESCRIPTOR_TRACKING = 0.16;
 
 const n = (value) => String(Math.round(value * 100) / 100);
 
-/**
- * The two facets and the seed, for a mark whose top-left corner is at (x, y).
- * `gap` is the cut width in the drawing's own units (the favicon uses a whole pixel).
- */
-function markPaths(x, y, size, { gap = (GAP * size) / MARK, seed = (SEED * size) / MARK } = {}) {
-  const cx = x + size / 2;
-  const bottom = y + size;
-  const h = gap / 2;
-  // A diamond that shares the mark's bottom point, `s` tall and wide.
-  const diamond = (s) => ({ top: [cx, bottom - s], right: [cx + s / 2, bottom - s / 2], left: [cx - s / 2, bottom - s / 2] });
-  const outer = diamond(size);
-  // The facets stop one cut short of the seed. The edges run at 45 degrees, so growing the
-  // diamond by gap * sqrt(2) moves its upper edges out by exactly one cut width.
-  const inner = diamond(seed + gap * Math.SQRT2);
-  const p = ([px, py]) => `${n(px)} ${n(py)}`;
-  // Each facet: its top beside the vertical cut, the outer corner, the inner corner, and the
-  // inner top beside the cut. Moving h sideways along a 45-degree edge moves h down too.
-  const facet = (side) => {
-    const corner = side > 0 ? 'right' : 'left';
-    return `M${p([cx + side * h, outer.top[1] + h])}L${p(outer[corner])}L${p(inner[corner])}L${p([cx + side * h, inner.top[1] + h])}Z`;
-  };
-  const s = diamond(seed);
-  return {
-    facets: facet(-1) + facet(1),
-    seed: `M${p(s.top)}L${p(s.right)}L${p([cx, bottom])}L${p(s.left)}Z`,
-  };
+/** The crown (with the initials cut out), the girdle band and the pavilion (with its cuts). */
+function markPaths({ initials = true } = {}) {
+  const [l, r] = CROWN.table;
+  let crown = `M${l} ${CROWN.top}L${r} ${CROWN.top}L${MARK - 2} ${CROWN.girdle}L2 ${CROWN.girdle}Z`;
+  if (initials) {
+    const t = text(INITIALS, 400, 14, 0.14);
+    crown += t.at(MARK / 2 - t.width / 2, 27);
+  }
+  const band = `M2 ${BAND[0]}L${MARK - 2} ${BAND[0]}L${MARK - 2} ${BAND[1]}L2 ${BAND[1]}Z`;
+  const cx = MARK / 2;
+  let pavilion = `M2 ${PAVILION.top}L${MARK - 2} ${PAVILION.top}L${cx} ${PAVILION.point}Z`;
+  // Three cuts from the girdle toward the point. Each tapers to nothing just short of the
+  // point, so they never overlap (an overlap would fill in again under the even-odd rule).
+  const h = CUT / 2;
+  const end = PAVILION.point - 6;
+  for (const x of [28, 50, 72]) {
+    const tip = cx + ((x - cx) * (PAVILION.point - end)) / (PAVILION.point - PAVILION.top);
+    pavilion += `M${n(x - h)} ${PAVILION.top}L${n(x + h)} ${PAVILION.top}L${n(tip)} ${end}Z`;
+  }
+  return { crown, band, pavilion };
 }
 
 function mark(x, y, size, tone) {
-  const { facets, seed } = markPaths(x, y, size);
-  return `<path fill="${tone.facet}" d="${facets}"/><path fill="${tone.lit}" d="${seed}"/>`;
+  const { crown, band, pavilion } = markPaths();
+  const k = size / MARK;
+  const body =
+    `<path fill="${tone.facet}" fill-rule="evenodd" d="${crown}"/>` +
+    `<path fill="${tone.lit}" d="${band}"/>` +
+    `<path fill="${tone.facet}" fill-rule="evenodd" d="${pavilion}"/>`;
+  return x || y || k !== 1 ? `<g transform="translate(${n(x)} ${n(y)})${k !== 1 ? ` scale(${n(k)})` : ''}">${body}</g>` : body;
 }
 
 /**
@@ -176,14 +176,14 @@ const descriptorPath = (tone, d) =>
 /** Mark on the left; name, a short gold line and the descriptor to its right, centred on the mark. */
 function horizontal(toneName) {
   const tone = TONES[toneName];
-  const name = text(NAME, 300, 36, NAME_TRACKING);
+  const name = text(NAME, 300, 30, NAME_TRACKING);
   const descriptor = text(DESCRIPTOR, 400, 10.7, DESCRIPTOR_TRACKING);
   const x = MARK + 46;
   const width = x + Math.max(name.width, descriptor.width);
   const body = [
     mark(0, 0, MARK, tone),
-    `<path fill="${tone.name}" d="${name.at(x, 50)}"/>`,
-    `<rect fill="${tone.gold}" x="${n(x)}" y="62" width="34" height="1.2"/>`,
+    `<path fill="${tone.name}" d="${name.at(x, 47)}"/>`,
+    `<rect fill="${tone.gold}" x="${n(x)}" y="60" width="34" height="1.2"/>`,
     descriptorPath(tone, descriptor.at(x, 86.5)),
   ].join('');
   return { width, height: MARK, body };
@@ -192,8 +192,8 @@ function horizontal(toneName) {
 /** Primary logo: mark on top, then name, a thin gold line and the descriptor, centred. */
 function stacked(toneName) {
   const tone = TONES[toneName];
-  const name = text(NAME, 300, 24, NAME_TRACKING);
-  const descriptor = text(DESCRIPTOR, 400, 6.2, DESCRIPTOR_TRACKING);
+  const name = text(NAME, 300, 18, NAME_TRACKING);
+  const descriptor = text(DESCRIPTOR, 400, 7, DESCRIPTOR_TRACKING);
   const width = Math.max(name.width, descriptor.width, MARK);
   const mid = width / 2;
   const rule = 29;
@@ -218,17 +218,19 @@ function canvas(w, h, art, artWidth, background) {
 }
 
 /**
- * Browser tab icon, drawn on a 16 px grid. The mark is centred on x = 7.5, so the one-pixel
- * vertical cut fills pixel column 7 exactly, sharp at 16 px and at 32 px. The seed is a little
- * larger than in the logo so it still reads as a gold diamond at 16 px. With a dark browser
- * theme it switches to the reversed colours.
+ * Browser tab icon, drawn on a 16 px grid so every edge is sharp at 16 and 32 px: the crown,
+ * a one-pixel gold girdle and the pavilion, with a pixel of space between them. The initials
+ * are left out, because they cannot be read at this size. With a dark browser theme it
+ * switches to the reversed colours.
  */
 function favicon() {
-  const { facets, seed } = markPaths(0.5, 0.5, 14, { gap: 1, seed: 6.6 });
+  const crown = 'M4 1L12 1L16 5L0 5Z';
+  const band = 'M0 6L16 6L16 7L0 7Z';
+  const pavilion = 'M0 8L16 8L8 16Z';
   const light = TONES.light;
   const dark = TONES.reversed;
   const style = `<style>.f{fill:${light.facet}}.g{fill:${light.lit}}@media (prefers-color-scheme:dark){.f{fill:${dark.facet}}.g{fill:${dark.lit}}}</style>`;
-  return svg(16, 16, `${style}<path class="f" d="${facets}"/><path class="g" d="${seed}"/>`);
+  return svg(16, 16, `${style}<path class="f" d="${crown + pavilion}"/><path class="g" d="${band}"/>`);
 }
 
 function write(path, content) {
@@ -255,7 +257,7 @@ for (const [kind, draw] of Object.entries(drawings)) {
   for (const tone of ['light', 'reversed']) {
     const art = draw(tone);
     const suffix = tone === 'reversed' ? '-reversed' : '';
-    write(join(root, 'brand', 'logo', `seedlight-${kind}${suffix}.svg`), svg(art.width, art.height, art.body));
+    write(join(root, 'brand', 'logo', `rad-gems-${kind}${suffix}.svg`), svg(art.width, art.height, art.body));
   }
 }
 
@@ -275,4 +277,4 @@ await png(join(web, 'public', 'logo-512.png'), canvas(512, 512, stacked('light')
 // Share image (og:image). The logo stays inside the centre square, which WhatsApp may crop to.
 await png(join(web, 'public', 'og-image.png'), canvas(1200, 630, stacked('light'), 460, IVORY), { opaque: true });
 // Profile picture: the mark fits well inside the circle that social networks crop to.
-await png(join(root, 'brand', 'exports', 'seedlight-profile-1080.png'), canvas(1080, 1080, markOnly('light'), 520, IVORY), { opaque: true });
+await png(join(root, 'brand', 'exports', 'rad-gems-profile-1080.png'), canvas(1080, 1080, markOnly('light'), 520, IVORY), { opaque: true });

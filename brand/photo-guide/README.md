@@ -1,4 +1,4 @@
-# Seedlight product photo guide
+# RAD Gems & Jewels product photo guide
 
 Use this guide when you photograph our stones and jewelry for the website. Each picture below shows the angle, framing and light to copy.
 

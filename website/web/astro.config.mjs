@@ -21,7 +21,7 @@ const siteUrl = process.env.SITE_URL?.trim();
 // without it every canonical link, the sitemap and the structured data would point at
 // www.example.com, and Google would index that instead of the site.
 if (process.env.PUBLIC_PREVIEW === 'false' && !siteUrl) {
-  throw new Error('PUBLIC_PREVIEW=false needs SITE_URL (the real domain, for example https://www.seedlight.com).');
+  throw new Error('PUBLIC_PREVIEW=false needs SITE_URL (the real domain, for example https://www.radgemsandjewels.com).');
 }
 
 // The folder the site lives in. Leave BASE_PATH unset for a domain root (local, Cloudflare, the

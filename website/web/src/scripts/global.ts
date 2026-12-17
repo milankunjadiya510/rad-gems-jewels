@@ -16,10 +16,10 @@ import { withBase } from '../lib/url';
 
 declare global {
   interface Window {
-    __seedlightReady?: boolean;
+    __radReady?: boolean;
   }
 }
-window.__seedlightReady = true;
+window.__radReady = true;
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -67,7 +67,7 @@ const shareAlt = imageAlt ?? (image ? title : `${site.brand}, ${site.descriptor.
       document.documentElement.classList.add('js');
       // Safety net: if the page script never starts, show everything.
       setTimeout(function () {
-        if (!window.__seedlightReady) document.documentElement.classList.remove('js');
+        if (!window.__radReady) document.documentElement.classList.remove('js');
       }, 2500);
     </script>
     <Font cssVariable="--font-jost" preload />
