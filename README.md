@@ -22,8 +22,8 @@ Website project for a Surat business that cuts CVD rough into laboratory-grown d
 You don't need XAMPP for this project. It runs on Node.js, not on Apache or PHP. Keeping the folder in `D:\xampp\htdocs` is fine.
 
 1. Install **Node.js** (the LTS version, 22.23.4 or newer) from https://nodejs.org.
-2. Get the project so you have `D:\xampp\htdocs\seedlight\`, for example with `git clone https://github.com/milankunjadiya510/seedlight.git` inside `D:\xampp\htdocs`.
-3. In Kiro IDE, open the folder `D:\xampp\htdocs\seedlight`.
+2. Get the project so you have `D:\xampp\htdocs\rad-gems-jewels\`, for example with `git clone https://github.com/milankunjadiya510/rad-gems-jewels.git` inside `D:\xampp\htdocs`.
+3. In Kiro IDE, open the folder `D:\xampp\htdocs\rad-gems-jewels`.
 4. Open a terminal in Kiro IDE and run:
 
    ```
@@ -73,7 +73,7 @@ Cloudflare hosts the site on its free plan and builds it from this GitHub reposi
 First-time setup:
 
 1. Create a free account at https://dash.cloudflare.com/sign-up.
-2. Open **Workers & Pages**, select **Create application**, then **GitHub**. Allow Cloudflare to read the `seedlight` repository.
+2. Open **Workers & Pages**, select **Create application**, then **GitHub**. Allow Cloudflare to read the `rad-gems-jewels` repository.
 3. Select the repository and enter these settings:
 
    | Setting | Value |
@@ -94,15 +94,15 @@ GitHub Pages hosts only the review copy below. The live site belongs on Cloudfla
 
 ## Review site on GitHub Pages
 
-**Live for reviewers: https://milankunjadiya510.github.io/seedlight/** (the old `/seedlight-atelier/` address no longer works)
+**Live for reviewers: https://milankunjadiya510.github.io/rad-gems-jewels/** (the old `/seedlight/` and `/seedlight-atelier/` addresses no longer work)
 
 The workflow `.github/workflows/deploy-pages.yml` runs the type check, the message tests, the build, the wording check and the site check, then publishes the site on GitHub Pages. It runs on every push to `main`, and the site updates about two minutes later. If a check fails, nothing is published. Follow the runs in the repository's **Actions** tab; **Run workflow** there starts one by hand.
 
 Which version is live: the footer of the review copy ends with "Review copy, version" and the commit it was built from (the first 7 characters, as in `git log --oneline`) with the build time; the same is in the `site-version` meta tag. Each day's commit also gets a tag such as `v2026.12.14`. Style and script files have a content hash in their names, so a new build never loads old ones. GitHub Pages lets browsers keep pages for up to 10 minutes, so if the footer shows an older commit, reload with Ctrl + Shift + R.
 
-The repository is `https://github.com/milankunjadiya510/seedlight` (renamed from `seedlight-atelier`; the local folder is `D:\xampp\htdocs\seedlight`, renamed to match). The Pages folder comes from the repository name, so a rename needs no code change, only a new run with **Run workflow** (not "Re-run", which keeps the old name). Pages is set to **Settings > Pages > Source: GitHub Actions**; "Deploy from a branch" would publish the README instead of the site.
+The repository is `https://github.com/milankunjadiya510/rad-gems-jewels` (renamed from `seedlight`, earlier `seedlight-atelier`; the local folder was renamed to match, `D:\xampp\htdocs\rad-gems-jewels`). The Pages folder comes from the repository name, so a rename needs no code change, only a new run with **Run workflow** (not "Re-run", which keeps the old name). Pages is set to **Settings > Pages > Source: GitHub Actions**; "Deploy from a branch" would publish the README instead of the site.
 
-The site stays in preview mode: every page carries `noindex`, so friends can review it but search engines won't list the sample stock. Internal links must go through `withBase()` in `website/web/src/lib/url.ts`, so they work in the `/seedlight/` folder and at a domain root.
+The site stays in preview mode: every page carries `noindex`, so friends can review it but search engines won't list the sample stock. Internal links must go through `withBase()` in `website/web/src/lib/url.ts`, so they work in the `/rad-gems-jewels/` folder and at a domain root.
 
 ## Status
 
@@ -115,7 +115,7 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - one page per stone
   - wording check against BIS IS 19469:2025, including the full-term and American English rules (visible text, attributes and structured data)
   - site check after every build: broken links, titles, descriptions, one H1, repeated IDs, alt text, structured data and sitemap
-- **Milestone 2 (next):** Payload CMS admin with Excel upload for the real stock list.
+- **Milestone 2 (next):** Payload CMS admin with Excel upload for the real stock list. Until then, the stock template and `npm run import-stock` (see "Import your stock list" above) put the real stock on the site.
 - **Milestone 3:** jewelry pages, "For jewelers", guides, policy pages, home page polish.
   - Done: the jewelry listing (`/jewelry/`) and one page per design, with 65 sample designs in gold and silver (50 pieces of jewelry and 15 watches; 35 marked as new arrivals), New arrivals and Ready to ship filters, and a ring size guide.
   - Done: a Watches category (`/jewelry/category/watches/`) with 15 sample watches set with laboratory-grown diamonds. Each page lists the case, movement, dial, crystal, strap or bracelet, wrist size and where the stones are set.
@@ -134,14 +134,14 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - Done: from two reference sites (layout only), a search panel with every filter in view, a stock and IGI report number search, carat and price sliders, measurements on stone cards, "The 4Cs in brief" under the results, and a "Ways to pay" row in the footer. See `site-audit.md`.
   - Done: a new logo mark and favicon, "From seed to light.": a gold seed in the base of a diamond, with one cut rising from it to the top point. The wordmark, colors and typeface are unchanged. Every logo file was redrawn with `npm run brand-assets`. See `site-audit.md`.
   - Done: the trade price list for jewelers on the For jewelers page (US$ per carat by size, D to F color, orders of US$5,000 or more), with an Excel download, linked from the search page, every stone page and the home page. To change prices, edit `website/web/src/lib/trade-prices.ts`.
-  - Done: twelve Learn guides at `/learn/<guide>/` (CVD, CVD vs HPHT, laboratory-grown vs natural, IGI reports, the 4Cs, 1-carat prices from our stock, shapes, gold and hallmark, silver, engagement rings, mangalsutras, treatment), each linked to the matching stock. Text in `website/web/src/lib/guides.ts`.
+  - Done: twelve Learn guides at `/learn/<guide>/` (CVD, CVD vs HPHT, laboratory-grown vs natural, IGI reports, the 4Cs, 1-carat prices from our stock, shapes, gold and hallmark, silver, engagement rings, mangalsutras, treatment), each linked to the matching stock. Text in `website/web/src/lib/guides.ts`. Two more came later (How we grade and the ring size guide), so there are now fourteen.
   - Done: sitemap "last updated" dates where they are known, no canonical link on the 404 page, and longer 1-carat prices, 4Cs and CVD vs HPHT guides.
   - Done: stone comparison at `/compare/`: up to four stones side by side, added from cards, stone pages, the jewelers' table or the Shortlist.
   - Done: jewelry in the shortlist (hearts on cards and design pages, one message for stones and jewelry), and price, total carat and center stone shape filters on the jewelry listing.
   - Done: the stock list Excel template (`stock/`) and `npm run import-stock`, which checks it and makes it the site's stock. See "Import your stock list" above.
   - Done: review fixes (no preselected jewelry options, "Exchange" instead of "Lifetime exchange", making and dispatch times from one setting, refunds or exchanges within 10 business days for a valid reason, the Excel download of only the checked stones, load errors on the Shortlist and search) and an SEO pass (fuller jewelry descriptions, "How ordering works" on jewelry category pages, shape pages counting the stones with an IGI report). See `site-audit.md`.
   - Done: recently viewed items (stone, design and home pages), "Set this stone in jewelry" on stone pages, "Choose your center stone" on design pages, and a one-of-a-kind note on stone pages. No reviews, countdowns or stock counters until they can be real. See `site-audit.md`.
-  - Done: stand-in pictures across the site: the home top and audience cards, the jewelry listing, International orders (its temporary picture with an imitation IGI report and a DHL logo is gone), every shape, jewelry category and guide page, and "Selling worldwide" on Our story. Product pages and cards keep their drawings: stand-ins are never used for a stone or design for sale. The top of Our story is a real photo of our own Surat polishing unit, cropped so no face shows. Every picture has a plain descriptive file name. See `site-audit.md` and `brand/photo-brief.md`.
+  - Done: stand-in pictures across the site: the home top and audience cards, the jewelry listing, International orders (its temporary picture with an imitation IGI report and a DHL logo is gone), every shape, jewelry category and guide page, and "Selling worldwide" on Our story. Product pages and cards keep their drawings: stand-ins are never used for a stone or design for sale. The top of Our story was then a real photo of our own Surat polishing unit, cropped so no face shows (since replaced by the owner's chosen picture, see below; the bench photo stays unused in `photos.ts`). Every picture has a plain descriptive file name. See `site-audit.md` and `brand/photo-brief.md`.
   - Done: the footer's payment list no longer says "(India)" after Razorpay and bank transfer; the privacy policy still says Razorpay is for orders in India.
   - Done: a speed and accessibility check of the built site (phone settings: 85 to 100 for speed, about 1 second to show the main content, no layout shift; accessibility now 100 after underlining the footer phone and email links and darkening the small gold guide numbers); Cloudflare Web Analytics, off until its token is set (see the hosting steps above); and a ring size guide at `/learn/ring-size-guide/` with a US, UK, European and Indian chart and a printable sizer at `/learn/ring-size-guide/printable-sizer/`, linked from ring pages and the footer.
   - Done: a five-expert audit of all 243 pages (SEO, eCommerce, UX, content and trust, performance) and its P0 and P1 fixes. Jewelry pages no longer quote IGI reports that don't exist yet; the video badge says "360° video on request"; a new guide, `/learn/how-we-grade/`, with the grading promise; stone addresses use only the stock number and shape; the unconfirmed buyback and GST figures are hidden; an `OnlineStore` with the return and shipping terms in the structured data; clearer titles; inquiry messages with the price and the buyer's country, copy buttons for computers without WhatsApp or a mail app, live video calls and 48-hour holds; price on the first screen of phone product pages; the jewelry listing shows 24 at a time (mobile speed 73 to 100); designs in more than one category; "About this stone" and "About this design"; landing pages by carat, IGI report, as-grown, gold, silver and ready to ship; and "Who you are dealing with" on Our story. P2 and P3 items are listed in `site-audit.md`.
@@ -164,7 +164,9 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - Done: the printable ring sizer matched on screen (numbered step card, the sheet as a rounded card); it still prints at true size, now on one page.
   - Done: Our story pictures replaced with the owner's three chosen pictures (a stone in tweezers on a dark surface, a hand with a ring over a tray of stones cropped so no face shows, and a solitaire in a navy box).
   - Done: the Our story hero matched to the other dark heroes (gold and light buttons, three confirmed facts, a taller picture over a soft gold glow).
-  - Done: the brand renamed from Seedlight to RAD Gems & Jewels across the site and docs, with a new logo mark (a brilliant-cut stone with RAD in its crown and a gold girdle), favicon, app icon, share picture and profile picture. The repository and review address keep the name "seedlight".
+  - Done: the brand renamed from Seedlight to RAD Gems & Jewels across the site and docs, with a new logo mark (a brilliant-cut stone with RAD in its crown and a gold girdle), favicon, app icon, share picture and profile picture. The repository was then renamed to `rad-gems-jewels`, so the review site moved to https://milankunjadiya510.github.io/rad-gems-jewels/ (the old address returns 404).
+  - Done: an SEO check of all 254 pages. The brand is left off titles that would pass 60 characters (titles under 30 characters keep it), sold stones carry noindex and leave the sitemap, stone H1s add color and clarity so no two match, and the IGI guide title and the Terms description were rewritten. See `site-audit.md`.
+  - Done: a review of every doc against the site (18 December 2026): stale review addresses, guide counts, the Our story picture, the trade price list and the mixed IGI stock corrected across the md files.
   - Still to do: real product photos and videos, written descriptions for each real design, the audit's P2 and P3 items, and the confirmed policy terms.
 - **Milestone 4:** domain, hosting, Google Search Console and Analytics, launch. radgemsandjewels.com looks unregistered (confirm with a registrar).
 
@@ -187,4 +189,4 @@ The sample stones, jewelry weights, watch details and prices are examples. Place
 
 ## Git
 
-Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `seedlight`). There are no other branches. Each day's commit carries a version tag named for that day (`vYYYY.MM.DD`), moved with `git tag -f` and pushed again whenever the day's commit changes. The history has **one commit per day of work**, each with a short message that says what the day changed. During the day, each change is committed and pushed separately, with its own short message. Only when the day is complete (or before the first commit of the next day) are that day's commits combined into the day's one commit, pushed with `git push --force-with-lease`.
+Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `rad-gems-jewels`). There are no other branches. Each day's commit carries a version tag named for that day (`vYYYY.MM.DD`), moved with `git tag -f` and pushed again whenever the day's commit changes. The history has **one commit per day of work**, each with a short message that says what the day changed. During the day, each change is committed and pushed separately, with its own short message. Only when the day is complete (or before the first commit of the next day) are that day's commits combined into the day's one commit, pushed with `git push --force-with-lease`.

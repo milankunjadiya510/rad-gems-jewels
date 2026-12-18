@@ -2,6 +2,8 @@
 
 - Status: first draft, for your review (prices now shown in US$)
 
+These grey drawings were the first plan, made before later decisions: stock is now mixed (a stone has an IGI report or our own grading), matched pairs are not offered until confirmed, and the trade price list is published. The live pages, not these drawings, are the reference.
+
 These grey drawings show where each part goes on a page. They are not the final design, colours, photos or wording, and all stones, prices and numbers are samples. The yellow notes on each picture explain why that part is there.
 
 **Where to see them:** the `screenshots/wireframes/` folder. You can also open the HTML files in the `wireframes/` folder in any browser.
@@ -142,6 +144,8 @@ Home page (same day): three fact pills under the hero buttons (IGI report on req
 Home page: the four jewelry category tiles under "Fine jewelry" (Engagement rings, Rings, Wedding bands, Watches) show the category's picture at the top, the same one as at the top of its category page, in place of the line drawing. The number, the name and "Discover" sit below the picture in a white panel, never over it. Two tiles per row on phones, four from 1024 px.
 
 Site-wide redesign: every page now shares the header and footer's look, through one page style (`.lux`). Cards, panels, tables, pictures and the filter panel are rounded with thin gold hairlines; buttons, inputs, chips and the pager are pills; numbered steps are separate cards that lift on hover; and the calls to action ("Talk to us", "Want a different design?", "Can't find the stone you need?", "Talk to our team", "Questions about a policy?") use the footer's action rows: a gold WhatsApp row, then call or email. Question lists are accordions with one answer open at a time and the first open. The printable ring sizer has the same look on screen and still prints at true size on one page. Our story shows three new pictures chosen by the owner.
+
+Custom design: the brief now sits right after "How it works" as one centered card with six steps (the piece, the metal, an optional center stone by shape, carat or stock number, an optional budget, the idea, then name, phone and email), every choice an option card, and one full-width WhatsApp button with email as a link under it. Its ten "What we make" tiles show each category's picture.
 
 ## Plan for the diamond listing
 

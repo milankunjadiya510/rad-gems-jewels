@@ -83,10 +83,10 @@ Not on the site: natural diamonds, other gemstones, and plain gold or silver jew
 | Fluorescence | None |
 | Measurements | 6.45 × 6.48 × 3.98 mm, table 57%, depth 61.6% |
 | Growth method and treatment | CVD; "as grown" or "post-growth treated" (treatment must be disclosed) |
-| Certificate | Lab name (for example IGI), report number, PDF, link to verify on the lab's website |
+| Certificate | IGI report number, PDF and link to verify on IGI's website; or none yet (our own grading, IGI report on request, included in the price) |
 | Media | Photos and 360° video |
 | Price | Total price and price per carat |
-| Sold as | A single stone with its own certificate |
+| Sold as | A single stone, with or without its own IGI report |
 | Rough weight (optional) | 3.10 ct CVD rough. A buyer can see the crystal this stone was cut from in your workshop |
 | Status | Available, on hold, or sold |
 
@@ -135,10 +135,10 @@ The site has 15 sample watches in 18K and 14K gold and 925 sterling silver, set 
 
 | Page | What it shows |
 |---|---|
-| Home | Main banner, shop by category, featured products, reasons to buy from you, customer reviews |
+| Home | Main banner, shop by category, featured products, reasons to buy from you. No customer reviews until there are real ones (invented reviews are not allowed) |
 | Laboratory-grown diamonds | Diamond search with filters: shape, carat, colour, clarity, cut, price, treatment and certificate (with or without an IGI report). Plus one landing page per shape |
 | Diamond page | Photos and 360° video, full details, certificate with verify link, growth method and treatment, price or "price on request", WhatsApp and email enquiry buttons |
-| Jewellery | Listings with filters: category, metal, new arrivals, ready to ship (later: karat, metal colour, price, diamond weight). Plus one landing page per category |
+| Jewellery | Listings with a search box and filters: category (with live counts), metal, new arrivals, ready to ship, price, total carat and center stone shape (later: karat and metal colour). Plus one landing page per category, and pages for gold, silver and ready to ship |
 | Jewellery product page | Photos and video, options (metal colour, size), price breakdown, hallmark and certificate details, delivery time |
 | Custom design | Built: process (five step cards), what we make, metals, FAQ, and a six-step design brief in one card (the piece, the metal, an optional center stone by shape, carat or stock number, an optional budget, the idea, then name, email and phone) that opens WhatsApp or email; customers send reference photos in the chat. The piece, email and phone are required, so the team can always reach the buyer. Country, size and date are optional. A stone chosen with "Set in jewelry" is pre-filled |
 | Learn | What a CVD laboratory-grown diamond is, how to choose one (the 4Cs), certificates explained, ring size guide, jewellery care |
@@ -148,7 +148,7 @@ The site has 15 sample watches in 18K and 14K gold and 925 sterling silver, set 
 | FAQ | Built as question lists on the pages they belong to (the stone search, Learn and each guide, Custom design, For jewelers, International orders) rather than one page; one answer opens at a time, the most asked question first |
 | Policies | Shipping, returns and refunds, exchange and buyback, warranty, privacy, terms of use, grievance officer, the legal notice Japanese law requires (see section 8), and your EU product safety contact |
 | Shortlist | Stones and pieces the visitor saved, sent to you in one WhatsApp message or email (no account needed) |
-| For jewellers | What you supply (loose stones, custom manufacturing), how trade orders work, stock list on request, trade enquiry |
+| For jewellers | What you supply (loose stones, small sizes by sieve, custom manufacturing), the published trade price list with an Excel download, how trade orders work, trade enquiry |
 
 Menus and page titles will use the full term, for example "Laboratory-grown diamonds" rather than "Diamonds" (see section 8).
 
@@ -159,7 +159,7 @@ Full details and the reasons behind each feature are in `market-research.md`, se
 ### Phase 1: launch
 
 - Mobile-first design, since most jewellery shoppers browse on their phones
-- Loose-diamond search with filters for shape, carat, price, colour, clarity, cut, polish, symmetry, fluorescence, certificate lab, and "as grown" or "treated"; side-by-side comparison of up to four stones (at /compare/)
+- Loose-diamond search with filters for shape, carat, price, colour, clarity, cut, polish, symmetry, fluorescence, certificate (with or without an IGI report), and "as grown" or "treated"; side-by-side comparison of up to four stones (at /compare/)
 - A table view of the search results for jewellers: tick several stones and enquire about all of them in one message, or download the list as Excel
 - Prices in US$, with a currency selector for approximate prices in ₹, £, A$, €, ¥, AED, and HK$, updated daily
 - Business hours shown in Indian time (IST) next to the WhatsApp button, since buyers in the USA, UK, and Japan write at different hours
@@ -286,7 +286,7 @@ Each country has its own rules, so confirm these with your export agent, CA, or 
 - [x] Business name and logo: RAD Gems & Jewels, with a new brilliant-cut mark. Still to do: a trademark search (class 14) and adding the trade name to the GST registration
 - [ ] Domain name. Since you sell worldwide, a .com address is better than .in, which tells search engines the site is mainly for India. radgemsandjewels.com (and radgemsjewels.com) had no DNS records in a quick check, so they look unregistered; confirm with a registrar before buying (avoid "lab", "lgd" and "diamonds" on its own, per BIS).
 - [ ] Business details: legal name, GST number, address, grievance officer name and contact (phone, email and WhatsApp number received)
-- [ ] Product list in Excel: diamonds with certificate numbers, and jewellery with metal, weights, diamond details, and price. To start, 10 rows of your current stock list are enough (you can remove the prices).
+- [ ] Product list in Excel: diamonds in the stock template (`stock/rad-gems-stock-template.xlsx`, with IGI report numbers where a stone has one), and jewellery with metal, weights, diamond details, and price.
 - [ ] Your export setup: the courier you use for international parcels, the countries you already ship to, and how you handle import duties
 - [ ] Photos and videos: white-background product photos, 360° stone videos, and real workshop photos (no portraits of individuals). Follow `brand/photo-brief.md`. Stand-in pictures may explain a process, but they must not be used as evidence of the real workshop, people, products, certificates or hallmarks. Until real photos arrive, the site uses stand-in pictures for page tops and sections (never for a stone or design for sale). The top of Our story is already your own photo of the polishing unit. 163 of the 185 products show a catalog picture made from their own details, always labeled "Representative image". Send photos named by stock number or design code (see `brand/photo-guide/README.md`), and each one replaces that product's catalog picture.
 - [ ] Certificate PDFs or report numbers
@@ -305,7 +305,7 @@ A custom-built site rather than WordPress. The full comparison is in `market-res
 |---|---|
 | Website | Astro 7, which builds fast HTML pages with very little JavaScript |
 | Admin for products, stock, and content | Payload CMS (open source) with a PostgreSQL database and Excel/CSV import |
-| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups. A review copy runs on GitHub Pages at https://milankunjadiya510.github.io/seedlight/ |
+| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups. A review copy runs on GitHub Pages at https://milankunjadiya510.github.io/rad-gems-jewels/ |
 | Enquiries | WhatsApp (`wa.me`) and email links with pre-filled product details |
 
 Main reasons:
@@ -329,7 +329,7 @@ Most important first:
 | D4 | Partly answered: about 1,000 diamonds. Still open: how many jewellery designs, and is your stock list in Excel or in software? |
 | D5 | Answered: both retail and wholesale, for loose diamonds and custom jewellery orders |
 | D6 | Who will add products and answer enquiries day to day? What monthly running cost is acceptable? |
-| D7 | Which certificate labs do you use? Is every stone certified? |
+| D7 | Answered: IGI only. Stock is mixed: a stone has its own IGI report, or none yet (our own grading, IGI report on request, included in the price). Small sizes by sieve come without individual certificates |
 | D8 | Ready stock, made to order, or both? Do you take custom design orders? |
 | D9 | Which gold karats and colours do you use? Is silver 925 only? |
 | D10 | Partly answered: refund or exchange within 10 business days for a valid reason; if IGI grades a stone more than one grade lower in color or clarity than we did, the buyer can cancel for a full refund or keep it at a lower price. Still open: the exchange and buyback percentages |
@@ -339,7 +339,7 @@ Most important first:
 | D14 | Answered: you buy CVD rough and cut and polish it yourselves |
 | D15 | How large is your silver range with laboratory-grown diamonds? None of the five brands reviewed sells this, so it could be a lead category. |
 | D16 | Answered: prices set in US$; main markets after India are the USA, UK, Australia, Italy, Japan, UAE (Dubai), and Hong Kong |
-| D17 | Answered: every diamond is sold on its own, with its own certificate |
+| D17 | Answered: every diamond is sold on its own, with or without its own IGI report (see D7) |
 | D18 | Partly answered: the trade price list (US$ per carat by size, D to F color, orders of US$5,000 or more) is published on the For jewelers page, with an Excel download. Answered the same day: small sizes by sieve come without certificates, and the weight ranges are 0.74–0.79 and 1.11–1.21 ct. Still open: a jeweler login later, and the post-growth treatment of small sizes |
 | D19 | Do you want to offer cutting a stone to the buyer's shape and size from your CVD rough? |
 | D20 | Answered: international buyers pay by PayPal or Payoneer; buyers in India by Razorpay or direct bank transfer. Always after the order details are confirmed on WhatsApp and email |
@@ -349,13 +349,15 @@ Most important first:
 
 1. **Milestone 1 (done, with sample data):** the diamond search and stone pages, so you can review a working version. Screenshots are in `screenshots/build/`.
 2. **Milestone 2:** the Payload admin, with Excel upload for your stock list.
-3. **Milestone 3:** jewelry pages, home page, "For jewelers", guides, and policy pages. Done so far: the jewelry listing and 65 sample product pages (50 pieces of jewelry and 15 watches), the complete Learn page, the complete Contact page, the Custom design page, the full redesign and home page polish, SEO landing pages for shapes and categories, original educational illustrations, and the real-photography brief. The For jewelers page (trade prices on request), the International orders page and 15 sample watches are also done. Policy pages are built with bracketed terms for legal review. Also done: a whole-site review and its fixes, the redesigned Custom design brief, motion and buying cues across the site, and phone layouts checked from 320 px wide (see `site-audit.md`). Also done: stone comparison, jewelry in the shortlist and its filters, the stock import, mixed IGI stock, the 10-day refund or exchange, recently viewed items, stone and setting picks, and pictures on every main, shape, category and guide page. Also done: a five-expert audit and its P0 and P1 fixes (honest IGI wording on jewelry, "360° video on request", the "How we grade" guide and grading promise, stable stone addresses, hidden unconfirmed figures, shipping and return terms in the product data, clearer inquiries with live video and 48-hour holds, phone product pages, a faster jewelry listing, landing pages by carat, report and metal, page-specific text and "Who you are dealing with"). Also done: a jewelry search box, live counts on its category buttons, gold color choices on cards and a "Best for…" line on each contact channel (ideas from a reference site). Also done: the stone search panel matched to the jewelry one, new stone and jewelry cards, polished stone, home and jewelry pages, the product photo guide, and catalog pictures for 163 of the 185 products (all 65 designs and 98 of the 120 stones), labeled "Representative image" (the page code no longer uses the word "sample" for them). Also done: pictures in the home page's jewelry category tiles. Still needed: confirmed policy terms, real products and media, and the audit's P2 and P3 items (see `site-audit.md`).
+3. **Milestone 3:** jewelry pages, home page, "For jewelers", guides, and policy pages. Done so far: the jewelry listing and 65 sample product pages (50 pieces of jewelry and 15 watches), the complete Learn page, the complete Contact page, the Custom design page, the full redesign and home page polish, SEO landing pages for shapes and categories, original educational illustrations, and the real-photography brief. The For jewelers page (with the published trade price list), the International orders page and 15 sample watches are also done. Policy pages are built with bracketed terms for legal review. Also done: a whole-site review and its fixes, the redesigned Custom design brief, motion and buying cues across the site, and phone layouts checked from 320 px wide (see `site-audit.md`). Also done: stone comparison, jewelry in the shortlist and its filters, the stock import, mixed IGI stock, the 10-day refund or exchange, recently viewed items, stone and setting picks, and pictures on every main, shape, category and guide page. Also done: a five-expert audit and its P0 and P1 fixes (honest IGI wording on jewelry, "360° video on request", the "How we grade" guide and grading promise, stable stone addresses, hidden unconfirmed figures, shipping and return terms in the product data, clearer inquiries with live video and 48-hour holds, phone product pages, a faster jewelry listing, landing pages by carat, report and metal, page-specific text and "Who you are dealing with"). Also done: a jewelry search box, live counts on its category buttons, gold color choices on cards and a "Best for…" line on each contact channel (ideas from a reference site). Also done: the stone search panel matched to the jewelry one, new stone and jewelry cards, polished stone, home and jewelry pages, the product photo guide, and catalog pictures for 163 of the 185 products (all 65 designs and 98 of the 120 stones), labeled "Representative image" (the page code no longer uses the word "sample" for them). Also done: pictures in the home page's jewelry category tiles and the Custom design tiles, every page matched to the header and footer, FAQ accordions, the brand renamed to RAD Gems & Jewels with a new logo, and an SEO check of all 254 pages. Still needed: confirmed policy terms, real products and media, and the audit's P2 and P3 items (see `site-audit.md`).
 4. **Milestone 4:** domain, hosting, Google Search Console and Analytics, then launch.
 
 To keep going, I need:
-- answers to D18 and D19
-- 10 rows of your stock list, so the Excel upload matches your columns
-- a GitHub account or repository where your code will live, so you own it
+- answers to D19, D21 and the rest of D18 (the post-growth treatment of small sizes)
+- your stock list in the Excel template (`stock/rad-gems-stock-template.xlsx`), which `npm run import-stock` checks and puts on the site
+- the company details and remaining policy terms listed in section 9
+
+The code lives in your GitHub repository, `milankunjadiya510/rad-gems-jewels`.
 
 ## Sources
 

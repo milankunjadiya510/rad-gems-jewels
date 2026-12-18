@@ -132,9 +132,9 @@ menu?.addEventListener('toggle', () => {
   setPageInert();
 });
 menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
-// The menu is hidden from 1,280 px (xl). Close it when a tablet rotates or a window widens past
+// The menu is hidden from 1,440 px. Close it when a tablet rotates or a window widens past
 // that, so the page isn't left inert and unscrollable behind a menu nobody can see.
-window.matchMedia('(min-width: 1280px)').addEventListener('change', (event) => {
+window.matchMedia('(min-width: 1440px)').addEventListener('change', (event) => {
   if (event.matches && menu?.open) menu.open = false;
 });
 

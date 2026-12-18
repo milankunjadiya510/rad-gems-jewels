@@ -1,4 +1,7 @@
 ---
+// Site header (redesigned 18 December 2026, in the editorial style of Home): one quiet message
+// at a time in the top bar, then the logo, the menu and a few unboxed controls on Ivory. On Home
+// it starts dark, blending into the hero, and turns Ivory once the page scrolls (styles/chrome.css).
 import { withBase, withoutBase } from '../lib/url';
 import Logo from './Logo.astro';
 import { currencies, nav, site } from '../config/site';
@@ -8,7 +11,7 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 const plainPath = withoutBase(path);
 // The rows leave the logo its clear space (the seed's height, 44% of the logo height) above and below.
-// The full menu needs about 1,280 px, so narrower screens use the menu button.
+// The full menu, the currency and WhatsApp need about 1,440 px, so narrower screens use the menu button.
 const announcements = [
   'Cut and polished in our Surat workshop',
   'IGI report on request, included in the price',
@@ -16,16 +19,19 @@ const announcements = [
   'Prices in US$, with eight display currencies',
   'Trade supply for jewelers',
 ];
+const waIcon =
+  'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z';
 ---
 
 <header class="site-header">
+  <!-- One message at a time, fading from one to the next (all are read out by screen readers). -->
   <div class="announce" aria-label="Why buy from us">
-    <div class="announce-track">
-      {[...announcements, ...announcements].map((text, i) => <span aria-hidden={i >= announcements.length ? 'true' : undefined}>{text}</span>)}
-    </div>
+    <ul class="announce-track">
+      {announcements.map((text, i) => <li class:list={{ 'is-on': i === 0 }}>{text}</li>)}
+    </ul>
   </div>
-  <div class="wrap header-row flex h-16 items-center gap-4 lg:h-20 lg:gap-6">
-    <details class="mobile-menu xl:hidden">
+  <div class="wrap header-row">
+    <details class="mobile-menu min-[1440px]:hidden">
       <summary class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></summary>
       <nav class="menu-panel" aria-label="Main">
         <ul>
@@ -53,10 +59,10 @@ const announcements = [
             {currencies.map((c) => <option value={c.code}>{c.label}</option>)}
           </select>
         </div>
-        <!-- The same action rows as the footer's call to action -->
+        <!-- The same action rows as the contact sections on Our story and Contact -->
         <div class="menu-actions">
           <a class="foot-action is-primary" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
-            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></span>
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d={waIcon} /></svg></span>
             <span class="foot-action-text">
               <span class="foot-action-title">Message us on WhatsApp</span>
               <span class="foot-action-sub">Replies {site.replyTime}</span>
@@ -86,11 +92,13 @@ const announcements = [
         </dl>
       </nav>
     </details>
-    <a href={withBase('/')} class="flex flex-1 justify-center xl:flex-none xl:justify-start" aria-label="RAD Gems & Jewels home">
-      <Logo height={32} class="h-8 w-auto lg:h-9" />
+    <a href={withBase('/')} class="hdr-logo" aria-label="RAD Gems & Jewels home">
+      {/* Both tones: the reversed one shows while the header is dark (Home, before scrolling). */}
+      <Logo height={32} class="logo-light h-8 w-auto lg:h-9" />
+      <Logo tone="reversed" height={32} class="logo-reversed h-8 w-auto lg:h-9" />
     </a>
-    <nav class="hidden flex-1 justify-center xl:flex" aria-label="Main">
-      <ul class="flex gap-5 2xl:gap-7">
+    <nav class="hdr-nav" aria-label="Main">
+      <ul>
         {nav.map((item) => (
           <li>
             <a class="nav-link" href={withBase(item.href)} aria-current={isCurrent(item.href) || plainPath.startsWith(item.href) ? 'page' : undefined}>
@@ -100,23 +108,44 @@ const announcements = [
         ))}
       </ul>
     </nav>
-    <div class="flex items-center gap-2">
+    <div class="hdr-tools">
       <label class="sr-only" for="currency-desktop">Show prices in</label>
-      <select id="currency-desktop" class="currency-select js-currency hidden max-w-[7.5rem] sm:block">
+      <select id="currency-desktop" class="currency-select hdr-currency js-currency hidden sm:block">
         {currencies.map((c) => <option value={c.code}>{c.label}</option>)}
       </select>
       <a href={withBase('/compare/')} class="js-compare-link compare-link icon-btn" aria-label="Compare stones" hidden>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>
         <span class="count-badge js-compare-count">0</span>
       </a>
       <a href={withBase('/shortlist/')} class="icon-btn hidden sm:inline-flex" aria-label="Your shortlist">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"/></svg>
         <span class="count-badge js-shortlist-count" hidden>0</span>
       </a>
       <a class="wa-btn" href={whatsappLink(generalMessage)} target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={waIcon} /></svg>
         <span class="hidden md:inline">WhatsApp</span>
       </a>
     </div>
   </div>
 </header>
+<script>
+  // The top bar shows one message at a time, moving on every 4.5 seconds (paused on hover, and
+  // still for visitors who ask for reduced motion).
+  const items = [...document.querySelectorAll<HTMLElement>('.announce-track li')];
+  if (items.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let current = 0;
+    let paused = false;
+    const bar = document.querySelector('.announce');
+    bar?.addEventListener('mouseenter', () => (paused = true));
+    bar?.addEventListener('mouseleave', () => (paused = false));
+    setInterval(() => {
+      if (paused || document.hidden) return;
+      const prev = items[current];
+      prev.classList.remove('is-on');
+      prev.classList.add('is-out');
+      setTimeout(() => prev.classList.remove('is-out'), 900);
+      current = (current + 1) % items.length;
+      items[current].classList.add('is-on');
+    }, 4500);
+  }
+</script>

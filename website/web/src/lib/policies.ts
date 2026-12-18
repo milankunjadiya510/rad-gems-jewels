@@ -279,7 +279,7 @@ export const POLICIES: Policy[] = [
   {
     slug: 'terms',
     title: 'Terms of use and sale',
-    summary: 'The terms that apply when you use this website and buy from us.',
+    summary: 'The terms that apply when you use this website and buy laboratory-grown diamonds or jewelry from us: written order confirmation, US$ prices and import duties.',
     keyPoints: ['An inquiry is not an order: everything is confirmed in writing first', 'Prices are set in US$; other currencies are approximate', 'Prices do not include import duties and taxes in your country'],
     sections: [
       {

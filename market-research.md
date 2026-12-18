@@ -130,7 +130,7 @@ Notes:
 
 ### 4.1 Features for launch (enquiry only)
 
-> Update: every stone is IGI certified, so the GIA filter and the GIA verify link below were dropped. The site names no other lab.
+> Update: the site names no lab other than IGI, so the GIA filter and the GIA verify link below were dropped. The stock is mixed: a stone has its own IGI report or none yet (our own grading, IGI report on request), and search has a Certificate filter for the two. The Learn hub has fourteen guides (4.3 lists the first plan).
 
 1. **Loose-diamond search**
    - Filters:

@@ -1,7 +1,9 @@
 ---
+// Home (redesigned 18 December 2026): an editorial page with few boxes. Sections are set apart by
+// space, hairlines and full-bleed pictures rather than cards. Its styles live in styles/home.css.
+import { Picture } from 'astro:assets';
 import { withBase } from '../lib/url';
 import Base from '../layouts/Base.astro';
-import Illustration from '../components/Illustration.astro';
 import PartnerCraft from '../components/PartnerCraft.astro';
 import RecentlyViewed from '../components/RecentlyViewed.astro';
 import { site, currencies } from '../config/site';
@@ -11,10 +13,11 @@ import { money } from '../lib/format';
 import { CATEGORIES, getJewelry, type Category } from '../lib/jewelry';
 import { categoryPagePath, SHAPE_COPY, shapePagePath } from '../lib/landing';
 import { organizationId, returnPolicyJsonLd } from '../lib/listing';
-import { categoryPhoto, HERO_SIZES, PHOTOS, type Photo } from '../lib/photos';
+import { categoryPhoto, PHOTOS, shapePhoto, type Photo } from '../lib/photos';
 import { cardHtml } from '../lib/render';
 import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
 import { forSale, getStones } from '../lib/stones';
+import '../styles/home.css';
 
 const origin = (Astro.site ?? Astro.url).origin;
 // The site's home address, including the base folder on GitHub Pages.
@@ -25,6 +28,7 @@ const jewelry = getJewelry();
 // Three jewelry categories plus Watches, so the watch collection is easy to find.
 const usedCategories = (Object.keys(CATEGORIES) as Category[]).filter((c) => jewelry.some((j) => j.category === c));
 const categories = [...usedCategories.filter((c) => c !== 'watches').slice(0, 3), ...usedCategories.filter((c) => c === 'watches')].slice(0, 4);
+const designCount = (c: Category) => jewelry.filter((j) => j.category === c).length;
 
 const shapeStats = SHAPE_IDS.map((shape) => {
   const ofShape = stones.filter((s) => s.shape === shape);
@@ -68,262 +72,330 @@ const website = {
   publisher: { '@id': `${home}#organization` },
 };
 
-const marquee = ['Round', 'Oval', 'Emerald', 'Pear', 'Cushion', 'Radiant', 'Marquise', 'Asscher', 'Heart', 'Princess'];
-const steps: [title: string, text: string, photo?: Photo][] = [
+const steps: [title: string, text: string, photo: Photo][] = [
   ['The seed', 'We buy CVD rough: laboratory-grown diamond crystal formed in layers on a thin seed plate.', PHOTOS.roughInTweezers],
   ['The plan', 'Each crystal is mapped and planned for the best balance of weight, outline and light.', PHOTOS.roughMarking],
   ['The cut', 'Our craftspeople in Surat cut and polish every facet in our own workshop.', PHOTOS.stoneOnWheel],
   ['The proof', 'IGI grades our stones, or any stone you choose, on request. The report number goes on its page so you can verify it with IGI.', PHOTOS.looseStones],
 ];
-// Width of an audience tile's picture: half the .wrap from 768 px (gap-5), else the full width.
-const tileImageSizes = '(min-width: 1344px) 630px, (min-width: 768px) calc(50vw - 50px), calc(100vw - 40px)';
-// Width of a step's illustration: the card's inner width at each breakpoint (.wrap padding, p-8, 1 px gaps).
-const stepImageSizes =
-  '(min-width: 1344px) 251px, (min-width: 1024px) calc(25vw - 85px), (min-width: 640px) calc(50vw - 85px), calc(100vw - 104px)';
-// Width of a jewelry category tile's picture: a quarter of the .wrap from 1024 px (gap-4), else half.
-const categoryImageSizes = '(min-width: 1344px) 304px, (min-width: 1024px) calc(25vw - 32px), calc(50vw - 28px)';
+
+// The opening statement. Numbers are marked so they count up and take the gold italic.
+type Part = string | { n: number; suffix?: string };
+const statement: Part[] = [
+  'For',
+  { n: 40 },
+  'years our families have cut and polished in Surat. Today that craft goes into laboratory-grown diamonds:',
+  { n: stones.length },
+  'stones in stock, in',
+  { n: SHAPE_IDS.length },
+  'shapes, priced in',
+  { n: currencies.length },
+  'currencies and sent insured to your door, anywhere in the world.',
+];
+
+const promises = [
+  ['IGI report on request', 'A stone with an IGI report links to IGI’s own report check; for any other, we get one before dispatch, included in the price.'],
+  ['Cut in our own workshop', 'We buy CVD rough and cut and polish every stone in Surat.'],
+  ['Insured worldwide shipping', 'By the courier you prefer. Import duties are explained before you order.'],
+  ['Talk to a person', 'WhatsApp or email our team in Surat directly, before and after you buy.'],
+];
+
+/** Widths for a picture, never more than the source has. */
+const widthsFor = (photo: Photo, max = 1600) => [360, 540, 720, 960, 1280, 1600].filter((w) => w <= Math.min(max, photo.src.width));
 ---
 
 <Base
-  title={`${site.brand}: laboratory-grown diamonds (CVD), cut in Surat`}
+  title={`${site.brand}: laboratory-grown diamonds cut in Surat`}
   description="Laboratory-grown diamonds (CVD) cut and polished in our Surat workshop, IGI certified on request, and gold and silver jewelry for buyers and jewelers worldwide."
   jsonLd={[organization, website]}
+  bodyClass="home-page"
 >
-  <div class="lux">
-  <!-- Hero -->
-  <section class="section-dark grain on-dark overflow-hidden">
-    <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
-      <div class="hero-in">
-        <p class="eyebrow">RAD Gems & Jewels · Surat, India</p>
-        <p class="display hero-words mt-6 text-ivory" aria-hidden="true">
-          {site.tagline.split(' ').map((word, i, all) => (
-            <Fragment>
-              <span class:list={['hero-word', { 'sheen-text': i === all.length - 1 }]} style={`--i:${i}`}>{word}</span>{i < all.length - 1 && ' '}
-            </Fragment>
+  <div class="lux home">
+    <!-- 1. Hero: the promise in one line, the stone in full light -->
+    <section class="h-hero section-dark on-dark" data-hero>
+      <div class="h-hero-media">
+        <Picture
+          src={PHOTOS.heroRound.src}
+          alt={PHOTOS.heroRound.alt}
+          widths={widthsFor(PHOTOS.heroRound)}
+          sizes="(min-width: 1024px) 56vw, 100vw"
+          formats={['avif', 'webp']}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="wrap h-hero-inner">
+        <div class="h-hero-copy hero-in">
+          <p class="h-kicker">Surat, India <span aria-hidden="true">—</span> worldwide</p>
+          <p class="h-display hero-words" aria-hidden="true">
+            <span class="hero-word" style="--i:0">From</span>{' '}<span class="hero-word" style="--i:1">seed</span><br />
+            <span class="hero-word" style="--i:2"><em>to</em></span>{' '}<span class="hero-word h-glint" style="--i:3"><em>light.</em></span>
+          </p>
+          <h1 class="h-hero-title">Laboratory-grown diamonds, cut and polished in our own Surat workshop.</h1>
+          <p class="h-hero-lede">
+            Loose stones with an IGI report or one on request, and fine gold and silver jewelry, for private buyers and jewelers
+            worldwide. A person on our team answers every inquiry.
+          </p>
+          <div class="h-hero-actions">
+            <a class="btn btn-gold" href={withBase('/laboratory-grown-diamonds/')}>Explore {stones.length} stones <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="h-link h-link-light" href={withBase('/jewelry/')}>Shop jewelry <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      {/* Confirmed promises only (the same as the trust row on product pages). */}
+      <div class="wrap h-hero-foot">
+        <ul class="h-facts">
+          {['IGI report on request, included', 'Free insured shipping worldwide', `Reply ${site.replyTime}`].map((t, i) => (
+            <li><span class="h-facts-n">0{i + 1}</span>{t}</li>
           ))}
-        </p>
-        <h1 class="mt-6 max-w-xl text-xl font-light sm:text-2xl">Laboratory-grown diamonds, cut and polished in our own Surat workshop.</h1>
-        <p class="lede mt-5 max-w-xl">
-          Loose stones, with an IGI report or one on request, and fine gold and silver jewelry, for private buyers and jewelers worldwide. Every inquiry is
-          answered by our team on WhatsApp or email.
-        </p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a class="btn btn-gold" href={withBase('/laboratory-grown-diamonds/')}>Explore {stones.length} stones <span class="arrow" aria-hidden="true">→</span></a>
-          <a class="btn btn-light" href={withBase('/jewelry/')}>Shop jewelry</a>
-        </div>
-        {/* Confirmed promises only (the same as the trust row on product pages). */}
-        <ul class="hero-facts mt-8">
-          {['IGI report on request, included', 'Free insured shipping worldwide', `Reply ${site.replyTime}`].map((t) => <li>{t}</li>)}
         </ul>
+        <span class="h-scroll" aria-hidden="true"><span></span>Scroll</span>
       </div>
-      <div class="relative mx-auto w-full max-w-[34rem]">
-        <div class="gem-halo" aria-hidden="true"></div>
-        <Illustration photo={PHOTOS.heroRound} sizes={HERO_SIZES} aspect="aspect-square" dark eager class="relative" />
+    </section>
+
+    <!-- 2. Statement: who we are, in one sentence that lights up as it is read -->
+    <section class="h-statement wrap" aria-labelledby="statement-heading">
+      <h2 id="statement-heading" class="h-label" data-reveal>Our craft</h2>
+      <p class="h-statement-text" data-light-words>
+        {statement.map((part) =>
+          typeof part === 'string' ? (
+            <Fragment>{`${part} `}</Fragment>
+          ) : (
+            <Fragment><em class="h-num" data-count={part.n}>{part.n}</em>{' '}</Fragment>
+          ),
+        )}
+      </p>
+      <div class="h-statement-links" data-reveal>
+        <a class="h-link" href={withBase('/about/')}>Read our story <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="h-link" href={withBase('/learn/laboratory-grown-vs-natural-diamonds/')}>Laboratory-grown vs natural diamonds <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="h-link" href={withBase('/learn/')}>The buying guide <span class="arrow" aria-hidden="true">→</span></a>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Shapes marquee -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      {[...marquee, ...marquee].map((name) => <span>{name}</span>)}
-    </div>
-  </div>
-
-  <!-- Numbers -->
-  <section class="wrap pt-14 sm:pt-20">
-    <div class="stat-panel">
-      {[
-        [stones.length, '', 'Laboratory-grown diamonds in stock'],
-        [SHAPE_IDS.length, '', 'Shapes cut in our workshop'],
-        [40, '', 'Years of family cutting and polishing in Surat'],
-        [currencies.length, '', 'Currencies to view prices in'],
-      ].map(([n, suffix, label], i) => (
-        <div data-reveal style={`--d:${i}`}>
-          <span class="stat-num" data-count={n} data-suffix={suffix}>{n}{suffix}</span>
-          <span class="gold-rule mx-auto mt-4"></span>
-          <p class="mt-3 text-sm">{label}</p>
+    <!-- 3. Shapes: an index, with the shape's picture beside it -->
+    <section class="h-shapes" data-shape-index aria-labelledby="shapes-heading">
+      <div class="wrap h-shapes-grid">
+        <div class="h-shapes-aside">
+          <div class="h-sticky">
+            <p class="eyebrow" data-reveal>Shop by shape</p>
+            <h2 id="shapes-heading" class="h-title mt-5" data-reveal>Ten outlines, <em>one workshop</em></h2>
+            <p class="mt-6 max-w-sm" data-reveal>Every shape is cut from CVD rough on our own wheels in Surat. Choose an outline to see the stones in stock.</p>
+            <div class="h-shape-frame" aria-hidden="true">
+              {shapeStats.map(({ shape }, i) => (
+                <Picture
+                  src={shapePhoto(shape).src}
+                  alt=""
+                  widths={widthsFor(shapePhoto(shape), 960)}
+                  sizes="(min-width: 1024px) 30vw, 1px"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                  class:list={['h-shape-img', { 'is-on': i === 0 }]}
+                  data-shape-img={shape}
+                />
+              ))}
+            </div>
+          </div>
         </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Shape explorer -->
-  <section class="section !pt-16 sm:!pt-20" data-shape-explorer>
-    <div class="wrap">
-      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
-        <div>
-          <p class="eyebrow">Shop by shape</p>
-          <h2 class="title-xl mt-4">Find your outline</h2>
-        </div>
-        <a class="link-line" href={withBase('/laboratory-grown-diamonds/')}>All laboratory-grown diamonds <span class="arrow" aria-hidden="true">→</span></a>
+        <ol class="h-index">
+          {shapeStats.map(({ shape, count, from }, i) => (
+            <li>
+              <a class="h-index-row" href={shapePagePath(shape)} data-shape={shape} data-reveal style={`--d:${i % 3}`}>
+                <span class="h-index-n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="h-index-art" aria-hidden="true" set:html={shapeSvg(shape, '', 1.1)} />
+                <span class="h-index-name">
+                  {SHAPE_LABELS[shape]}<span class="sr-only"> laboratory-grown diamonds</span>
+                </span>
+                <span class="h-index-note">{SHAPE_COPY[shape].intro.split('. ')[0]}.</span>
+                <span class="h-index-meta">
+                  {count} in stock
+                  {from !== null && <span class="block">from <span data-usd={from}>{money(from, 'USD')}</span></span>}
+                </span>
+                <span class="h-index-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div class="mt-10 grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-        <div class="grid grid-cols-5 content-start gap-2" role="tablist" aria-label="Shapes" data-reveal>
-          {shapeStats.map(({ shape, count }, i) => (
-            <a
-              class="shape-tab"
-              href={shapePagePath(shape)}
-              role="tab"
-              id={`tab-${shape}`}
-              aria-controls={`panel-${shape}`}
-              aria-selected={i === 0 ? 'true' : 'false'}
-              data-shape={shape}
-            >
-              <Fragment set:html={shapeSvg(shape, '', 1.1)} />
-              {SHAPE_LABELS[shape]}
-              <span class="shape-tab-count">{count} in stock</span>
+    </section>
+
+    <!-- 4. New in stock -->
+    <section class="h-new" aria-labelledby="new-heading">
+      <div class="wrap">
+        <div class="h-head" data-reveal>
+          <div>
+            <p class="eyebrow">Just polished</p>
+            <h2 id="new-heading" class="h-title mt-5">New <em>in stock</em></h2>
+          </div>
+          <a class="h-link" href={withBase('/laboratory-grown-diamonds/')}>See every stone <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="stone-grid h-rail mt-12" set:html={newest.map((s) => cardHtml(s, origin)).join('')} />
+        <RecentlyViewed class="mt-20" />
+      </div>
+    </section>
+
+    <!-- 5. Jewelry: an editorial mosaic of the collections -->
+    <section class="h-jewelry" aria-labelledby="jewelry-heading">
+      <div class="wrap">
+        <div class="h-head" data-reveal>
+          <div>
+            <p class="eyebrow">Fine jewelry</p>
+            <h2 id="jewelry-heading" class="h-title mt-5 max-w-3xl">Gold and silver, <em>set with laboratory-grown diamonds</em></h2>
+          </div>
+          <a class="h-link" href={withBase('/jewelry/')}>Browse {jewelry.length} designs <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="h-mosaic mt-12">
+          {categories.map((c, i) => (
+            <a class:list={['h-mosaic-item', `h-mosaic-${i + 1}`]} href={categoryPagePath(c)} data-reveal style={`--d:${i}`}>
+              {/* Empty alt: the caption already names the collection. */}
+              <Picture
+                src={categoryPhoto(c).src}
+                alt=""
+                widths={widthsFor(categoryPhoto(c), i === 0 ? 1280 : 960)}
+                sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
+                formats={['avif', 'webp']}
+                loading="lazy"
+              />
+              <span class="h-mosaic-cap">
+                <span class="h-mosaic-n">{String(i + 1).padStart(2, '0')} · {designCount(c)} designs</span>
+                <span class="h-mosaic-name">{CATEGORIES[c]}</span>
+              </span>
             </a>
           ))}
         </div>
-        <div class="lux-card relative p-8" data-reveal style="--d:1">
-          {shapeStats.map(({ shape, count, from }, i) => (
-            <div id={`panel-${shape}`} role="tabpanel" aria-labelledby={`tab-${shape}`} data-panel={shape} hidden={i !== 0}>
-              <div class="grid items-center gap-6 sm:grid-cols-[10rem_1fr]">
-                <div class="shape-stage mx-auto aspect-square w-40" set:html={shapeSvg(shape, '', 0.8)} />
-                <div>
-                  <h3 class="text-3xl">{SHAPE_LABELS[shape]}</h3>
-                  <p class="mt-1 text-sm">
-                    {count} in stock{from !== null && <Fragment> · from <span data-usd={from}>{money(from, 'USD')}</span></Fragment>}
-                  </p>
-                  <p class="mt-4 text-sm">{SHAPE_COPY[shape].intro}</p>
-                  <a class="link-line mt-6" href={shapePagePath(shape)}>
-                    Shop {SHAPE_LABELS[shape].toLowerCase()} laboratory-grown diamonds <span class="arrow" aria-hidden="true">→</span>
-                  </a>
-                </div>
+        <div class="h-craft" data-reveal>
+          <PartnerCraft variant="compact" />
+          <a class="h-link" href={withBase('/custom-design/')}>Start a custom design <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. From seed to light: the making, four steps in one row of equal pictures -->
+    <section class="h-story section-dark on-dark" aria-labelledby="story-heading">
+      <div class="wrap">
+        <div class="h-head" data-reveal>
+          <div>
+            <p class="eyebrow">From seed to light</p>
+            <h2 id="story-heading" class="h-title mt-5 max-w-3xl">From CVD rough to a <em>polished laboratory-grown diamond</em></h2>
+          </div>
+          <div class="h-story-links">
+            <a class="h-link h-link-light" href={withBase('/learn/')}>Read the buying guide <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="h-link h-link-light" href={withBase('/learn/what-is-a-cvd-laboratory-grown-diamond/')}>What is a CVD laboratory-grown diamond? <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        {/* A gold line runs along the top of the row and fills in step by step as it comes into view. */}
+        <ol class="h-steps" data-reveal>
+          {steps.map(([title, text, photo], i) => (
+            <li class="h-step" style={`--d:${i}`}>
+              <span class="h-step-n">{String(i + 1).padStart(2, '0')}</span>
+              <div class="h-step-media">
+                <Picture
+                  src={photo.src}
+                  alt={photo.alt}
+                  widths={widthsFor(photo, 960)}
+                  sizes="(min-width: 1344px) 300px, (min-width: 1024px) calc(25vw - 40px), (min-width: 640px) calc(50vw - 40px), 100vw"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                />
               </div>
-            </div>
+              <h3 class="h-step-title">{title}</h3>
+              <p class="h-step-text">{text}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- New in stock -->
-  <section class="section-white section">
-    <div class="wrap">
-      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
-        <div>
-          <p class="eyebrow">Just polished</p>
-          <h2 class="title-xl mt-4">New in stock</h2>
-        </div>
-        <a class="link-line" href={withBase('/laboratory-grown-diamonds/')}>See every stone <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <div class="stone-grid mt-10" data-reveal style="--d:1" set:html={newest.map((s) => cardHtml(s, origin)).join('')} />
-      <RecentlyViewed class="mt-20" />
-    </div>
-  </section>
+    <!-- 7. Two ways in: private buyers and the trade -->
+    <section class="h-paths" aria-label="Who we work with">
+      {[
+        {
+          photo: PHOTOS.solitaireOnLinen,
+          eyebrow: 'For private buyers',
+          title: 'Engagement rings and custom jewelry',
+          text: 'Choose a laboratory-grown diamond from our stock, then a gold or silver setting, or send us your own design.',
+          links: [
+            ['Start a custom design', '/custom-design/'],
+            ['Engagement rings', '/jewelry/category/engagement-rings/'],
+          ],
+        },
+        {
+          photo: PHOTOS.parcelPaper,
+          eyebrow: 'For jewelers and traders',
+          title: 'Wholesale stones, direct from the cutter',
+          text: 'IGI reports on request, a published trade price list, a table view and a spreadsheet download, and jewelry made to your design.',
+          links: [
+            ['See trade prices', '/for-jewelers/#trade-prices'],
+            ['Open the stock table', '/laboratory-grown-diamonds/?view=table'],
+          ],
+        },
+      ].map((p, i) => (
+        <article class="h-path on-dark">
+          <Picture
+            src={p.photo.src}
+            alt={p.photo.alt}
+            widths={widthsFor(p.photo, 1280)}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            formats={['avif', 'webp']}
+            loading="lazy"
+          />
+          <div class="h-path-body" data-reveal style={`--d:${i}`}>
+            <p class="eyebrow">{p.eyebrow}</p>
+            <h2 class="h-path-title">{p.title}</h2>
+            <p class="h-path-text">{p.text}</p>
+            <div class="h-path-links">
+              {p.links.map(([label, href], j) => (
+                <a class={j === 0 ? 'btn btn-gold' : 'h-link h-link-light'} href={withBase(href)}>
+                  {label} <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
 
-  <!-- Jewelry categories -->
-  <section class="section">
-    <div class="wrap">
-      <div class="grid items-end gap-6 md:grid-cols-[1fr_auto]" data-reveal>
-        <div>
-          <p class="eyebrow">Fine jewelry</p>
-          <h2 class="title-xl mt-4 max-w-2xl">Gold and silver, set with laboratory-grown diamonds</h2>
-        </div>
-        <a class="link-line" href={withBase('/jewelry/')}>Browse {jewelry.length} designs <span class="arrow" aria-hidden="true">→</span></a>
-      </div>
-      <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {categories.map((c, i) => (
-          <a class="cat-tile has-photo" href={categoryPagePath(c)} data-reveal style={`--d:${i}`}>
-            {/* The category's own page-top picture. Empty alt: the tile's text already names the category. */}
-            <Illustration photo={{ ...categoryPhoto(c), alt: '' }} sizes={categoryImageSizes} aspect="aspect-[5/4]" imgClass="!border-0" class="cat-photo" />
-            <span class="cat-body">
-              <span class="caps text-[0.6875rem]">{String(i + 1).padStart(2, '0')}</span>
-              <span class="cat-name mt-1.5 mb-3">{CATEGORIES[c]}</span>
-              <span class="link-line mt-auto self-start">Discover <span class="arrow" aria-hidden="true">→</span></span>
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <PartnerCraft class="!pt-0" />
-
-  <!-- From seed to light -->
-  <section class="section-dark grain on-dark section">
-    <div class="wrap">
-      <div class="max-w-2xl" data-reveal>
-        <p class="eyebrow">From seed to light</p>
-        <h2 class="title-xl mt-4">From CVD rough to a polished laboratory-grown diamond</h2>
-      </div>
-      <ol class="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map(([title, text, photo], i) => (
-          <li class="lux-step flex flex-col p-8" data-reveal style={`--d:${i}`}>
-            <span class="block text-5xl font-light text-light-gold">{String(i + 1).padStart(2, '0')}</span>
-            <h3 class="mt-8 text-2xl">{title}</h3>
-            <p class="mt-3 text-sm">{text}</p>
-            {photo && <Illustration photo={photo} sizes={stepImageSizes} dark class="mt-auto pt-8" />}
+    <!-- 8. Promises: four lines, no boxes -->
+    <section class="wrap h-promises" aria-labelledby="promises-heading">
+      <h2 id="promises-heading" class="h-label" data-reveal>Our promises</h2>
+      <ul class="h-promise-list">
+        {promises.map(([title, text], i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <span class="h-promise-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h-promise-title">{title}</h3>
+            <p>{text}</p>
           </li>
         ))}
-      </ol>
-      <div class="mt-12 flex flex-wrap gap-3" data-reveal>
-        <a class="btn btn-light" href={withBase('/learn/')}>Read the buying guide</a>
-        <a class="btn btn-light" href={withBase('/about/')}>Our story</a>
-      </div>
-    </div>
-  </section>
+      </ul>
+    </section>
 
-  <!-- Two audiences -->
-  <section class="wrap section grid gap-5 md:grid-cols-2">
-    <div class="tile flex flex-col p-10" data-reveal>
-      <Illustration photo={PHOTOS.solitaireOnLinen} sizes={tileImageSizes} aspect="aspect-[16/9]" class="-mx-10 -mt-10 mb-8" />
-      <p class="eyebrow">For private buyers</p>
-      <h2 class="title-lg mt-5">Engagement rings and custom jewelry</h2>
-      <p class="mt-4">Choose a laboratory-grown diamond from our stock, then a gold or silver setting, or send us your own design.</p>
-      <div class="mt-auto flex flex-wrap gap-3 pt-8">
-        <a class="btn btn-primary" href={withBase('/custom-design/')}>Start a custom design</a>
-        <a class="btn" href={withBase('/jewelry/category/engagement-rings/')}>Engagement rings</a>
-      </div>
-    </div>
-    <div class="tile flex flex-col p-10" data-reveal style="--d:1">
-      <Illustration photo={PHOTOS.parcelPaper} sizes={tileImageSizes} aspect="aspect-[16/9]" class="-mx-10 -mt-10 mb-8" />
-      <p class="eyebrow">For jewelers and traders</p>
-      <h2 class="title-lg mt-5">Wholesale stones, direct from the cutter</h2>
-      <p class="mt-4">Stones from our own stock, with IGI reports on request, a published trade price list, a table view for comparing many stones, a spreadsheet download, and jewelry made to your design.</p>
-      <div class="mt-auto flex flex-wrap gap-3 pt-8">
-        <a class="btn btn-primary" href={withBase('/for-jewelers/#trade-prices')}>See trade prices</a>
-        <a class="btn" href={withBase('/laboratory-grown-diamonds/?view=table')}>Open the stock table</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Promises -->
-  <section class="section-white section !py-16">
-    <div class="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {[
-        ['IGI report on request', 'A stone with an IGI report links to IGI’s own report check; for any other, we get one before dispatch, included in the price.', 'M9 12l2 2 4-4M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7l7-4Z'],
-        ['Cut in our own workshop', 'We buy CVD rough and cut and polish every stone in Surat.', 'M6 3h12l3 6-9 12L3 9l3-6ZM3 9h18M9 3l3 18M15 3l-3 18'],
-        ['Insured worldwide shipping', 'By the courier you prefer. Import duties are explained before you order.', 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z'],
-        ['Talk to a person', 'WhatsApp or email our team in Surat directly, before and after you buy.', 'M4 5h16v11H8l-4 4V5Z'],
-      ].map(([title, text, icon], i) => (
-        <div class="lux-promise" data-reveal style={`--d:${i}`}>
-          <span class="tile-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true"><path d={icon} /></svg></span>
-          <h2 class="mt-5 text-xl">{title}</h2>
-          <p class="mt-2 text-sm">{text}</p>
+    <!-- 9. Heritage: the workshop, and a person to talk to -->
+    <section class="h-heritage" aria-labelledby="heritage-heading">
+      <figure class="h-heritage-figure" data-reveal>
+        <div class="h-heritage-media h-parallax">
+        <Picture
+          src={PHOTOS.ourBenches.src}
+          alt={PHOTOS.ourBenches.alt}
+          widths={widthsFor(PHOTOS.ourBenches, 1600)}
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          formats={['avif', 'webp']}
+          loading="lazy"
+        />
         </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Heritage -->
-  <section class="wrap section !py-20 text-center">
-    <div class="lux-quote mx-auto max-w-5xl" data-reveal>
-      <span class="gold-rule mx-auto"></span>
-      <p class="title-xl mt-8">“{site.heritage}”</p>
-      <p class="mx-auto mt-6 max-w-2xl">
-        Our families have cut and polished in Surat for four decades. {site.brand} brings that craft to laboratory-grown diamonds,
-        and to buyers around the world.
-      </p>
-      <div class="mt-9 flex flex-wrap justify-center gap-3">
-        <a class="btn" href={withBase('/about/')}>Read our story</a>
-        <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp us</a>
+        <figcaption>Two of our polishing benches, Surat</figcaption>
+      </figure>
+      <div class="h-heritage-body" data-reveal>
+        <p class="eyebrow">Our workshop in Surat</p>
+        <h2 id="heritage-heading" class="h-quote">“{site.heritage.replace(/\.$/, '')}<em>.</em>”</h2>
+        <p class="mt-6 max-w-lg">
+          Our families have cut and polished in Surat for four decades. {site.brand} brings that craft to laboratory-grown diamonds,
+          and to buyers around the world.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp our team</a>
+          <a class="h-link" href={withBase('/about/')}>Read our story <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
       </div>
-    </div>
-  </section>
-
+    </section>
   </div>
   <script>
     import '../scripts/home';

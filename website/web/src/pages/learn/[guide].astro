@@ -61,9 +61,9 @@ const articleJsonLd = {
   mainEntityOfPage: url,
 };
 // The layout adds the brand (with "laboratory-grown diamonds" when the title lacks it). Leave it
-// off when that would push the title past 65 characters, as stone pages do.
+// off when that would push the title past 60 characters, as stone pages do.
 const suffix = /laboratory-(grown|created) diamond/i.test(guide.title) ? site.brand : `${site.brand}, ${site.descriptor.toLowerCase()}`;
-const appendBrand = guide.title.length + 3 + suffix.length <= 65;
+const appendBrand = guide.title.length + 3 + suffix.length <= 60;
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',

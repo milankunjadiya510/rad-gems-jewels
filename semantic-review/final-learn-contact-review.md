@@ -1,5 +1,7 @@
 # Final Learn and Contact compliance closure
 
+> Historical record of one review pass. Some files it names were later removed or changed: `src/lib/sections.ts` and `src/pages/[section].astro` are gone (no "Coming soon" pages remain), and the stock is now mixed (a stone may have no IGI report). The current state is in `site-audit.md`.
+
 This final pass verifies the four findings left by the prior review and checks the current Learn and Contact implementation for regressions. Contact now describes the WhatsApp disclosure boundary without an unpaired brand name, editorial SVG labels resolve to the self-hosted Jost face, treatment records enforce exact post-growth details at the data boundary, and the Contact regression check decodes both generated destinations. No new blocking issue was found.
 
 Watch for: no unresolved review findings.

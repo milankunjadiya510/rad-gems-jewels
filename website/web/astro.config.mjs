@@ -10,7 +10,23 @@ const NOINDEX = [
   '/compare/',
   // Keep Contact out of the sitemap until legal details, address, hours and reply time are confirmed.
   '/contact/',
+  // Sold stones: their pages stay up (they list similar stones) but carry "noindex".
+  ...soldStonePaths(),
 ];
+
+/** Pages of stones marked sold, from the imported stock list or, until there is one, the sample. */
+function soldStonePaths() {
+  const read = (/** @type {string} */ file) => {
+    try {
+      return JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
+    } catch {
+      return null;
+    }
+  };
+  /** @type {Array<{ id: string; shape: string; status?: string }>} */
+  const stones = read('./src/data/stones.json') ?? read('./src/data/stones.sample.json') ?? [];
+  return stones.filter((s) => s.status === 'sold').map((s) => `/laboratory-grown-diamonds/${`${s.id}-${s.shape}`.toLowerCase()}/`);
+}
 
 // The site's public address. Canonical links, share images, the sitemap and the page links in
 // WhatsApp and email inquiries are built from it. Set SITE_URL in the host's build settings
@@ -25,7 +41,7 @@ if (process.env.PUBLIC_PREVIEW === 'false' && !siteUrl) {
 }
 
 // The folder the site lives in. Leave BASE_PATH unset for a domain root (local, Cloudflare, the
-// real domain). GitHub Pages serves this project from /<repository name>/ (seedlight), and
+// real domain). GitHub Pages serves this project from /<repository name>/ (rad-gems-jewels), and
 // its workflow sets BASE_PATH from the repository name. Internal links go through withBase() in src/lib/url.ts.
 const basePath = process.env.BASE_PATH?.trim();
 const base = basePath ? `/${basePath.replace(/^\/+|\/+$/g, '')}/` : '/';
@@ -57,6 +73,16 @@ export default defineConfig({
       cssVariable: '--font-jost',
       weights: [300, 400],
       styles: ['normal'],
+      subsets: ['latin'],
+    },
+    // Display serif for the large editorial lines on Home and in the header and footer
+    // (decided 18 December 2026). Jost stays the typeface for body text, navigation and headings.
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Cormorant Garamond',
+      cssVariable: '--font-display',
+      weights: [300],
+      styles: ['normal', 'italic'],
       subsets: ['latin'],
     },
   ],
