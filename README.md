@@ -22,7 +22,7 @@ Website project for a Surat business that cuts CVD rough into laboratory-grown d
 You don't need XAMPP for this project. It runs on Node.js, not on Apache or PHP. Keeping the folder in `D:\xampp\htdocs` is fine.
 
 1. Install **Node.js** (the LTS version, 22.23.4 or newer) from https://nodejs.org.
-2. Get the project so you have `D:\xampp\htdocs\seedlight\`, for example with `git clone https://github.com/milankunjadiya510/seedlight.git` inside `D:\xampp\htdocs`.
+2. Get the project so you have `D:\xampp\htdocs\seedlight\`, for example with `git clone https://github.com/milankunjadiya510/rad-gems-jewels.git seedlight` inside `D:\xampp\htdocs`.
 3. In Kiro IDE, open the folder `D:\xampp\htdocs\seedlight`.
 4. Open a terminal in Kiro IDE and run:
 
@@ -73,7 +73,7 @@ Cloudflare hosts the site on its free plan and builds it from this GitHub reposi
 First-time setup:
 
 1. Create a free account at https://dash.cloudflare.com/sign-up.
-2. Open **Workers & Pages**, select **Create application**, then **GitHub**. Allow Cloudflare to read the `seedlight` repository.
+2. Open **Workers & Pages**, select **Create application**, then **GitHub**. Allow Cloudflare to read the `rad-gems-jewels` repository.
 3. Select the repository and enter these settings:
 
    | Setting | Value |
@@ -94,13 +94,13 @@ GitHub Pages hosts only the review copy below. The live site belongs on Cloudfla
 
 ## Review site on GitHub Pages
 
-**Live for reviewers: https://milankunjadiya510.github.io/seedlight/** (the old `/seedlight-atelier/` address no longer works)
+**Live for reviewers: https://milankunjadiya510.github.io/rad-gems-jewels/** (the old `/seedlight/` and `/seedlight-atelier/` addresses no longer work)
 
 The workflow `.github/workflows/deploy-pages.yml` runs the type check, the message tests, the build, the wording check and the site check, then publishes the site on GitHub Pages. It runs on every push to `main`, and the site updates about two minutes later. If a check fails, nothing is published. Follow the runs in the repository's **Actions** tab; **Run workflow** there starts one by hand.
 
 Which version is live: the footer of the review copy ends with "Review copy, version" and the commit it was built from (the first 7 characters, as in `git log --oneline`) with the build time; the same is in the `site-version` meta tag. Each day's commit also gets a tag such as `v2026.12.14`. Style and script files have a content hash in their names, so a new build never loads old ones. GitHub Pages lets browsers keep pages for up to 10 minutes, so if the footer shows an older commit, reload with Ctrl + Shift + R.
 
-The repository is `https://github.com/milankunjadiya510/seedlight` (renamed from `seedlight-atelier`; the local folder is `D:\xampp\htdocs\seedlight`, renamed to match). The Pages folder comes from the repository name, so a rename needs no code change, only a new run with **Run workflow** (not "Re-run", which keeps the old name). Pages is set to **Settings > Pages > Source: GitHub Actions**; "Deploy from a branch" would publish the README instead of the site.
+The repository is `https://github.com/milankunjadiya510/rad-gems-jewels` (renamed from `seedlight`, earlier `seedlight-atelier`; the local folder is still `D:\xampp\htdocs\seedlight`). The Pages folder comes from the repository name, so a rename needs no code change, only a new run with **Run workflow** (not "Re-run", which keeps the old name). Pages is set to **Settings > Pages > Source: GitHub Actions**; "Deploy from a branch" would publish the README instead of the site.
 
 The site stays in preview mode: every page carries `noindex`, so friends can review it but search engines won't list the sample stock. Internal links must go through `withBase()` in `website/web/src/lib/url.ts`, so they work in the `/seedlight/` folder and at a domain root.
 
@@ -164,7 +164,7 @@ The site stays in preview mode: every page carries `noindex`, so friends can rev
   - Done: the printable ring sizer matched on screen (numbered step card, the sheet as a rounded card); it still prints at true size, now on one page.
   - Done: Our story pictures replaced with the owner's three chosen pictures (a stone in tweezers on a dark surface, a hand with a ring over a tray of stones cropped so no face shows, and a solitaire in a navy box).
   - Done: the Our story hero matched to the other dark heroes (gold and light buttons, three confirmed facts, a taller picture over a soft gold glow).
-  - Done: the brand renamed from Seedlight to RAD Gems & Jewels across the site and docs, with a new logo mark (a brilliant-cut stone with RAD in its crown and a gold girdle), favicon, app icon, share picture and profile picture. The repository and review address keep the name "seedlight".
+  - Done: the brand renamed from Seedlight to RAD Gems & Jewels across the site and docs, with a new logo mark (a brilliant-cut stone with RAD in its crown and a gold girdle), favicon, app icon, share picture and profile picture. The repository was then renamed to `rad-gems-jewels`, so the review site moved to https://milankunjadiya510.github.io/rad-gems-jewels/ (the old address returns 404).
   - Still to do: real product photos and videos, written descriptions for each real design, the audit's P2 and P3 items, and the confirmed policy terms.
 - **Milestone 4:** domain, hosting, Google Search Console and Analytics, launch. radgemsandjewels.com looks unregistered (confirm with a registrar).
 
@@ -187,4 +187,4 @@ The sample stones, jewelry weights, watch details and prices are examples. Place
 
 ## Git
 
-Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `seedlight`). There are no other branches. Each day's commit carries a version tag named for that day (`vYYYY.MM.DD`), moved with `git tag -f` and pushed again whenever the day's commit changes. The history has **one commit per day of work**, each with a short message that says what the day changed. During the day, each change is committed and pushed separately, with its own short message. Only when the day is complete (or before the first commit of the next day) are that day's commits combined into the day's one commit, pushed with `git push --force-with-lease`.
+Work is committed straight to `main` and pushed to GitHub (`origin/main`, repository `rad-gems-jewels`). There are no other branches. Each day's commit carries a version tag named for that day (`vYYYY.MM.DD`), moved with `git tag -f` and pushed again whenever the day's commit changes. The history has **one commit per day of work**, each with a short message that says what the day changed. During the day, each change is committed and pushed separately, with its own short message. Only when the day is complete (or before the first commit of the next day) are that day's commits combined into the day's one commit, pushed with `git push --force-with-lease`.

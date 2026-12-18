@@ -62,6 +62,6 @@ npm run import-stock -- "C:\path\to\stock.xlsx" --check   # check a stock list (
 node scripts/product-photos.mjs "C:\path\to\photos"       # add real product photos (--catalog for catalog pictures)
 
 # Test the GitHub Pages build locally (folder from BASE_PATH):
-# SITE_URL=https://milankunjadiya510.github.io BASE_PATH=/seedlight/ npm run build
-# (In Windows Git Bash, put MSYS_NO_PATHCONV=1 in front, or /seedlight/ becomes a Windows path.)
+# SITE_URL=https://milankunjadiya510.github.io BASE_PATH=/rad-gems-jewels/ npm run build
+# (In Windows Git Bash, put MSYS_NO_PATHCONV=1 in front, or /rad-gems-jewels/ becomes a Windows path.)
 ```

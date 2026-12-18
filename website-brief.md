@@ -305,7 +305,7 @@ A custom-built site rather than WordPress. The full comparison is in `market-res
 |---|---|
 | Website | Astro 7, which builds fast HTML pages with very little JavaScript |
 | Admin for products, stock, and content | Payload CMS (open source) with a PostgreSQL database and Excel/CSV import |
-| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups. A review copy runs on GitHub Pages at https://milankunjadiya510.github.io/seedlight/ |
+| Hosting | Cloudflare for the website; a small server in India for the admin, with daily backups. A review copy runs on GitHub Pages at https://milankunjadiya510.github.io/rad-gems-jewels/ |
 | Enquiries | WhatsApp (`wa.me`) and email links with pre-filled product details |
 
 Main reasons:
