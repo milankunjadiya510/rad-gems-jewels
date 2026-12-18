@@ -10,7 +10,23 @@ const NOINDEX = [
   '/compare/',
   // Keep Contact out of the sitemap until legal details, address, hours and reply time are confirmed.
   '/contact/',
+  // Sold stones: their pages stay up (they list similar stones) but carry "noindex".
+  ...soldStonePaths(),
 ];
+
+/** Pages of stones marked sold, from the imported stock list or, until there is one, the sample. */
+function soldStonePaths() {
+  const read = (/** @type {string} */ file) => {
+    try {
+      return JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
+    } catch {
+      return null;
+    }
+  };
+  /** @type {Array<{ id: string; shape: string; status?: string }>} */
+  const stones = read('./src/data/stones.json') ?? read('./src/data/stones.sample.json') ?? [];
+  return stones.filter((s) => s.status === 'sold').map((s) => `/laboratory-grown-diamonds/${`${s.id}-${s.shape}`.toLowerCase()}/`);
+}
 
 // The site's public address. Canonical links, share images, the sitemap and the page links in
 // WhatsApp and email inquiries are built from it. Set SITE_URL in the host's build settings

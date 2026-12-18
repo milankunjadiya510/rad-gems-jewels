@@ -43,9 +43,15 @@ const {
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Brand wording rule: wherever the name appears, "laboratory-grown diamonds" appears with it.
+/** Longest title shown in full in search results. */
+const TITLE_MAX = 60;
 const hasFullTerm = /laboratory-(grown|created) diamond/i.test(title);
 const brandSuffix = hasFullTerm ? site.brand : `${site.brand}, ${site.descriptor.toLowerCase()}`;
-const fullTitle = title.includes(site.brand) || !appendBrand ? title : `${title} | ${brandSuffix}`;
+// Search results cut titles at about 60 characters, so the brand is left off when it would push
+// a title past that. A very short title keeps it anyway, because the title alone says too little.
+const branded = `${title} | ${brandSuffix}`;
+const fullTitle =
+  title.includes(site.brand) || !appendBrand || (branded.length > TITLE_MAX && title.length >= 30) ? title : branded;
 const robots = noindex || site.preview ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1';
 const shareImage = new URL(withBase(image ?? '/og-image.png'), Astro.site).href;
 const shareSize = image ? { width: 1200, height: 1200 } : { width: 1200, height: 630 };

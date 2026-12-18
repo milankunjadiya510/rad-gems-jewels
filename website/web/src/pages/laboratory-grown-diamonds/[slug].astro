@@ -144,6 +144,7 @@ const productJsonLd: Record<string, unknown> | null =
   title={seoTitle}
   description={description}
   appendBrand={false}
+  noindex={sold}
   bodyClass="has-sticky-cta"
   image={stoneImagePath(stone.shape)}
   ogType="product"
@@ -193,7 +194,7 @@ const productJsonLd: Record<string, unknown> | null =
 
       <div>
         <p class="eyebrow">Stock no. {stone.id} · {sold ? 'Sold' : stone.status === 'on-hold' ? 'On hold' : 'In stock'}</p>
-        <h1 class="title-lg mt-3">{name}</h1>
+        <h1 class="title-lg mt-3">{name}, {stone.colour} {stone.clarity}</h1>
         <p class="mt-2 text-muted">{stone.colour} color · {stone.clarity} clarity · {certified ? 'IGI certified' : <><a class="underline" href={withBase('/learn/how-we-grade/')}>our grading</a>, IGI report on request</>} · cut and polished in our Surat workshop</p>
 
         <dl class="keyfacts mt-6">

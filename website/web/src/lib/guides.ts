@@ -354,7 +354,7 @@ export function getGuides(): Guide[] {
     // 4 ---------------------------------------------------------------------------------------
     {
       slug: 'how-to-read-an-igi-report',
-      title: 'How to read an IGI report',
+      title: 'How to read an IGI report for a laboratory-grown diamond',
       description: 'What each part of an IGI report for a laboratory-grown diamond means, how to check it on IGI’s website, and how the girdle inscription links stone and report.',
       short: 'How to read an IGI report',
       eyebrow: 'Grading reports',
