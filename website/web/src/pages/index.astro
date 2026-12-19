@@ -13,7 +13,7 @@ import { money } from '../lib/format';
 import { CATEGORIES, getJewelry, type Category } from '../lib/jewelry';
 import { categoryPagePath, SHAPE_COPY, shapePagePath } from '../lib/landing';
 import { organizationId, returnPolicyJsonLd } from '../lib/listing';
-import { homeCategoryPhoto, homeShapePhoto, PHOTOS, type Photo } from '../lib/photos';
+import { categoryPhoto, PHOTOS, shapePhoto, type Photo } from '../lib/photos';
 import { cardHtml } from '../lib/render';
 import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
 import { forSale, getStones } from '../lib/stones';
@@ -76,7 +76,7 @@ const steps: [title: string, text: string, photo: Photo][] = [
   ['The seed', 'We buy CVD rough: laboratory-grown diamond crystal formed in layers on a thin seed plate.', PHOTOS.roughInTweezers],
   ['The plan', 'Each crystal is mapped and planned for the best balance of weight, outline and light.', PHOTOS.roughMarking],
   ['The cut', 'Our craftspeople in Surat cut and polish every facet in our own workshop.', PHOTOS.stoneOnWheel],
-  ['The proof', 'IGI grades our stones, or any stone you choose, on request. The report number goes on its page so you can verify it with IGI.', PHOTOS.twoRounds],
+  ['The proof', 'IGI grades our stones, or any stone you choose, on request. The report number goes on its page so you can verify it with IGI.', PHOTOS.looseStones],
 ];
 
 // The opening statement. Numbers are marked so they count up and take the gold italic.
@@ -117,8 +117,8 @@ const widthsFor = (photo: Photo, max = 1600) => [360, 540, 720, 960, 1280, 1600]
         <Picture
           src={PHOTOS.heroRound.src}
           alt={PHOTOS.heroRound.alt}
-          widths={[...widthsFor(PHOTOS.heroRound), PHOTOS.heroRound.src.width]}
-          sizes="(min-width: 1024px) 100vw, 960px"
+          widths={widthsFor(PHOTOS.heroRound)}
+          sizes="(min-width: 1024px) 56vw, 100vw"
           formats={['avif', 'webp']}
           loading="eager"
           fetchpriority="high"
@@ -183,9 +183,9 @@ const widthsFor = (photo: Photo, max = 1600) => [360, 540, 720, 960, 1280, 1600]
             <div class="h-shape-frame" aria-hidden="true">
               {shapeStats.map(({ shape }, i) => (
                 <Picture
-                  src={homeShapePhoto(shape).src}
+                  src={shapePhoto(shape).src}
                   alt=""
-                  widths={widthsFor(homeShapePhoto(shape), 960)}
+                  widths={widthsFor(shapePhoto(shape), 960)}
                   sizes="(min-width: 1024px) 30vw, 1px"
                   formats={['avif', 'webp']}
                   loading="lazy"
@@ -248,9 +248,9 @@ const widthsFor = (photo: Photo, max = 1600) => [360, 540, 720, 960, 1280, 1600]
             <a class:list={['h-mosaic-item', `h-mosaic-${i + 1}`]} href={categoryPagePath(c)} data-reveal style={`--d:${i}`}>
               {/* Empty alt: the caption already names the collection. */}
               <Picture
-                src={homeCategoryPhoto(c).src}
+                src={categoryPhoto(c).src}
                 alt=""
-                widths={widthsFor(homeCategoryPhoto(c), i === 0 ? 1280 : 960)}
+                widths={widthsFor(categoryPhoto(c), i === 0 ? 1280 : 960)}
                 sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
                 formats={['avif', 'webp']}
                 loading="lazy"
@@ -333,8 +333,8 @@ const widthsFor = (photo: Photo, max = 1600) => [360, 540, 720, 960, 1280, 1600]
           <Picture
             src={p.photo.src}
             alt={p.photo.alt}
-            widths={[...widthsFor(p.photo), p.photo.src.width]}
-            sizes="(min-width: 768px) 100vw, 1600px"
+            widths={widthsFor(p.photo, 1280)}
+            sizes="(min-width: 768px) 50vw, 100vw"
             formats={['avif', 'webp']}
             loading="lazy"
           />

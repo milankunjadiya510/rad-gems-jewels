@@ -146,7 +146,7 @@
 /* On phones the stone sits behind the words, so it is dimmed and moved toward the top. */
 @media (max-width: 1023px) {
   .home .h-hero-media img {
-    object-position: 60% 50%;
+    object-position: 85% 20%;
     opacity: 0.45;
   }
 }
@@ -162,10 +162,8 @@
     linear-gradient(90deg, rgb(7 9 12 / 0.75), transparent 75%);
 }
 @media (min-width: 1024px) {
-  /* The hero picture is a wide strip (19 December 2026): it spans the whole hero, with the stone
-     right of center, so it is shown near its own size instead of enlarged into a narrow frame. */
-  .home .h-hero-media img {
-    object-position: 40% 50%;
+  .home .h-hero-media {
+    width: 62%;
   }
   .home .h-hero::before {
     background:
@@ -774,24 +772,12 @@
   gap: 1rem 2rem;
   margin-top: 2rem;
 }
-/* The two pictures are wide strips, so the paths stack as full-width bands (19 December 2026),
-   with the words on the darker left side. */
-.home .h-path + .h-path {
-  border-top: 1px solid var(--hair-dark);
-}
 @media (min-width: 768px) {
-  .home .h-path {
-    min-height: clamp(24rem, 32vw, 34rem);
+  .home .h-paths {
+    grid-template-columns: 1fr 1fr;
   }
-  .home .h-path::before {
-    background:
-      linear-gradient(90deg, rgb(7 9 12 / 0.92) 0%, rgb(7 9 12 / 0.7) 32%, rgb(7 9 12 / 0.1) 62%, transparent 80%),
-      linear-gradient(0deg, rgb(7 9 12 / 0.45), transparent 40%);
-  }
-  .home .h-path-body {
-    max-width: 40rem;
-    padding-inline: max(var(--gutter), calc((100vw - 84rem) / 2 + var(--gutter)));
-    box-sizing: content-box;
+  .home .h-path + .h-path {
+    border-left: 1px solid var(--hair-dark);
   }
 }
 
