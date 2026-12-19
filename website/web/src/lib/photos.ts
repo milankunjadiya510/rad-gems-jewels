@@ -132,7 +132,7 @@ const CATEGORY_FILE: Record<Category, string> = {
 };
 export const categoryPhoto = (category: Category): Photo => pick(CATEGORY_FILE[category], CATEGORY_ALT[category]);
 
-// Home only (19 December 2026, AI-made stand-ins from the owner's concept pack): a face-up close-up of
+// Home only (19 December 2026, stand-ins from the owner's concept pack): a face-up close-up of
 // each shape for the shape index, and jewelry pictures for the collection mosaic. Like every stand-in,
 // they never stand for a stone or design for sale. A category without one keeps its page picture.
 const HOME_SHAPE_FILE: Record<Shape, string> = {
