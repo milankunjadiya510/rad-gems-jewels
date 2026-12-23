@@ -1,0 +1,88 @@
+---
+// Sends through the mail Worker, so it shows only on the live domain. Timing: scripts/selection.ts.
+import GemArt from './GemArt.astro';
+import { site } from '../config/site';
+import { selectionOn } from '../lib/direct-send';
+import '../styles/selection.css';
+
+const INTERESTS = ['Loose stones', 'Engagement rings', 'Fine jewelry', 'Custom design', 'Wholesale and trade'];
+
+const on = selectionOn(Astro.site, Astro.url.pathname);
+---
+
+{
+  on && (
+    <section class="selection" data-selection role="dialog" aria-modal="false" aria-labelledby="selection-title" hidden>
+      <button type="button" class="selection-close" data-selection-close aria-label="Close">
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="selection-view" data-selection-form-view>
+        <div class="selection-head">
+          <GemArt class="selection-gem" tone="light" />
+          <div>
+            <p class="selection-eyebrow">Private selection</p>
+            <h2 id="selection-title" class="selection-title">What are you looking for?</h2>
+          </div>
+        </div>
+        <p class="selection-lede">Tell us, and our team in Surat hand-picks a few options for you, by email.</p>
+
+        <form class="selection-form" data-selection-form novalidate>
+          <fieldset class="selection-chips">
+            <legend class="sr-only">Area of interest</legend>
+            {INTERESTS.map((interest, i) => (
+              <label class="selection-chip" style={`--i:${i}`}>
+                <input type="radio" name="interest" value={interest} />
+                <span>{interest}</span>
+              </label>
+            ))}
+          </fieldset>
+
+          <div class="selection-more" data-selection-more inert>
+            <div class="selection-more-inner">
+              <div class="selection-fields">
+                <label class="selection-field">
+                  <span>Your name</span>
+                  <input name="name" type="text" autocomplete="name" maxlength="120" />
+                </label>
+                <label class="selection-field">
+                  <span>Email</span>
+                  <input name="email" type="email" autocomplete="email" inputmode="email" maxlength="200" required />
+                </label>
+              </div>
+              <div data-direct-send>
+                <div class="hp-field" aria-hidden="true">
+                  <label>
+                    Leave this empty
+                    <input name="hp_url" type="text" tabindex="-1" autocomplete="off" />
+                  </label>
+                </div>
+                <button type="submit" class="btn btn-gold w-full" data-send-button>
+                  <span data-send-label>Send me a selection</span> <span class="arrow" aria-hidden="true">→</span>
+                </button>
+                <p class="send-status" data-send-status role="status" aria-live="polite" hidden></p>
+              </div>
+              <p class="selection-promise">One personal reply from {site.email}, {site.replyTime}. No newsletter.</p>
+            </div>
+          </div>
+        </form>
+
+        <button type="button" class="selection-later" data-selection-close>Not now</button>
+      </div>
+
+      <div class="selection-view selection-done" data-selection-done hidden>
+        <span class="selection-check" aria-hidden="true"></span>
+        <p class="selection-eyebrow">Thank you</p>
+        <p class="selection-title" data-selection-thanks tabindex="-1">Your selection is on its way.</p>
+        <p class="selection-lede" data-selection-thanks-text>
+          We will email a few hand-picked options from {site.email}, {site.replyTime}.
+        </p>
+        <button type="button" class="btn w-full" data-selection-close>Close</button>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import '../scripts/selection';
+</script>

@@ -1,0 +1,14 @@
+---
+// Markup from jewelryCardHtml(), shared with the Shortlist page in the browser.
+import { jewelryCardData, type Jewelry } from '../lib/jewelry';
+import { jewelryCardHtml } from '../lib/jewelry-card';
+
+interface Props {
+  item: Jewelry;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { item, headingLevel = 'h3' } = Astro.props;
+---
+
+<Fragment set:html={jewelryCardHtml(jewelryCardData(item), headingLevel)} />

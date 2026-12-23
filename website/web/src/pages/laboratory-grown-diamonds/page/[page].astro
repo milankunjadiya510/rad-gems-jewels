@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SearchPage from '../../../components/SearchPage.astro';
+import { listingPage } from '../../../lib/listing';
+
+// Numbered pages (2, 3, …) so search engines can reach every stone without JavaScript.
+export const getStaticPaths = (() => {
+  const { pages } = listingPage(1);
+  return Array.from({ length: Math.max(0, pages - 1) }, (_, i) => ({ params: { page: String(i + 2) } }));
+}) satisfies GetStaticPaths;
+
+const page = Number(Astro.params.page);
+---
+
+<SearchPage page={page} />

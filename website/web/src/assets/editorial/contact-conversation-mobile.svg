@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520">
+  <defs><radialGradient id="mobile-globe"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8d3c8"/></radialGradient><filter id="mobile-contact-shadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="15" stdDeviation="15" flood-color="#0E1116" flood-opacity=".17"/></filter></defs>
+  <rect width="600" height="520" rx="18" fill="#F6F3EC"/>
+  <circle cx="218" cy="280" r="165" fill="url(#mobile-globe)" stroke="#0E1116" stroke-width="5"/>
+  <ellipse cx="218" cy="280" rx="72" ry="165" fill="none" stroke="#5B616B" stroke-width="3" opacity=".5"/>
+  <path d="M53 280 H383 M82 210 H354 M82 350 H354" stroke="#5B616B" stroke-width="3" opacity=".4"/>
+  <path d="M222 318 C316 205 403 193 503 206 M222 318 C315 387 405 393 505 347" fill="none" stroke="#A57A2F" stroke-width="5" stroke-dasharray="9 10"/>
+  <circle cx="222" cy="318" r="17" fill="#A57A2F"/><circle cx="222" cy="318" r="6" fill="#F6F3EC"/>
+  <g filter="url(#mobile-contact-shadow)" transform="translate(380 123) rotate(5 80 140)">
+    <rect width="160" height="280" rx="26" fill="#0E1116"/><rect x="12" y="15" width="136" height="250" rx="18" fill="#fff"/><rect x="56" y="23" width="48" height="7" rx="4" fill="#0E1116"/>
+    <circle cx="80" cy="115" r="48" fill="#0E1116"/><path d="M55 82 C60 78 66 82 69 90 L76 104 C79 111 74 116 69 120 C76 134 87 144 101 150 C106 145 110 140 117 143 L128 148 C137 152 139 159 134 166 C126 178 113 183 100 179 C72 170 49 147 40 120 C35 105 43 91 55 82 Z" fill="#D9B877"/>
+    <rect x="44" y="204" width="72" height="25" rx="13" fill="#0E1116"/>
+  </g>
+</svg>

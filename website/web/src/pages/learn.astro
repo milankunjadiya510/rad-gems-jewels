@@ -1,0 +1,206 @@
+---
+// Learn hub: links only; the teaching lives in the guides (src/lib/guides.ts).
+import Faq from '../components/Faq.astro';
+import GuideRow from '../components/learn/GuideRow.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../config/site';
+import { generalMessage, whatsappLink } from '../lib/enquiry';
+import { GLOSSARY } from '../lib/glossary';
+import { getGuides, guidePath, guidesInTopic, readMinutes, START_HERE, TOPICS } from '../lib/guides';
+import { breadcrumbJsonLd, organizationRef } from '../lib/listing';
+import { RING_SIZER_PATH } from '../lib/ring-sizes';
+import { withBase } from '../lib/url';
+import '../styles/learn.css';
+
+const guides = getGuides();
+const bySlug = new Map(guides.map((g) => [g.slug, g]));
+const start = START_HERE.map((slug) => bySlug.get(slug)!).filter(Boolean);
+const topics = TOPICS.map((t) => ({ ...t, guides: guidesInTopic(guides, t.id) })).filter((t) => t.guides.length);
+const shelves = topics.filter((t) => t.id !== 'trade');
+const trade = topics.find((t) => t.id === 'trade');
+
+const origin = (Astro.site ?? Astro.url).origin;
+const faqs: Array<[string, string]> = [
+  ['Is every stone on this site a laboratory-grown diamond?', 'Yes. We sell laboratory-grown diamonds grown by CVD, and gold or silver jewelry set with them. Each stone page and grading report states the growth method and any treatment.'],
+  ['Where should I start?', `With the three guides at the top of this page: what a CVD laboratory-grown diamond is, the 4Cs, and how to read an IGI report. Together they take about ${start.reduce((n, g) => n + readMinutes(g), 0)} minutes.`],
+  ['How do I check a grading report?', 'Enter the report number on IGI’s own website, then match the number, weight, measurements and grades with the stone page. The same number is laser-inscribed on the girdle.'],
+  ['Can someone help me choose?', `Yes. Send the stock number or your question on WhatsApp. Our team in Surat replies ${site.replyTime}.`],
+];
+const tools: Array<{ label: string; title: string; text: string; href: string; external?: boolean }> = [
+  { label: 'Glossary', title: `${GLOSSARY.length} terms, explained`, text: 'Girdle, HUID, as grown, sieve size: every word on a report or product page.', href: '/learn/glossary/' },
+  { label: 'Ring size', title: 'Ring size chart', text: 'US, UK, European and Indian sizes, and how to measure at home.', href: '/learn/ring-size-guide/' },
+  { label: 'Print at home', title: 'Printable ring sizer', text: 'A paper strip and circles, printed at actual size.', href: RING_SIZER_PATH },
+  { label: 'Verify', title: 'Check an IGI report', text: 'Enter the report number on IGI’s website.', href: 'https://www.igi.org/Verify-Your-Report/', external: true },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Learn about laboratory-grown diamonds',
+    description: 'Guides to laboratory-grown diamonds (CVD): how they are grown, the 4Cs, grading reports, jewelry, ordering and care.',
+    url: new URL(withBase('/learn/'), origin).href,
+    publisher: organizationRef(origin),
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: guides.length,
+      itemListElement: topics.flatMap((t) => t.guides).map((g, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: g.title,
+        url: new URL(withBase(guidePath(g.slug)), origin).href,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  breadcrumbJsonLd([['Home', '/'], ['Learn', '/learn/']], origin),
+];
+---
+
+<Base
+  title="Learn about laboratory-grown diamonds (CVD)"
+  description="Short, clear guides to laboratory-grown diamonds: CVD growth, the 4Cs, IGI reports, treatment, jewelry, ordering and care, from our Surat workshop."
+  jsonLd={jsonLd}
+>
+<div class="lux learn">
+  <section class="page-hero learn-hero">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page">Learn</span>
+      </nav>
+      <div class="learn-hero-grid">
+        <div class="hero-in min-w-0">
+          <p class="eyebrow">Learn</p>
+          <h1 class="title-xl mt-4">Learn about laboratory-grown diamonds</h1>
+          <p class="lede mt-5 max-w-xl">
+            Short, plain guides from our Surat workshop: how a laboratory-grown diamond is grown, how to choose one, and how to
+            buy and care for it.
+          </p>
+          <ul class="learn-facts" aria-label="In this section">
+            <li><strong>{guides.length}</strong> guides</li>
+            <li><strong>{topics.length}</strong> topics</li>
+            <li><strong>{GLOSSARY.length}</strong> glossary terms</li>
+          </ul>
+        </div>
+
+        <section class="learn-start" aria-labelledby="start-heading">
+          <p class="learn-start-label">New here?</p>
+          <h2 id="start-heading" class="learn-start-title">Start with these three</h2>
+          <ol class="learn-start-list">
+            {start.map((g, i) => (
+              <li>
+                <a href={withBase(guidePath(g.slug))}>
+                  <span class="learn-start-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="learn-start-text">
+                    <span class="learn-start-name">{g.short}</span>
+                    <span class="learn-start-meta">{readMinutes(g)} min read</span>
+                  </span>
+                  <span class="learn-start-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <nav class="toc-bar" aria-label="Topics">
+    <ul class="wrap toc-pills" data-toc>
+      {topics.map((t, i) => (
+        <li><a href={`#${t.id}`}><span class="toc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{t.label}</a></li>
+      ))}
+      <li><a href="#tools"><span class="toc-num" aria-hidden="true">{String(topics.length + 1).padStart(2, '0')}</span>Tools</a></li>
+      <li><a href="#questions"><span class="toc-num" aria-hidden="true">{String(topics.length + 2).padStart(2, '0')}</span>Questions</a></li>
+    </ul>
+  </nav>
+
+  <div class="wrap">
+    {shelves.map((t, i) => (
+      <section id={t.id} class="learn-topic scroll-mt-28" aria-labelledby={`${t.id}-heading`}>
+        <header class="learn-topic-head">
+          <p class="learn-topic-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</p>
+          <h2 id={`${t.id}-heading`} class="learn-topic-title">{t.title}</h2>
+          <p class="learn-topic-blurb">{t.blurb}</p>
+          <p class="learn-topic-count">{t.guides.length} guides</p>
+        </header>
+        <ul class="learn-rows">
+          {t.guides.map((g) => <GuideRow guide={g} />)}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  {trade && (
+    <section id="trade" class="learn-trade scroll-mt-28" aria-labelledby="trade-heading">
+      <div class="wrap learn-trade-grid">
+        <div>
+          <p class="eyebrow learn-trade-eyebrow">{trade.label}</p>
+          <h2 id="trade-heading" class="learn-trade-title">{trade.title}</h2>
+          <p class="learn-trade-blurb">
+            Certified stones and small sizes by sieve, cut in our own workshop, with a trade price list in US$ per carat.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a class="btn btn-gold" href={withBase('/for-jewelers/')}>Trade prices and stock</a>
+          </div>
+        </div>
+        <ul class="learn-trade-list">
+          {trade.guides.map((g) => (
+            <li>
+              <a href={withBase(guidePath(g.slug))}>
+                <h3 class="learn-trade-name">{g.title}</h3>
+                <span class="learn-trade-desc">{g.description}</span>
+                <span class="learn-trade-meta">{readMinutes(g)} min read <span aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <div class="wrap">
+    <section id="tools" class="learn-block scroll-mt-28" aria-labelledby="tools-heading">
+      <p class="eyebrow">Tools and resources</p>
+      <h2 id="tools-heading" class="title-lg mt-4">Look it up, measure it, check it</h2>
+      <ul class="learn-tools learn-tools-4">
+        {tools.map((tool) => (
+          <li>
+            <a
+              class="learn-tool"
+              href={tool.external ? tool.href : withBase(tool.href)}
+              target={tool.external ? '_blank' : undefined}
+              rel={tool.external ? 'noopener' : undefined}
+            >
+              <span class="learn-tool-label">{tool.label}</span>
+              <h3 class="learn-tool-title">{tool.title}</h3>
+              <span class="learn-tool-text">{tool.text}</span>
+              <span class="learn-tool-arrow" aria-hidden="true">{tool.external ? '↗' : '→'}</span>
+              {tool.external && <span class="sr-only">(opens IGI’s website in a new tab)</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="questions" class="learn-block learn-questions scroll-mt-28" aria-labelledby="questions-heading">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2 id="questions-heading" class="title-lg mt-4">Still not sure?</h2>
+        <p class="mt-4 max-w-sm">Send the stock number or your question. Our team in Surat answers {site.replyTime}.</p>
+        <a class="btn btn-wa mt-6" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+      <Faq items={faqs} />
+    </section>
+
+    <p class="learn-sources">
+      Facts in these guides follow IGI’s published report descriptions and India’s BIS standard IS 19469:2025 for
+      laboratory-grown diamonds. Always check a stone against its own report on <a href="https://www.igi.org/Verify-Your-Report/" target="_blank" rel="noopener">IGI’s website</a>.
+    </p>
+  </div>
+</div>
+</Base>

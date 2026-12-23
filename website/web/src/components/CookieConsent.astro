@@ -1,0 +1,28 @@
+---
+// Google Analytics loads only after "Accept"; live domain builds with site.googleTagId only.
+import { site } from '../config/site';
+import { directSendOn } from '../lib/direct-send';
+import { withBase } from '../lib/url';
+
+const on = directSendOn(Astro.site) && Boolean(site.googleTagId);
+---
+
+{
+  on && (
+    <section class="consent" data-consent data-tag-id={site.googleTagId} aria-label="Analytics cookies" hidden>
+      <p class="consent-title">Analytics cookies</p>
+      <p class="consent-text">
+        With your permission, Google Analytics sets cookies so we can see which pages help buyers. We never use them for advertising.{' '}
+        <a href={withBase('/policies/privacy/#website')}>Privacy policy</a>
+      </p>
+      <div class="consent-actions">
+        <button type="button" class="btn btn-gold" data-consent-accept>Accept</button>
+        <button type="button" class="btn" data-consent-decline>Decline</button>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import '../scripts/consent';
+</script>

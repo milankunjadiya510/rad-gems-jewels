@@ -1,0 +1,234 @@
+---
+// Schema author is the company: the site names no people.
+import Faq from '../../components/Faq.astro';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Illustration from '../../components/Illustration.astro';
+import CvdProcess from '../../assets/editorial/learn-cvd-process.svg';
+import CvdProcessMobile from '../../assets/editorial/learn-cvd-mobile.svg';
+import ReportCheck from '../../assets/editorial/learn-report-check.svg';
+import ReportCheckMobile from '../../assets/editorial/learn-report-mobile.svg';
+import { guidePhoto } from '../../lib/photos';
+import { site } from '../../config/site';
+import { generalMessage, whatsappLink } from '../../lib/enquiry';
+import { getGuides, guidePath, guidesInTopic, readMinutes, topicOf, type Block, type Guide } from '../../lib/guides';
+import { breadcrumbJsonLd, organizationRef } from '../../lib/listing';
+import { esc } from '../../lib/render';
+import { withBase } from '../../lib/url';
+import '../../styles/learn.css';
+
+export const getStaticPaths = (() => getGuides().map((guide) => ({ params: { guide: guide.slug }, props: { guide } }))) satisfies GetStaticPaths;
+
+const { guide } = Astro.props as { guide: Guide };
+const photo = guidePhoto(guide.slug);
+const all = getGuides();
+const topic = topicOf(guide.topic);
+const siblings = guidesInTopic(all, guide.topic);
+const at = siblings.findIndex((g) => g.slug === guide.slug);
+const prev = at > 0 ? siblings[at - 1] : undefined;
+const next = at < siblings.length - 1 ? siblings[at + 1] : undefined;
+const related = guide.related
+  .map((slug) => all.find((g) => g.slug === slug))
+  .filter((g): g is Guide => Boolean(g) && g!.slug !== prev?.slug && g!.slug !== next?.slug)
+  .slice(0, 3);
+const origin = (Astro.site ?? Astro.url).origin;
+const url = new URL(withBase(guidePath(guide.slug)), origin).href;
+const dateText = (d: string) =>
+  new Date(`${d}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const contents = [...guide.sections.map((s) => ({ id: s.id, label: s.heading.replace(/^\d+\.\s*/, '') })), { id: 'questions', label: 'Questions' }];
+
+/** **bold** and [text](/path/); everything else escaped. */
+function inline(text: string): string {
+  return esc(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label: string, href: string) =>
+      /^https?:/.test(href)
+        ? `<a class="underline" href="${href}" target="_blank" rel="noopener">${label}</a>`
+        : `<a class="underline" href="${withBase(href)}">${label}</a>`,
+    );
+}
+
+function block(b: Block): string {
+  if (typeof b === 'string') return `<p>${inline(b)}</p>`;
+  if ('list' in b) return `<ul>${b.list.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`;
+  if ('steps' in b) return `<ol>${b.steps.map((i) => `<li>${inline(i)}</li>`).join('')}</ol>`;
+  if ('note' in b) return `<aside class="guide-note">${inline(b.note)}</aside>`;
+  const { caption, head, rows } = b.table;
+  return `<div class="table-scroll"><table class="stock-table guide-table"><caption class="sr-only">${esc(caption)}</caption><thead><tr>${head
+    .map((h) => `<th scope="col">${esc(h)}</th>`)
+    .join('')}</tr></thead><tbody>${rows
+    .map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join('')}</tr>`)
+    .join('')}</tbody></table></div>`;
+}
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: guide.title,
+  description: guide.description,
+  articleSection: topic.title,
+  datePublished: '2026-12-02',
+  dateModified: guide.updated,
+  author: organizationRef(origin),
+  publisher: organizationRef(origin),
+  image: new URL(withBase('/og-image.png'), origin).href,
+  mainEntityOfPage: url,
+};
+// Leave the brand off when it would push the title past 60 characters.
+const suffix = /laboratory-(grown|created) diamond/i.test(guide.title) ? site.brand : `${site.brand}, ${site.descriptor.toLowerCase()}`;
+const appendBrand = guide.title.length + 3 + suffix.length <= 60;
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  // Plain-text answers for search engines.
+  mainEntity: guide.faqs.map(([q, a]) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1') },
+  })),
+};
+---
+
+<Base
+  title={guide.title}
+  appendBrand={appendBrand}
+  description={guide.description}
+  ogType="article"
+  jsonLd={[articleJsonLd, faqJsonLd, breadcrumbJsonLd([['Home', '/'], ['Learn', '/learn/'], [guide.short, guidePath(guide.slug)]], origin)]}
+>
+<div class="lux learn">
+  <div class="guide-progress" aria-hidden="true"></div>
+
+  <section class="page-hero guide-hero">
+    <div class:list={['wrap grid items-center gap-10', { 'md:grid-cols-[1.4fr_1fr]': photo }]}>
+      <div class="hero-in min-w-0">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/learn/')}>Learn</a><span aria-hidden="true">/</span><a href={withBase(`/learn/#${topic.id}`)}>{topic.label}</a>
+        </nav>
+        <p class="eyebrow mt-8">{guide.eyebrow}</p>
+        <h1 class="title-xl mt-4 max-w-4xl">{guide.title}</h1>
+        <p class="lede mt-5 max-w-3xl">{guide.intro}</p>
+        <p class="guide-byline">
+          By <a class="underline" href={withBase('/about/')}>{site.brand}</a>, cutters and polishers in Surat{' · '}{readMinutes(guide)} min read{' · '}Updated <time datetime={guide.updated}>{dateText(guide.updated)}</time>
+        </p>
+      </div>
+      {photo && <Illustration photo={photo} sizes="(min-width: 1280px) 460px, (min-width: 768px) 36vw, 100vw" eager class="mx-auto hidden w-full max-w-md md:block" />}
+    </div>
+  </section>
+
+  <nav class="toc-bar lg:hidden" aria-label="On this page">
+    <ul class="wrap toc-pills" data-toc>
+      {contents.map((c, i) => (
+        <li><a href={`#${c.id}`}><span class="toc-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{c.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="wrap guide-layout">
+    <article class="guide-body min-w-0">
+      <section class="guide-summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="guide-summary-title">In short</h2>
+        <ul>
+          {guide.takeaways.map((t) => <li>{t}</li>)}
+        </ul>
+      </section>
+
+      {guide.sections.map((s) => (
+        <section id={s.id} class="scroll-mt-28" aria-labelledby={`${s.id}-heading`}>
+          <h2 id={`${s.id}-heading`} class="title-lg">{s.heading}</h2>
+          <Fragment set:html={s.blocks.map(block).join('')} />
+          {guide.figure?.after === s.id && guide.figure.kind === 'cvd' && (
+            <figure class="guide-figure">
+              <CvdProcess class="hidden w-full lux-figure border border-line bg-white sm:block" role="img" aria-label="Diagram of carbon-rich gas forming laboratory-grown diamond crystal on a seed inside a CVD chamber" />
+              <CvdProcessMobile class="w-full lux-figure border border-line bg-white sm:hidden" role="img" aria-label="Diagram of laboratory-grown diamond crystal forming on a seed inside a CVD chamber" />
+              <figcaption>Inside a CVD chamber: carbon from the gas settles on the seed, layer by layer.</figcaption>
+            </figure>
+          )}
+          {guide.figure?.after === s.id && guide.figure.kind === 'report' && (
+            <figure class="guide-figure">
+              <ReportCheck class="hidden w-full lux-figure border border-line bg-white sm:block" role="img" aria-label="Diagram of a laboratory-grown diamond grading report with the report number, growth method and treatment highlighted" />
+              <ReportCheckMobile class="w-full lux-figure border border-line bg-white sm:hidden" role="img" aria-label="Diagram of a laboratory-grown diamond grading report with a verification check" />
+              <figcaption>The three lines to check first: the report number, the growth method and the treatment.</figcaption>
+            </figure>
+          )}
+        </section>
+      ))}
+
+      <section id="questions" class="scroll-mt-28" aria-labelledby="questions-heading">
+        <h2 id="questions-heading" class="title-lg">Questions</h2>
+        <Faq items={guide.faqs.map(([q, a]) => [q, inline(a)])} html class="mt-6" />
+      </section>
+    </article>
+
+    <aside class="guide-aside" aria-label="On this page">
+      <div class="guide-aside-inner">
+        <p class="guide-aside-label">On this page</p>
+        <ol class="guide-toc" data-toc>
+          {contents.map((c) => (
+            <li><a href={`#${c.id}`}>{c.label}</a></li>
+          ))}
+        </ol>
+        <a class="link-line mt-6" href={withBase('/learn/glossary/')}>Glossary of terms <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="guide-help">
+          <p>Questions about a stone? Our team in Surat answers on WhatsApp, {site.replyTime}.</p>
+          <a class="btn btn-gold btn-sm mt-4" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="wrap learn-block" aria-labelledby="stock-heading">
+    <p class="eyebrow">From our stock</p>
+    <h2 id="stock-heading" class="title-lg mt-4">Put it into practice</h2>
+    <ul class="learn-tools learn-tools-compact">
+      {guide.shop.map(([label, href, text]) => (
+        <li>
+          <a class="learn-tool" href={withBase(href)}>
+            <h3 class="learn-tool-title">{label}</h3>
+            <span class="learn-tool-text">{text}</span>
+            <span class="learn-tool-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {(prev || next) && (
+    <nav class="wrap guide-pager" aria-label={`More in ${topic.label}`}>
+      {prev ? (
+        <a class="guide-pager-link" href={withBase(guidePath(prev.slug))} rel="prev">
+          <span class="guide-pager-label"><span aria-hidden="true">←</span> Previous in {topic.label}</span>
+          <span class="guide-pager-title">{prev.title}</span>
+        </a>
+      ) : <span />}
+      {next && (
+        <a class="guide-pager-link guide-pager-next" href={withBase(guidePath(next.slug))} rel="next">
+          <span class="guide-pager-label">Next in {topic.label} <span aria-hidden="true">→</span></span>
+          <span class="guide-pager-title">{next.title}</span>
+        </a>
+      )}
+    </nav>
+  )}
+
+  {related.length > 0 && (
+    <section class="wrap learn-block" aria-labelledby="related-heading">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="related-heading" class="title-lg">Keep reading</h2>
+        <a class="link-line" href={withBase('/learn/')}>All guides <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="learn-tools">
+        {related.map((g) => (
+          <li>
+            <a class="learn-tool" href={withBase(guidePath(g.slug))}>
+              <span class="learn-tool-label">{topicOf(g.topic).label}</span>
+              <h3 class="learn-tool-title">{g.title}</h3>
+              <span class="learn-tool-text">{readMinutes(g)} min read</span>
+              <span class="learn-tool-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</div>
+</Base>

@@ -1,0 +1,29 @@
+---
+// "Send message" button, shown only in a build for the live domain (lib/direct-send.ts).
+import { directSendOn } from '../lib/direct-send';
+
+interface Props {
+  label?: string;
+}
+const { label = 'Send message' } = Astro.props;
+const on = directSendOn(Astro.site);
+---
+
+{
+  on && (
+    <div class="direct-send" data-direct-send>
+      {/* Honeypot: robots that fill every field are ignored. */}
+      <div class="hp-field" aria-hidden="true">
+        <label>
+          Leave this empty
+          <input name="hp_url" type="text" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      <button type="submit" class="btn btn-gold w-full" data-send-button>
+        <span data-send-label>{label}</span> <span class="arrow" aria-hidden="true">→</span>
+      </button>
+      <p class="send-status" data-send-status role="status" aria-live="polite" hidden></p>
+      <p class="send-or"><span>or send it yourself</span></p>
+    </div>
+  )
+}

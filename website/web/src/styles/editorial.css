@@ -1,0 +1,129 @@
+/* Editorial layer: unlayered, after global.css and chrome.css, so it wins over "lux". */
+
+:root { --hair: color-mix(in srgb, var(--color-ink) 13%, var(--color-ivory)); --hair-dark: rgb(246 243 236 / 0.14); }
+
+/* Type */
+.display, .title-xl, .title-lg { font-family: var(--font-serif-display); font-weight: 300; letter-spacing: -0.01em; }
+/* Cormorant runs smaller than Jost, so the scale steps up. */
+.display { font-size: clamp(3.1rem, 7vw, 6.4rem); line-height: 0.96; }
+.title-xl { font-size: clamp(2.5rem, 5vw, 4.1rem); line-height: 1.02; }
+.title-lg { font-size: clamp(2.05rem, 3.4vw, 2.95rem); line-height: 1.06; }
+:is(.display, .title-xl, .title-lg) em { color: var(--color-seed-gold); font-style: italic; }
+.on-dark :is(.display, .title-xl, .title-lg) em { color: var(--color-light-gold); }
+:is(.tile, .lux-card, .lux-step, .lux-panel, .lux-dark) > :is(h2, h3), :is(.tile, .lux-card, .lux-step) > div > :is(h2, h3), .stone-title { font-family: var(--font-serif-display); font-weight: 300; letter-spacing: 0; }
+:is(.tile, .lux-step) > :is(h2, h3), :is(.tile, .lux-step) > div > :is(h2, h3) { font-size: clamp(1.6rem, 2.2vw, 1.95rem); line-height: 1.1; }
+.stone-title { font-size: 1.4rem; line-height: 1.1; }
+.tile-num { color: var(--color-seed-gold); font-size: 0.7rem; letter-spacing: 0.16em; }
+
+/* Top of inner pages */
+.page-hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(2.5rem, 5vw, 4.5rem); border-bottom: 1px solid var(--hair); background: var(--color-ivory); }
+.lux picture img, .lux-figure, .lux .gallery-main { border-radius: 0; }
+
+/* Feature tiles */
+.tile, .lux .tile { overflow: visible; padding-inline: 0; padding-bottom: 0.5rem; border: 0; border-top: 1px solid var(--hair); border-radius: 0; background: transparent; box-shadow: none; }
+.tile::before { content: ""; position: absolute; top: -1px; left: 0; width: 100%; height: 1px; background: var(--color-seed-gold); transform: scaleX(0); transform-origin: left; transition: transform 0.7s var(--ease-lux); }
+.tile:hover { transform: none; border-color: var(--hair); box-shadow: none; }
+a.tile:hover::before, .tile:has(a):hover::before { transform: scaleX(1); }
+a.tile :is(h2, h3) { transition: transform 0.6s var(--ease-lux); }
+a.tile:hover :is(h2, h3) { transform: translateX(0.35rem); font-style: italic; }
+.lux-num:hover { transform: none; }
+
+/* Steps and quotes */
+.lux-step { padding-inline: 0; border: 0; border-top: 1px solid var(--hair-dark); border-radius: 0; background: none; }
+.lux-step:hover { border-color: var(--color-light-gold); transform: none; }
+.lux-quote { padding-inline: 0; border: 0; border-radius: 0; background: none; }
+
+/* Panels */
+.lux-card, .sizer-sheet, .lux .keypoints, .lux .empty, .lux :is(.filter-panel, .pdp-size, .cert-panel, .price-panel, .spec-panel, .trust-row, .table-scroll) { border-color: var(--hair); border-radius: 0; background: #fff; box-shadow: none; }
+.lux .empty { border-style: solid; }
+.lux .dd-panel { border-radius: 0.25rem; }
+.lux .bulk-bar { border-radius: 0; background: var(--color-ink); }
+.lux .craft-note { border-radius: 0; background: none; box-shadow: none; }
+.craft-note { padding: 0.25rem 0 0.25rem 1.25rem; background: none; }
+
+/* "In brief" */
+.keypoints, .lux .keypoints { padding: 1.5rem 0 0; border: 0; border-top: 1px solid var(--hair); background: transparent; box-shadow: none; }
+.keypoints::before { left: 0; }
+
+/* Key facts and the size table */
+.keyfacts { gap: 0; border-block: 1px solid var(--hair); }
+.keyfacts > div, .lux .keyfacts > div { border: 0; border-left: 1px solid var(--hair); border-radius: 0; background: transparent; }
+.keyfacts > div:first-child { border-left: 0; }
+.keyfacts dd { font-family: var(--font-serif-display); font-size: 1.5rem; font-weight: 300; }
+.lux .pdp-size dl > div { border-radius: 0; }
+.lux .promise-list li { border-radius: 0; }
+
+/* Product cards */
+.lux .stone-card, .stone-card { border-color: var(--hair); border-radius: 0; }
+.lux .stone-card:hover { border-color: color-mix(in srgb, var(--color-seed-gold) 55%, var(--hair)); box-shadow: 0 30px 60px -48px rgb(14 17 22 / 0.45); }
+
+/* Questions */
+.faq { gap: 0; border-top: 1px solid var(--hair); }
+.faq details, .faq details[open] { border: 0; border-bottom: 1px solid var(--hair); border-radius: 0; background: transparent; box-shadow: none; }
+.faq summary { padding-inline: 0; border-radius: 0; font-family: var(--font-serif-display); font-size: 1.35rem; font-weight: 300; line-height: 1.25; }
+.faq details[open] summary { font-style: italic; }
+.faq-a { padding-inline: 0; }
+
+/* Calls to action before the footer */
+.lux-panel { padding-inline: 0; border: 0; border-block: 1px solid var(--hair); border-radius: 0; background: transparent; }
+/* Dark panel */
+.lux-dark { border: 0; border-radius: 0; background: var(--chrome-ink); }
+
+/* Contact rows */
+.foot-actions { gap: 0; border-top: 1px solid var(--fa-line, var(--hair-dark)); }
+.foot-action, :is(.menu-panel, .on-light) .foot-action:not(.is-primary), .foot-action.is-primary { --fa-line: var(--hair-dark); padding: 1.05rem 0; border: 0; border-bottom: 1px solid var(--fa-line); border-radius: 0; background: transparent; color: var(--color-ivory); }
+:is(.menu-panel, .on-light, .lux-panel) .foot-actions, :is(.menu-panel, .on-light, .lux-panel) .foot-action, :is(.menu-panel, .on-light, .lux-panel) .foot-action.is-primary { --fa-line: var(--hair); color: var(--color-ink); }
+.foot-action:hover, .foot-action.is-primary:hover, :is(.menu-panel, .on-light) .foot-action:not(.is-primary):hover { background: transparent; transform: none; }
+.foot-action .foot-action-title { transition: transform 0.5s var(--ease-lux); }
+.foot-action:hover .foot-action-title { transform: translateX(0.3rem); }
+.foot-action-icon, :is(.menu-panel, .on-light) .foot-action:not(.is-primary) .foot-action-icon { border-color: currentColor; background: transparent; color: inherit; opacity: 0.85; }
+.foot-action.is-primary .foot-action-icon { border-color: var(--color-light-gold); background: var(--color-light-gold); color: var(--color-ink); opacity: 1; }
+.foot-action-arrow { color: var(--color-seed-gold); }
+.lux-dark .foot-action-arrow, .site-footer .foot-action-arrow { color: var(--color-light-gold); }
+
+/* Text-only panels open up; panels with a form, table or list keep their box. */
+.lux-card:not(:has(form, input, select, textarea, table, .lux-dl)) { padding-inline: 0; border: 0; border-top: 1px solid var(--hair); background: transparent; }
+.lux-num .tile-num, .lux-num > span:first-child { color: var(--color-seed-gold); }
+.lux-num > span:first-child { font-family: var(--font-serif-display); }
+
+/* Product page promises and trust points */
+.promise-list { gap: 0; border-top: 1px solid var(--hair); }
+.promise-list li, .lux .promise-list li { padding-inline: 0; border: 0; border-bottom: 1px solid var(--hair); background: transparent; }
+.lux .trust-row { padding-inline: 0; border: 0; border-block: 1px solid var(--hair); background: transparent; }
+
+/* Custom design brief */
+.brief-card { border-color: var(--hair); border-radius: 0; box-shadow: none; }
+
+/* Lining figures in the serif headings, so "1.75 ct" never reads "ı.75". */
+h1, h2, h3, .display, .title-xl, .title-lg, .stone-title, .keyfacts dd, .ft-big-label, .selection-title { font-variant-numeric: lining-nums tabular-nums; }
+
+/* Contact page: the email address stays on one line in the four-column row. */
+@media (min-width: 1024px) {
+  .tile > h2:has(> a[href^="mailto:"]) { font-size: clamp(1.3rem, 2.4vw - 0.2rem, 1.75rem); }
+}
+
+/* Phones: two product cards a row, with secondary lines and the second button hidden. The home rail keeps its large cards. */
+@media (max-width: 639px) {
+  .stone-grid:not(.h-rail) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .stone-grid:not(.h-rail) .stone-media { aspect-ratio: 1; }
+  .stone-grid:not(.h-rail) :is(.stone-spec, .is-stone .stone-kind, .stone-colors, .stone-actions .btn-wa ~ .btn, .jw-foot .card-cta, .cert-tag) { display: none; }
+  /* The certificate moves from the picture into the text line, where screen readers already read it. */
+  .stone-grid:not(.h-rail) .stone-meta .sr-only { position: static; display: inline; width: auto; height: auto; margin: 0; padding: 0; overflow: visible; clip: auto; clip-path: none; white-space: normal; }
+  .stone-grid:not(.h-rail) .stone-body { gap: 0.4rem; padding: 0.75rem 0.7rem 0.85rem; }
+  .stone-grid:not(.h-rail) .stone-head { gap: 0.25rem; }
+  .stone-grid:not(.h-rail) .stone-title { font-size: 1.15rem; line-height: 1.12; }
+  .stone-grid:not(.h-rail) .stone-kind { font-size: 0.75rem; line-height: 1.4; letter-spacing: 0.01em; text-transform: none; }
+  .stone-grid:not(.h-rail) .stone-price { font-size: 1rem; }
+  .stone-grid:not(.h-rail) .per-ct { display: block; font-size: 0.75rem; }
+  .stone-grid:not(.h-rail) .stone-grades { display: grid; grid-template-columns: none; grid-auto-flow: row; gap: 0; }
+  .stone-grid:not(.h-rail) .stone-grades div { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 0.4rem; padding: 0.2rem 0; border-bottom: 1px solid var(--hair); border-radius: 0; background: none; }
+  .stone-grid:not(.h-rail) .stone-grades dt { letter-spacing: 0.02em; text-transform: none; }
+  .stone-grid:not(.h-rail) .stone-grades dd { font-size: 0.8125rem; text-align: right; }
+  .stone-grid:not(.h-rail) :is(.badge, .photo-tag) { padding: 0.15rem 0.45rem; letter-spacing: 0.02em; text-transform: none; }
+  .stone-grid:not(.h-rail) :is(.stone-tags, .badge:not(.stone-tags .badge)) { top: 0.5rem; left: 0.5rem; }
+  .stone-grid:not(.h-rail) .badge-new { left: auto; right: 0.5rem; }
+  .stone-grid:not(.h-rail) .photo-tag { left: 0.5rem; bottom: 0.5rem; }
+  .stone-grid:not(.h-rail) .stone-meta { font-size: 0.6875rem; line-height: 1.45; }
+  .stone-grid:not(.h-rail) .jw-foot { padding-top: 0.5rem; border-top: 0; }
+  .stone-grid:not(.h-rail) .stone-actions { padding-top: 0.6rem; }
+}

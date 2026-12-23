@@ -1,0 +1,155 @@
+---
+import { withBase } from '../lib/url';
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+import { directSendOn, selectionOn } from '../lib/direct-send';
+import { generalMessage, whatsappLink } from '../lib/enquiry';
+import { CATEGORIES, getJewelry, type Category } from '../lib/jewelry';
+import { categoryPagePath, shapePagePath } from '../lib/landing';
+import { SHAPE_IDS, SHAPE_LABELS } from '../lib/shapes';
+
+const usedCategories = (Object.keys(CATEGORIES) as Category[]).filter((c) => getJewelry().some((j) => j.category === c));
+const columns = [
+  {
+    title: 'Laboratory-grown diamonds',
+    links: [
+      ['Search all stones', '/laboratory-grown-diamonds/'],
+      ...SHAPE_IDS.slice(0, 6).map((s) => [`${SHAPE_LABELS[s]} cut`, shapePagePath(s)]),
+      ['Your shortlist', '/shortlist/'],
+      ['Compare stones', '/compare/'],
+    ],
+  },
+  {
+    title: 'Jewelry',
+    links: [
+      ['All designs', '/jewelry/'],
+      ...usedCategories.slice(0, 5).map((c) => [CATEGORIES[c], categoryPagePath(c)]),
+      ...(usedCategories.includes('watches') ? [['Watches', categoryPagePath('watches')]] : []),
+      ['Custom design', '/custom-design/'],
+    ],
+  },
+  {
+    title: 'Help',
+    links: [
+      ['Guides', '/learn/'],
+      ['How ordering works', '/learn/how-ordering-works/'],
+      ['Ring size guide', '/learn/ring-size-guide/'],
+      ['International orders', '/international-orders/'],
+      ['For jewelers', '/for-jewelers/'],
+      ['Contact', '/contact/'],
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      ['Our story', '/about/'],
+      ['Policies', '/policies/'],
+      ['Shipping', '/policies/shipping/'],
+      ['Returns', '/policies/returns/'],
+      ['Warranty', '/policies/warranty/'],
+      ['Privacy', '/policies/privacy/'],
+      ['Terms', '/policies/terms/'],
+    ],
+  },
+];
+const payments = [...site.paymentMethods.international, ...site.paymentMethods.india.map((m) => m[0].toUpperCase() + m.slice(1))];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <section class="wrap ft-cta" aria-labelledby="footer-cta-heading">
+    <div data-reveal>
+      <p class="eyebrow">Private buyers and jewelers</p>
+      <h2 id="footer-cta-heading" class="ft-cta-title">
+        Find the laboratory-grown diamond <em>that feels like yours.</em>
+      </h2>
+    </div>
+    <div class="ft-cta-side" data-reveal style="--d:1">
+      <p class="ft-cta-lede">Send a stock number, a shape or a sketch. Our team in Surat replies {site.replyTime}.</p>
+      <div class="ft-cta-links">
+        <a class="ft-big-link" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+          <span class="ft-big-label">WhatsApp</span>
+          <span class="ft-big-sub">Photos, videos and quotes</span>
+          <span class="ft-big-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="ft-big-link" href={`mailto:${site.email}`}>
+          <span class="ft-big-label">Email</span>
+          <span class="ft-big-sub">Written quotes and long lists</span>
+          <span class="ft-big-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <ul class="ft-facts">
+        <li>IGI report on request</li>
+        <li>Insured shipping worldwide</li>
+        <li>Cut in our Surat workshop</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- gap-6 keeps the logo's clear space. -->
+  <div class="wrap ft-main">
+    <div class="ft-brand">
+      <Logo variant="signature" tone="reversed" height={44} />
+      <p class="ft-heritage">{site.heritage.replace(/\.$/, '')}<span class="text-light-gold">.</span></p>
+      <dl class="ft-contact">
+        <div>
+          <dt>Call or WhatsApp</dt>
+          <dd><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></dd>
+        </div>
+        <div>
+          <dt>Email</dt>
+          <dd class="[overflow-wrap:anywhere]"><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </div>
+        <div>
+          <dt>Hours</dt>
+          <dd>{site.hours}</dd>
+        </div>
+      </dl>
+    </div>
+    <nav class="ft-cols" aria-label="Footer">
+      {
+        columns.map((col) => (
+          <div>
+            <p class="ft-col-title">{col.title}</p>
+            <ul class="ft-links">
+              {col.links.map(([label, href]) => (
+                <li>
+                  <a href={withBase(href)}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+
+  <!-- Payment methods as words, no card or wallet logos. -->
+  <div class="wrap ft-bottom">
+    <div class="ft-pay">
+      <p class="ft-col-title">Ways to pay</p>
+      <p aria-label="Payment methods, accepted after we confirm your order">
+        {payments.map((m, i) => (
+          <Fragment>{i > 0 && <span class="ft-dot" aria-hidden="true">·</span>}{m}</Fragment>
+        ))}
+      </p>
+      <a class="ft-pay-link" href={withBase('/international-orders/')}>Full payment in advance, after we confirm your order <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="ft-legal">
+      <p>© {year} {site.legalName} · Surat, Gujarat, India · GSTIN {site.gstin}{!site.iec.includes('[') && ` · IEC ${site.iec}`}</p>
+      <p>Every stone we sell is a laboratory-grown diamond (CVD), cut and polished in our Surat workshop.</p>
+      {(selectionOn(Astro.site, Astro.url.pathname) || (directSendOn(Astro.site) && site.googleTagId)) && (
+        <p class="flex flex-wrap gap-x-6 gap-y-2">
+          {selectionOn(Astro.site, Astro.url.pathname) && (
+            <button type="button" class="link-btn js-selection-open">Get a private selection</button>
+          )}
+          {directSendOn(Astro.site) && site.googleTagId && (
+            <button type="button" class="link-btn js-cookie-settings">Cookie settings</button>
+          )}
+        </p>
+      )}
+    </div>
+  </div>
+
+  <p class="ft-mark" aria-hidden="true">{site.tagline.replace(/\.$/, '')}<em>.</em></p>
+</footer>

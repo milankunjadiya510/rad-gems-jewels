@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+.kiro/artifacts/
+.kiro/settings/
+*.zip
+.tmp*/
+.DS_Store
+.env
+.env.*

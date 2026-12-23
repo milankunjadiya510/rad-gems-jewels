@@ -1,0 +1,155 @@
+---
+import ActionRow from '../../../components/ActionRow.astro';
+import { withBase } from '../../../lib/url';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../../layouts/Base.astro';
+import Illustration from '../../../components/Illustration.astro';
+import { categoryPhoto, SIDE_SIZES } from '../../../lib/photos';
+import JewelryCard from '../../../components/JewelryCard.astro';
+import PartnerCraft from '../../../components/PartnerCraft.astro';
+import { site } from '../../../config/site';
+import { generalMessage, whatsappLink } from '../../../lib/enquiry';
+import { paymentText } from '../../../lib/format';
+import { CATEGORIES, getJewelry, inCategory, jewelryPath, type Category } from '../../../lib/jewelry';
+import { CATEGORY_COPY, categoryPagePath } from '../../../lib/landing';
+import { breadcrumbJsonLd } from '../../../lib/listing';
+import { jewelryCollectionPath, liveJewelryCollections } from '../../../lib/collections';
+import { jewelryImagePath } from '../../../lib/product-image';
+
+export const getStaticPaths = (() => {
+  const items = getJewelry();
+  return (Object.keys(CATEGORIES) as Category[])
+    .filter((c) => items.some((i) => i.category === c))
+    .map((category) => ({ params: { category } }));
+}) satisfies GetStaticPaths;
+
+const category = Astro.params.category as Category;
+const label = CATEGORIES[category];
+const copy = CATEGORY_COPY[category];
+// [path, link text].
+const guide: [string, string] =
+  category === 'engagement-rings'
+    ? ['/learn/engagement-ring-guide/', 'Read our engagement ring guide']
+    : category === 'mangalsutras'
+      ? ['/learn/mangalsutra-guide/', 'Read our mangalsutra guide']
+      : ['/learn/gold-karats-hallmark-huid/', 'Gold karats, the BIS hallmark and HUID, explained'];
+const origin = (Astro.site ?? Astro.url).origin;
+const all = getJewelry();
+const items = all.filter((i) => inCategory(i, category)).sort((a, b) => a.order - b.order);
+const others = (Object.keys(CATEGORIES) as Category[]).filter((c) => c !== category && all.some((i) => i.category === c));
+const from = Math.min(...items.map((i) => i.priceUsd.total));
+const baseDescription = `${copy.intro} ${items.length} ${items.length === 1 ? 'design' : 'designs'}, from US$${from.toLocaleString('en-US')}.`;
+// Shipping line added only if the description stays within 160 characters.
+const description = baseDescription.length + 33 <= 160 ? `${baseDescription} Free insured shipping worldwide.` : baseDescription;
+const hasSilver = items.some((i) => i.metal === 'silver');
+const hasGold = items.some((i) => i.metal !== 'silver');
+const hallmark =
+  category === 'watches'
+    ? 'Gold watch cases are hallmarked; the marks on each watch are confirmed with its quote.'
+    : hasGold && hasSilver
+      ? 'Gold pieces carry the BIS hallmark with an HUID, which is on your invoice; silver pieces carry the BIS hallmark.'
+      : hasSilver
+        ? 'Every piece carries the BIS hallmark.'
+        : 'Every piece carries the BIS hallmark with an HUID, which is on your invoice.';
+
+const itemList = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: copy.heading,
+  numberOfItems: items.length,
+  itemListElement: items.map((item, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    url: new URL(jewelryPath(item), origin).href,
+    name: item.name,
+  })),
+};
+---
+
+<Base
+  title={copy.heading}
+  description={description}
+  image={jewelryImagePath(category)}
+  imageAlt={`Drawing of ${label.toLowerCase()} set with laboratory-grown diamonds`}
+  jsonLd={[
+    breadcrumbJsonLd(
+      [
+        ['Home', '/'],
+        ['Jewelry', '/jewelry/'],
+        [label, categoryPagePath(category)],
+      ],
+      origin,
+    ),
+    itemList,
+  ]}
+>
+<div class="lux">
+  <section class="page-hero">
+    <div class="wrap grid items-center gap-10 md:grid-cols-[1.4fr_1fr]">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/jewelry/')}>Jewelry</a><span aria-hidden="true">/</span><span aria-current="page">{label}</span>
+        </nav>
+        <p class="eyebrow mt-8">Fine jewelry · {label}</p>
+        <h1 class="title-xl mt-4">{copy.heading}</h1>
+        <p class="lede mt-5 max-w-2xl">{copy.intro}</p>
+      </div>
+      <Illustration photo={categoryPhoto(category)} sizes={SIDE_SIZES} aspect="aspect-square" eager class="mx-auto hidden w-full max-w-xs md:block" />
+    </div>
+  </section>
+
+  <section class="wrap mt-12">
+    <PartnerCraft variant="compact" class="mb-10 max-w-3xl" />
+    <h2 class="text-2xl">{items.length} {items.length === 1 ? 'design' : 'designs'}</h2>
+    <div class="stone-grid mt-6">
+      {items.map((item) => <JewelryCard item={item} />)}
+    </div>
+    <nav class="mt-8" aria-label="More jewelry">
+      <ul class="flex flex-wrap gap-2">
+        {liveJewelryCollections().map((c) => <li><a class="filter-btn inline-block no-underline" href={jewelryCollectionPath(c)}>{c.label}</a></li>)}
+      </ul>
+    </nav>
+  </section>
+
+  <section class="wrap mt-16 grid gap-10 md:grid-cols-2" aria-labelledby="how-heading">
+    <div>
+      <h2 id="how-heading" class="title-lg">How ordering works</h2>
+      <ol class="mt-5 list-decimal space-y-2 pl-5">
+        <li>Choose a design and send it to us on WhatsApp or by email, with the metal and size if you know them.</li>
+        <li>We confirm the design, size and price with you in writing.</li>
+        <li>Once you confirm, you pay in full by {paymentText()}.</li>
+        <li>We ship by insured courier; tell us if you prefer a particular service.</li>
+      </ol>
+    </div>
+    <ul class="space-y-3 md:pt-14">
+      <li><strong>Made to order by our partners:</strong> {site.makingTime}. Pieces marked ready to ship are dispatched in {site.dispatchTime}.</li>
+      <li><strong>Hallmark:</strong> {hallmark}</li>
+      <li><strong>Shipping:</strong> free insured shipping worldwide.</li>
+      <li><strong>Your choice of stone:</strong> ask for a laboratory-grown diamond from <a href={withBase('/laboratory-grown-diamonds/')}>our loose stock</a> for the center stone.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section">
+    <div class="lux-panel on-light" data-reveal>
+      <div>
+        <p class="eyebrow">Made for you</p>
+        <h2 class="title-lg mt-4">Want a different design?</h2>
+        <p class="mt-3">Send us a photo or sketch, and choose a laboratory-grown diamond from our stock.</p>
+        <a class="link-line mt-5" href={withBase(guide[0])}>{guide[1]} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="foot-actions">
+        <ActionRow href={whatsappLink(generalMessage)} external primary icon="whatsapp" title="WhatsApp us" sub={`Replies ${site.replyTime}`} />
+        <ActionRow href={withBase('/custom-design/')} icon="pen" title="Custom design" sub="Send a photo or sketch with your brief" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="eyebrow no-rule">More jewelry</h2>
+    <ul class="mt-4 flex flex-wrap gap-2">
+      <li><a class="filter-btn inline-block no-underline" href={withBase('/jewelry/')}>All designs</a></li>
+      {others.map((c) => <li><a class="filter-btn inline-block no-underline" href={categoryPagePath(c)}>{CATEGORIES[c]}</a></li>)}
+    </ul>
+  </section>
+</div>
+</Base>

@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../config/site';
+import { generalMessage, whatsappLink } from '../../lib/enquiry';
+import { GLOSSARY, termId } from '../../lib/glossary';
+import { breadcrumbJsonLd } from '../../lib/listing';
+import { withBase } from '../../lib/url';
+import '../../styles/learn.css';
+
+const terms = [...GLOSSARY].sort((a, b) => a.term.localeCompare(b.term, 'en'));
+const groups = new Map<string, typeof terms>();
+for (const t of terms) {
+  const letter = t.term[0].toUpperCase();
+  groups.set(letter, [...(groups.get(letter) ?? []), t]);
+}
+const letters = [...groups.keys()];
+const origin = (Astro.site ?? Astro.url).origin;
+const pageUrl = new URL(withBase('/learn/glossary/'), origin).href;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    name: 'Laboratory-grown diamond and jewelry glossary',
+    url: pageUrl,
+    hasDefinedTerm: terms.map((t) => ({
+      '@type': 'DefinedTerm',
+      name: t.term,
+      description: t.definition,
+      url: `${pageUrl}#${termId(t.term)}`,
+    })),
+  },
+  breadcrumbJsonLd([['Home', '/'], ['Learn', '/learn/'], ['Glossary', '/learn/glossary/']], origin),
+];
+---
+
+<Base
+  title="Laboratory-grown diamond glossary: grading and jewelry terms"
+  appendBrand={false}
+  description={`${terms.length} terms on laboratory-grown diamonds, grading reports and jewelry, from as grown to HUID and sieve size, each explained in a line or two.`}
+  jsonLd={jsonLd}
+>
+<div class="lux learn">
+  <section class="page-hero">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/learn/')}>Learn</a><span aria-hidden="true">/</span><span aria-current="page">Glossary</span>
+      </nav>
+      <p class="eyebrow mt-8">Glossary</p>
+      <h1 class="title-xl mt-4 max-w-3xl">Laboratory-grown diamond glossary</h1>
+      <p class="lede mt-5 max-w-2xl">
+        {terms.length} terms you will meet on a grading report, a stone page or a jewelry invoice, each in a line or two, with a
+        link to the guide that explains more.
+      </p>
+    </div>
+  </section>
+
+  <nav class="toc-bar" aria-label="Letters">
+    <ul class="wrap toc-pills glossary-letters" data-toc>
+      {letters.map((l) => (
+        <li><a href={`#letter-${l.toLowerCase()}`} aria-label={`Terms starting with ${l}`}>{l}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <div class="wrap glossary">
+    {letters.map((l) => (
+      <section id={`letter-${l.toLowerCase()}`} class="glossary-group scroll-mt-28" aria-labelledby={`letter-${l.toLowerCase()}-heading`}>
+        <h2 id={`letter-${l.toLowerCase()}-heading`} class="glossary-letter">{l}</h2>
+        <dl class="glossary-list">
+          {groups.get(l)!.map((t) => (
+            <div id={termId(t.term)} class="glossary-term scroll-mt-28">
+              <dt>{t.term}</dt>
+              <dd>
+                {t.definition}
+                {t.more && (
+                  <a class="glossary-more" href={withBase(t.more[1])}>{t.more[0]} <span aria-hidden="true">→</span></a>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+
+    <section class="learn-block learn-questions" aria-labelledby="missing-heading">
+      <div>
+        <h2 id="missing-heading" class="title-lg">A word we missed?</h2>
+        <p class="mt-4 max-w-md">Ask us on WhatsApp. Our team in Surat answers {site.replyTime}.</p>
+      </div>
+      <div class="flex flex-wrap items-start gap-3">
+        <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        <a class="btn" href={withBase('/learn/')}>All guides</a>
+      </div>
+    </section>
+  </div>
+</div>
+</Base>

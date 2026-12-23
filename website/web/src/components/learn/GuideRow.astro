@@ -1,0 +1,31 @@
+---
+// One guide row in a Learn topic list.
+import Illustration from '../Illustration.astro';
+import { guidePhoto } from '../../lib/photos';
+import { guidePath, readMinutes, type Guide } from '../../lib/guides';
+import { withBase } from '../../lib/url';
+
+interface Props {
+  guide: Guide;
+  level?: 'h3' | 'h4';
+}
+const { guide, level = 'h3' } = Astro.props;
+const photo = guidePhoto(guide.slug);
+const Title = level;
+---
+
+<li>
+  <a class="learn-row" href={withBase(guidePath(guide.slug))}>
+    {photo ? (
+      <Illustration photo={{ ...photo, alt: '' }} sizes="96px" aspect="aspect-square" class="learn-row-media" />
+    ) : (
+      <span class="learn-row-media learn-row-blank" aria-hidden="true" />
+    )}
+    <span class="learn-row-text">
+      <Title class="learn-row-title">{guide.title}</Title>
+      <span class="learn-row-desc">{guide.description}</span>
+      <span class="learn-row-meta">{readMinutes(guide)} min read</span>
+    </span>
+    <span class="learn-row-arrow" aria-hidden="true">→</span>
+  </a>
+</li>

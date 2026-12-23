@@ -1,0 +1,37 @@
+// Deploy: SITE_URL=https://www.radgemsjewels.com npm run build && npx wrangler deploy
+// Secret, never in git: npx wrangler secret put SMTP_PASSWORD
+{
+  "name": "rad-gems-jewels",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only these paths reach worker/index.js; everything else is served from dist/.
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  },
+  // Paid Zoho Mail accounts send through smtppro.zoho.in, port 465, SSL.
+  "vars": {
+    "SMTP_HOST": "smtppro.zoho.in",
+    "SMTP_USER": "hello@radgemsjewels.com",
+    "MAIL_TO": "hello@radgemsjewels.com",
+    // Cloudflare Access for /admin/; empty keeps /admin/ closed to everyone.
+    "ACCESS_TEAM_DOMAIN": "radgems.cloudflareaccess.com",
+    "ACCESS_AUD": "fe743e3920ad0328c0c443c25c4bbe82b3046ec19a5c074172c1b0af9bbacc55"
+  },
+  // Migrations: npx wrangler d1 migrations apply rad-inquiries --remote
+  "d1_databases": [
+    { "binding": "DB", "database_name": "rad-inquiries", "database_id": "a9c4b17f-5bb3-40ad-a2b1-42e63efdf46c" }
+  ],
+  // 03:00 IST: delete old inquiries and fetch the day's exchange rates.
+  "triggers": { "crons": ["30 21 * * *"] },
+  // Inquiry click counts; read them with npm run inquiry-report.
+  "analytics_engine_datasets": [{ "binding": "EVENTS", "dataset": "rad_events" }],
+  "ratelimits": [{ "name": "ENQUIRY_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  // www only: the bare domain redirects via redirect/, and no second copy of the site exists.
+  "routes": [{ "pattern": "www.radgemsjewels.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

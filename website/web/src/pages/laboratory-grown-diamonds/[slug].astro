@@ -1,0 +1,424 @@
+---
+import { withBase } from '../../lib/url';
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import TrustRow from '../../components/TrustRow.astro';
+import { site } from '../../config/site';
+import JewelryCard from '../../components/JewelryCard.astro';
+import RecentlyViewed from '../../components/RecentlyViewed.astro';
+import { emailLink, holdMessage, igiRequestMessage, liveVideoMessage, photoMessage, settingMessage, stoneLine, stoneMessage, videoMessage, whatsappLink } from '../../lib/enquiry';
+import { productPhoto, productPhotoHtml, PHOTO_TAG } from '../../lib/product-photo';
+import NoAppFallback from '../../components/NoAppFallback.astro';
+import PromiseList from '../../components/PromiseList.astro';
+import { stoneNotes } from '../../lib/stone-notes';
+import { getJewelry } from '../../lib/jewelry';
+import { paymentText } from '../../lib/format';
+import { breadcrumbJsonLd, offerTermsJsonLd } from '../../lib/listing';
+import { cardHtml, compareButton, priceHtml, saveButton } from '../../lib/render';
+import { shapeSvg } from '../../lib/shapes';
+import { stoneImagePath } from '../../lib/product-image';
+import { shapePagePath } from '../../lib/landing';
+import { collectionStones, MIN_ITEMS, STONE_COLLECTIONS, stoneCollectionPath } from '../../lib/collections';
+import {
+  IGI_AS_GROWN,
+  CLARITIES,
+  COLOURS,
+  caratText,
+  forSale,
+  getStones,
+  measurementsText,
+  pricePerCarat,
+  shapeLabel,
+  stoneName,
+  stonePath,
+  stoneSlug,
+  treatmentShort,
+  verifyUrl,
+  certificateShort,
+  certificateText,
+  gradedBy,
+  isCertified,
+  stoneTreatmentText,
+  IGI_ON_REQUEST,
+  type Stone,
+} from '../../lib/stones';
+
+export const getStaticPaths = (() =>
+  getStones().map((stone) => ({ params: { slug: stoneSlug(stone) }, props: { stone } }))) satisfies GetStaticPaths;
+
+const { stone } = Astro.props as { stone: Stone };
+const origin = (Astro.site ?? Astro.url).origin;
+const url = origin + stonePath(stone);
+const name = stoneName(stone);
+const perCt = pricePerCarat(stone);
+const sold = stone.status === 'sold';
+const certified = isCertified(stone);
+const reportUrl = verifyUrl(stone);
+const photo = productPhoto('stones', stone.id);
+const message = stoneMessage(stone, url);
+const tradeMessage = stoneMessage(stone, url, true);
+const subject = `Inquiry: ${stone.id}, ${caratText(stone.carat)} ct ${shapeLabel(stone.shape).toLowerCase()}`;
+
+// Carat landing page this stone fits, if built.
+const CARAT_BUCKETS: Record<string, string> = { 'half-carat': 'half-carat', '1-carat': '1-carat', '1-5-carat': '1.5-carat', '2-carat': '2-carat', '3-carat': '3-carat and larger' };
+const caratCollection = STONE_COLLECTIONS.find((c) => c.slug in CARAT_BUCKETS && c.test(stone) && collectionStones(c).length >= MIN_ITEMS);
+
+const similar = forSale(getStones())
+  .filter((s) => s.shape === stone.shape && s.id !== stone.id)
+  .sort((a, b) => Math.abs(a.carat - stone.carat) - Math.abs(b.carat - stone.carat))
+  .slice(0, 4);
+
+// Solitaire designs of this shape, engagement rings first, that can carry this stone.
+const CATEGORY_ORDER = ['engagement-rings', 'pendants', 'rings', 'earrings'];
+const settings = sold
+  ? []
+  : getJewelry()
+      .filter((j) => j.center?.shape === stone.shape && j.center.count === 1 && CATEGORY_ORDER.includes(j.category))
+      .sort((a, b) => CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category) || a.order - b.order)
+      .slice(0, 4);
+
+const specs: Array<[string, string]> = [
+  ['Stock number', stone.id],
+  ['Shape', shapeLabel(stone.shape)],
+  ['Carat weight', `${caratText(stone.carat)} ct`],
+  ['Color', stone.colour],
+  ['Clarity', stone.clarity],
+  ...(stone.cut ? [['Cut', stone.cut] as [string, string]] : []),
+  ['Polish', stone.polish],
+  ['Symmetry', stone.symmetry],
+  ['Fluorescence', stone.fluorescence],
+  ['Measurements', measurementsText(stone)],
+  ['Length to width', stone.ratio.toFixed(2)],
+  ['Table', `${stone.tablePct}%`],
+  ['Depth', `${stone.depthPct}%`],
+  ['Certificate', certificateText(stone)],
+  ['Graded by', gradedBy(stone)],
+  ['Growth method', 'CVD (chemical vapor deposition)'],
+  ['Treatment', stoneTreatmentText(stone)],
+  ['Country of origin', 'India (cut and polished in Surat)'],
+];
+
+const clarityGroups: Array<[string, number]> = [['Flawless and internally flawless', 2], ['Very, very slightly included', 2], ['Very slightly included', 2], ['Slightly included', 2]];
+const colorGroups: Array<[string, number]> = [['Colorless', 3], ['Near colorless', COLOURS.length - 3]];
+
+const seoTitle = `${caratText(stone.carat)} ct ${shapeLabel(stone.shape).toLowerCase()} laboratory-grown diamond, ${stone.colour} ${stone.clarity}${certified ? ', IGI' : ''} — ${stone.id}`;
+const priceDescription = sold
+  ? 'Sold.'
+  : stone.priceUsd === null
+    ? 'Price on request.'
+    : `US$${stone.priceUsd.toLocaleString('en-US')}.`;
+const description = `${seoTitle}. ${certified ? `IGI report ${stone.reportNo}` : 'Our grading, IGI report on request'}; CVD; ${treatmentShort(stone.treatment, stone.treatmentDetail)}. ${priceDescription} Cut and polished in Surat.`;
+
+const image = new URL(stoneImagePath(stone.shape), origin).href;
+// Product markup needs a visible price, so price-on-request and sold stones get none.
+const productJsonLd: Record<string, unknown> | null =
+  stone.priceUsd === null || sold
+    ? null
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: `${name}, ${stone.colour}, ${stone.clarity}`,
+        sku: stone.id,
+        image: [image],
+        description,
+        brand: { '@type': 'Brand', name: site.brand },
+        material: 'Laboratory-grown diamond (CVD)',
+        // The IGI report number is a property, not an mpn.
+        additionalProperty: [
+          ...specs.map(([n, value]) => ({ '@type': 'PropertyValue', name: n, value })),
+          ...(certified && !specs.some(([n]) => /report/i.test(n)) ? [{ '@type': 'PropertyValue', name: 'IGI report number', value: stone.reportNo }] : []),
+        ],
+        offers: {
+          '@type': 'Offer',
+          url,
+          price: String(stone.priceUsd),
+          priceCurrency: 'USD',
+          itemCondition: 'https://schema.org/NewCondition',
+          availability:
+            stone.status === 'on-hold'
+              ? 'https://schema.org/LimitedAvailability'
+              : 'https://schema.org/InStock',
+          ...offerTermsJsonLd(origin, site.brand),
+        },
+      };
+---
+
+<Base
+  title={seoTitle}
+  description={description}
+  appendBrand={false}
+  noindex={sold}
+  follow
+  bodyClass="has-sticky-cta"
+  image={stoneImagePath(stone.shape)}
+  ogType="product"
+  jsonLd={[
+    ...(productJsonLd ? [productJsonLd] : []),
+    breadcrumbJsonLd(
+      [
+        ['Home', '/'],
+        ['Laboratory-grown diamonds', '/laboratory-grown-diamonds/'],
+        [shapeLabel(stone.shape), shapePagePath(stone.shape)],
+        [`${stone.id}`, stonePath(stone)],
+      ],
+      origin,
+    ),
+  ]}
+>
+<div class="lux">
+  <div class="wrap pt-8">
+    <nav aria-label="Breadcrumb" class="crumbs">
+      <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><a href={withBase('/laboratory-grown-diamonds/')}>Laboratory-grown diamonds</a><span aria-hidden="true">/</span><a href={shapePagePath(stone.shape)}>{shapeLabel(stone.shape)}</a><span aria-hidden="true">/</span><span aria-current="page">{stone.id}</span>
+    </nav>
+
+    <div class="pdp-stone mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+      <div class="pdp-media is-stone">
+        <div class="stone-media gallery-main">
+          <Fragment set:html={productPhotoHtml('stones', stone.id, 'page') || shapeSvg(stone.shape, 'stone-art', 1.1)} />
+          {photo === 'catalog' && <Fragment set:html={PHOTO_TAG} />}
+          {stone.hasVideo && !sold && <span class="stone-tags"><span class="badge">360° video on request</span></span>}
+          <span class:list={['cert-tag', { 'is-igi': certified }]} aria-hidden="true">{certificateShort(stone)}</span>
+        </div>
+        {photo === 'catalog' && (
+          <p class="photo-note">
+            Representative image based on this stone's shape and grades, not a photo of {stone.id} itself.{' '}
+            {!sold && <a href={whatsappLink(photoMessage(stoneLine(stone), url))} target="_blank" rel="noopener">Ask for photos or a video of this stone</a>}
+          </p>
+        )}
+      </div>
+
+      <div>
+        <p class="eyebrow">Stock no. {stone.id} · {sold ? 'Sold' : stone.status === 'on-hold' ? 'On hold' : 'In stock'}</p>
+        <h1 class="title-lg mt-3">{name}, {stone.colour} {stone.clarity}</h1>
+        <p class="mt-2 text-muted">{stone.colour} color · {stone.clarity} clarity · {certified ? 'IGI certified' : <><a class="underline" href={withBase('/learn/how-we-grade/')}>our grading</a>, IGI report on request</>} · cut and polished in our Surat workshop</p>
+
+        <dl class="keyfacts mt-6">
+          {[['Carat', caratText(stone.carat)], ['Color', stone.colour], ['Clarity', stone.clarity], [stone.cut ? 'Cut' : 'Polish', stone.cut ?? stone.polish]].map(([label, value]) => (
+            <div>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        {
+          sold ? (
+            <p class="mt-5 bg-ink p-3 text-sm text-white">This stone has been sold. Similar stones are listed below.</p>
+          ) : (
+            <>
+              <p class="mt-5 flex flex-wrap items-baseline gap-x-3">
+                <Fragment set:html={priceHtml(stone.priceUsd, 'text-3xl font-light text-ink')} />
+                {perCt !== null && (
+                  <span class="text-sm text-muted">
+                    <Fragment set:html={priceHtml(perCt)} /> per carat
+                  </span>
+                )}
+              </p>
+              <p class="mt-1 text-sm">
+                <a href={whatsappLink(tradeMessage)} target="_blank" rel="noopener"><strong>Jeweler?</strong> Ask for the trade price</a>
+                <span aria-hidden="true"> · </span>
+                <a class="underline" href={withBase('/for-jewelers/#trade-prices')}>See our trade price list</a>
+              </p>
+              <div class="mt-4 grid grid-cols-2 gap-2" data-main-cta>
+                <a class="btn btn-wa" href={whatsappLink(message)} target="_blank" rel="noopener">Inquire on WhatsApp</a>
+                <a class="btn" href={emailLink(subject, message)}>Email us</a>
+              </div>
+              <NoAppFallback message={message} />
+              <p class="mt-3 text-sm">
+                <span class="text-muted">Before you pay:</span>{' '}
+                {site.liveVideoCall && (
+                  <a class="underline" href={whatsappLink(liveVideoMessage(`stone ${stone.id}`, url))} target="_blank" rel="noopener">see it on a live video call</a>
+                )}
+                {stone.status === 'available' && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    <a class="underline" href={whatsappLink(holdMessage(stone, url))} target="_blank" rel="noopener">ask us to hold it for {site.holdTime}</a>
+                  </>
+                )}
+              </p>
+              <p class="mt-3 text-xs text-muted">One of a kind: we have only this one stone with these exact measurements and grades.</p>
+              <div class="pdp-tools">
+                <span class="tool-pill">
+                  <Fragment set:html={saveButton(stone)} />
+                  <span class="js-save-label">Add to shortlist</span>
+                </span>
+                <span class="needs-js tool-pill">
+                  <Fragment set:html={compareButton(stone)} />
+                  <span class="js-compare-label">Add to compare</span>
+                </span>
+                {stone.hasVideo && (
+                  <a class="tool-pill" href={whatsappLink(videoMessage(stone, url))} target="_blank" rel="noopener">Ask for the 360° video</a>
+                )}
+                <button type="button" class="needs-js tool-pill js-copy-link" data-url={url}>Copy link</button>
+                <a class="tool-pill" href={withBase(`/custom-design/?stone=${encodeURIComponent(stone.id)}`)}>Set this laboratory-grown diamond in jewelry</a>
+              </div>
+              <TrustRow first={['report', certified ? `IGI report ${stone.reportNo}, laser-inscribed` : IGI_ON_REQUEST]} />
+              <details class="mt-4">
+                <summary class="cursor-pointer text-sm text-muted">See the message we'll receive</summary>
+                <p class="message-preview mt-2">{message}</p>
+              </details>
+            </>
+          )
+        }
+
+        {/* After the price and buttons, so phones show the summary first. */}
+        <div class="pdp-size !mt-6">
+          <p class="filter-label !mb-0">Size</p>
+          <dl>
+            {[['Length', `${stone.lengthMm.toFixed(2)} mm`], ['Width', `${stone.widthMm.toFixed(2)} mm`], ['Depth', `${stone.depthMm.toFixed(2)} mm`], ['Length to width', stone.ratio.toFixed(2)]].map(([label, value]) => (
+              <div><dt>{label}</dt><dd>{value}</dd></div>
+            ))}
+          </dl>
+        </div>
+
+        <section class="cert-panel mt-6" aria-labelledby="cert-heading">
+          {
+            certified ? (
+              <Fragment>
+                <h2 id="cert-heading" class="font-sans text-base font-semibold">IGI report {stone.reportNo}</h2>
+                <p class="mt-1 text-sm text-muted">Check this report on IGI’s own website before you buy. IGI laser-inscribes its report number on the girdle, so the stone and the report can be matched.</p>
+                <a class="btn btn-sm btn-primary mt-3" href={reportUrl ?? undefined} target="_blank" rel="noopener">Verify on the IGI website</a>
+                <table class="spec-table mt-3 text-sm">
+                  <tr><th scope="row">Growth method</th><td>CVD</td></tr>
+                  <tr><th scope="row">Post-growth treatment</th><td>{stone.treatment === 'as-grown' ? IGI_AS_GROWN : stone.treatmentDetail ?? '[exact treatment to confirm]'}</td></tr>
+                  <tr><th scope="row">Laser inscription</th><td>{stone.reportNo}</td></tr>
+                </table>
+              </Fragment>
+            ) : (
+              <Fragment>
+                <h2 id="cert-heading" class="font-sans text-base font-semibold">Graded in our Surat workshop</h2>
+                <p class="mt-1 text-sm text-muted">
+                  This stone has no IGI report yet; its grades are our own. If you’d like an IGI report, we send the stone to IGI
+                  before dispatch, included in the price. It adds time, so we confirm the dispatch date in your quote.
+                </p>
+                <p class="mt-2 text-sm text-muted">
+                  Graded by us. If you ask for an IGI report and IGI grades the color or clarity more than one grade lower, you can
+                  cancel for a full refund or keep the stone at a lower price that matches IGI’s grades.{' '}
+                  <a class="underline" href={withBase('/learn/how-we-grade/')}>How we grade</a>
+                </p>
+                {!sold && <a class="btn btn-sm btn-primary mt-3" href={whatsappLink(igiRequestMessage(stone, url))} target="_blank" rel="noopener">Ask for an IGI report</a>}
+                <table class="spec-table mt-3 text-sm">
+                  <tr><th scope="row">Growth method</th><td>CVD</td></tr>
+                  <tr><th scope="row">Post-growth treatment</th><td>{stone.treatment === 'as-grown' ? 'As grown' : 'Post-growth treated'}, as we disclose it</td></tr>
+                  <tr><th scope="row">Graded by</th><td>Our Surat workshop</td></tr>
+                </table>
+              </Fragment>
+            )
+          }
+          <p class="mt-3 text-xs">
+            Guides: <a class="underline" href={withBase('/learn/how-to-read-an-igi-report/')}>how to read an IGI report</a>
+            <span aria-hidden="true"> · </span><a class="underline" href={withBase('/learn/post-growth-treatment-explained/')}>post-growth treatment, explained</a>
+          </p>
+        </section>
+
+        <p class="mt-4 text-sm text-muted">
+          We confirm everything with you in writing, then you pay in full by {paymentText()}. Import duties are paid by the buyer.{' '}
+          <a class="underline" href={withBase('/international-orders/#process')}>How ordering works</a>
+        </p>
+      </div>
+    </div>
+
+    <nav class="tabs-nav mt-16" aria-label="On this page" data-toc>
+      <a href="#grades" >Grades</a>
+      <a href="#about" >About this stone</a>
+      <a href="#details" >Full details</a>
+    </nav>
+
+    <section id="grades" class="mt-8 scroll-mt-24">
+      <h2 class="title-lg">Grades</h2>
+      <h3 class="mt-5 font-sans text-sm font-semibold">Color: {stone.colour}</h3>
+      <div class="scale mt-2" style={`grid-template-columns: repeat(${COLOURS.length}, 1fr)`}>
+        {COLOURS.map((c) => <span class={c === stone.colour ? 'is-this' : ''}>{c}</span>)}
+      </div>
+      <div class="scale-groups" aria-hidden="true">
+        {colorGroups.map(([label, span]) => <span style={`grid-column: span ${span}`}>{label}</span>)}
+      </div>
+      <p class="mt-2 text-sm text-muted">D is colorless. Each letter after it has slightly more color.</p>
+      <h3 class="mt-6 font-sans text-sm font-semibold">Clarity: {stone.clarity}</h3>
+      <div class="scale mt-2">
+        {CLARITIES.map((c) => <span class={c === stone.clarity ? 'is-this' : ''}>{c}</span>)}
+      </div>
+      <div class="scale-groups" aria-hidden="true">
+        {clarityGroups.map(([label, span]) => <span style={`grid-column: span ${span}`}>{label}</span>)}
+      </div>
+      <p class="mt-2 text-sm text-muted">FL means flawless under 10× magnification. VS2 and above usually look clean to the eye; SI1 often does, stone by stone.</p>
+    </section>
+
+    <section id="about" class="mt-12 max-w-2xl scroll-mt-24">
+      <div>
+        <h2 class="title-lg">About this stone</h2>
+        <ul class="mt-3 space-y-2 text-muted">
+          {stoneNotes(stone).map((note) => <li>{note}</li>)}
+        </ul>
+        <p class="mt-3 text-sm text-muted">Cut and polished in our Surat workshop. <a class="underline" href={withBase('/learn/how-we-grade/')}>How we grade</a></p>
+      </div>
+      {/* Rough crystal photo goes here when it exists. */}
+    </section>
+
+    <section id="details" class="mt-12 grid scroll-mt-24 gap-10 md:grid-cols-2">
+      <div>
+        <h2 class="title-lg">Full details</h2>
+        <div class="spec-panel mt-4">
+          <table class="spec-table">
+            {specs.map(([label, value]) => <tr><th scope="row">{label}</th><td>{value}</td></tr>)}
+          </table>
+        </div>
+      </div>
+      <div>
+        <h2 class="title-lg">Our promises</h2>
+        <PromiseList class="mt-4" />
+      </div>
+    </section>
+
+    {
+      similar.length > 0 && (
+        <section class="mt-14">
+          <h2 class="title-lg">Similar laboratory-grown diamonds</h2>
+          <div class="stone-grid mt-4" set:html={similar.map((s) => cardHtml(s, origin)).join('')} />
+        </section>
+      )
+    }
+    <p class="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+      {caratCollection && <a class="link-line" href={stoneCollectionPath(caratCollection)}>More {CARAT_BUCKETS[caratCollection.slug]} stones <span class="arrow" aria-hidden="true">→</span></a>}
+      <a class="link-line" href={shapePagePath(stone.shape)}>More {shapeLabel(stone.shape).toLowerCase()} stones <span class="arrow" aria-hidden="true">→</span></a>
+    </p>
+
+    {
+      settings.length > 0 && (
+        <section class="mt-14" aria-labelledby="settings-heading">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="max-w-2xl">
+              <h2 id="settings-heading" class="title-lg">Set this stone in jewelry</h2>
+              <p class="mt-2 text-sm text-muted">
+                These designs are made around one {shapeLabel(stone.shape).toLowerCase()} center stone. Ask us to set {stone.id} in any of them, or in{' '}
+                <a href={withBase(`/custom-design/?stone=${encodeURIComponent(stone.id)}`)}>a design of your own</a>; we confirm the price with you before
+                you pay.
+              </p>
+            </div>
+            <a class="btn btn-sm btn-wa" href={whatsappLink(settingMessage(stone, url))} target="_blank" rel="noopener">Ask about a setting</a>
+          </div>
+          <div class="stone-grid mt-4">
+            {settings.map((j) => <JewelryCard item={j} />)}
+          </div>
+        </section>
+      )
+    }
+
+    <RecentlyViewed current={stone.id} />
+  </div>
+
+  {
+    !sold && (
+      <div class="sticky-cta">
+        <p class="sticky-info">
+          <span class="sticky-name">{name}</span>
+          <Fragment set:html={priceHtml(stone.priceUsd)} />
+        </p>
+        <a class="btn btn-wa" href={whatsappLink(message)} target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href={emailLink(subject, message)}>Email</a>
+        <Fragment set:html={saveButton(stone, 'border border-line px-3')} />
+      </div>
+    )
+  }
+</div>
+</Base>

@@ -1,0 +1,185 @@
+---
+import { withBase } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import Illustration from '../components/Illustration.astro';
+import PartnerCraft from '../components/PartnerCraft.astro';
+import { site } from '../config/site';
+import { emailLink, generalMessage, whatsappLink } from '../lib/enquiry';
+import { breadcrumbJsonLd, organizationRef } from '../lib/listing';
+import { confirmedValue, paymentText } from '../lib/format';
+import { HERO_SIZES, PHOTOS } from '../lib/photos';
+
+// 40 years of cutting and polishing in Surat, never of laboratory-grown diamonds. No individuals named.
+const origin = (Astro.site ?? Astro.url).origin;
+// Values still in [brackets] in site.ts are left out until confirmed.
+const legalName = confirmedValue(site.legalName);
+const address = confirmedValue(site.address);
+const gstin = confirmedValue(site.gstin);
+const iec = confirmedValue(site.iec);
+const identity: Array<[string, string, string?]> = [
+  ['Business', legalName ? `${legalName}, trading as ${site.brand}` : site.brand],
+  ['Where', `${address ?? 'Surat, Gujarat, India'}. There is no showroom; office visits are by appointment.`],
+  ['Background', 'Our families have cut and polished in Surat for 40 years. We cut and polish our laboratory-grown diamonds in our own workshop; our jewelry is crafted by trusted manufacturing partners.'],
+  ...(gstin ? [['GSTIN', gstin, 'https://services.gst.gov.in/services/searchtp'] as [string, string, string]] : []),
+  ...(iec ? [['Import Export Code', iec] as [string, string]] : []),
+  ['Paying', `Only after we confirm every detail with you in writing, by ${paymentText()}.`],
+  ['Before you pay', `${site.liveVideoCall ? 'See the stone or piece on a live video call. ' : ''}We can hold an available stone for ${site.holdTime}.`],
+  ['Hours', `${site.hours}. We reply within 4 hours during these hours; ${site.replyNight.charAt(0).toLowerCase() + site.replyNight.slice(1)}`],
+];
+const values = [
+  ['Craft', 'Every stone is planned, cut and polished in our own Surat workshop, not bought in polished from a trader.'],
+  ['Transparency', 'Each stone comes with its IGI report, or with an IGI report on request, included in the price. Growth method and any post-growth treatment are always stated.'],
+  ['Direct', 'You deal directly with the workshop that cut your stone, and with a team that knows each stone it sells.'],
+  ['Care', 'Orders are confirmed with you in writing before payment, and shipped fully insured.'],
+];
+const aboutJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Our story',
+  url: new URL(withBase('/about/'), origin).href,
+  about: organizationRef(origin),
+};
+---
+
+<Base
+  title="Our story"
+  description="Our families have cut and polished in Surat for 40 years. RAD Gems & Jewels now supplies laboratory-grown diamonds (CVD) and fine jewelry worldwide."
+  jsonLd={[aboutJsonLd, breadcrumbJsonLd([['Home', '/'], ['Our story', '/about/']], origin)]}
+>
+  <div class="lux">
+  <section class="section-dark grain on-dark overflow-hidden">
+    <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.25fr_1fr] lg:py-24">
+      <div class="hero-in">
+        <nav aria-label="Breadcrumb" class="crumbs [&_a]:!text-ivory/70">
+          <a href={withBase('/')}>Home</a><span aria-hidden="true">/</span><span aria-current="page" class="!text-ivory">Our story</span>
+        </nav>
+        <p class="eyebrow mt-10">{site.heritage}</p>
+        <h1 class="display mt-6">Our story</h1>
+        <p class="lede mt-6 max-w-xl">
+          Four decades of cutting and polishing in Surat, one of the world’s great cutting centers. Now brought to buyers
+          everywhere.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a class="btn btn-gold" href={withBase('/laboratory-grown-diamonds/')}>Explore our stones <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-light" href="#talk-heading">Talk to us</a>
+        </div>
+        <ul class="hero-facts mt-8">
+          {['Cut and polished in our Surat workshop', 'IGI report on request, included', 'Free insured shipping worldwide'].map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+      <div class="relative mx-auto w-full max-w-lg">
+        <div class="gem-halo" aria-hidden="true"></div>
+        <Illustration photo={PHOTOS.storyStone} sizes={HERO_SIZES} dark eager class="relative" />
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section grid items-center gap-12 md:grid-cols-2" aria-labelledby="surat-heading">
+    <div data-reveal>
+      <p class="eyebrow">Where we come from</p>
+      <h2 id="surat-heading" class="title-xl mt-4">40 years in Surat</h2>
+      <p class="mt-6">Our families have run a cutting and polishing business in Surat for 40 years, with our own polishing unit.</p>
+      <p class="mt-4">Over those 40 years, our families have cut natural diamonds, and more recently laboratory-grown diamonds (CVD).</p>
+      <p class="mt-4">Until now, we sold only in the local Surat market.</p>
+    </div>
+    <div data-reveal style="--d:1">
+      {/* The people pictured agreed to appear. */}
+      <figure>
+        <Illustration
+          photo={PHOTOS.ourUnit}
+          sizes="(min-width: 1344px) 608px, (min-width: 1024px) calc(50vw - 64px), (min-width: 768px) calc(50vw - 44px), calc(100vw - 40px)"
+          aspect="aspect-[16/10]"
+        />
+        <figcaption class="mt-3 text-xs tracking-wide text-slate">Our polishing unit, Surat</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-white section" aria-labelledby="worldwide-heading">
+    <div class="wrap grid items-center gap-12 md:grid-cols-2">
+      <div class="md:order-first" data-reveal>
+        <Illustration
+          photo={PHOTOS.storyRing}
+          sizes="(min-width: 1344px) 608px, (min-width: 1024px) calc(50vw - 64px), (min-width: 768px) calc(50vw - 44px), calc(100vw - 40px)"
+          aspect="aspect-[4/3]"
+        />
+      </div>
+      <div class="md:order-last" data-reveal style="--d:1">
+        <p class="eyebrow">Where we are going</p>
+        <h2 id="worldwide-heading" class="title-xl mt-4">Selling worldwide</h2>
+        <p class="mt-6">
+          {site.brand} brings that experience to buyers around the world. We sell laboratory-grown diamonds, and gold and silver
+          jewelry set with them, to private buyers and jewelers. Our jewelry is crafted with trusted manufacturing partners.
+        </p>
+        <p class="mt-4">
+          We buy CVD rough. Then we cut and polish every laboratory-grown diamond in our own unit. CVD (chemical vapor
+          deposition) is the method used to grow the rough.
+        </p>
+        <p class="mt-4">Each stone in our stock is sold on its own, with its own report from IGI (International Gemological Institute) or, if it has none yet, with one on request, included in the price. For jewelers, we also sell small sizes by sieve.</p>
+      </div>
+    </div>
+  </section>
+
+  <PartnerCraft />
+
+  <section class="wrap section !pt-0" aria-labelledby="values-heading">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">What we stand for</p>
+      <h2 id="values-heading" class="title-xl mt-4">Four promises behind every stone</h2>
+    </div>
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {values.map(([title, text], i) => (
+        <li class="tile" data-reveal style={`--d:${i}`}>
+          <span class="tile-num">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-8 text-2xl">{title}</h3>
+          <p class="mt-3 text-sm">{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap section !pt-0" aria-labelledby="identity-heading">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">Buying from us</p>
+      <h2 id="identity-heading" class="title-xl mt-4">Who you are dealing with</h2>
+      <p class="mt-4">You pay in advance, so you should know exactly who we are. Here is what you can rely on, and check.</p>
+    </div>
+    <dl class="lux-card lux-dl mt-8 max-w-4xl">
+      {identity.map(([label, value, check]) => (
+        <div class="grid gap-1 sm:grid-cols-[12rem_1fr] sm:gap-6">
+          <dt>{label}</dt>
+          <dd>{value}{check && <> · <a href={check} target="_blank" rel="noopener">Check it on the GST portal</a></>}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="wrap" aria-labelledby="talk-heading">
+    <div class="lux-panel on-light" data-reveal>
+      <div>
+        <p class="eyebrow">Talk to us</p>
+        <h2 id="talk-heading" class="title-lg mt-4 scroll-mt-40">Questions about a stone or a design?</h2>
+        <p class="mt-3">Call or WhatsApp {site.phone}, or email us. {site.hours}.</p>
+      </div>
+      <div class="foot-actions">
+          <a class="foot-action is-primary" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg></span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">WhatsApp us</span>
+              <span class="foot-action-sub">Replies {site.replyTime}</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="foot-action" href={emailLink(`Question for ${site.brand}`, generalMessage)}>
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m3.5 6 8.5 7 8.5-7" /></svg></span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">Email us</span>
+              <span class="foot-action-sub">Written quotes and long lists</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
+      </div>
+    </div>
+  </section>
+  </div>
+</Base>

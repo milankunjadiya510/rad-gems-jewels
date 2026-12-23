@@ -1,0 +1,62 @@
+/* Private selection card (SelectionCard.astro): corner card on computers, bottom sheet on phones. */
+
+.selection { --gold-text: color-mix(in srgb, var(--color-seed-gold) 70%, var(--color-ink)); --hair: color-mix(in srgb, var(--color-ink) 12%, var(--color-ivory)); position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 66; width: min(25rem, calc(100vw - 2.5rem)); max-height: calc(100dvh - 2.5rem); overflow-y: auto; overscroll-behavior: contain; padding: 1.6rem 1.6rem 1.25rem; border: 1px solid color-mix(in srgb, var(--color-seed-gold) 32%, var(--color-line)); border-radius: 1.25rem; background: radial-gradient(22rem 12rem at 100% 0%, color-mix(in srgb, var(--color-light-gold) 24%, transparent), transparent 70%), var(--color-ivory); box-shadow: 0 30px 70px -30px rgb(14 17 22 / 0.45), 0 2px 6px rgb(14 17 22 / 0.05); color: var(--color-slate); opacity: 0; transform: translateY(1.5rem) scale(0.98); transform-origin: bottom right; transition: opacity 0.5s var(--ease-lux), transform 0.6s var(--ease-lux); }
+.selection[hidden] { display: none; }
+.selection.is-open { opacity: 1; transform: none; }
+.selection::before { content: ""; position: absolute; inset: 0 1.6rem auto; height: 2px; background: linear-gradient(90deg, transparent, var(--color-seed-gold), transparent); opacity: 0.8; }
+
+@media (max-width: 639px) {
+  .selection { left: 0; right: 0; bottom: 0; width: 100%; max-height: 88dvh; padding: 1.75rem 1.25rem calc(1rem + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 1.4rem 1.4rem 0 0; transform: translateY(100%); transform-origin: bottom center; }
+  .selection::before { inset: 0.6rem auto auto 50%; width: 2.5rem; height: 4px; border-radius: 999px; background: var(--hair); opacity: 1; transform: translateX(-50%); }
+}
+
+.selection-close { position: absolute; top: 0.85rem; right: 0.85rem; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; color: var(--color-slate); font-size: 1.35rem; line-height: 1; transition: background-color 0.25s, color 0.25s; }
+.selection-close:hover { background: var(--color-stone); color: var(--color-ink); }
+
+.selection-head { display: grid; grid-template-columns: 3.25rem minmax(0, 1fr); gap: 0.9rem; align-items: center; padding-right: 2rem; }
+.selection-gem { width: 3.25rem; height: 3.25rem; }
+.selection-eyebrow { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-text); }
+.selection-title { margin-top: 0.3rem; font-family: var(--font-serif-display); font-size: 1.65rem; font-weight: 300; line-height: 1.12; color: var(--color-ink); }
+.selection-lede { margin-top: 0.85rem; font-size: 0.9rem; line-height: 1.55; }
+
+/* Step one: the interests, as pills. */
+.selection-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
+.selection-chip { position: relative; cursor: pointer; }
+.selection-chip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.selection-chip span { display: inline-block; padding: 0.55rem 0.95rem; border: 1px solid var(--hair); border-radius: 999px; background: #fff; font-size: 0.8rem; color: var(--color-ink); transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.25s var(--ease-lux); }
+.selection-chip:hover span { border-color: var(--color-seed-gold); }
+.selection-chip input:checked + span { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-ivory); }
+.selection-chip input:focus-visible + span { outline: 2px solid var(--color-seed-gold); outline-offset: 2px; }
+.selection-chip input:active + span { transform: scale(0.97); }
+.selection .selection-chip { opacity: 0; transform: translateY(6px); transition: opacity 0.45s var(--ease-lux), transform 0.45s var(--ease-lux); transition-delay: calc(0.25s + var(--i) * 0.06s); }
+.selection.is-open .selection-chip { opacity: 1; transform: none; }
+
+/* Step two: name, email and send, opening once an interest is chosen. */
+.selection-more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.5s var(--ease-lux), opacity 0.4s var(--ease-lux) 0.1s; }
+.selection.has-interest .selection-more { grid-template-rows: 1fr; opacity: 1; }
+.selection-more-inner { min-height: 0; overflow: hidden; }
+.selection-fields { display: grid; gap: 0.75rem; padding-top: 1.1rem; }
+.selection-field span { display: block; font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; }
+.selection-field input { display: block; width: 100%; margin-top: 0.15rem; padding: 0.5rem 0; border: 0; border-bottom: 1px solid var(--hair); background: transparent; /* 16 px, so phones don't zoom in on focus. */ font-size: 1rem; color: var(--color-ink); transition: border-color 0.25s; }
+.selection-field input:focus { outline: none; border-bottom-color: var(--color-seed-gold); }
+.selection-field input[aria-invalid="true"] { border-bottom-color: #b3261e; }
+.selection [data-direct-send] { margin-top: 1.1rem; }
+.selection-promise { margin-top: 0.7rem; font-size: 0.75rem; line-height: 1.5; text-align: center; }
+
+.selection-later { display: block; margin: 0.9rem auto 0; padding: 0.35rem 0.5rem; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-slate); transition: color 0.25s; }
+.selection-later:hover { color: var(--color-ink); }
+
+/* Thank you. */
+.selection-done { padding-block: 0.5rem 0.25rem; text-align: center; }
+.selection-done .btn { margin-top: 1.25rem; }
+.selection-done .selection-title:focus { outline: none; }
+.selection-check { position: relative; display: block; width: 3.25rem; height: 3.25rem; margin: 0 auto 1rem; border: 1px solid var(--color-seed-gold); border-radius: 999px; animation: selection-pop 0.6s var(--ease-lux) both; }
+.selection-check::after { content: ""; position: absolute; left: 50%; top: 46%; width: 1.1rem; height: 0.55rem; border-left: 1.5px solid var(--color-seed-gold); border-bottom: 1.5px solid var(--color-seed-gold); transform: translate(-50%, -50%) rotate(-45deg); }
+@keyframes selection-pop {
+  from { opacity: 0; transform: scale(0.8); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selection, .selection .selection-chip, .selection-more { transition: none; }
+  .selection-check { animation: none; }
+}

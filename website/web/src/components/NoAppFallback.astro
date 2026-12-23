@@ -1,0 +1,16 @@
+---
+// For buyers with no WhatsApp or mail app: email as text plus copy buttons.
+import { site } from '../config/site';
+
+interface Props {
+  message: string;
+  messageFrom?: string;
+}
+const { message, messageFrom } = Astro.props;
+---
+
+<p class="mt-2 text-xs text-muted">
+  No WhatsApp or mail app? Write to <a href={`mailto:${site.email}`}>{site.email}</a><span class="needs-js">{' '}
+    · <button type="button" class="link-btn js-copy" data-copy={site.email} data-copied="Address copied">Copy address</button>{' '}
+    · <button type="button" class="link-btn js-copy" data-copy={message} data-copy-from={messageFrom} data-copied="Message copied">Copy the message</button></span>
+</p>

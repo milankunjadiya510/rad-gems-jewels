@@ -1,0 +1,160 @@
+---
+// On Home the header starts dark and turns Ivory on scroll (styles/chrome.css).
+import { withBase, withoutBase } from '../lib/url';
+import Logo from './Logo.astro';
+import { currencies, nav, site } from '../config/site';
+import { generalMessage, whatsappLink } from '../lib/enquiry';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const plainPath = withoutBase(path);
+// The full menu shows from 1,200 px; narrower screens use the menu button.
+const announcements = [
+  'Cut and polished in our Surat workshop',
+  'IGI report on request, included in the price',
+  'Free insured shipping worldwide',
+  'Prices in US$, with eight display currencies',
+  'Trade supply for jewelers',
+];
+const waIcon =
+  'M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z';
+---
+
+<header class="site-header">
+  <div class="announce" aria-label="Why buy from us">
+    <ul class="announce-track">
+      {announcements.map((text, i) => <li class:list={{ 'is-on': i === 0 }}>{text}</li>)}
+    </ul>
+  </div>
+  <div class="wrap header-row">
+    <details class="mobile-menu min-[1200px]:hidden">
+      <summary class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav class="menu-panel" aria-label="Main">
+        <ul>
+          {nav.map((item) => (
+            <li>
+              <a class="menu-link" href={withBase(item.href)} aria-current={isCurrent(item.href) || plainPath.startsWith(item.href) ? 'page' : undefined}>
+                {item.label}<span aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <a class="menu-link" href={withBase('/shortlist/')}>
+              <span>Shortlist <span class="count-badge js-shortlist-count" hidden>0</span></span><span aria-hidden="true">→</span>
+            </a>
+          </li>
+          <li class="js-compare-link" hidden>
+            <a class="menu-link" href={withBase('/compare/')}>
+              <span>Compare <span class="count-badge js-compare-count">0</span></span><span aria-hidden="true">→</span>
+            </a>
+          </li>
+        </ul>
+        <div class="mt-8">
+          <label class="filter-label" for="currency-mobile">Show prices in</label>
+          <select id="currency-mobile" class="currency-select js-currency w-full">
+            {currencies.map((c) => <option value={c.code}>{c.label}</option>)}
+          </select>
+        </div>
+        <div class="menu-actions">
+          <a class="foot-action is-primary" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">
+            <span class="foot-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d={waIcon} /></svg></span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">Message us on WhatsApp</span>
+              <span class="foot-action-sub">Replies {site.replyTime}</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="foot-action" href={withBase('/contact/')}>
+            <span class="foot-action-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1.5" /><path d="m3.5 6 8.5 7 8.5-7" /></svg>
+            </span>
+            <span class="foot-action-text">
+              <span class="foot-action-title">Contact</span>
+              <span class="foot-action-sub">Phone, email and hours</span>
+            </span>
+            <span class="foot-action-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <dl class="menu-contact">
+          <div>
+            <dt>Call or WhatsApp</dt>
+            <dd><a href={`tel:+${site.whatsapp}`}>{site.phone}</a></dd>
+          </div>
+          <div>
+            <dt>Hours</dt>
+            <dd>{site.hours}</dd>
+          </div>
+        </dl>
+      </nav>
+    </details>
+    <a href={withBase('/')} class="hdr-logo" aria-label="RAD Gems & Jewels home">
+      {/* Reversed tone shows while the header is dark. */}
+      <Logo variant="signature" height={36} class="logo-light h-8 w-auto sm:h-9 lg:h-10" />
+      <Logo variant="signature" tone="reversed" height={36} class="logo-reversed h-8 w-auto sm:h-9 lg:h-10" />
+    </a>
+    <nav class="hdr-nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a class="nav-link" href={withBase(item.href)} aria-current={isCurrent(item.href) || plainPath.startsWith(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="hdr-tools">
+      <label class="sr-only" for="currency-desktop">Show prices in</label>
+      <select id="currency-desktop" class="currency-select hdr-currency js-currency hidden sm:block">
+        {currencies.map((c) => <option value={c.code} data-short={c.label.split(' ')[0]}>{c.label}</option>)}
+      </select>
+      <a href={withBase('/compare/')} class="js-compare-link compare-link icon-btn" aria-label="Compare stones" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5"/></svg>
+        <span class="count-badge js-compare-count">0</span>
+      </a>
+      <a href={withBase('/shortlist/')} class="icon-btn hidden sm:inline-flex" aria-label="Your shortlist">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.1C1.4 8 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.8 1.3-1.7 2.9-2.8 4.9-2.8 3.5 0 5.7 3.5 4.4 6.9-1.8 4.5-9.3 9.1-9.3 9.1Z"/></svg>
+        <span class="count-badge js-shortlist-count" hidden>0</span>
+      </a>
+      <a class="wa-btn" href={whatsappLink(generalMessage)} target="_blank" rel="noopener" aria-label="Message us on WhatsApp">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d={waIcon} /></svg>
+        <span class="hidden md:inline">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+<script>
+  // Rotate top bar messages; paused on hover, focus or touch, and for reduced motion.
+  const items = [...document.querySelectorAll<HTMLElement>('.announce-track li')];
+  if (items.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let current = 0;
+    let hovered = false;
+    let focused = false;
+    let touched = false;
+    const header = document.querySelector('.site-header');
+    const bar = document.querySelector('.announce');
+    bar?.addEventListener('mouseenter', () => (hovered = true));
+    bar?.addEventListener('mouseleave', () => (hovered = false));
+    header?.addEventListener('focusin', () => (focused = true));
+    header?.addEventListener('focusout', (event) => (focused = Boolean(header?.contains((event as FocusEvent).relatedTarget as Node | null))));
+    // A touch on the bar holds the message until the next touch elsewhere.
+    document.addEventListener('touchstart', (event) => (touched = Boolean(bar?.contains(event.target as Node))), { passive: true });
+    setInterval(() => {
+      if (hovered || focused || touched || document.hidden) return;
+      const prev = items[current];
+      prev.classList.remove('is-on');
+      prev.classList.add('is-out');
+      setTimeout(() => prev.classList.remove('is-out'), 900);
+      current = (current + 1) % items.length;
+      items[current].classList.add('is-on');
+    }, 4500);
+  }
+
+  // 1,200 to 1,439 px: the currency menu shows only symbols, so the full menu fits.
+  const narrow = window.matchMedia('(min-width: 1200px) and (max-width: 1439.98px)');
+  const options = [...document.querySelectorAll<HTMLOptionElement>('#currency-desktop option')];
+  options.forEach((o) => (o.dataset.full = o.text));
+  const setCurrencyLabels = () => options.forEach((o) => (o.text = (narrow.matches ? o.dataset.short : o.dataset.full) ?? o.text));
+  setCurrencyLabels();
+  narrow.addEventListener('change', setCurrencyLabels);
+</script>

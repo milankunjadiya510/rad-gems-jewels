@@ -1,0 +1,32 @@
+---
+// SVGs drawn by scripts/brand-assets.mjs. "signature" for header and footer, "horizontal" for
+// large places. Never recolor, stretch or add shadows.
+import Horizontal from '../assets/brand/logo-horizontal.svg';
+import HorizontalReversed from '../assets/brand/logo-horizontal-reversed.svg';
+import Signature from '../assets/brand/logo-signature.svg';
+import SignatureReversed from '../assets/brand/logo-signature-reversed.svg';
+import { site } from '../config/site';
+
+interface Props {
+  tone?: 'light' | 'reversed';
+  variant?: 'signature' | 'horizontal';
+  /** CSS pixels; width follows the lockup's proportions. */
+  height: number;
+  class?: string;
+}
+
+const { tone = 'light', variant = 'signature', height, class: className } = Astro.props;
+const files = {
+  horizontal: { light: Horizontal, reversed: HorizontalReversed },
+  signature: { light: Signature, reversed: SignatureReversed },
+};
+const Svg = files[variant][tone];
+const minHeight = variant === 'signature' ? 28 : 64;
+if (height < minHeight) {
+  throw new Error(`Logo: the ${variant} lockup must be at least ${minHeight} px tall; got ${height} px.`);
+}
+const width = Math.round((height * Svg.width) / Svg.height);
+const label = `${site.brand}, ${site.descriptor.toLowerCase()}`;
+---
+
+<Svg class:list={['logo', className]} width={width} height={height} role="img" aria-label={label} focusable="false" />

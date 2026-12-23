@@ -1,0 +1,132 @@
+---
+import { withBase } from '../lib/url';
+import '../styles/global.css';
+import '../styles/chrome.css';
+import '../styles/editorial.css';
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import SelectionCard from '../components/SelectionCard.astro';
+import { site } from '../config/site';
+import { organizationJsonLd } from '../lib/listing';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Keep this page out of search results even after launch. */
+  noindex?: boolean;
+  /** With noindex: still let search engines follow the links (sold stones). */
+  follow?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  appendBrand?: boolean;
+  bodyClass?: string;
+  /** Site path; defaults to the brand share image. */
+  image?: string;
+  imageAlt?: string;
+  ogType?: 'website' | 'product' | 'article';
+  /** Only for the 404 page, which has no address of its own. */
+  noCanonical?: boolean;
+}
+
+const {
+  title,
+  description,
+  noindex = false,
+  follow = false,
+  jsonLd = [],
+  appendBrand = true,
+  bodyClass = '',
+  image,
+  imageAlt,
+  ogType = 'website',
+  noCanonical = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Brand rule: wherever the name appears, "laboratory-grown diamonds" appears with it.
+const TITLE_MAX = 60;
+const hasFullTerm = /laboratory-(grown|created) diamond/i.test(title);
+const brandSuffix = hasFullTerm ? site.brand : `${site.brand}, ${site.descriptor.toLowerCase()}`;
+// Brand left off past 60 characters (search cut-off), unless the title is very short.
+const branded = `${title} | ${brandSuffix}`;
+const fullTitle =
+  title.includes(site.brand) || !appendBrand || (branded.length > TITLE_MAX && title.length >= 30) ? title : branded;
+const robots = site.preview
+  ? 'noindex, nofollow'
+  : noindex
+    ? follow
+      ? 'noindex, follow'
+      : 'noindex, nofollow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1';
+const origin = (Astro.site ?? Astro.url).origin;
+// The organization node first, so every @id reference on the page resolves.
+const structuredData = [organizationJsonLd(origin), ...jsonLd];
+const shareImage = new URL(withBase(image ?? '/og-image.png'), Astro.site).href;
+const shareSize = image ? { width: 1200, height: 1200 } : { width: 1200, height: 630 };
+const shareAlt = imageAlt ?? (image ? title : `${site.brand}, ${site.descriptor.toLowerCase()}`);
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={robots} />
+    <meta name="site-version" content={site.version} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // If the page script never starts, show everything.
+      setTimeout(function () {
+        if (!window.__radReady) document.documentElement.classList.remove('js');
+      }, 2500);
+    </script>
+    <Font cssVariable="--font-jost" preload />
+    <Font cssVariable="--font-display" preload />
+    <slot name="head" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={`${site.brand}, ${site.descriptor.toLowerCase()}`} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!noCanonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(shareSize.width)} />
+    <meta property="og:image:height" content={String(shareSize.height)} />
+    <meta property="og:image:alt" content={shareAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="theme-color" content="#0E1116" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    {structuredData.map((data) => <script type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
+    {site.analyticsToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })}></script>
+    )}
+  </head>
+  <body class={bodyClass}>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-[70] focus:bg-white focus:p-3">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <button type="button" class="to-top js-to-top" aria-label="Back to top">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+    </button>
+    <div class="js-toast-region" aria-live="polite"></div>
+    <CookieConsent />
+    <SelectionCard />
+    <script>
+      import '../scripts/global';
+    </script>
+  </body>
+</html>

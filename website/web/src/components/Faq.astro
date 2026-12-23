@@ -1,0 +1,28 @@
+---
+// One answer open at a time (`open`: index, -1 for none); global.ts covers older browsers.
+interface Props {
+  /** [question, answer]. Set `html` when answers carry inline markup. */
+  items: Array<[string, string]>;
+  html?: boolean;
+  open?: number;
+  class?: string;
+}
+const { items, html = false, open = 0, class: className } = Astro.props;
+let hash = 0;
+for (const ch of items.map(([q]) => q).join('|')) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+const group = `faq-${hash.toString(36)}`;
+---
+
+<div class:list={['faq', className]} data-accordion>
+  {
+    items.map(([q, a], i) => (
+      <details name={group} open={i === open}>
+        <summary>
+          <span class="faq-q">{q}</span>
+          <span class="faq-icon" aria-hidden="true" />
+        </summary>
+        <div class="faq-a">{html ? <p set:html={a} /> : <p>{a}</p>}</div>
+      </details>
+    ))
+  }
+</div>

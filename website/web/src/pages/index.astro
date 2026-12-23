@@ -1,0 +1,372 @@
+---
+import { Picture } from 'astro:assets';
+import { withBase } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import PartnerCraft from '../components/PartnerCraft.astro';
+import RecentlyViewed from '../components/RecentlyViewed.astro';
+import { site, currencies } from '../config/site';
+import { generalMessage, whatsappLink } from '../lib/enquiry';
+import { emptyState, sortStones } from '../lib/filters';
+import { money } from '../lib/format';
+import { CATEGORIES, getJewelry, inCategory, type Category } from '../lib/jewelry';
+import { categoryPagePath, SHAPE_COPY, shapePagePath } from '../lib/landing';
+import { organizationRef } from '../lib/listing';
+import { categoryPhoto, PHOTOS, shapePhoto, type Photo } from '../lib/photos';
+import { cardHtml } from '../lib/render';
+import { SHAPE_IDS, SHAPE_LABELS, shapeSvg } from '../lib/shapes';
+import { forSale, getStones } from '../lib/stones';
+import '../styles/home.css';
+
+const origin = (Astro.site ?? Astro.url).origin;
+const home = new URL(withBase('/'), origin).href;
+const stones = forSale(getStones());
+const newest = sortStones(stones, emptyState().sort).slice(0, 4);
+const jewelry = getJewelry();
+// Three categories plus Watches.
+const usedCategories = (Object.keys(CATEGORIES) as Category[]).filter((c) => jewelry.some((j) => j.category === c));
+const categories = [...usedCategories.filter((c) => c !== 'watches').slice(0, 3), ...usedCategories.filter((c) => c === 'watches')].slice(0, 4);
+// Same count as the jewelry page and category pages ("also in" included).
+const designCount = (c: Category) => jewelry.filter((j) => inCategory(j, c)).length;
+
+const shapeStats = SHAPE_IDS.map((shape) => {
+  const ofShape = stones.filter((s) => s.shape === shape);
+  const prices = ofShape.map((s) => s.priceUsd).filter((p): p is number => p !== null);
+  return { shape, count: ofShape.length, from: prices.length ? Math.min(...prices) : null };
+});
+
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${home}#website`,
+  name: site.brand,
+  alternateName: `${site.brand}, ${site.descriptor.toLowerCase()}`,
+  url: home,
+  inLanguage: 'en-US',
+  publisher: organizationRef(origin),
+};
+
+const steps: [title: string, text: string, photo: Photo][] = [
+  ['The seed', 'We buy CVD rough: laboratory-grown diamond crystal formed in layers on a thin seed plate.', PHOTOS.roughInTweezers],
+  ['The plan', 'Each crystal is mapped and planned for the best balance of weight, outline and light.', PHOTOS.roughMarking],
+  ['The cut', 'Our craftspeople in Surat cut and polish every facet in our own workshop.', PHOTOS.stoneOnWheel],
+  ['The proof', 'IGI grades our stones, or any stone you choose, on request. The report number goes on its page so you can verify it with IGI.', PHOTOS.looseStones],
+];
+
+type Part = string | { n: number; suffix?: string };
+const statement: Part[] = [
+  'For',
+  { n: 40 },
+  'years our families have cut and polished in Surat. Today that craft goes into laboratory-grown diamonds:',
+  { n: stones.length },
+  'stones in stock, in',
+  { n: SHAPE_IDS.length },
+  'shapes, priced in',
+  { n: currencies.length },
+  'currencies and sent insured to your door, anywhere in the world.',
+];
+
+const promises = [
+  ['IGI report on request', 'A stone with an IGI report links to IGI’s own report check; for any other, we get one before dispatch, included in the price.'],
+  ['Cut in our own workshop', 'We buy CVD rough and cut and polish every stone in Surat.'],
+  ['Insured worldwide shipping', 'By the courier you prefer. Import duties are explained before you order.'],
+  ['Talk to a person', 'WhatsApp or email our team in Surat directly, before and after you buy.'],
+];
+
+const widthsFor = (photo: Photo, max = 1600) => [360, 540, 720, 960, 1280, 1600].filter((w) => w <= Math.min(max, photo.src.width));
+---
+
+<Base
+  title={`${site.brand}: laboratory-grown diamonds cut in Surat`}
+  description="Laboratory-grown diamonds (CVD) cut and polished in our Surat workshop, IGI certified on request, and gold and silver jewelry for buyers and jewelers worldwide."
+  jsonLd={[website]}
+  bodyClass="home-page"
+>
+  <div class="lux home">
+    <!-- Hero -->
+    <section class="h-hero section-dark on-dark" data-hero>
+      <div class="h-hero-media">
+        <Picture
+          src={PHOTOS.heroRound.src}
+          alt={PHOTOS.heroRound.alt}
+          widths={widthsFor(PHOTOS.heroRound)}
+          sizes="(min-width: 1024px) 56vw, 100vw"
+          formats={['avif', 'webp']}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="wrap h-hero-inner">
+        <div class="h-hero-copy hero-in">
+          <p class="h-kicker">Surat, India <span aria-hidden="true">—</span> worldwide</p>
+          <p class="h-display hero-words" aria-hidden="true">
+            <span class="hero-word" style="--i:0">From</span>{' '}<span class="hero-word" style="--i:1">seed</span><br />
+            <span class="hero-word" style="--i:2"><em>to</em></span>{' '}<span class="hero-word h-glint" style="--i:3"><em>light.</em></span>
+          </p>
+          <h1 class="h-hero-title">Laboratory-grown diamonds, cut and polished in our own Surat workshop.</h1>
+          <p class="h-hero-lede">
+            Loose stones with an IGI report or one on request, and fine gold and silver jewelry, for private buyers and jewelers
+            worldwide. A person on our team answers every inquiry.
+          </p>
+          <div class="h-hero-actions">
+            <a class="btn btn-gold" href={withBase('/laboratory-grown-diamonds/')}>Explore {stones.length} stones <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="h-link h-link-light" href={withBase('/jewelry/')}>Shop jewelry <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+      {/* Confirmed promises only. */}
+      <div class="wrap h-hero-foot">
+        <ul class="h-facts">
+          {['IGI report on request, included', 'Free insured shipping worldwide', `Reply ${site.replyTime}`].map((t, i) => (
+            <li><span class="h-facts-n">0{i + 1}</span>{t}</li>
+          ))}
+        </ul>
+        <span class="h-scroll" aria-hidden="true"><span></span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- Statement -->
+    <section class="h-statement wrap" aria-labelledby="statement-heading">
+      <h2 id="statement-heading" class="h-label" data-reveal>Our craft</h2>
+      <p class="h-statement-text" data-reveal>
+        {statement.map((part) =>
+          typeof part === 'string' ? (
+            <Fragment>{`${part} `}</Fragment>
+          ) : (
+            <Fragment><em class="h-num">{part.n}</em>{' '}</Fragment>
+          ),
+        )}
+      </p>
+      <div class="h-statement-links" data-reveal>
+        <a class="h-link" href={withBase('/about/')}>Read our story <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="h-link" href={withBase('/learn/laboratory-grown-vs-natural-diamonds/')}>Laboratory-grown vs natural diamonds <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="h-link" href={withBase('/learn/')}>All guides <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- Shapes -->
+    <section class="h-shapes" data-shape-index aria-labelledby="shapes-heading">
+      <div class="wrap h-shapes-grid">
+        <div class="h-shapes-aside">
+          <div class="h-sticky">
+            <p class="eyebrow" data-reveal>Shop by shape</p>
+            <h2 id="shapes-heading" class="h-title mt-5" data-reveal>Ten outlines, <em>one workshop</em></h2>
+            <p class="mt-6 max-w-sm" data-reveal>Every shape is cut from CVD rough on our own wheels in Surat. Choose an outline to see the stones in stock.</p>
+            <div class="h-shape-frame" aria-hidden="true">
+              {shapeStats.map(({ shape }, i) => (
+                <Picture
+                  src={shapePhoto(shape).src}
+                  alt=""
+                  widths={widthsFor(shapePhoto(shape), 960)}
+                  sizes="(min-width: 1024px) 30vw, 1px"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                  class:list={['h-shape-img', { 'is-on': i === 0 }]}
+                  data-shape-img={shape}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+        <ol class="h-index">
+          {shapeStats.map(({ shape, count, from }, i) => (
+            <li>
+              <a class="h-index-row" href={shapePagePath(shape)} data-shape={shape} data-reveal style={`--d:${i % 3}`}>
+                <span class="h-index-n">{String(i + 1).padStart(2, '0')}</span>
+                <span class="h-index-art" aria-hidden="true" set:html={shapeSvg(shape, '', 1.1)} />
+                <span class="h-index-name">
+                  {SHAPE_LABELS[shape]}<span class="sr-only"> laboratory-grown diamonds</span>
+                </span>
+                <span class="h-index-note">{SHAPE_COPY[shape].intro.split('. ')[0]}.</span>
+                <span class="h-index-meta">
+                  {count} in stock
+                  {from !== null && <span class="block">from <span data-usd={from}>{money(from, 'USD')}</span></span>}
+                </span>
+                <span class="h-index-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- New in stock -->
+    <section class="h-new" aria-labelledby="new-heading">
+      <div class="wrap">
+        <div class="h-head" data-reveal>
+          <div>
+            <p class="eyebrow">Just polished</p>
+            <h2 id="new-heading" class="h-title mt-5">New <em>in stock</em></h2>
+          </div>
+          <a class="h-link" href={withBase('/laboratory-grown-diamonds/')}>See every stone <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="stone-grid h-rail mt-12" set:html={newest.map((s) => cardHtml(s, origin)).join('')} />
+        <RecentlyViewed class="mt-20" />
+      </div>
+    </section>
+
+    <!-- Jewelry -->
+    <section class="h-jewelry" aria-labelledby="jewelry-heading">
+      <div class="wrap">
+        <div class="h-head" data-reveal>
+          <div>
+            <p class="eyebrow">Fine jewelry</p>
+            <h2 id="jewelry-heading" class="h-title mt-5 max-w-3xl">Gold and silver, <em>set with laboratory-grown diamonds</em></h2>
+          </div>
+          <a class="h-link" href={withBase('/jewelry/')}>Browse {jewelry.length} designs <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <div class="h-mosaic mt-12">
+          {categories.map((c, i) => (
+            <a class:list={['h-mosaic-item', `h-mosaic-${i + 1}`]} href={categoryPagePath(c)} data-reveal style={`--d:${i}`}>
+              <Picture
+                src={categoryPhoto(c).src}
+                alt=""
+                widths={widthsFor(categoryPhoto(c), i === 0 ? 1280 : 960)}
+                sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'}
+                formats={['avif', 'webp']}
+                loading="lazy"
+              />
+              <span class="h-mosaic-cap">
+                <span class="h-mosaic-n">{String(i + 1).padStart(2, '0')} · {designCount(c)} designs</span>
+                <span class="h-mosaic-name">{CATEGORIES[c]}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+        <div class="h-craft" data-reveal>
+          <PartnerCraft variant="compact" />
+          <a class="h-link" href={withBase('/custom-design/')}>Start a custom design <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Making -->
+    <section class="h-story section-dark on-dark" aria-labelledby="story-heading">
+      <div class="wrap">
+        <div class="h-head" data-reveal>
+          <div>
+            <p class="eyebrow">From seed to light</p>
+            <h2 id="story-heading" class="h-title mt-5 max-w-3xl">From CVD rough to a <em>polished laboratory-grown diamond</em></h2>
+          </div>
+          <div class="h-story-links">
+            <a class="h-link h-link-light" href={withBase('/learn/')}>Read our guides <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="h-link h-link-light" href={withBase('/learn/what-is-a-cvd-laboratory-grown-diamond/')}>What is a CVD laboratory-grown diamond? <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <ol class="h-steps" data-reveal>
+          {steps.map(([title, text, photo], i) => (
+            <li class="h-step" style={`--d:${i}`}>
+              <span class="h-step-n">{String(i + 1).padStart(2, '0')}</span>
+              <div class="h-step-media">
+                <Picture
+                  src={photo.src}
+                  alt={photo.alt}
+                  widths={widthsFor(photo, 960)}
+                  sizes="(min-width: 1344px) 300px, (min-width: 1024px) calc(25vw - 40px), (min-width: 640px) calc(50vw - 40px), 100vw"
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                />
+              </div>
+              <h3 class="h-step-title">{title}</h3>
+              <p class="h-step-text">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Private buyers and the trade -->
+    <section class="h-paths" aria-label="Who we work with">
+      {[
+        {
+          photo: PHOTOS.solitaireOnLinen,
+          eyebrow: 'For private buyers',
+          title: 'Engagement rings and custom jewelry',
+          text: 'Choose a laboratory-grown diamond from our stock, then a gold or silver setting, or send us your own design.',
+          links: [
+            ['Start a custom design', '/custom-design/'],
+            ['Engagement rings', '/jewelry/category/engagement-rings/'],
+          ],
+        },
+        {
+          photo: PHOTOS.parcelPaper,
+          eyebrow: 'For jewelers and traders',
+          title: 'Wholesale stones, direct from the cutter',
+          text: 'IGI reports on request, a published trade price list, a table view and a spreadsheet download, and jewelry made to your design.',
+          links: [
+            ['See trade prices', '/for-jewelers/#trade-prices'],
+            ['Open the stock table', '/laboratory-grown-diamonds/?view=table'],
+          ],
+        },
+      ].map((p, i) => (
+        <article class="h-path on-dark">
+          <Picture
+            src={p.photo.src}
+            alt={p.photo.alt}
+            widths={widthsFor(p.photo, 1280)}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            formats={['avif', 'webp']}
+            loading="lazy"
+          />
+          <div class="h-path-body" data-reveal style={`--d:${i}`}>
+            <p class="eyebrow">{p.eyebrow}</p>
+            <h2 class="h-path-title">{p.title}</h2>
+            <p class="h-path-text">{p.text}</p>
+            <div class="h-path-links">
+              {p.links.map(([label, href], j) => (
+                <a class={j === 0 ? 'btn btn-gold' : 'h-link h-link-light'} href={withBase(href)}>
+                  {label} <span class="arrow" aria-hidden="true">→</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))}
+    </section>
+
+    <!-- Promises -->
+    <section class="wrap h-promises" aria-labelledby="promises-heading">
+      <h2 id="promises-heading" class="h-label" data-reveal>Our promises</h2>
+      <ul class="h-promise-list">
+        {promises.map(([title, text], i) => (
+          <li data-reveal style={`--d:${i}`}>
+            <span class="h-promise-n">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="h-promise-title">{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Heritage -->
+    <section class="h-heritage" aria-labelledby="heritage-heading">
+      <figure class="h-heritage-figure" data-reveal>
+        <div class="h-heritage-media h-parallax">
+        <Picture
+          src={PHOTOS.ourUnit.src}
+          alt={PHOTOS.ourUnit.alt}
+          widths={widthsFor(PHOTOS.ourUnit, 1672)}
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          formats={['avif', 'webp']}
+          loading="lazy"
+        />
+        </div>
+        <figcaption>Our polishing unit, Surat</figcaption>
+      </figure>
+      <div class="h-heritage-body" data-reveal>
+        <p class="eyebrow">Our workshop in Surat</p>
+        <h2 id="heritage-heading" class="h-quote">“{site.heritage.replace(/\.$/, '')}<em>.</em>”</h2>
+        <p class="mt-6 max-w-lg">
+          Our families have cut and polished in Surat for four decades. {site.brand} brings that craft to laboratory-grown diamonds,
+          and to buyers around the world.
+        </p>
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a class="btn btn-wa" href={whatsappLink(generalMessage)} target="_blank" rel="noopener">WhatsApp our team</a>
+          <a class="h-link" href={withBase('/about/')}>Read our story <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    import '../scripts/home';
+  </script>
+</Base>
