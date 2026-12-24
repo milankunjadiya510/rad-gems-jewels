@@ -95,7 +95,7 @@ export const POLICIES: Policy[] = [
     title: 'Returns and refunds',
     searchTitle: 'Returns and refunds on stones and jewelry',
     summary: 'How to cancel or return an order, what can be returned, and how refunds are paid.',
-    keyPoints: ['Cancel at no cost before you pay', `Refund or exchange of laboratory-grown diamonds and jewelry within ${site.returnWindow} of delivery, for a valid reason`, 'We arrange and pay for insured return shipping'],
+    keyPoints: ['Cancel at no cost before you pay', `Refund or exchange of laboratory-grown diamonds and jewelry within ${site.returnWindow} of delivery, for any reason`, 'We arrange and pay for insured return shipping'],
     sections: [
       {
         id: 'cancel',
@@ -110,7 +110,7 @@ export const POLICIES: Policy[] = [
         id: 'returns',
         heading: 'Returns',
         body: [
-          `Loose laboratory-grown diamonds and jewelry can be returned for a refund, or exchanged, within ${site.returnWindow} of delivery, for a valid and acceptable reason. Tell us the reason when you contact us; we confirm in writing whether the return is accepted before you send the item. The item must be:`,
+          `Loose laboratory-grown diamonds and jewelry can be returned for a refund, or exchanged, within ${site.returnWindow} of delivery, for any reason. You do not need to explain why. The item must be:`,
           {
             list: [
               'unworn, unaltered and undamaged',
@@ -118,6 +118,7 @@ export const POLICIES: Policy[] = [
               'the item we sent: for a stone with an IGI report, we check the laser inscription when it arrives',
             ],
           },
+          'Custom, resized and engraved pieces are made for you, so they can be returned only if they are faulty or not as described.',
         ],
       },
       {
@@ -156,7 +157,7 @@ export const POLICIES: Policy[] = [
     searchTitle: 'Exchange of laboratory-grown diamonds and jewelry',
     summary: 'Exchange a laboratory-grown diamond or piece of jewelry bought from us for another from our stock, and the conditions that apply.',
     keyPoints: [
-      `Exchange within ${site.returnWindow} of delivery, for a valid reason`,
+      `Exchange within ${site.returnWindow} of delivery, for any reason`,
       'We do not buy back stones or jewelry',
       'Send the original invoice and IGI report',
     ],
@@ -165,7 +166,7 @@ export const POLICIES: Policy[] = [
         id: 'exchange',
         heading: 'Exchange',
         body: [
-          `You can exchange a laboratory-grown diamond or piece of jewelry bought from us for another stone or piece from our stock, within ${site.returnWindow} of delivery, for a valid and acceptable reason, on the conditions in our returns policy. We credit 100% of the value shown on your invoice.`,
+          `You can exchange a laboratory-grown diamond or piece of jewelry bought from us for another stone or piece from our stock, within ${site.returnWindow} of delivery, for any reason, on the conditions in our returns policy. We credit 100% of the value shown on your invoice.`,
         ],
       },
       {

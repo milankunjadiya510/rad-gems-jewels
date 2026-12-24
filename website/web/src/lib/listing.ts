@@ -75,6 +75,13 @@ export const offerTermsJsonLd = (origin: string, brand: string) => ({
   seller: { '@type': 'Organization', '@id': organizationId(origin), name: brand },
 });
 
+/** Plain-text questions and answers shown on the page. */
+export const faqJsonLd = (faqs: Array<[string, string]>) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
+
 export const breadcrumbJsonLd =(items: Array<[string, string]>, origin: string) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',

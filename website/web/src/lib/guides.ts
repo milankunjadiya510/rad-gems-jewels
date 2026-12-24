@@ -44,6 +44,7 @@ export interface Guide {
 type GuideDraft = Omit<Guide, 'topic' | 'takeaways' | 'figure'>;
 
 const WRITTEN = '2026-12-02';
+const IMPROVED = '2026-12-24';
 const usd = (n: number) => `US$${Math.round(n).toLocaleString('en-US')}`;
 const median = (v: number[]) => {
   const s = [...v].sort((a, b) => a - b);
@@ -77,6 +78,13 @@ function oneCaratPrices() {
   const shapes = by(SHAPE_IDS.map((shape): [string, (s: Stone) => boolean] => [SHAPE_LABELS[shape], (s) => s.shape === shape]));
   const all = row('All 0.90 to 1.19 ct stones', stones);
 
+  // Rupee rows: {inr:…} is converted at the daily rate on the page.
+  const gst = 1 + Number.parseFloat(site.gstRates.stones) / 100;
+  const amounts = stones.map((s) => s.priceUsd as number);
+  const rupeeRow = (label: string, n: number) => [label, `{inr:${Math.round(n)}}`, `{inr:${(n * gst).toFixed(2)}}`, usd(n)];
+  const rupees =
+    amounts.length < 3 ? [] : [rupeeRow('Lowest', Math.min(...amounts)), rupeeRow('Middle', median(amounts)), rupeeRow('Highest', Math.max(...amounts))];
+
   const priced = forSale(getStones()).filter((s) => s.priceUsd !== null);
   const bands: Array<[string, number, number]> = [
     ['0.50 to 0.69 ct', 0.5, 0.69],
@@ -107,7 +115,49 @@ function oneCaratPrices() {
     ];
   }).filter((r): r is string[] => r !== null);
 
-  return { count: stones.length, all, colors, clarities, treatments, shapes, perCarat, sizes };
+  return { count: stones.length, all, rupees, colors, clarities, treatments, shapes, perCarat, sizes };
+}
+
+/** Prices for the 2- and 3-carat guide. Groups with fewer than three priced stones are left out. */
+function largeStonePrices() {
+  const priced = forSale(getStones()).filter((s) => s.priceUsd !== null);
+  const pick = (lo: number, hi: number) => priced.filter((s) => s.carat >= lo && s.carat <= hi);
+  const amounts = (group: Stone[]) => group.map((s) => s.priceUsd as number);
+  const row = (label: string, group: Stone[]) => [label, String(group.length), usd(Math.min(...amounts(group))), usd(median(amounts(group))), usd(Math.max(...amounts(group)))];
+  const enough = ([, group]: [string, Stone[]]) => group.length >= 3;
+  const sizes = (
+    [
+      ['0.90 to 1.19 ct', pick(0.9, 1.19)],
+      ['2.00 to 2.49 ct', pick(2, 2.49)],
+      ['2.50 to 2.99 ct', pick(2.5, 2.99)],
+      ['3.00 to 3.99 ct', pick(3, 3.99)],
+      ['4.00 ct and over', pick(4, Number.POSITIVE_INFINITY)],
+    ] as Array<[string, Stone[]]>
+  ).filter(enough);
+  const two = pick(2, 2.49);
+  const grades = (
+    [
+      ['D to F color', two.filter((s) => 'DEF'.includes(s.colour))],
+      ['G to J color', two.filter((s) => 'GHIJ'.includes(s.colour))],
+      ['FL, IF and VVS clarity', two.filter((s) => ['FL', 'IF', 'VVS1', 'VVS2'].includes(s.clarity))],
+      ['VS clarity', two.filter((s) => ['VS1', 'VS2'].includes(s.clarity))],
+    ] as Array<[string, Stone[]]>
+  ).filter(enough);
+  const gst = 1 + Number.parseFloat(site.gstRates.stones) / 100;
+  const answer = (label: string, group: Stone[]) =>
+    group.length < 3
+      ? `We have too few priced stones of ${label} right now to show a range. Ask us for a quote.`
+      : `In our stock today, stones of ${label} cost ${usd(Math.min(...amounts(group)))} to ${usd(Math.max(...amounts(group)))}, with a middle price of ${usd(median(amounts(group)))}. Color, clarity, cut and shape make the difference.`;
+  return {
+    bySize: sizes.map(([label, group]) => row(label, group)),
+    rupees: sizes.map(([label, group]) => {
+      const middle = median(amounts(group));
+      return [label, `{inr:${Math.round(middle)}}`, `{inr:${(middle * gst).toFixed(2)}}`];
+    }),
+    grades: grades.map(([label, group]) => row(label, group)),
+    two: answer('2.00 to 2.49 ct', two),
+    three: answer('3.00 to 3.99 ct', pick(3, 3.99)),
+  };
 }
 
 const head = ['Group', 'Stones', 'Lowest', 'Middle', 'Highest'];
@@ -115,25 +165,26 @@ const shapeLink = (shape: Shape) => `[${SHAPE_LABELS[shape]}](/laboratory-grown-
 
 export function getGuides(): Guide[] {
   const p = oneCaratPrices();
+  const big = largeStonePrices();
   const today = new Date().toISOString().slice(0, 10);
 
   const drafts: GuideDraft[] = [
     {
       slug: 'what-is-a-cvd-laboratory-grown-diamond',
       title: 'What is a CVD laboratory-grown diamond?',
-      description: 'How a CVD laboratory-grown diamond is grown from a seed, cut and graded, and why it must always be named in full. A plain guide from our Surat workshop.',
+      description: 'CVD full form: chemical vapor deposition. How a CVD laboratory-grown diamond is grown from a seed, cut and graded. A plain guide from our Surat workshop.',
       short: 'What is a CVD laboratory-grown diamond?',
       eyebrow: 'The basics',
       intro: 'A CVD laboratory-grown diamond is grown from carbon on a small seed, in a chamber, over a few weeks. Here is how it is made, how it is cut and graded, and how to tell what you are buying.',
-      updated: WRITTEN,
+      updated: IMPROVED,
       sections: [
         {
           id: 'meaning',
-          heading: 'What the words mean',
+          heading: 'CVD full form and meaning',
           blocks: [
+            'The full form of **CVD** is **chemical vapor deposition**: carbon from a gas (the vapor) settles (is deposited) on a seed and builds a crystal. It is one of the two ways laboratory-grown diamonds are grown; the other is HPHT (high pressure, high temperature). See [CVD vs HPHT](/learn/cvd-vs-hpht/). Every stone we sell is grown by CVD.',
             'A **laboratory-grown diamond** is grown by people in a controlled process, not mined from the earth. Its carbon atoms sit in the same crystal structure as those of a natural diamond, so it has the same hardness and the same way of bending and returning light.',
-            '**CVD** stands for chemical vapor deposition. It is one of the two ways laboratory-grown diamonds are grown; the other is HPHT (high pressure, high temperature). Every stone we sell is grown by CVD.',
-            { note: 'In India, the BIS standard IS 19469:2025 says these stones must be called “laboratory-grown diamond” or “laboratory-created diamond”, written in full. Short forms are not allowed, and the unqualified word is reserved for natural diamonds. That is why you will always see the full term on this site.' },
+            { note: 'Many people search for “lab-grown diamonds” or “lab diamonds”. In India, the BIS standard IS 19469:2025 says the correct name is “laboratory-grown diamond” or “laboratory-created diamond”, written in full. Short forms are not allowed when selling, and the unqualified word is reserved for natural diamonds. That is why you will always see the full term on this site.' },
           ],
         },
         {
@@ -155,7 +206,7 @@ export function getGuides(): Guide[] {
           heading: 'From rough to a polished stone',
           blocks: [
             'Each rough crystal is studied and marked to get the best stone from it. It is then sawn, shaped, and polished facet by facet, the same craft used for natural diamonds. A round brilliant has 57 or 58 facets.',
-            'The polished stone is sent to IGI (International Gemological Institute), which grades it, confirms it is laboratory-grown, states the growth method and any treatment, and laser-inscribes the report number on its girdle.',
+            'The polished stone is then graded. Some of our stones have their own report from IGI (International Gemological Institute), which confirms that the stone is laboratory-grown and states its growth method and any treatment. The report number is laser-inscribed on the girdle. We grade the others in our workshop and disclose any treatment ourselves, with an IGI report on request, included in the price. See [how we grade](/learn/how-we-grade/).',
           ],
         },
         {
@@ -172,6 +223,7 @@ export function getGuides(): Guide[] {
         },
       ],
       faqs: [
+        ['What is the full form of CVD?', 'Chemical vapor deposition. Carbon from a gas settles on a seed plate, layer by layer, and grows into a laboratory-grown diamond crystal.'],
         ['Is a CVD laboratory-grown diamond a simulant?', 'No. Simulants such as cubic zirconia or moissanite are different materials that only look similar. A laboratory-grown diamond has the same crystal structure and hardness as a natural diamond, but it must always be sold under its full name.'],
         ['How long does it take to grow one?', 'Usually a few weeks in the chamber, depending on the size of the crystal. Cutting, polishing and grading then take more time.'],
         ['Can you tell it from a natural diamond by eye?', 'No. Telling them apart needs specialized laboratory instruments. That is why an independent grading report and full disclosure matter.'],
@@ -290,12 +342,20 @@ export function getGuides(): Guide[] {
     {
       slug: 'laboratory-grown-vs-natural-diamonds',
       title: 'Laboratory-grown vs natural diamonds',
-      description: 'Laboratory-grown and natural diamonds compared: what is the same, what is different, how they are identified and named, and what to think about before buying.',
+      description: 'What is the difference between laboratory-grown and natural diamonds? Origin, price, resale, testing and names compared, with a short answer first.',
       short: 'Laboratory-grown vs natural',
       eyebrow: 'Know the difference',
       intro: 'A laboratory-grown diamond and a natural diamond are the same material, made in very different ways. Here is what is the same, what is not, and how the law expects them to be named.',
-      updated: WRITTEN,
+      updated: IMPROVED,
       sections: [
+        {
+          id: 'short-answer',
+          heading: 'The short answer',
+          blocks: [
+            'A laboratory-grown diamond is not an imitation. It is crystallized carbon, with the same structure, hardness and sparkle as a natural diamond. Cubic zirconia and moissanite are different materials that only look similar. See [moissanite compared](/learn/moissanite-vs-laboratory-grown-diamond/).',
+            'The difference is where it comes from. One is grown in weeks; the other formed in the earth and was mined. That changes the price, the resale value and the name the law requires, but not how the stone looks or wears.',
+          ],
+        },
         {
           id: 'same',
           heading: 'What is the same',
@@ -313,6 +373,7 @@ export function getGuides(): Guide[] {
               rows: [
                 ['Origin', 'Grown in weeks, by CVD or HPHT', 'Formed in the earth over a very long time, then mined'],
                 ['Price', 'Much lower for the same grades', 'Much higher for the same grades'],
+                ['Resale', 'Low; the market is limited', 'Varies; usually below the price paid'],
                 ['Supply', 'Not limited by mining', 'Limited by what is mined'],
                 ['Identification', 'Laboratory instruments; stated on the report', 'Laboratory instruments; stated on the report'],
                 ['Name in India', '“Laboratory-grown diamond” in full', 'The unqualified word, or “natural diamond”'],
@@ -335,13 +396,16 @@ export function getGuides(): Guide[] {
           blocks: [
             { list: [
               '**Budget.** For the same budget, a laboratory-grown diamond can be larger or higher in grade.',
-              '**Resale.** The resale market for laboratory-grown diamonds is limited, and prices change as growing improves. Buy for beauty and wear, not as an investment.',
+              '**Resale.** The resale market for laboratory-grown diamonds is limited, and prices change as growing improves. Buy for beauty and wear, not as an investment. See [do they hold their value?](/learn/laboratory-grown-diamond-resale-value/)',
               '**Proof.** Ask for an independent grading report and check it on the lab’s own website.',
             ] },
           ],
         },
       ],
       faqs: [
+        ['What is the difference between a laboratory-grown diamond and a natural diamond?', 'Origin. A laboratory-grown diamond is grown in weeks by CVD or HPHT; a natural diamond formed in the earth and was mined. The crystal, hardness and grading scales are the same, but the price and resale value differ, and the origin must always be disclosed.'],
+        ['Are laboratory-grown diamonds cheaper than natural diamonds?', 'Yes, much cheaper for the same size and grades. Our [1-carat price guide](/learn/one-carat-laboratory-grown-diamond-price/) shows what the stones in our stock cost today.'],
+        ['Is a laboratory-grown diamond worth buying?', 'If you want a larger or higher-graded stone for your budget, and you are buying it to wear, yes. If resale value matters most to you, it is not the right choice.'],
         ['Is a laboratory-grown diamond as hard as a natural diamond?', 'Yes. Both have the same carbon crystal structure and rate 10 on the Mohs hardness scale, so they wear the same way in jewelry.'],
         ['Will a jeweler know it is laboratory-grown?', 'Not by eye. Gem labs use special instruments. The laser-inscribed report number on the girdle links the stone to its report.'],
         ['Does a laboratory-grown diamond keep its value?', 'Its beauty lasts, but resale prices for laboratory-grown diamonds are low and change with the market, and we do not buy stones back. Choose one for its beauty, not as an investment.'],
@@ -655,7 +719,7 @@ export function getGuides(): Guide[] {
     {
       slug: 'one-carat-laboratory-grown-diamond-price',
       title: '1-carat laboratory-grown diamond prices',
-      description: 'What a 1-carat laboratory-grown diamond (CVD) costs in our stock, by color, clarity, shape and treatment, worked out from the stones for sale today.',
+      description: 'What a 1-carat laboratory-grown diamond (CVD) costs, in US$ and Indian rupees, by color, clarity, shape and treatment, from the stones we have for sale.',
       short: '1-carat prices',
       eyebrow: 'Prices from our stock',
       intro: `What does a 1-carat laboratory-grown diamond cost? These ranges come straight from the ${p.count} stones of 0.90 to 1.19 ct in our stock, updated whenever our stock list changes. Prices are in US$.`,
@@ -669,6 +733,19 @@ export function getGuides(): Guide[] {
               ? { table: { caption: 'Prices of 0.90 to 1.19 ct stones in our stock', head, rows: [p.all] } }
               : 'We have too few stones of this size in stock right now to show a range. Ask us and we will check our stock and rough.',
             '“Middle” is the median: half the stones cost less, half cost more. Each stone’s exact price is on its page, and stones marked “price on request” are not counted.',
+          ],
+        },
+        {
+          id: 'price-in-india',
+          heading: '1-carat price in India, in rupees',
+          blocks: [
+            ...(p.rupees.length
+              ? [
+                  { table: { caption: 'Approximate prices in rupees of 0.90 to 1.19 ct stones in our stock, before and with GST', head: ['Price', 'Rupees, before GST', `Rupees, with ${site.gstRates.stones} GST`, 'US$'], rows: p.rupees } } as Block,
+                ]
+              : ['We have too few stones of this size in stock right now to show a range.']),
+            `Our prices are set in US$, so the rupee amounts are approximate and move with the daily exchange rate. ${gstSentence('on top of the price', 'stones')} Your written quote confirms the final amount.`,
+            `Buyers in India pay by ${site.paymentMethods.india.join(' or ')}. Insured shipping across India is free, and there is no import duty on an order delivered in India. To see every price on the site in rupees, choose ₹ in the currency menu.`,
           ],
         },
         {
@@ -755,6 +832,7 @@ export function getGuides(): Guide[] {
         },
       ],
       faqs: [
+        ['What is the price of a 1-carat laboratory-grown diamond in India?', `It depends on the color, clarity, shape and treatment. The [table in rupees](/learn/one-carat-laboratory-grown-diamond-price/#price-in-india) shows the lowest, middle and highest prices in our stock, before and with ${site.gstRates.stones} GST.`],
         ['Why do two 1-carat stones cost different amounts?', 'Because of color, clarity, cut, polish, symmetry, fluorescence and treatment. Compare those on each stone page.'],
         ['Are the prices final?', 'They are our listed prices in US$. Other currencies on the site are approximate, and your written quote confirms the final price before you pay.'],
         ['Is a 0.95 ct stone a good buy?', 'Often, yes. It faces up almost the same as a 1.00 ct stone, and stones just under a round weight usually cost less per carat. Compare the millimeters on both stone pages.'],
@@ -764,6 +842,7 @@ export function getGuides(): Guide[] {
       shop: [
         ['All 0.90 to 1.19 ct stones', stockPath('1-carat'), 'Every stone in this size, with its price.'],
         ['Under 1 carat', '/laboratory-grown-diamonds/?carat=0.9-0.99', 'Nearly the same size, often for less.'],
+        ['2- and 3-carat prices', '/learn/two-and-three-carat-laboratory-grown-diamond-prices/', 'What a larger stone costs.'],
       ],
       related: ['the-4cs', 'choosing-a-shape', 'engagement-ring-guide'],
     },
@@ -1336,7 +1415,7 @@ export function getGuides(): Guide[] {
       ],
       shop: [
         ['Trade prices and stock', '/for-jewelers/', 'Our trade price list in US$ per carat, and the full stock table.'],
-        ['Search our stock', '/laboratory-grown-diamonds/', 'Every stone with its grades and IGI report number.'],
+        ['Search our stock', '/laboratory-grown-diamonds/', 'Every stone with its grades, and its IGI report number if it has one.'],
         ['International orders', '/international-orders/', 'Payment, shipping and duties for buyers outside India.'],
       ],
       related: ['how-to-read-an-igi-report', 'post-growth-treatment-explained', 'cvd-vs-hpht'],
@@ -1362,7 +1441,7 @@ export function getGuides(): Guide[] {
           id: 'electrical',
           heading: 'Electrical testers and moissanite',
           blocks: [
-            'Moissanite also moves heat quickly, so it can pass a thermal tester. To catch it, “multi-testers” add an electrical test: moissanite conducts a little electricity, while most natural and laboratory-grown diamonds do not.',
+            'Moissanite also moves heat quickly, so it can pass a thermal tester. To catch it, “multi-testers” add an electrical test: moissanite conducts a little electricity, while most natural and laboratory-grown diamonds do not. See [moissanite compared](/learn/moissanite-vs-laboratory-grown-diamond/).',
             { note: 'A few laboratory-grown diamonds, mostly HPHT-grown stones that contain boron and often look slightly blue, do conduct electricity and can read as moissanite on a multi-tester. CVD stones like ours are usually non-conductive and read as a pass. A reading of “moissanite” is a reason to ask a gem lab, not proof.' },
           ],
         },
@@ -1410,7 +1489,7 @@ export function getGuides(): Guide[] {
         ['Do your stones pass a tester?', 'Yes. Every stone we sell is a CVD laboratory-grown diamond and passes the thermal testers used in jewelry stores. Each comes with an IGI report, or one on request, that confirms what it is.'],
       ],
       shop: [
-        ['Search our stock', '/laboratory-grown-diamonds/', 'Every stone with its grades and IGI report number.'],
+        ['Search our stock', '/laboratory-grown-diamonds/', 'Every stone with its grades, and its IGI report number if it has one.'],
         ['IGI-certified stones', stockPath('igi-certified'), 'Stones that already have their IGI report.'],
       ],
       related: ['how-to-read-an-igi-report', 'laboratory-grown-vs-natural-diamonds', 'what-is-a-cvd-laboratory-grown-diamond'],
@@ -1467,7 +1546,7 @@ export function getGuides(): Guide[] {
             { list: [
               'Buyers outside India pay import duties and taxes in their country. See [international orders](/international-orders/).',
               gstSentence(),
-              `Refund or exchange within ${site.returnWindow}, for a valid reason. See our [returns policy](/policies/returns/).`,
+              `Refund or exchange within ${site.returnWindow}, for any reason. See our [returns policy](/policies/returns/).`,
             ] },
           ],
         },
@@ -1561,6 +1640,246 @@ export function getGuides(): Guide[] {
       ],
       related: ['silver-jewelry-with-laboratory-grown-diamonds', 'gold-karats-hallmark-huid', 'ring-size-guide'],
     },
+    {
+      slug: 'two-and-three-carat-laboratory-grown-diamond-prices',
+      title: '2-carat and 3-carat laboratory-grown diamond prices',
+      description: 'What 2-carat and 3-carat laboratory-grown diamonds (CVD) cost in our stock, in US$ and rupees, how they compare with 1 carat, and how large each one looks.',
+      short: '2- and 3-carat prices',
+      eyebrow: 'Prices from our stock',
+      intro: 'What does a larger laboratory-grown diamond cost, and what do you gain for the money? These prices come straight from the stones in our stock and change whenever our stock list does. Prices are in US$.',
+      updated: today,
+      sections: [
+        {
+          id: 'prices',
+          heading: 'Prices by size',
+          blocks: [
+            ...(big.bySize.length
+              ? [{ table: { caption: 'Prices of 1-carat, 2-carat, 3-carat and larger stones in our stock', head: ['Size', ...head.slice(1)], rows: big.bySize } } as Block]
+              : ['We have too few stones of these sizes in stock right now to show a range. Ask us and we will check our stock and rough.']),
+            '“Middle” is the median: half the stones cost less, half cost more. Sizes with fewer than three priced stones are left out, and stones marked “price on request” are not counted.',
+          ],
+        },
+        {
+          id: 'rupees',
+          heading: 'In rupees, for buyers in India',
+          blocks: [
+            ...(big.rupees.length
+              ? [{ table: { caption: 'Approximate middle prices in rupees, before and with GST', head: ['Size', 'Middle, before GST', `Middle, with ${site.gstRates.stones} GST`], rows: big.rupees } } as Block]
+              : []),
+            `Rupee amounts are approximate and move with the daily exchange rate. ${gstSentence('on top of the price', 'stones')} Your written quote confirms the final amount.`,
+          ],
+        },
+        {
+          id: 'grades',
+          heading: '2-carat prices by color and clarity',
+          blocks: big.grades.length
+            ? [{ table: { caption: 'Prices of 2.00 to 2.49 ct stones by color and clarity', head, rows: big.grades } }, 'Groups with fewer than three stones are left out. With only a few stones in a group, weight and shape also move the numbers, so compare single stones before you decide.']
+            : ['Too few stones to compare right now.'],
+        },
+        {
+          id: 'size',
+          heading: 'How much larger they look',
+          blocks: [
+            { table: {
+              caption: 'Approximate width of a well-cut round stone by weight',
+              head: ['Weight', 'Width of a round', 'Compared with 1 carat'],
+              rows: [
+                ['1.00 ct', 'About 6.5 mm', '—'],
+                ['2.00 ct', 'About 8.1 mm', 'About 25% wider'],
+                ['3.00 ct', 'About 9.3 mm', 'About 43% wider'],
+              ],
+            } },
+            'Weight grows faster than width, so a 2-carat stone does not look twice as wide as a 1-carat stone. If size on the hand is what you want, compare the millimeters, and look at long shapes such as oval, pear and marquise. See [choosing a shape](/learn/choosing-a-shape/).',
+          ],
+        },
+        {
+          id: 'choose',
+          heading: 'Choosing well at 2 carats and over',
+          blocks: [
+            { list: [
+              '**Look at color more closely.** Larger stones show color more. F to H suits most settings; for white metal, consider going higher.',
+              '**Raise the clarity a little.** Inclusions are easier to see. VS usually looks clean to the eye; for emerald and asscher cuts, consider VVS.',
+              '**Look just under the round weights.** A stone of 1.90 ct or 2.90 ct can look the same as the next size up.',
+              '**Ask for a video call.** Seeing how the stone returns light tells you more than the grades alone.',
+              '**Check the setting.** A large stone needs strong prongs or a bezel.',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['How much is a 2-carat laboratory-grown diamond?', big.two],
+        ['How much is a 3-carat laboratory-grown diamond?', big.three],
+        ['Is a 2-carat stone twice the price of a 1-carat stone?', 'Usually more than twice, because the price per carat often rises with size. The table on this page shows the middle prices in our stock today.'],
+        ['Does the price include an IGI report?', 'Yes. It is the stone’s own report or, for a stone without one, a report we get on request before dispatch, included in the price.'],
+      ],
+      shop: [
+        ['2-carat stones', stockPath('2-carat'), 'Stones from 2.00 to 2.49 ct, with prices.'],
+        ['3 carats and over', stockPath('3-carat'), 'Our largest stones.'],
+      ],
+      related: ['one-carat-laboratory-grown-diamond-price', 'the-4cs', 'choosing-a-shape'],
+    },
+
+    {
+      slug: 'laboratory-grown-diamond-resale-value',
+      title: 'Do laboratory-grown diamonds hold their value?',
+      description: 'An honest answer on laboratory-grown diamond resale value: why resale prices are low, what to expect if you sell, and how to buy well with that in mind.',
+      short: 'Resale value',
+      eyebrow: 'Before you buy',
+      intro: 'No, not as money. If you sell a laboratory-grown diamond later, expect to get back much less than you paid. We sell them, and we would rather you know this before you buy. Here is why, and how to choose with it in mind.',
+      updated: IMPROVED,
+      sections: [
+        {
+          id: 'why',
+          heading: 'Why resale prices are low',
+          blocks: [
+            { list: [
+              '**Supply can grow.** More stones can be grown when more are wanted, so they do not become scarce.',
+              '**New stones have become cheaper.** As growing has improved, prices have fallen. A buyer compares your stone with the price of a new one today, not with what you paid.',
+              '**Few businesses buy them back.** Many jewelers do not, and those that do pay a trade price.',
+            ] },
+          ],
+        },
+        {
+          id: 'natural',
+          heading: 'Do natural diamonds do better?',
+          blocks: [
+            'They usually keep more of their price, because supply is limited by what is mined. But most natural diamonds also sell for less than their store price, because a store price includes the seller’s costs and margin. Neither is a safe way to save money. See [laboratory-grown vs natural diamonds](/learn/laboratory-grown-vs-natural-diamonds/).',
+          ],
+        },
+        {
+          id: 'our-terms',
+          heading: 'What we do, and do not do',
+          blocks: [
+            { list: [
+              '**We do not buy back** stones or jewelry, whenever they were bought.',
+              `**You can return or exchange** within ${site.returnWindow} of delivery, for any reason. An exchange credits 100% of the value on your invoice. After that time, there is no exchange credit.`,
+              '**Custom, resized and engraved pieces** can be returned only if they are faulty or not as described.',
+            ] },
+            'The full terms are in our [returns policy](/policies/returns/) and [exchange policy](/policies/exchange/).',
+          ],
+        },
+        {
+          id: 'buy-well',
+          heading: 'How to buy with this in mind',
+          blocks: [
+            { list: [
+              '**Set a budget you are happy to spend**, as you would for anything you buy to wear.',
+              '**Pay for what you can see:** cut first, then size and shape. Top color and clarity grades cost more and rarely show.',
+              '**Compare prices on the day.** Our [1-carat](/learn/one-carat-laboratory-grown-diamond-price/) and [2- and 3-carat](/learn/two-and-three-carat-laboratory-grown-diamond-prices/) price guides use the stones we have for sale.',
+              '**Keep the report and invoice.** You need them to return, exchange, insure or sell the piece.',
+            ] },
+          ],
+        },
+        {
+          id: 'selling',
+          heading: 'If you want to sell one later',
+          blocks: [
+            { steps: [
+              'Find the grading report and the invoice.',
+              'Check what a new stone of the same size and grades costs today. Expect offers well below that.',
+              'Ask more than one jeweler, or sell to a private buyer through a service that protects both sides.',
+              'Describe it in full as a laboratory-grown diamond, with its growth method and any treatment.',
+              'For jewelry, ask for the gold value too. Gold is paid by weight and purity, and can be the larger part.',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['Do laboratory-grown diamonds have any resale value?', 'Usually some, but little compared with the price paid. It depends on the stone, its report, and what a new one costs at the time.'],
+        ['Will prices keep falling?', 'Nobody can promise either way. Prices have fallen as growing has improved, so do not buy expecting a rise.'],
+        ['Do you buy stones back?', `No. You can return or exchange within ${site.returnWindow} of delivery, on the conditions in our policies, but we do not buy back stones or jewelry.`],
+        ['Is a laboratory-grown diamond a bad buy, then?', 'Not if you buy it to wear. You get the same hardness and sparkle as a natural diamond for much less. It is a poor choice only if you need the money back later.'],
+        ['Does it lose its sparkle with time?', 'No. The stone does not fade or cloud. A dull stone usually needs cleaning.'],
+      ],
+      shop: [
+        ['Search our stock', '/laboratory-grown-diamonds/', 'Every stone with its grades and price.'],
+        ['Exchange policy', '/policies/exchange/', 'Our terms, before you buy.'],
+      ],
+      related: ['laboratory-grown-vs-natural-diamonds', 'one-carat-laboratory-grown-diamond-price', 'the-4cs'],
+    },
+
+    {
+      slug: 'moissanite-vs-laboratory-grown-diamond',
+      title: 'Moissanite vs laboratory-grown diamond',
+      description: 'Is moissanite a laboratory-grown diamond? No. How the two differ in material, sparkle, hardness, price and testing, and how to choose between them.',
+      short: 'Moissanite compared',
+      eyebrow: 'Know the difference',
+      intro: 'Moissanite is not a laboratory-grown diamond. Both can be grown in a laboratory, and both are clear and hard, but they are different materials. Here is how they compare. We sell only laboratory-grown diamonds, so we also say when moissanite may suit you better.',
+      updated: IMPROVED,
+      sections: [
+        {
+          id: 'difference',
+          heading: 'The difference in one table',
+          blocks: [
+            { table: {
+              caption: 'Moissanite and laboratory-grown diamond compared',
+              head: ['', 'Laboratory-grown diamond', 'Moissanite'],
+              rows: [
+                ['Material', 'Carbon', 'Silicon carbide'],
+                ['Hardness (Mohs)', '10', 'About 9.25'],
+                ['Refractive index', '2.42', 'About 2.65 to 2.69'],
+                ['Fire (dispersion)', '0.044', 'About 0.104'],
+                ['Weight for the same size', 'Heavier', 'About 10% lighter'],
+                ['Price', 'Higher', 'Lower'],
+              ],
+            } },
+            'Moissanite is a simulant: a different material that looks similar. A laboratory-grown diamond has the same carbon crystal structure as a natural diamond.',
+          ],
+        },
+        {
+          id: 'sparkle',
+          heading: 'How the sparkle differs',
+          blocks: [
+            'Moissanite splits light into more color, so it shows stronger rainbow flashes, most of all in sunlight and in larger stones. A laboratory-grown diamond gives a balance of white light and color. Some people love the extra color; others find it too much. Look at both in daylight if you can.',
+            'Moissanite is also doubly refractive: seen through a loupe at an angle, its facet edges can look doubled. That is one way a jeweler tells it apart.',
+          ],
+        },
+        {
+          id: 'wear',
+          heading: 'Wearing it every day',
+          blocks: [
+            'Both are hard enough for a ring worn every day. A laboratory-grown diamond is the harder of the two and resists scratches best. Both collect film from lotion and soap, and both come back with a simple clean. See [jewelry care](/learn/jewelry-and-watch-care/).',
+          ],
+        },
+        {
+          id: 'sizes',
+          heading: 'Comparing sizes and prices',
+          blocks: [
+            'Moissanite is lighter, so a stone of the same width weighs less. Sellers often list it by millimeters, or by the weight a natural or laboratory-grown diamond of that width would have. Compare millimeters, not carats.',
+            'Moissanite usually costs less, and the gap widens in larger sizes. For what our stones cost, see our [1-carat](/learn/one-carat-laboratory-grown-diamond-price/) and [2- and 3-carat](/learn/two-and-three-carat-laboratory-grown-diamond-prices/) price guides.',
+          ],
+        },
+        {
+          id: 'testing',
+          heading: 'Testing and reports',
+          blocks: [
+            'Moissanite can pass a simple thermal tester, so that test alone proves nothing. An electrical multi-tester usually flags it. The surest proof is a grading report that names the stone. See [will it pass a tester?](/learn/will-a-laboratory-grown-diamond-pass-a-tester/)',
+          ],
+        },
+        {
+          id: 'choose',
+          heading: 'Which should you choose?',
+          blocks: [
+            { list: [
+              '**Choose a laboratory-grown diamond** if you want the same material as a natural diamond, the highest hardness, a balanced sparkle, and a report with the 4Cs.',
+              '**Choose moissanite** if the lowest price matters most, or if you love strong rainbow flashes.',
+              '**Whichever you choose,** make sure the invoice names the material in full.',
+            ] },
+          ],
+        },
+      ],
+      faqs: [
+        ['Is moissanite a laboratory-grown diamond?', 'No. Moissanite is silicon carbide; a laboratory-grown diamond is carbon. Almost all moissanite in jewelry is also grown in a laboratory, which is why the two are confused.'],
+        ['Can you tell them apart by eye?', 'Sometimes. Moissanite shows more rainbow color, and a jeweler can often see doubled facet edges with a loupe. A gem lab can confirm it.'],
+        ['Does moissanite turn cloudy?', 'The stone itself does not. A film of oil or soap can make it look dull, and cleaning removes it.'],
+        ['Do you sell moissanite?', 'No. Every stone we sell is a CVD laboratory-grown diamond, with an IGI report or one on request, included in the price.'],
+      ],
+      shop: [
+        ['Search our stock', '/laboratory-grown-diamonds/', 'With an IGI report, or one on request at no extra cost.'],
+        ['Engagement rings', '/jewelry/category/engagement-rings/', 'Designs in gold, set with laboratory-grown diamonds.'],
+      ],
+      related: ['will-a-laboratory-grown-diamond-pass-a-tester', 'laboratory-grown-vs-natural-diamonds', 'engagement-ring-guide'],
+    },
   ];
 
   return drafts.map((draft) => {
@@ -1609,6 +1928,22 @@ const GUIDE_META: Record<string, Pick<Guide, 'topic' | 'takeaways' | 'figure'>> 
       'The same carbon crystal: the same hardness, sparkle and 4Cs grading.',
       'A different origin and price: grown in weeks, and much lower in price for the same grades.',
       'They cannot be told apart by eye, so the origin must always be disclosed.',
+    ],
+  },
+  'laboratory-grown-diamond-resale-value': {
+    topic: 'basics',
+    takeaways: [
+      'Expect to get back much less than you paid: buy to wear, not to resell.',
+      'Resale is low because supply can grow and new stones have become cheaper.',
+      'We do not buy back; returns and exchanges are only within the time in our policies.',
+    ],
+  },
+  'moissanite-vs-laboratory-grown-diamond': {
+    topic: 'basics',
+    takeaways: [
+      'Moissanite is silicon carbide, not carbon: it is not a laboratory-grown diamond.',
+      'It shows more rainbow color, is slightly less hard, and costs less.',
+      'Compare the two by millimeters, because moissanite is lighter for its size.',
     ],
   },
   'post-growth-treatment-explained': {
@@ -1666,6 +2001,14 @@ const GUIDE_META: Record<string, Pick<Guide, 'topic' | 'takeaways' | 'figure'>> 
       'The ranges come straight from the 0.90 to 1.19 ct stones in our stock, in US$.',
       'Color, clarity, shape and treatment move the price most.',
       'Price per carat grows with size; the tables show by how much.',
+    ],
+  },
+  'two-and-three-carat-laboratory-grown-diamond-prices': {
+    topic: 'stone',
+    takeaways: [
+      'The prices come straight from the stones in our stock, in US$.',
+      'A 2-carat round is only about 25% wider than a 1-carat round.',
+      'Color and inclusions show more in large stones, so choose those grades with care.',
     ],
   },
   'engagement-ring-guide': {
@@ -1727,7 +2070,7 @@ const GUIDE_META: Record<string, Pick<Guide, 'topic' | 'takeaways' | 'figure'>> 
   'buying-laboratory-grown-diamonds-wholesale': {
     topic: 'trade',
     takeaways: [
-      'Larger stones are sold one by one, with an IGI report; small sizes by sieve, in parcels.',
+      'Larger stones are sold one by one, with an IGI report or one on request; small sizes by sieve, in parcels.',
       'Our trade price list is in US$ per carat and applies to orders of US$5,000 or more.',
       'Verify the report and inscription, and see the stone on a video call, before you pay.',
     ],

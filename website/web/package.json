@@ -16,6 +16,7 @@
     "default-jewelry": "node scripts/make-default-jewelry.mjs",
     "brand-assets": "node scripts/brand-assets.mjs",
     "stock-template": "node scripts/stock-template.mjs",
+    "jewelry-template": "node scripts/jewelry-template.mjs",
     "import-stock": "node scripts/import-stock.mjs",
     "inquiry-report": "node scripts/inquiry-report.mjs"
   },

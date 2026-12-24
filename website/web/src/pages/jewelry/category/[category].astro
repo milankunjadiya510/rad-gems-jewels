@@ -3,6 +3,7 @@ import ActionRow from '../../../components/ActionRow.astro';
 import { withBase } from '../../../lib/url';
 import type { GetStaticPaths } from 'astro';
 import Base from '../../../layouts/Base.astro';
+import Faq from '../../../components/Faq.astro';
 import Illustration from '../../../components/Illustration.astro';
 import { categoryPhoto, SIDE_SIZES } from '../../../lib/photos';
 import JewelryCard from '../../../components/JewelryCard.astro';
@@ -12,7 +13,7 @@ import { generalMessage, whatsappLink } from '../../../lib/enquiry';
 import { paymentText } from '../../../lib/format';
 import { CATEGORIES, getJewelry, inCategory, jewelryPath, type Category } from '../../../lib/jewelry';
 import { CATEGORY_COPY, categoryPagePath } from '../../../lib/landing';
-import { breadcrumbJsonLd } from '../../../lib/listing';
+import { breadcrumbJsonLd, faqJsonLd } from '../../../lib/listing';
 import { jewelryCollectionPath, liveJewelryCollections } from '../../../lib/collections';
 import { jewelryImagePath } from '../../../lib/product-image';
 
@@ -67,7 +68,7 @@ const itemList = {
 ---
 
 <Base
-  title={copy.heading}
+  title={copy.seoTitle ?? copy.heading}
   description={description}
   image={jewelryImagePath(category)}
   imageAlt={`Drawing of ${label.toLowerCase()} set with laboratory-grown diamonds`}
@@ -81,6 +82,7 @@ const itemList = {
       origin,
     ),
     itemList,
+    ...(copy.faqs ? [faqJsonLd(copy.faqs)] : []),
   ]}
 >
 <div class="lux">
@@ -110,6 +112,26 @@ const itemList = {
       </ul>
     </nav>
   </section>
+
+  {copy.advice && copy.faqs && (
+    <section class="wrap mt-16 grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="title-lg">Which style suits you</h2>
+        <ul class="mt-6 grid gap-4">
+          {copy.advice.map(([title, text]) => (
+            <li class="tile p-6">
+              <h3 class="text-xl">{title}</h3>
+              <p class="mt-2">{text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 class="title-lg">Questions</h2>
+        <Faq items={copy.faqs} class="mt-6" />
+      </div>
+    </section>
+  )}
 
   <section class="wrap mt-16 grid gap-10 md:grid-cols-2" aria-labelledby="how-heading">
     <div>

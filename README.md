@@ -12,7 +12,7 @@ The website of RAD Gems & Jewels (trade name RAD Exports), Surat, India: laborat
 |---|---|
 | `website/web/` | The website code (Astro), its Cloudflare Worker and the stock and jewelry data. See `website/web/README.md` |
 | `brand/` | Logo files (`logo/`), the profile picture (`exports/`), the visiting card (`card/`), the photography brief (`photo-brief.md`) and the product photo guide (`photo-guide/`) |
-| `stock/` | `rad-gems-stock-template.xlsx`, the Excel template for the real stock list |
+| `stock/` | `rad-gems-stock-template.xlsx`, the Excel template for the real stock list, and `rad-gems-jewelry-template.xlsx`, the one for jewelry and watches |
 | `.kiro/steering/project-context.md` | The project rules: business facts, wording rules, design and code conventions. `CLAUDE.md` points to the same file |
 | `.github/workflows/deploy-pages.yml` | Publishes a review copy on GitHub Pages on every push to `main` |
 
@@ -65,7 +65,7 @@ XAMPP isn't needed: the site runs on Node.js. Don't open `dist` through XAMPP; u
 | `npm run brand-assets` | Redraws the logo files, favicon, share picture and visiting card |
 | `npm run inquiry-report` | Counts of WhatsApp, email, phone and form inquiries for the last 30 days (needs `CLOUDFLARE_API_TOKEN` with Account Analytics Read) |
 | `npm run default-stones`, `npm run default-jewelry` | Rewrite the default stock and designs shown until the real lists are added |
-| `npm run stock-template` | Redraws the Excel template, only if its columns change |
+| `npm run stock-template`, `npm run jewelry-template` | Redraw the Excel templates, only if their columns change |
 
 ## Update the live site
 
@@ -86,6 +86,12 @@ Until a stock list is imported, the site shows 120 default stones.
 5. Build, deploy and commit.
 
 The importer refuses treatment wording that isn't IGI's exact statement, duplicate stock or report numbers, values outside the lists, and banned wording such as "lab grown" or "real diamond".
+
+## The real jewelry list
+
+Until `src\data\jewelry.json` exists, the site shows the default designs.
+
+Fill a copy of `stock\rad-gems-jewelry-template.xlsx`: one row per design from row 3, on the "Jewelry" or "Watches" sheet. The "How to fill" sheet explains every column, and a needed cell stays red until it is filled. The import command for this file is still to be written.
 
 ## Product photos
 

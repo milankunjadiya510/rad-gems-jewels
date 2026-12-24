@@ -46,6 +46,7 @@ Astro 7 and Tailwind CSS 4, built as static pages, with a small Cloudflare Worke
 | `check-site.mjs` | Fails the build on broken links, title, description, heading or ID problems, missing alt text, bad structured data, sitemap errors, `example.com` links and, in a launch build, placeholders or default data |
 | `check-contact.mjs` | Tests the inquiry message builders |
 | `import-stock.mjs`, `stock-columns.mjs`, `stock-template.mjs` | Stock import, its columns and the Excel template |
+| `jewelry-columns.mjs`, `jewelry-template.mjs` | The jewelry and watch columns and their Excel template |
 | `product-photos.mjs` | Adds product photos and updates `product-photos.json` |
 | `brand-assets.mjs`, `brand-glyphs.json` | Draws every logo file, the favicon, share picture and visiting card |
 | `make-default-stones.mjs`, `make-default-jewelry.mjs` | Write the default lists |

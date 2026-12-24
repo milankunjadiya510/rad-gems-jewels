@@ -2,11 +2,12 @@
 // Stone landing pages; no clash with [slug].astro, as stone addresses start with a stock number.
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
 import { emptyState, sortStones } from '../../lib/filters';
 import { money } from '../../lib/format';
 import { collectionStones, liveStoneCollections, SHOWN, stoneCollectionPath, type StoneCollection } from '../../lib/collections';
 import { shapePagePath } from '../../lib/landing';
-import { breadcrumbJsonLd } from '../../lib/listing';
+import { breadcrumbJsonLd, faqJsonLd } from '../../lib/listing';
 import { cardHtml } from '../../lib/render';
 import { SHAPE_IDS, SHAPE_LABELS } from '../../lib/shapes';
 import { isCertified, stoneName, stonePath } from '../../lib/stones';
@@ -27,10 +28,34 @@ const caratRange = `${Math.min(...carats).toFixed(2)} to ${Math.max(...carats).t
 const shapes = SHAPE_IDS.filter((shape) => stones.some((s) => s.shape === shape));
 const withReport = stones.filter((s) => isCertified(s)).length;
 const rounds = stones.filter((s) => s.shape === 'round');
-const roundSize =
-  rounds.length >= 2
-    ? `Round stones here measure ${Math.min(...rounds.map((s) => s.widthMm)).toFixed(1)} to ${Math.max(...rounds.map((s) => s.lengthMm)).toFixed(1)} mm across.`
-    : null;
+/** "8.3 to 8.7 mm", or "8.3 mm" when both ends match. */
+const span = (v: number[]): string => {
+  const [lo, hi] = [Math.min(...v).toFixed(1), Math.max(...v).toFixed(1)];
+  return lo === hi ? `${lo} mm` : `${lo} to ${hi} mm`;
+};
+const roundAcross = rounds.length >= 2 ? span(rounds.flatMap((s) => [s.widthMm, s.lengthMm])) : null;
+const roundSize = roundAcross ? `Round stones here measure ${roundAcross} across.` : null;
+const sorted = [...prices].sort((a, b) => a - b);
+const mid = sorted.length / 2;
+const middle = sorted.length >= 3 ? (sorted[Math.ceil(mid) - 1] + sorted[Math.floor(mid)]) / 2 : null;
+const faqs =
+  collection.faqs?.({
+    count: stones.length,
+    priceRange: middle !== null ? `${money(sorted[0], 'USD')} to ${money(sorted[sorted.length - 1], 'USD')}` : null,
+    middlePrice: middle !== null ? money(middle, 'USD') : null,
+    roundSize: roundAcross,
+  }) ?? [];
+const byShape = shapes.map((shape) => {
+  const group = stones.filter((s) => s.shape === shape);
+  const priced = group.map((s) => s.priceUsd).filter((p): p is number => p !== null);
+  return {
+    shape,
+    count: group.length,
+    length: span(group.map((s) => s.lengthMm)),
+    width: span(group.map((s) => s.widthMm)),
+    from: priced.length ? Math.min(...priced) : null,
+  };
+});
 const stockFacts = [
   `${stones.length} stones in ${shapes.length} ${shapes.length === 1 ? 'shape' : 'shapes'}.`,
   collection.slug === 'igi-certified' ? null : `${withReport} of them with an IGI report; for the rest, an IGI report is on request, included in the price.`,
@@ -56,6 +81,7 @@ const itemList = {
   jsonLd={[
     breadcrumbJsonLd([['Home', '/'], ['Laboratory-grown diamonds', '/laboratory-grown-diamonds/'], [collection.label, path]], origin),
     itemList,
+    ...(faqs.length ? [faqJsonLd(faqs)] : []),
   ]}
 >
 <div class="lux">
@@ -103,6 +129,36 @@ const itemList = {
       ))}
     </ol>
   </section>
+
+  {faqs.length > 0 && (
+    <section class="wrap grid gap-10 pb-16 lg:grid-cols-2">
+      <div class="min-w-0">
+        <h2 class="title-lg">{collection.label}: prices and sizes by shape</h2>
+        <p class="mt-3">From the {stones.length} stones on sale today. Compare the millimeters as well as the carats.</p>
+        <div class="table-scroll mt-6" tabindex="0" role="region" aria-label="Prices and sizes by shape">
+          <table class="stock-table">
+            <caption class="sr-only">Lowest price and face-up size by shape, from our stock</caption>
+            <thead><tr><th scope="col">Shape</th><th scope="col">From</th><th scope="col">Stones</th><th scope="col">Length</th><th scope="col">Width</th></tr></thead>
+            <tbody>
+              {byShape.map((r) => (
+                <tr>
+                  <td><a class="underline" href={shapePagePath(r.shape)}>{SHAPE_LABELS[r.shape]}</a></td>
+                  <td>{r.from !== null ? <span data-usd={r.from}>{money(r.from, 'USD')}</span> : 'On request'}</td>
+                  <td>{r.count}</td>
+                  <td>{r.length}</td>
+                  <td>{r.width}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="min-w-0">
+        <h2 class="title-lg">Questions</h2>
+        <Faq items={faqs} class="mt-6" />
+      </div>
+    </section>
+  )}
 
   <section class="wrap">
     <h2 class="eyebrow no-rule">By shape</h2>

@@ -25,9 +25,27 @@ interface CollectionBase {
   guide: [string, string];
 }
 
+/** Facts worked out from a page's own stock, for its questions. */
+export interface StockFacts {
+  count: number;
+  /** "US$1,375 to US$1,925", or null with too few priced stones. */
+  priceRange: string | null;
+  /** "US$1,630": half cost less, half cost more. */
+  middlePrice: string | null;
+  /** "8.3 to 8.7 mm" across, or null with fewer than two round stones. */
+  roundSize: string | null;
+}
+
 export interface StoneCollection extends CollectionBase {
   test: (s: Stone) => boolean;
+  /** With questions, the page also shows prices and sizes by shape. */
+  faqs?: (f: StockFacts) => Array<[string, string]>;
 }
+
+const priceAnswer = (f: StockFacts, size: string): string =>
+  f.priceRange
+    ? `Stones of ${size} in our stock cost ${f.priceRange}, with a middle price of ${f.middlePrice}. Color, clarity, cut, shape and weight make the difference. The price includes insured shipping and an IGI report, the stone’s own or one we get on request. Import duties are not included.`
+    : `Ask us: we have too few priced stones of ${size} right now to show a range.`;
 
 export interface JewelryCollection extends CollectionBase {
   test: (j: Jewelry) => boolean;
@@ -101,8 +119,14 @@ export const STONE_COLLECTIONS: StoneCollection[] = [
       'An IGI report is included in the price for any stone that has none yet, so you can have every 2-carat stone checked by IGI.',
     ],
     searchPath: '/laboratory-grown-diamonds/?carat=2-2.49',
-    guide: ['/learn/how-to-read-an-igi-report/', 'How to read an IGI report'],
+    guide: ['/learn/two-and-three-carat-laboratory-grown-diamond-prices/', 'See the 2- and 3-carat price guide'],
     test: caratBand(2, 2.49),
+    faqs: (f) => [
+      ['How much does a 2-carat laboratory-grown diamond cost?', priceAnswer(f, '2.00 to 2.49 ct')],
+      ['How big does a 2-carat laboratory-grown diamond look?', `${f.roundSize ? `The round stones here measure ${f.roundSize} across. ` : ''}A 2-carat stone does not look twice as wide as a 1-carat stone: a round is about a quarter wider. Ovals, pears and marquises look longer on the finger for the same weight.`],
+      ['Which color and clarity should I choose at 2 carats?', 'F to H color and VS clarity suit most settings. For a white metal setting, or a step cut such as emerald or asscher, consider going one or two grades higher, because color and inclusions are easier to see.'],
+      ['Does a 2-carat stone come with an IGI report?', 'Yes, if you want one. Some stones already have their own IGI report. For any other, we get one on request before dispatch, included in the price.'],
+    ],
   },
   {
     slug: '3-carat',
@@ -118,8 +142,14 @@ export const STONE_COLLECTIONS: StoneCollection[] = [
       'Every inquiry is answered in writing, and we confirm the price, the report and the delivery date before you pay.',
     ],
     searchPath: '/laboratory-grown-diamonds/?carat=3-',
-    guide: ['/learn/the-4cs/', 'Read the 4Cs guide'],
+    guide: ['/learn/two-and-three-carat-laboratory-grown-diamond-prices/', 'See the 2- and 3-carat price guide'],
     test: (s) => s.carat >= 3,
+    faqs: (f) => [
+      ['How much does a 3-carat laboratory-grown diamond cost?', `${priceAnswer(f, '3.00 ct and over')} Some of our largest stones are priced on request.`],
+      ['How big does a 3-carat laboratory-grown diamond look?', 'A well-cut 3-carat round is about 9.3 mm across, against about 6.5 mm for a 1-carat round. The table on this page gives the length and width of the shapes in our stock.'],
+      ['Is a 3-carat stone too large for a ring worn every day?', 'It can be worn every day in the right setting. Ask for a low setting with strong prongs or a bezel, and have the setting checked once a year.'],
+      ['Can you find a 3-carat stone you do not list?', 'Tell us the shape, size and grades you want. We check our stock and our rough, and reply with what we can offer.'],
+    ],
   },
   {
     slug: 'igi-certified',

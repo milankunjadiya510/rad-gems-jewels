@@ -111,6 +111,11 @@ interface CategoryCopy {
   /** Page heading, with the full term. */
   heading: string;
   intro: string;
+  /** Title for search results, when it should say more than the heading. */
+  seoTitle?: string;
+  /** Buying advice: [short title, text]. */
+  advice?: Array<[string, string]>;
+  faqs?: Array<[string, string]>;
 }
 
 export const CATEGORY_COPY: Record<Category, CategoryCopy> = {
@@ -130,6 +135,18 @@ export const CATEGORY_COPY: Record<Category, CategoryCopy> = {
   earrings: {
     heading: 'Laboratory-grown diamond earrings',
     intro: 'Studs, drops and hoops in gold and sterling silver, set with matched laboratory-grown diamonds.',
+    seoTitle: 'Laboratory-grown diamond earrings: studs, hoops and drops',
+    advice: [
+      ['Stud earrings', 'The one pair that goes with everything. Weight is often given for the pair: “1 carat total” means two stones of about 0.50 ct. Each piece’s page shows the weight of each stone.'],
+      ['Hoops and huggies', 'Huggies sit close to the ear and suit long days. Larger hoops show more stones and more movement.'],
+      ['Drop earrings', 'Drops move with you and catch the light. Pear and oval stones suit them well.'],
+    ],
+    faqs: [
+      ['What size stud earrings should I choose?', 'For every day, 0.25 to 0.50 ct in each ear is a popular choice: a round stone of 0.25 ct is about 4 mm across, and one of 0.50 ct about 5 mm. For a larger look, 1.00 ct in each ear is about 6.5 mm.'],
+      ['Do the two stones match?', 'Yes. We match the pair by shape, size, color and clarity.'],
+      ['Which metal is best for earrings?', '14K gold is hard and suits daily wear; 18K gold has a richer color. Sterling silver costs less and needs a little more care. If your skin reacts to some metals, tell us before you order.'],
+      ['Can you make studs with stones I choose?', 'Yes. Choose from our loose laboratory-grown diamonds, or ask us to match a pair, and tell us the metal you want. We confirm the design and price in writing.'],
+    ],
   },
   pendants: {
     heading: 'Laboratory-grown diamond pendants',
@@ -142,10 +159,34 @@ export const CATEGORY_COPY: Record<Category, CategoryCopy> = {
   bracelets: {
     heading: 'Laboratory-grown diamond bracelets',
     intro: 'Tennis bracelets and bangles in gold and silver, made to your wrist size.',
+    seoTitle: 'Laboratory-grown diamond tennis bracelets and bangles',
+    advice: [
+      ['Tennis bracelets', 'One even line of stones around the wrist. Total carat weight decides the look: more weight at the same length means larger stones.'],
+      ['Bangles', 'Rigid, and easy to wear alone or stacked. Indian bangle sizes give the inside diameter: 2.4 is 2 4/16 inches (about 57 mm), 2.6 about 60 mm and 2.8 about 64 mm.'],
+      ['Chain and station bracelets', 'Lighter, with a few stones spaced along a fine chain. A good first piece for every day.'],
+    ],
+    faqs: [
+      ['How do I measure my wrist for a tennis bracelet?', 'Wrap a strip of paper around your wrist, just below the wrist bone, and measure it. Add about 1.5 cm (half an inch) for a comfortable fit. Send us the wrist measurement and we confirm the length.'],
+      ['How many carats should a tennis bracelet have?', 'About 1 to 3 carats in total gives a fine line for every day; 5 carats and over makes a statement. The total weight and number of stones are on each design’s page.'],
+      ['Can I wear a tennis bracelet every day?', 'Yes, with care. Take it off for sport and heavy work, and have the clasp and settings checked once a year.'],
+      ['Can you change the total carat weight?', 'Often, yes. Tell us the weight, length and metal you want, and we confirm what is possible and the price in writing.'],
+    ],
   },
   mangalsutras: {
     heading: 'Mangalsutras with laboratory-grown diamonds',
-    intro: 'Modern mangalsutras in 18K gold, with black beads and a laboratory-grown diamond pendant.',
+    intro: 'Modern mangalsutras in 18K gold and sterling silver, with black beads and laboratory-grown diamonds.',
+    seoTitle: 'Laboratory-grown diamond mangalsutra designs',
+    advice: [
+      ['For every day', 'A fine chain with black beads and a small, low pendant sits well with office and casual clothes and does not catch.'],
+      ['Solitaire style', 'One laboratory-grown diamond on a black bead chain: simple, modern and easy to pair with other jewelry.'],
+      ['Chain length', '16 to 18 inches sits near the collarbone; 20 to 24 inches falls lower, for festive wear.'],
+    ],
+    faqs: [
+      ['Which mangalsutra design is best for daily wear?', 'A short, light one with a low pendant and a secure setting, such as a bezel. It should lie flat and not catch on clothes.'],
+      ['Should I choose gold or silver?', '18K gold keeps its color and suits a piece worn for years. Sterling silver with gold plating costs much less, but the plating wears with time and can be renewed.'],
+      ['Does the mangalsutra carry a hallmark?', 'Yes. Gold pieces carry the BIS hallmark with an HUID, which is on your invoice. Silver pieces carry the BIS hallmark for silver.'],
+      ['Can you make a mangalsutra to my design?', 'Yes. Send us a photo or sketch with the length and metal you want. Our jewelry manufacturing partners make it, set with our laboratory-grown diamonds.'],
+    ],
   },
   'nose-pins': {
     heading: 'Laboratory-grown diamond nose pins',

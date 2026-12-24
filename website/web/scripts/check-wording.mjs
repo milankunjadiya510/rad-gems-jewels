@@ -21,6 +21,11 @@ const BANNED = [
   [/\bearth[\s-]friendly\b/i, 'not allowed for laboratory-grown diamonds'],
   [/\beco[\s-]friendly\b/i, 'avoid unless your adviser approves the claim'],
 ];
+// The one place the site explains the everyday short forms. Only these exact quotes, only on this page.
+const NAMING_NOTE = {
+  page: 'learn/what-is-a-cvd-laboratory-grown-diamond/index.html',
+  quotes: ['“lab-grown diamonds”', '“lab diamonds”'],
+};
 const BARE_DIAMOND = /(?<!laboratory-grown )(?<!laboratory-grown-)(?<!laboratory-created )(?<!laboratory-created-)(?<!natural )\bdiamonds?\b/i;
 // Allowed in comparisons, but worth a human look.
 const REVIEW = [/\bnatural\b/i, /\bsustainab/i];
@@ -84,7 +89,10 @@ for (const file of files) {
     .flatMap((m) => jsonStrings(JSON.parse(m[1])))
     .join(' ');
   // Web addresses aren't wording (a folder name must not count as a bare "diamond").
-  const text = `${visibleText(html)} ${attrs} ${structured}`.replace(/\bhttps?:\/\/\S+/g, ' ').replace(/(^|\s)\/[^\s"]*/g, ' ');
+  let text = `${visibleText(html)} ${attrs} ${structured}`.replace(/\bhttps?:\/\/\S+/g, ' ').replace(/(^|\s)\/[^\s"]*/g, ' ');
+  if (relative(root, file).replaceAll('\\', '/') === NAMING_NOTE.page) {
+    for (const quote of NAMING_NOTE.quotes) text = text.replaceAll(quote, ' ');
+  }
   for (const [pattern, why] of BANNED) {
     const match = text.match(pattern);
     if (match) {

@@ -33,10 +33,12 @@ export function setCurrency(code: string): void {
 
 /** Rewrites every price inside `root` in the visitor's chosen currency. */
 export function applyCurrency(root: ParentNode): void {
-  const code = getCurrency();
+  const chosen = getCurrency();
   const at = ratesDate ? ` at the ${ratesDate} rate` : '';
   root.querySelectorAll<HTMLElement>('[data-usd]').forEach((el) => {
     const usd = Number(el.dataset.usd);
+    // data-currency keeps one currency whatever the visitor chose (the rupee column in the 1-carat guide).
+    const code = el.dataset.currency ?? chosen;
     el.textContent = (isApprox(code) ? '≈ ' : '') + money(usd, code);
     el.title = isApprox(code) ? `${money(usd, 'USD')}. Approximate conversion${at}; your quote is final.` : '';
   });

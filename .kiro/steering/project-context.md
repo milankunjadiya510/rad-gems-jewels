@@ -19,7 +19,7 @@ inclusion: always
 
 ## Wording (BIS IS 19469:2025). The build fails if these are broken
 
-- Always write "laboratory-grown diamond" in full ("laboratory-grown diamond (CVD)" is fine). Never "lab-grown", "lab grown", "lab created", "lab diamond" or "LGD".
+- Always write "laboratory-grown diamond" in full ("laboratory-grown diamond (CVD)" is fine). Never "lab-grown", "lab grown", "lab created", "lab diamond" or "LGD". The one exception: the naming note on `/learn/what-is-a-cvd-laboratory-grown-diamond/` quotes "lab-grown diamonds" and "lab diamonds" to explain the name; `check-wording.mjs` allows only those quotes, only there.
 - "Diamond" alone means a natural diamond: always pair it with the full term.
 - Never use "real", "genuine", "natural" or "precious" for these stones, and never "pure", "cultured", "nature's", "earth-friendly" or "eco-friendly".
 - Always disclose the growth method and any post-growth treatment.
